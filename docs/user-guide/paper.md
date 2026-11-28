@@ -87,6 +87,12 @@ Opening **Your reasons** groups closed trades by the structured entry reasons yo
 
 ## 3. Placing a planned order (`1 Edit` → `2 Review` → `3 Result`)
 
+### How Paper validates and matches prices
+Before filling any order, the engine enforces Vietnam's exact market rules:
+- **Valid tick tiers (`HOSE` / `HNX` / `UPCoM`):** `< 10,000 ₫` uses **`10 ₫`** steps; `10,000–49,950 ₫` uses **`50 ₫`** steps; `≥ 50,000 ₫` uses **`100 ₫`** steps (`43,130 ₫` is rejected in favor of `43,100` or `43,150`).
+- **Quote freshness & bands:** Immediate fills require a live quote received within **`60 seconds`**, and limit/stop prices must sit within the daily **Floor–Ceiling** (`±7%` / `±10%` / `±15%`).
+- **Top-of-book & depth matching:** **Limit buys** fill only when `BestAskPrice ≤ limit` (at the ask, capped by `BestAskVolume` — producing realistic partial fills on thin books); **Limit sells** fill when `BestBidPrice ≥ limit` (at the bid, capped by `BestBidVolume`). **Market** orders execute immediately at `BestAskPrice` / `BestBidPrice` (rejected if depth is zero).
+
 ### Worked beginner example: buying `300 VCB` with a full risk plan
 
 ![Paper order Edit screen buying 300 VCB with stop-loss, target, ATR usual-day comparison, risk sizing, and dated timeline](images/paper-order-edit.png)

@@ -26,8 +26,10 @@
 - **`START` (`1`–`5`):** Launch Auto paper, review pending proposals, ask about a stock, coach a closed trade, or test fast historical **Agent practice** in Lab. *(Launching with `vnt tui --experiment` adds option `6` for [experimental forward daily portfolios](command-line.md#3-experimental-daily-forward-portfolios-vnt-forward) comparing the model, `r4` Go rule, and Buy-and-Hold one session at a time.)*
 
 ### Go rule vs Model agent
-- **Go rule (`free`):** Fixed, deterministic rule built into `vnt`. Calls no external API and spends nothing (meant as a transparent baseline, not a money-making promise).
-- **Model (`paid per request`):** Reads saved evidence using your configured OpenAI model key (`OPENAI_API_KEY`), always showing estimated dollar cost before confirming.
+- **Go rule (`free`):** Fixed, deterministic rule built into `vnt` (`go_review_v2`). Uses the 6 non-flow technical factors (`sum >= +3` to propose 1 lot BUY, `sum < 0` to SELL settled lots) with zero external API spend.
+- **Model (`paid per request`):** Reads the same frozen Go-built candidates and numbered fact catalog (`model_review_v1`) using your configured OpenAI model key (`OPENAI_API_KEY`), weighing borderline edge cases and always showing estimated dollar cost before confirming.
+
+*(See [How `vnt`'s LLM AI Agent works](ai-agents.md#3-what-factors-control-prices-and-buy-and-sell-choices-without-ai-vs-with-ai) for every price-evaluation and BUY/SELL rule compared side-by-side.)*
 
 ---
 

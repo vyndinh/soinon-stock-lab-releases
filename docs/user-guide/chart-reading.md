@@ -130,9 +130,9 @@ Momentum tools measure **speed and acceleration** rather than raw price level:
 
 ### `RSI14` (Relative Strength Index, 0–100)
 Compares average up-closes vs down-closes over 14 sessions:
-- **Below `30` (Oversold):** Selling pressure has stretched sharply down. Useful for spotting rebound candidates **near clear historical support** — **danger:** in strong downtrends (`ADX > 25`, below `MA50`), `RSI14` can stay oversold for weeks while price keeps falling ("catching a falling knife").
-- **Above `50` vs below `50`:** In `vnt`'s 7-factor score, `RSI14 > 50` supports bullish momentum; `< 50` warns momentum leans bearish.
-- **Above `70` (Overbought):** Price rose rapidly; strong trends can stay over `70`, so treat it as a warning not to chase stretched entries blindly, rather than an automatic sell.
+- **Below `30` (Oversold, `-1` in `vnt` score):** Selling pressure has stretched sharply down. Useful for spotting rebound candidates **near clear historical support** — **danger:** in strong downtrends (`ADX > 25`, below `MA50`), `RSI14` can stay oversold for weeks while price keeps falling ("catching a falling knife").
+- **`50` to `70` (`+1` in `vnt` score):** Sweet-spot bullish momentum without being stretched. Readings between `30` and `50` score **`0`** (neutral).
+- **Above `70` (Overbought, `0` in `vnt` score):** Price rose rapidly; strong trends can stay over `70`, so `vnt` stops awarding `+1` above `70` to avoid rewarding late chases. Treat `> 70` as a caution against chasing stretched entries rather than an automatic sell.
 
 ### `MACD Histogram`
 Measures the gap between the fast/slow trend difference (`12/26 EMA`) and its 9-day signal average:
@@ -180,6 +180,23 @@ Comparing a stock directly against `VN-Index` over the exact same dates prevents
 ### Common traps beginners hit
 1. **Indicator redundancy (double-counting):** Using `RSI14` + `Stochastic` + `MACD` all saying "oversold" isn't 3 independent confirmations — they are all momentum math from the same price bars! Combine **one factor per category** instead: **Trend** (`MA20/MA50`, `ADX`) + **Level** (Support/Resistance) + **Volume** (`>=1.5×` / `OBV` / `Foreign flow`) + **Volatility-adjusted stop** (`ATR14`).
 2. **Ignoring market regime:** Buying breakout systems during broad market downtrends (`VN-Index < MA50`) or trend-following inside `ADX < 20` chop leads to repeated small losses.
-3. **Treating scores as predictions:** `vnt`'s 7-factor Grade (`A+` to `D`) simply adds 7 transparent daily checks (`Price vs MA20`, `Price vs MA50`, `MA20 vs MA50`, `RSI14`, `MACD histogram`, `Volume`, and half-weight `Foreign flow`). Verify how grades performed on your own saved history using **Lab → Grade check** and practise reading charts blind in **Lab → Chart study** before risking real convictions.
+3. **Treating scores as predictions:** `vnt`'s 7-factor Grade (`A+` to `D`) simply adds 7 transparent daily checks (`ta_score_rules_v2`). Verify how grades performed on your own saved history using **Lab → Grade check** and practise reading charts blind in **Lab → Chart study** before risking real convictions.
 
 ![Why this grade screen showing the 7 weighted factor scores, exact flip thresholds, and 20-session grade history](images/stock-why-grade.png)
+
+### How `vnt` computes the 7-Factor Grade (`A+` to `D`)
+
+Every daily stock grade sums these exact seven factors (`-6.5` minimum to `+6.5` maximum):
+
+| # | Factor | `+1` (`+0.5` for Flow) | `0` (Neutral) | `-1` (`-0.5` for Flow) |
+|---|---|---|---|---|
+| **1** | **Price vs MA20** | Close > `MA20` | Close level with `MA20` | Close < `MA20` |
+| **2** | **Price vs MA50** | Close > `MA50` | Close level with `MA50` | Close < `MA50` |
+| **3** | **MA20 vs MA50** | `MA20` > `MA50` | `MA20` level with `MA50` | `MA20` < `MA50` |
+| **4** | **RSI14** | `50 ≤ RSI14 ≤ 70` | `30 ≤ RSI14 < 50` or **`> 70`** | `RSI14 < 30` |
+| **5** | **MACD histogram** | `>= +0.005` kVND | Inside `-0.005` to `+0.005` kVND | `<= -0.005` kVND |
+| **6** | **Volume confirmation** | Vol `> 1.5×` 20D avg **and** Close > PrevClose | Vol `<= 1.5×` or flat close | Vol `> 1.5×` 20D avg **and** Close < PrevClose |
+| **7** | **Foreign flow** *(half weight)* | Net foreign buying (`+0.5`) | Zero or unavailable (`0`) | Net foreign selling (`-0.5`) |
+
+- **Letter Grade Scale:** `≥ 5.0` **`A+`** · `≥ 4.0` **`A`** · `≥ 3.0` **`B+`** · `≥ 2.0` **`B`** · `≥ 1.0` **`C+`** · `≥ 0.0` **`C`** · `≥ -1.0` **`C-`** · `≥ -2.0` **`D+`** · `< -2.0` **`D`** (`—` if fewer than 5 bars).
+- *(Indicators under **`CONTEXT`** — `ADX14`, `OBV`, `Bollinger Bands`, `Stochastic`, `1–3 bar candlestick signals`, `ATR14`, and news — inform your reading and `Find` scans without altering the 7-factor score.)*

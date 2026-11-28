@@ -41,7 +41,7 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
   - **HNX:** ±**10%**
   - **UPCoM:** ±**15%**
   *(Newly listed or post-suspension stocks can have wider bands; `Chart` marks ceiling/floor closes with `▴` / `▾`.)*
-- **Tick size:** Minimum legal price increment (depends on price tier and exchange; `vnt` snaps order prices and saved chart levels to valid ticks automatically).
+- **Tick size:** Minimum legal price increment on HOSE/HNX/UPCoM (`< 10,000 ₫`: **10 ₫**; `10,000–49,950 ₫`: **50 ₫**; `≥ 50,000 ₫`: **100 ₫**). `vnt` snaps order prices and saved chart levels to valid ticks automatically.
 - **Lot size:** Standard trading unit of **100 shares** on HOSE/HNX.
 - **Bid and ask / Order book:** Best price buyers are currently bidding (**bid**) and sellers are offering (**ask**), plus queued share depth at each tier when supplied by the feed.
 - **Last:** Most recent matched trade price.
@@ -84,7 +84,7 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 - **Saved level ("Your level"):** Personal horizontal line (plus short note) saved on `Stock → Chart` (up to 8 per stock).
 - **Candlestick signals (1–3 bar):** Short-term shapes checked on the latest daily candles in `Stock → Technicals → Context`: **Doji**, **Hammer**, **Shooting Star**, **Bullish / Bearish Engulfing**, **Morning / Evening Star**, and **Bullish / Bearish Marubozu**.
 - **Moving average (`MA20`, `MA50`):** Average closing price over the last 20 or 50 sessions. **Golden cross** = `MA20` crossing above `MA50`; **Death cross** = `MA20` crossing below `MA50`.
-- **RSI14:** Relative Strength Index over 14 sessions (`0–100`). Under `30` = oversold, over `70` = overbought; `> 50` scores bullish in `vnt`.
+- **RSI14:** Relative Strength Index over 14 sessions (`0–100`). In `vnt`'s 7-factor score, `50 ≤ RSI14 ≤ 70` scores **`+1`** (healthy bullish zone), `< 30` scores **`-1`** (oversold weakness), while `> 70` (stretched overbought) and `30–50` score **`0`**.
 - **MACD histogram:** Distance between the `12/26` momentum line and its `9`-day average. Positive (`> +0.005`) = accelerating momentum; negative (`< -0.005`) = fading.
 - **Divergence:** Price makes a new high/low while RSI or MACD moves the opposite direction — **Regular** (reversal warning) or **Hidden** (trend continuation).
 - **Stochastic:** Momentum gauge comparing today's close against the 14-session high–low range.
