@@ -22,7 +22,7 @@ Most retail backtests fail in live trading not because indicators stopped workin
 
 | Trap | Why naive backtests lie | How `vnt` protects you |
 |---|---|---|
-| **Look-ahead bias** | Pretending you saw *today's closing price* at 14:45 and somehow traded at that same close (impossible in continuous trading without slippage/ATC uncertainty, and fatal if a script peeks at next bars). | Every signal evaluated on bar `T`'s close executes strictly at bar **`T+1`'s Open** (`daily_fills_v1`). An automated check runs each strategy twice with altered placeholder future bars (`EvaluateClose`) to prove today's signal never peeks ahead. |
+| **Look-ahead bias** | Pretending you saw *today's closing price* at 14:45 and somehow traded at that same close (impossible in continuous trading without slippage/ATC uncertainty, and fatal if a script peeks at next bars). | Every signal evaluated on bar `T`'s close executes strictly at bar **`T+1`'s Open**. An automated check runs each strategy twice with altered placeholder future bars to prove today's signal never peeks ahead. |
 | **Ignoring settlement locks (`T+2`)** | Many generic platforms assume you can buy today and sell tomorrow morning whenever a stop hits. In Vietnam, shares settle at **`T+2 13:00`**. | If an exit or stop fires before your shares have settled, `vnt` defers the simulated sell until the **first eligible open on or after the settlement date** — exposing gap risk during the lock window. |
 | **Zero-cost illusions** | Ignoring broker fees, sell tax, and spread/slippage makes rapid bounce strategies appear profitable even when edge per trade is `0.3%`. | Applies realistic round-trip friction by default (**`vnt_default`**: `0.15%` commission per side with `50,000 ₫` minimum, `0.10%` sell tax, and `5 bps` (`0.05%`) slippage per side on a `100,000,000 ₫` trade size). |
 | **Too few trades (small sample size)** | Judging a rule from 2, 5, or 10 trades is flipping a coin a few times and calling heads "a proven edge." | Requires at least **`30` completed trades** before marking **Enough? = yes**, displaying an explicit amber warning whenever sample size is below 30. |
@@ -38,7 +38,7 @@ Most retail backtests fail in live trading not because indicators stopped workin
 
 When you run a rule on a stock's saved daily bars, `vnt` executes this deterministic pipeline locally on your machine:
 
-1. **Validate & snap bars (`tick_snap_v1`):** Checks bars are strictly chronological, one bar per calendar day, positive valid OHLCV, and snaps prices to legal **HOSE / HNX / UPCoM** tick increments.
+1. **Validate & snap bars:** Checks bars are strictly chronological, one bar per calendar day, positive valid OHLCV, and snaps prices to legal **HOSE / HNX / UPCoM** tick increments.
 2. **Enforce a fair shared warm-up (`51` bars, starting bar `52`):** Trend rules like `MA20/50` need 50 prior days before computing a single reading. When comparing all four presets in `Lab → Compare` or `Stock → Backtest`, `vnt` starts **every rule AND Buy-and-Hold** on the exact same post-warmup open (bar `52`) over identical fees/tax/slippage so nothing gets an unfair head start.
 3. **Evaluate signals after each close → Queue for next eligible open:**
    - All-in single position (`100,000,000 ₫` benchmark capital per trade; never pyramiding overlapping entries).
@@ -48,7 +48,7 @@ When you run a rule on a stock's saved daily bars, `vnt` executes this determini
    - **Sell side:** `0.15%` commission (min `50,000 ₫`) + `0.10%` Vietnam sell tax + `0.05%` slippage.
    *(Or load your own paper account's exact fee profile, or test cost sensitivity via CLI profiles.)*
 5. **Mark-to-market daily & track 3 drawdowns:** Even while holding a position (including any trade still open on the final day), `vnt` marks equity daily after estimated exit costs so equity curves and drawdowns reflect what holding felt like every day.
-6. **Audit fill quality & outliers:** Checks every fill for limit-band proximity and liquidity participation, computes `Return without best trade`, and records an immutable manifest (`tick_snap_v1`, `daily_fills_v1`, settlement policy, bar hash) alongside saved runs.
+6. **Audit fill quality & outliers:** Checks every fill for limit-band proximity and liquidity participation, computes `Return without best trade`, and records a complete reproducibility snapshot (tick rules, next-day open policy, settlement calendar, and bar hash) alongside saved runs.
 
 *(Note: `vnt` public daily bars from Entrade appear price-adjusted for dividends/splits, though no formal provider contract guarantees historical adjustment completeness.)*
 
@@ -60,10 +60,10 @@ No single indicator works in every market condition. Knowing **when each rule th
 
 | Rule | Exact entry & exit (`vnt` engine) | Thrives when | Struggles / whipsaws when |
 |---|---|---|---|
-| **Moving-average cross 20/50** (`ma-cross v1`) | **Buy** when `MA20` crosses above `MA50`. **Sell** when `MA20` crosses back below `MA50`. | Long, sustained uptrends lasting months (captures multi-week leadership and avoids deep multi-month bear slides). | Sideways, choppy markets — buys near the top of a mini-bounce and exits after a pullback (**whipsaw**). Slow to react at sudden tops. |
-| **20-day breakout** (`breakout v2`) | **Buy** when Close breaks above prior 20-day high **with** volume `> 1.5×` prior 20-day average. **Sell** when Close breaks below prior 20-day low **or** closes `>= 5%` below entry (optional `2× ATR14` stop via CLI config). | Strong accumulation breakouts backed by institutional volume that follow through immediately. | Range-bound markets full of **false breakouts / bull traps**, causing repeated `-5%` stop-outs. |
-| **RSI under 30, exit over 70** (`rsi-reversal v1`) | **Buy** when `RSI14` closes below `30` (oversold). **Sell** when `RSI14` closes above `70` (overbought). *(Note: sample screenshots from an earlier design label this row `exit over 50`; current builds use `> 70`.)* | Stable oscillating ranges where quality stocks bounce repeatedly between panic dips and rallies. | **Falling knives** — buying `RSI < 30` early in a crash where a stock stays oversold (`RSI 20 → 18 → 15`) all the way down. |
-| **Bollinger reversion** (`bb-reversion v1`) | **Buy** when Close drops below the lower 20-day Bollinger Band (`-2 SD`). **Sell** when Close rises above the upper band (`+2 SD`). | Mean-reverting sideways markets where sharp emotional selloffs snap back to the 20-day mean and beyond. | Strong downtrends **"walking the lower band"** down week after week without touching the upper band. |
+| **Moving-average cross 20/50** (`ma-cross`) | **Buy** when `MA20` crosses above `MA50`. **Sell** when `MA20` crosses back below `MA50`. | Long, sustained uptrends lasting months (captures multi-week leadership and avoids deep multi-month bear slides). | Sideways, choppy markets — buys near the top of a mini-bounce and exits after a pullback (**whipsaw**). Slow to react at sudden tops. |
+| **20-day breakout** (`breakout`) | **Buy** when Close breaks above prior 20-day high **with** volume `> 1.5×` prior 20-day average. **Sell** when Close breaks below prior 20-day low **or** closes `>= 5%` below entry (optional `2× ATR14` stop via CLI config). | Strong accumulation breakouts backed by institutional volume that follow through immediately. | Range-bound markets full of **false breakouts / bull traps**, causing repeated `-5%` stop-outs. |
+| **RSI under 30, exit over 70** (`rsi-reversal`) | **Buy** when `RSI14` closes below `30` (oversold). **Sell** when `RSI14` closes above `70` (overbought). *(Note: sample screenshots from an earlier design label this row `exit over 50`; current builds use `> 70`.)* | Stable oscillating ranges where quality stocks bounce repeatedly between panic dips and rallies. | **Falling knives** — buying `RSI < 30` early in a crash where a stock stays oversold (`RSI 20 → 18 → 15`) all the way down. |
+| **Bollinger reversion** (`bb-reversion`) | **Buy** when Close drops below the lower 20-day Bollinger Band (`-2 SD`). **Sell** when Close rises above the upper band (`+2 SD`). | Mean-reverting sideways markets where sharp emotional selloffs snap back to the 20-day mean and beyond. | Strong downtrends **"walking the lower band"** down week after week without touching the upper band. |
 
 ---
 

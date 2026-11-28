@@ -13,7 +13,7 @@ This guide explains **what LLM features `vnt` supports**, **the theory behind sa
 - **Explaining scores & briefs without "investment advice":** *"I see a `C+` grade and red foreign flow bar, what actually matters most today?"* → **Score explanation** and the **Daily Research Brief** highlight contradictions (`tension`), concentration risk, and what to check next — strictly forbidden from telling you "buy", "sell", or forecasting prices.
 - **Finding stocks in plain words (`Find → Describe`):** *"Find liquid stocks near support that aren't overbought."* → Translates plain Vietnamese or English descriptions into a deterministic local rule you inspect before running.
 - **Co-piloting decisions (`Decisions`) & watching bots safely (`Auto paper`):** *"Let a model scan facts and propose `BUY` / `SELL` / `HOLD` / `ABSTAIN` with `Wrong if` invalidation, while I keep veto power and hard Go risk limits."*
-- **Evaluating AI skill honestly (`Go rule vs Model` & `Lessons`):** *"Am I paying API fees for an LLM that actually beats a simple free rule — and when it won, did its thesis really hold?"* → Every session benchmarks the AI against the free **`go_review_v2`** rule inside identical risk caps and audits outcomes at exit.
+- **Evaluating AI skill honestly (`Go rule vs Model` & `Lessons`):** *"Am I paying API fees for an LLM that actually beats a simple free rule — and when it won, did its thesis really hold?"* → Every session benchmarks the AI against the free deterministic **Go rule** inside identical risk caps and audits outcomes at exit.
 
 ---
 
@@ -48,37 +48,37 @@ Whether an action comes from **manual Paper trading**, the **free deterministic 
    - `50,000 ₫` and above (`>= 50.00` kVND): **`100 ₫`** steps
 4. **Daily price bands & continuous-session cutoff:** Order prices must fall within exchange **Floor–Ceiling** limits (`±7%` HOSE, `±10%` HNX, `±15%` UPCoM). Agent `BUY`/`SELL` proposals only fire during **Continuous matching** (`09:15–11:30`, `13:00–14:30 ICT`, cutoff at **`14:30 ICT`**).
 5. **How execution price is chosen per mode:**
-   - **Agent `BUY` candidate (`go_review_v2` & `model_review_v1`):** Uses `BestAskPrice` (or `Last`), rounded **up** to a legal tick (`CeilTick`), for strictly **100 shares (1 lot)** only when **`held == 0`**, paired with a Go protective **stop = `limit − 2 × ATR14`** rounded **down** to a legal tick (`FloorTick`).
+   - **Agent `BUY` candidate (`Go rule` & `Model`):** Uses `BestAskPrice` (or `Last`), rounded **up** to a legal tick (`CeilTick`), for strictly **100 shares (1 lot)** only when **`held == 0`**, paired with a Go protective **stop = `limit − 2 × ATR14`** rounded **down** to a legal tick (`FloorTick`).
    - **Agent `SELL` candidate:** Uses `BestBidPrice` (or `Last`), rounded **down** (`FloorTick`), for **all settled sellable lots** (`sellable ÷ 100 × 100`).
    - **Manual Paper orders:** `LMT` fills at `BestAsk` (`<= limit`) or `BestBid` (`>= limit`) capped by top-of-book depth (`BestAskVolume`/`BestBidVolume`); `MKT` fills immediately at top-of-book.
-   - **Backtests (`Lab`) & Forward `r4` (`--experiment`):** Backtests trigger on bar `T` close and fill at **`T+1` Open** (tick-snapped, deferred for `T+2`); Forward `r4` prices limits at `FloorTick(Close)` and checks for unadjusted corporate-action gaps.
+   - **Backtests (`Lab`) & Forward portfolios (`--experiment`):** Backtests trigger on bar `T` close and fill at **`T+1` Open** (tick-snapped, deferred for `T+2`); Forward portfolios price limits at `FloorTick(Close)` and check for unadjusted corporate-action gaps.
 
 ### B. How BUY / SELL / HOLD is chosen WITHOUT AI (`Go rule` & deterministic engines)
 
 | Engine | Core Signal Inputs | Exact BUY / SELL / EXIT Triggers | Built-in Blocks & Abstentions |
 |---|---|---|---|
-| **`go_review_v2`** *(Free Agent & Auto paper baseline)* | Strictly **6 non-flow TA factors** (`Price/MA20`, `Price/MA50`, `MA20/MA50`, `RSI14` `[50–70=+1, <30=-1]`, `MACD hist`, `Volume > 1.5×`). **Foreign flow excluded** (`nonflow_factor_sum`, `-6` to `+6`). | **1. `CANCEL` first** if an earlier agent order on that stock is still open.<br>**2. `SELL`** if `sum < 0` **and** `sellable >= 100`.<br>**3. `BUY` (1 lot)** if `held == 0`, `sum >= +3`, `ATR14` stop exists, and risk caps pass.<br>**4. `HOLD`** otherwise. | Forces **`ABSTAIN`** if bars are partial/gapped or quote > `60s` old. Enforces R2 limits (`Max buy`, per-stock/account cap, max open stocks, open/daily loss) & `T+2 13:00` settlement. |
-| **`r4_go_rule_v1`** *(Forward experiment baseline)* | Same 6 non-flow TA factors (`nonflow_factor_sum`). | **`BUY`** when flat and `sum >= +3`.<br>**`SELL`** when holding, `sum <= -3`, **and** at least one factor flipped vs entry. | Forces **`ABSTAIN`** on suspected unadjusted split/dividend band gaps (`SuspectedCorporateAction`). |
+| **Agent `Go rule`** *(Free Agent & Auto paper baseline)* | Strictly **6 non-flow TA factors** (`Price/MA20`, `Price/MA50`, `MA20/MA50`, `RSI14` `[50–70=+1, <30=-1]`, `MACD hist`, `Volume > 1.5×`). **Foreign flow excluded** (`nonflow_factor_sum`, `-6` to `+6`). | **1. `CANCEL` first** if an earlier agent order on that stock is still open.<br>**2. `SELL`** if `sum < 0` **and** `sellable >= 100`.<br>**3. `BUY` (1 lot)** if `held == 0`, `sum >= +3`, `ATR14` stop exists, and risk caps pass.<br>**4. `HOLD`** otherwise. | Forces **`ABSTAIN`** if bars are partial/gapped or quote > `60s` old. Enforces account limits (`Max buy`, per-stock/account cap, max open stocks, open/daily loss) & `T+2 13:00` settlement. |
+| **Forward `Go rule`** *(Experimental daily portfolio baseline)* | Same 6 non-flow TA factors (`nonflow_factor_sum`). | **`BUY`** when flat and `sum >= +3`.<br>**`SELL`** when holding, `sum <= -3`, **and** at least one factor flipped vs entry. | Forces **`ABSTAIN`** on suspected unadjusted split/dividend band gaps. |
 | **Backtest presets (`Lab`)** | Single-purpose rules on completed daily bars (`next-day open` fills). | `MA20/MA50` cross · `20D high breakout` (`Vol > 1.5×`, exit `20D low` or `>= 5%` loss) · `RSI14 <30 / >70` · `Bollinger ±2 SD`. | Defers sells if unsettled (`T+2`), flags ceiling/floor & `> 10%` volume fills, requires `>= 30` trades. |
 
 ### C. How BUY / SELL / HOLD / ABSTAIN is chosen WITH LLM AI (`Model`)
 
-When you switch **Who decides** to **Model (`model_review_v1`)**, the LLM does **not** invent prices, sizes, or risk rules:
+When you switch **Who decides** to **Model**, the LLM does **not** invent prices, sizes, or risk rules (even in experimental forward portfolios, where the Model also states and reviews a written position thesis while Go still builds all candidates, sizes, stops, and sector/account limits):
 
-1. **Go constructs the exact action menu & Fact Catalog first (`buildModelInput`):**
+1. **Go constructs the exact action menu & Fact Catalog first:**
    Go computes `nonflow_factor_sum`, `ATR14`, position/sellable shares, `BestBid`/`BestAsk`, and builds the **identical** candidate objects (`C1`, `C2` with locked **side**, **100-share lot**, **limit VND**, **stop VND**, and any **`blocked_by`** list) plus a numbered list of facts (`F1`, `F2`, ...) showing:
    - Each factor's integer contribution (`+1`, `-1`)
    - Whether `sum >= +3` or `< 0`
    - Explicit **threshold fragility caveats** when the rule is sitting on a knife-edge (`sum == +3` — *"one point lower and Go would not propose BUY"* — or `sum == -1` — *"one point higher and Go would not propose SELL"*)
    - Position constraints (e.g., settled vs unsettled shares) and single-day reversal caveats.
-2. **What the LLM actually decides (`validateReply`):**
+2. **What the LLM actually decides:**
    - Picks strictly **`choice`**: one candidate ID (`BUY` / `SELL` / `CANCEL`), **`"HOLD"`**, or **`"ABSTAIN"`**.
    - Must cite **1 to 4 `reason_fact_ids`** supporting its choice (never contradicting it) and **0 to 2 `contrary_fact_ids`** opposing it (empty for `ABSTAIN`).
    - Go itself renders every human-readable explanation sentence straight from those cited fact IDs.
 3. **Why LLM AI can diverge from the free `Go rule`:**
    - The **`Go rule`** acts mechanically whenever `sum == +3` (`BUY`) or `sum == -1` (`SELL`).
    - The **LLM Model** can evaluate **conflict and fragility** — for example choosing **`HOLD`** instead of `BUY` at `sum == +3` when trend alignment conflicts with weak volume or borderline momentum, or picking **`ABSTAIN`** when limitations make a trade risky. Meanwhile, selecting a candidate flagged in `blocked_by` can never execute — Go publishes it **blocked** cleanly.
-   - Every Model decision logs what `go_review_v2` would have picked on those exact numbers (`GoChoice`), so **Agent Home** and **Lessons** track objectively whether AI overrides helped or hurt returns.
+   - Every Model decision logs what the **Go rule** would have picked on those exact numbers, so **Agent Home** and **Lessons** track objectively whether AI overrides helped or hurt returns.
 
 ### Quick comparison across modes
 
@@ -87,7 +87,7 @@ When you switch **Who decides** to **Model (`model_review_v1`)**, the LLM does *
 | **Who picks `BUY`/`SELL`/`HOLD`?** | You | Deterministic threshold (`sum >= +3` / `< 0`) | LLM choosing from Go candidates + `HOLD`/`ABSTAIN` |
 | **Order price & stop** | Chosen by you (validated by ticks/bands) | Go (`CeilTick(Ask)`, `limit − 2×ATR14`, `FloorTick(Bid)`) | **Identical Go-computed price, qty & stop** (LLM cannot edit) |
 | **Risk caps, `T+2`, `14:30` cutoff** | Enforced in Go | Enforced in Go | **Identical Go enforcement** (cannot be bypassed) |
-| **Account accountability** | Paper Review & Your Reasons | `GoChoice` baseline + Lessons | `GoChoice` head-to-head + 2×2 `Lessons` + `Model log` |
+| **Account accountability** | Paper Review & Your Reasons | `Go rule` baseline + Lessons | `Go rule` head-to-head + 2×2 `Lessons` + `Model log` |
 
 ---
 
@@ -109,7 +109,7 @@ Whenever you trigger an AI feature (or an Auto paper checkpoint hits `09:30 ICT`
 
 | Feature | Mode & Key needed | What goes to a model | What you get back |
 |---|---|---|---|
-| **Market data, Charts, `Find` Ideas & Pick, `Backtest`, `Replay`, `Chart study`, `Paper`, `Go rule` agent** | **100% Free** (no key) | **Nothing leaves your computer** | All quotes, indicators, backtests, simulations, and `go_review_v2` agent baseline |
+| **Market data, Charts, `Find` Ideas & Pick, `Backtest`, `Replay`, `Chart study`, `Paper`, `Go rule` agent** | **100% Free** (no key) | **Nothing leaves your computer** | All quotes, indicators, backtests, simulations, and the `Go rule` baseline |
 | **Ask the model (`Stock → Technicals / Summary`)** | Paid per call (`OPENAI_API_KEY`) | Frozen 7-factor score, bars, levels & quoted notes | Plain-English explanation of what helps/hurts the score and exact levels where factors flip |
 | **Research brief (`Market → Daily briefing → a`)** | Paid per call (`OPENAI_API_KEY`) | Focused watchlist movers, book weights, events & quoted news | Cross-stock priority (`look_first`), `tension` alerts, and follow-up questions *(zero trade advice)* |
 | **Find in words (`Find → Describe`)** | Paid per call (`OPENAI_API_KEY`) | Your search sentence + available factor vocabulary | Deterministic filter preview run locally across saved stocks |
@@ -141,7 +141,7 @@ Every decision cycle records three permanent layers in SQLite:
 
 ![Agent Model log listing saved AI requests, timestamps, costs, and status](images/agent-model-log.png)
 
-Every call made anywhere in `vnt` writes an entry to **Agent → Model log** showing **feature**, **symbol**, **exact micro-USD cost**, **status**, **evidence SHA-256 hash**, **prompt version** (e.g., `long06_decision_prompt_v4`), and latency — plus a **30-day spend summary**. Answers stay readable for 7 days and cost records stay saved for 30 days.
+Every call made anywhere in `vnt` writes an entry to **Agent → Model log** showing **feature**, **symbol**, **exact micro-USD cost**, **status**, **evidence SHA-256 hash**, **prompt identifier**, and latency — plus a **30-day spend summary**. Answers stay readable for 7 days and cost records stay saved for 30 days.
 
 ### External AI via MCP (`vnt mcp serve`)
 

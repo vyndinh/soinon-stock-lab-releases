@@ -109,7 +109,7 @@ vnt scan --help
 
 In addition to **Auto paper**, `vnt` includes an experimental **`forward`** ledger workflow for comparing how three books behave side-by-side one real trading session at a time over saved daily-bar fills:
 1. **The Model book** (paid AI decisions when configured)
-2. **The `r4` Go-rule benchmark** (deterministic free rule baseline)
+2. **The Go-rule benchmark** (deterministic free rule baseline)
 3. **Equal-weight Buy-and-Hold**
 
 It runs from dedicated ledger files (often under `~/vnt-ledgers/`):

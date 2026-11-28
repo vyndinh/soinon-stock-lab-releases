@@ -22,7 +22,7 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 
 ## 2. Backtest (`Would a rule have worked?`)
 
-**Purpose:** Simulate fixed trading rules over saved daily bars cleanly — filling strictly at **next-day opens** (`daily_fills_v1`, zero look-ahead), deducting Vietnam commission/sell tax/slippage (`0.15%` + `0.10%` tax + `5 bps`), snapping exchange ticks, and enforcing **`T+2` settlement** before any sell or re-entry.
+**Purpose:** Simulate fixed trading rules over saved daily bars cleanly — filling strictly at **next-day opens** (zero look-ahead), deducting Vietnam commission/sell tax/slippage (`0.15%` + `0.10%` tax + `5 bps`), snapping exchange ticks, and enforcing **`T+2` settlement** before any sell or re-entry.
 
 *(New to backtesting? Read [Backtesting theory & how `vnt` tests rules](backtesting.md) for how look-ahead bias, `T+2`, costs, drawdowns, Profit Factor, Sharpe, and outlier checks work.)*
 

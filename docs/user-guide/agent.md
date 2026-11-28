@@ -23,11 +23,11 @@
 - **`RUNNING NOW`:** Shows active Auto paper progress (`Day 9 of 20`), latest `09:30` reasoning, and live session P&L.
 - **`NEEDS YOU`:** Proposals awaiting your yes/no decision.
 - **`LEARN FROM IT`:** Tracks how often the agent's closed trades had **sound reasons** (`2 sound, and it paid · 1 sound, and it lost · 1 paid anyway · 0 broke, and it lost`).
-- **`START` (`1`–`5`):** Launch Auto paper, review pending proposals, ask about a stock, coach a closed trade, or test fast historical **Agent practice** in Lab. *(Launching with `vnt tui --experiment` adds option `6` for [experimental forward daily portfolios](command-line.md#3-experimental-daily-forward-portfolios-vnt-forward) comparing the model, `r4` Go rule, and Buy-and-Hold one session at a time.)*
+- **`START` (`1`–`5`):** Launch Auto paper, review pending proposals, ask about a stock, coach a closed trade, or test fast historical **Agent practice** in Lab. *(Launching with `vnt tui --experiment` adds option `6` for [experimental forward daily portfolios](command-line.md#3-experimental-daily-forward-portfolios-vnt-forward) comparing the model, Go rule, and Buy-and-Hold one session at a time.)*
 
 ### Go rule vs Model agent
-- **Go rule (`free`):** Fixed, deterministic rule built into `vnt` (`go_review_v2`). Uses the 6 non-flow technical factors (`sum >= +3` to propose 1 lot BUY, `sum < 0` to SELL settled lots) with zero external API spend.
-- **Model (`paid per request`):** Reads the same frozen Go-built candidates and numbered fact catalog (`model_review_v1`) using your configured OpenAI model key (`OPENAI_API_KEY`), weighing borderline edge cases and always showing estimated dollar cost before confirming.
+- **Go rule (`free`):** Fixed, deterministic rule built into `vnt`. Uses the 6 non-flow technical factors (`sum >= +3` to propose 1 lot BUY, `sum < 0` to SELL settled lots) with zero external API spend.
+- **Model (`paid per request`):** Reads the same frozen Go-built candidates and numbered fact catalog using your configured OpenAI model key (`OPENAI_API_KEY`), weighing borderline edge cases and always showing estimated dollar cost before confirming.
 
 *(See [How `vnt`'s LLM AI Agent works](ai-agents.md#3-what-factors-control-prices-and-buy-and-sell-choices-without-ai-vs-with-ai) for every price-evaluation and BUY/SELL rule compared side-by-side.)*
 

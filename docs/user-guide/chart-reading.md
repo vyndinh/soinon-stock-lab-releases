@@ -180,7 +180,7 @@ Comparing a stock directly against `VN-Index` over the exact same dates prevents
 ### Common traps beginners hit
 1. **Indicator redundancy (double-counting):** Using `RSI14` + `Stochastic` + `MACD` all saying "oversold" isn't 3 independent confirmations — they are all momentum math from the same price bars! Combine **one factor per category** instead: **Trend** (`MA20/MA50`, `ADX`) + **Level** (Support/Resistance) + **Volume** (`>=1.5×` / `OBV` / `Foreign flow`) + **Volatility-adjusted stop** (`ATR14`).
 2. **Ignoring market regime:** Buying breakout systems during broad market downtrends (`VN-Index < MA50`) or trend-following inside `ADX < 20` chop leads to repeated small losses.
-3. **Treating scores as predictions:** `vnt`'s 7-factor Grade (`A+` to `D`) simply adds 7 transparent daily checks (`ta_score_rules_v2`). Verify how grades performed on your own saved history using **Lab → Grade check** and practise reading charts blind in **Lab → Chart study** before risking real convictions.
+3. **Treating scores as predictions:** `vnt`'s 7-factor Grade (`A+` to `D`) simply adds 7 transparent daily checks. Verify how grades performed on your own saved history using **Lab → Grade check** and practise reading charts blind in **Lab → Chart study** before risking real convictions.
 
 ![Why this grade screen showing the 7 weighted factor scores, exact flip thresholds, and 20-session grade history](images/stock-why-grade.png)
 

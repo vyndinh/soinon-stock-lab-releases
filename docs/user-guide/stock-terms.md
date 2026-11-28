@@ -123,7 +123,7 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 
 *(See [How `vnt`'s LLM AI Agent works](ai-agents.md) for the full architecture and theory.)*
 
-- **Go rule (`go_review_v2`) vs Model:** The free deterministic decision rule compiled in Go versus an optional paid LLM reading the exact same frozen facts under identical account limits.
+- **Go rule vs Model:** The free deterministic decision rule compiled in Go versus an optional paid LLM reading the exact same frozen facts under identical account limits.
 - **`HOLD` vs `ABSTAIN` vs `FAILED`:** `HOLD` means complete evidence suggests taking no trade; `ABSTAIN` means **insufficient or conflicting evidence** (never guessing); `FAILED` means a provider timeout or validation refusal.
 - **Evidence bundle & Numeric grounding:** A SHA-256-frozen snapshot of market facts. Every number cited in an AI answer must exactly match a field inside that bundle (`CheckNumerals`), blocking invented figures before display.
 - **Invalidation (`Wrong if`):** A concrete condition (such as a close below `MA50`) saved alongside a trade thesis so post-trade **Lessons** can check objectively whether the premise broke.
