@@ -67,7 +67,7 @@ Tick any combination of **Lean up** (bullish) and **Lean down** (bearish) signal
 
 ---
 
-## 4. Results & Freshness checks
+## 4. Results, Source Evidence & Find-to-Backtest (`b`)
 
 **Results** shows every matching stock with **directional lean counts** (`▲ up 1`), a word explanation of why it matched, and a visual **`support ├──────●──┤ resistance`** gauge underneath:
 
@@ -76,6 +76,17 @@ Tick any combination of **Lean up** (bullish) and **Lean down** (bearish) signal
 If you change the universe or settings after a scan finishes, Find clearly flags results as **out of date** so you never mistake old matches for current rules:
 
 ![Find Results out of date warning showing changed settings before rerunning](images/find-results-stale.png)
+
+### Inspecting `Why it matched` (`e`), saving Research decisions & testing in Backtest (`b`)
+Pressing **`e`** on any matched stock opens its frozen **Evidence** screen (`WHY IT MATCHED`), keeping the exact checks from that scan separate from later reruns:
+
+![Find Evidence screen for an eligible single-signal Oversold match showing b backtest handoff and Enter stock page](images/find-backtest-evidence.png)
+
+From a match in **Find**, you have three safe research paths — **none of which place an order**:
+1. **Open the stock with `FROM FIND` preserved (`Enter` or `F2`):** Jumps to **Stock** while keeping an immutable `FROM FIND` banner and `Open source evidence` link at the top, so you can compare the scan's original numbers against live quotes and charts (see [3 · Stock — Connected research](stock.md#connected-research-from-find-source-evidence--saved-decisions)).
+2. **Save a dated Research decision (`Enter` inside `Source evidence`):** Record `No change`, `Watch`, `Review plan`, or `Plan to act` (with an optional 200-character note), either **account-free** or scoped to a paper account.
+3. **Hand off single-signal scans to Backtest (`b`):** When a **Pick signals** search uses a supported single-signal entry rule (**`Oversold`** → `RSI <30, exit >70`; **`Golden cross`** → `MA cross 20/50`), pressing **`b`** opens **Lab → Backtest** prefilled with that stock, rule, 2-year window, and active paper cost profile — **waiting for `R` before running** (`Esc` returns straight back to Evidence).
+   - *Why multi-signal scans and ready-made Ideas don't map to `b`:* Built-in Ideas (like *Oversold near support*, which combines `RSI14 < 30` **and** `<= 2%` above support) or multi-ticked signal combinations have no single preset exit rule. Instead of silently dropping half your filter, `vnt` explains inline why a one-rule backtest doesn't match that search.
 
 ---
 
@@ -92,8 +103,10 @@ Open **Find** via `F3` → `4` or `:find` (CLI equivalent: `vnt scan`).
 | `R` | Run (or rerun) scan locally on saved daily bars |
 | `s` (on Pick signals) | Save checked signals as a custom Idea |
 | `m` (on Pick signals) | Configure lookback window (default `90` days) & time limit (`30s`) |
-| `Enter` (on a match) | Open that stock's full **Stock** page |
-| `a` / `n` / `e` | Add match to watchlist / set price alert / inspect full signal details |
+| `Enter` (on a match) | Open that stock's full **Stock** page carrying immutable `FROM FIND` provenance |
+| `e` (on Results) | Open **Evidence** (`Why it matched`), save a Research decision, or hand off eligible rules with `b` |
+| `b` (on eligible single-signal match) | Open **Lab → Backtest** prefilled with this stock and rule (waits for `R` to run) |
+| `a` / `n` | Add match to watchlist / set price alert |
 | `f` / `s` (on Results) | Filter / sort results |
 | `x` | Export results to `~/vnt-exports` |
 | `y` / `:find off` | Confirm first-request Describe consent / withdraw consent |

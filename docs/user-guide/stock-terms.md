@@ -1,11 +1,14 @@
 # Stock terms (Glossary)
 
-Plain-English meanings of Vietnamese market rules, order mechanics, chart concepts, technical indicators, and `vnt` terms. Where `vnt` computes something a specific way, this glossary tells you the exact rule.
+Plain-English meanings of Vietnamese market rules, order mechanics, chart concepts, technical indicators, research records, and `vnt` terms. Where `vnt` computes something a specific way, this glossary tells you the exact rule.
+
+*(New to stocks? Read [Stock market basics & how Vietnam's exchanges work](vietnam-stock-basics.md) for visual examples of shares, `ATO`/`ATC` auctions, order books, `T+2 13:00`, and ex-dividend math.)*
 
 ---
 
 ## Market and exchanges
 
+- **Share & Market capitalization (`Market cap`):** One unit of ownership in a company (**share**). **Market cap** (`Share price × Total shares`) measures total company size — a `15.00` stock is not automatically "cheaper" than an `85.00` stock.
 - **HOSE, HNX, UPCoM:** Vietnam's three public stock trading venues — Ho Chi Minh City Stock Exchange (`HOSE`), Hanoi Stock Exchange (`HNX`), and Unlisted Public Company Market (`UPCoM`). `vnt` follows all three.
 - **VN-Index (VNI), VN30, VN100:** Index benchmarks measured in points. `VN-Index` covers HOSE; `VN30` and `VN100` cover its 30 and 100 largest, most traded companies. `Find` and watchlist backtests can scan `VN30` or `VN100` out of the box.
 - **Stock code (Ticker):** Short symbol a stock trades under, such as `FPT`, `VCB`, `GEX`, or `HPG`.
@@ -43,7 +46,8 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
   *(Newly listed or post-suspension stocks can have wider bands; `Chart` marks ceiling/floor closes with `▴` / `▾`.)*
 - **Tick size:** Minimum legal price increment on HOSE/HNX/UPCoM (`< 10,000 ₫`: **10 ₫**; `10,000–49,950 ₫`: **50 ₫**; `≥ 50,000 ₫`: **100 ₫**). `vnt` snaps order prices and saved chart levels to valid ticks automatically.
 - **Lot size:** Standard trading unit of **100 shares** on HOSE/HNX.
-- **Bid and ask / Order book:** Best price buyers are currently bidding (**bid**) and sellers are offering (**ask**), plus queued share depth at each tier when supplied by the feed.
+- **Bid and ask / Order book / Spread:** Best price buyers are currently bidding (**bid**) and sellers are offering (**ask**), plus queued share depth at each tier when supplied by the feed. The gap between best bid and best ask is the **spread**; orders at the same price match in **price-time priority** (first placed, first filled; changing price or raising quantity resets time priority under Vietnam's KRX rules).
+- **Ceiling / Floor lock (`Trắng bên bán / bên mua`):** When price hits the daily ceiling (`▴`) or floor (`▾`) and one side of the order book empties out (`0` sellers at ceiling or `0` buyers at floor), new orders wait in a long queue and stops cannot fill until opposite liquidity returns.
 - **Last:** Most recent matched trade price.
 - **Volume:** Total shares traded (`4.6M` = 4.6 million shares).
 - **OHLC bar / Candle:** One session's **O**pen, **H**igh, **L**ow, **C**lose prices and Volume.
@@ -112,9 +116,13 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 - **Sharpe ratio:** Risk-adjusted return per unit of daily equity volatility (using zero risk-free rate in `vnt`).
 - **Slippage:** Price difference between the expected order price and actual execution price (`5 bps` = `0.05%` per side in `vnt`'s default backtest cost profile).
 - **Replay:** Practising daily trading one open at a time with future highs/lows/closes hidden (optional blind mode hides stock name & dates).
-- **Chart study:** Pure blind chart reading bar-by-bar with zero paper account — record `BUY`/`SELL`/`WAIT` calls, optional stops/targets, and measure 5/10/20-bar follow-through and `R` outcomes.
+- **Chart study & Level touches (`±1%` zone):** Pure blind chart reading bar-by-bar with zero paper account — record `BUY`/`SELL`/`WAIT` calls, optional stops/targets, draw levels/trendlines/notes (`d`), and inspect **Level touches** (`Enter` on a drawn level or `l` in Review) to see every revealed `±1%` zone visit (`turned back`, `crossed`, `crossed on a gap`, or `still in the zone`).
 - **Guided practice:** Locking in your own call and primary reason at an agent's historical decision point before revealing what the agent did and what happened next.
 - **Grade check:** Local statistical audit checking whether higher TA grades (`A`) beat lower grades (`D`) over the next 5 and 20 sessions in your saved database.
+- **Adjusted bars vs Raw account fills:** Historical daily chart candles from public feeds adjust past prices after dividends/splits so moving averages stay smooth, while Paper fill receipts record the exact unadjusted dong price traded that day. `vnt` states when bases differ instead of mixing them on one chart.
+- **Source evidence (`FROM FIND`) & Saved research decision (`v1`, `v2`, …):** Immutable snapshot of why a stock matched in **Find**, carried into **Stock** even if Find reruns later. From `Source evidence`, you can save an account-free or account-scoped decision (`No change`, `Watch`, `Review plan`, `Plan to act` + note); editing creates a new numbered revision (`v2`) while preserving `v1`, and a specific revision can optionally attach to a **Paper** order (`Research` field) and carry into **Trade review** and HTML exports without setting order prices or placing orders.
+- **Find-to-Backtest handoff (`b backtest`):** Pressing `b` on an eligible single-signal `Pick signals` result (`Oversold` or `Golden cross`) opens **Lab → Backtest** prefilled with that stock, rule, and `FROM FIND` provenance without auto-running (`R` runs). Tests that one stock's saved bars — not the whole market scanned across history.
+- **Page export (`HTML`) & Sharing copy (`s`):** Self-contained offline `.html` report (`Trade review`, `Backtest`, `Replay`, or `Your reasons`) with inline SVG charts and zero scripts/network links. Pressing `s` creates a `-sharing` copy hiding dong amounts, personal free-text words, and account name (stock symbols, public prices, and dates remain visible).
 - **Paper vs Real holdings:** **Paper** simulates orders with pretend cash; **Real holdings** under `Records` tracks your actual off-app broker shares read-only with zero order authority.
 
 ---

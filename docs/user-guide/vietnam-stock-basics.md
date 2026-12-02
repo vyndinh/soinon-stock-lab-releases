@@ -1,0 +1,198 @@
+# Stock market basics & how Vietnam's exchanges work
+
+If you are completely new to stocks — or new to trading in Vietnam — start here. Before touching technical indicators or keyboard shortcuts, understanding **what a share represents, how orders match in the order book, and how Vietnam's exchange rules (`100`-share lots, `±7%/10%/15%` daily bands, `T+2 13:00` settlement, and ex-dividend adjustments) work** will save you from the most common beginner mistakes.
+
+> **Research & practice only:** Everything in Soinon Stock Lab (`vnt`) is descriptive education and simulated paper trading. Nothing in this guide is investment, legal, or tax advice.
+
+---
+
+## 1. What is a stock — and why does its price move?
+
+### Owning a slice of a business
+A **share of stock** is a small unit of ownership in a real company (such as `FPT` in technology, `VCB` in banking, or `HPG` in steel). Investors hold shares for two reasons:
+1. **Price growth (Capital gain):** If the company grows its earnings and more buyers compete for its shares, the market price rises above what you paid.
+2. **Dividends:** Profitable companies may distribute part of their earnings as **cash dividends** (dong per share) or **stock/bonus dividends** (extra shares).
+
+### Beginner myth #1: "A `12.00` stock is cheaper than an `85.00` stock"
+A stock's price per share says **nothing** by itself about whether the company is cheap or expensive, because companies divide their ownership into different numbers of shares:
+
+$$\text{Company size (Market cap)} = \text{Share price} \times \text{Total shares outstanding}$$
+
+- Company A with `10 billion` shares at `15,000 ₫` is worth **`150,000 billion ₫`**.
+- Company B with `100 million` shares at `85,000 ₫` is worth **`8,500 billion ₫`** (nearly 18× smaller!).
+Always think in **percentage moves (`%`)** and **dong at risk (`₫`)**, never in whether a share price looks "low" or "high".
+
+### How `vnt` writes Vietnamese prices and amounts
+Vietnamese stock prices run in tens of thousands of dong, so exchange boards and `vnt` shorten per-share prices to **thousand dong (`kVND`)**:
+
+| What you see in `vnt` | What it means in full Vietnamese dong (`₫`) | Where used |
+|---|---|---|
+| **`62.30`** | **`62,300 ₫` per share** (`× 1,000`) | Stock quotes, chart axes, stops, targets, support/resistance |
+| **`100` shares (`1 lot`)** at `62.30` | **`6,230,000 ₫`** before fees | Minimum standard order size on HOSE/HNX |
+| **`144,879,575 ₫`** | Exact dong with commas | Account cash, equity, fees, taxes, and realized P&L |
+| **`4.6M`** / **`310K`** | `4,600,000` / `310,000` shares | Traded share volume |
+| **`-86.3 bn`** | `-86.3 billion ₫` (`tỷ đồng`) | Multi-day foreign investor net value |
+
+*(Note: When using [Soinon in Codex or Claude Code via MCP](mcp.md), order preview tools take exact integer `VND` like `62300` instead of `62.30` so chat prompts never confuse units.)*
+
+---
+
+## 2. Vietnam's three stock venues (`HOSE`, `HNX`, `UPCoM`) & indices
+
+Vietnam trades public equities across three venues, all supported in `vnt`:
+
+| Venue | Typical companies | Normal daily price band | How today's **Reference price** (`Giá tham chiếu`) is set |
+|---|---|---|---|
+| **HOSE** *(Ho Chi Minh Stock Exchange)* | Largest, most liquid companies (`VCB`, `FPT`, `HPG`, `VNM`, `MBB`) | **±7%** | Yesterday's official **closing price** (`ATC`) |
+| **HNX** *(Hanoi Stock Exchange)* | Mid-cap and smaller listed companies | **±10%** | Yesterday's official **closing price** |
+| **UPCoM** *(Unlisted Public Company Market)* | Public companies not yet listed on HOSE/HNX (often thinner volume) | **±15%** | **Weighted-average matched price** of yesterday's session *(not last trade!)* |
+
+### Benchmark indices (`VN-Index`, `VN30`, `VN100`)
+- **`VN-Index` (`VNI`):** Tracks all stocks listed on `HOSE` weighted by market capitalization — the main barometer of the Vietnamese market.
+- **`VN30` & `VN100`:** The 30 and 100 largest, most liquid stocks on `HOSE`. If you are a beginner, scanning `VN30` or `VN100` in **Find** avoids tiny, illiquid stocks where you might struggle to buy or sell cleanly.
+
+---
+
+## 3. How the trading day & auctions work (`ICT`, UTC+7)
+
+Vietnamese stocks trade Monday through Friday (excluding public holidays such as Tết, Hung Kings' Day, 30 Apr–1 May, and National Day). Here is what happens on **HOSE** during a normal trading day:
+
+| Time (ICT) | Session | Header badge | What happens & which orders work |
+|---|---|---|---|
+| Before `09:00` | Pre-open | `○ PRE-OPEN` | Brokers queue orders; no trades match yet |
+| **`09:00–09:15`** | **Opening call auction (`ATO`)** | `ATO` | Orders collect for 15 minutes and match **all at once at `09:15`** at one single opening price (`ATO` and `Limit` orders; no cancel/amend during auction) |
+| **`09:15–11:30`** | **Morning continuous** | `● CONTINUOUS` | Live order-by-order matching (`Limit` and `Market-to-Limit` orders) |
+| **`11:30–13:00`** | **Lunch break** | `LUNCH` | Matching pauses (`┆` gap on intraday charts); resting `Limit` pre-orders can queue for afternoon |
+| **`13:00–14:30`** | **Afternoon continuous** | `● CONTINUOUS` | Live matching resumes; **`T+2` shares settle at `13:00`** |
+| **`14:30–14:45`** | **Closing call auction (`ATC`)** | `ATC` | Orders collect for 15 minutes and match at **`14:45`** at one official closing price (becomes tomorrow's **Reference price** on HOSE) |
+| After `14:45` | Closed *(14:45–15:00 negotiated deals)* | `○ CLOSED` | Retail session finished; daily candles finalize after `15:00 ICT` |
+
+*(UPCoM trades continuously `09:00–11:30` and `13:00–15:00` without `ATO`/`ATC` auctions.)*
+
+### How `ATO` and `ATC` call auctions pick the single price
+Beginners often ask: *"If I place a Limit Buy at `26.00` during `ATO`, why did I get filled at `25.50`?"*
+During the 15-minute `ATO` (`09:00–09:15`) and `ATC` (`14:30–14:45`) windows, the exchange collects every buy and sell order and chooses **the single price that matches the maximum total shares**:
+
+| Candidate Price | Total Buy Shares Willing at This Price or Higher | Total Sell Shares Willing at This Price or Lower | Shares That Can Match (`min`) |
+|---|---|---|---|
+| `25.00` | `1,200,000` | `200,000` | `200,000` |
+| **`25.50`** | **`1,200,000`** | **`800,000`** | **`800,000` ← Chosen Opening Price** |
+| `26.00` | `800,000` | `1,050,000` | `800,000` *(larger imbalance)* |
+| `26.50` | `500,000` | `1,050,000` | `500,000` |
+
+Every matched buyer and seller in that auction receives **`25.50`**, and any unmatched `ATO`/`ATC` order cancels automatically when the auction ends.
+
+### Practical KRX trading rules in Vietnam (since May 2025)
+Vietnam's modern **KRX** exchange platform introduced three habits worth knowing:
+1. **`ATO` / `ATC` no longer jump ahead of Ceiling/Floor Limit orders:** Placing an early `Limit` order at ceiling (for buys) or floor (for sells) now competes on fair price-time priority rather than getting pushed behind `ATO`/`ATC` orders.
+2. **`MTL` (Market-to-Limit) replaced old `MP` market orders on HOSE:** If a market order sweeps the best opposite price and still has shares left over, the remainder converts into a limit order one tick further instead of canceling blindly.
+3. **Order amendments affect your place in line:** Reducing share quantity keeps your original time priority, whereas **changing your price or increasing quantity moves your order to the back of the queue** (and orders cannot be amended or canceled while `ATO` or `ATC` auctions are running).
+
+---
+
+## 4. Order book, tick sizes, lots & ceiling/floor locks
+
+### Reading the Order Book (`Bid` vs `Ask`)
+At any moment during continuous trading, the **Order Book** (`Stock → Book`) shows two queues:
+
+```text
+  BUYERS WAITING (BID)                     SELLERS OFFERING (ASK)
+  Volume     Bid Price    ◄── Spread ──►   Ask Price     Volume
+  142,000     62.10                        62.20          85,000   ← Top of book
+  310,000     62.00                        62.30         210,000
+  520,000     61.90                        62.40         190,000
+```
+
+- **Best Bid (`62.10`):** Highest price a waiting buyer will pay right now. If you want to **sell immediately**, you hit the Bid (`62.10`).
+- **Best Ask (`62.20`):** Lowest price a waiting seller will accept right now. If you want to **buy immediately**, you pay the Ask (`62.20`).
+- **Spread (`0.10` = `100 ₫`):** The gap between Best Bid and Best Ask. Liquid `VN30` stocks have tight 1-tick spreads; thin small-cap stocks can have wide spreads that quietly eat `1%–3%` on entry and exit.
+- **Price-Time Priority (First-In, First-Out):** Higher buy bids (and lower sell asks) always match first. At the **exact same price**, whoever placed their order **earlier** fills first.
+
+### Legal lot size and tick steps
+- **Standard lot:** **`100` shares** (`100`, `200`, `300`, …).
+- **Minimum price step (`Tick size`):** Every order price must land on a valid tick step:
+  - Under `10.00` (`< 10,000 ₫`): **`0.01`** (`10 ₫`) — e.g. `9.63`, `9.64`
+  - `10.00` to `49.95` (`10,000–49,950 ₫`): **`0.05`** (`50 ₫`) — e.g. `27.35`, `27.40` *(typing `27.38` is invalid)*
+  - `50.00` and above (`≥ 50,000 ₫`): **`0.10`** (`100 ₫`) — e.g. `62.10`, `62.20`
+
+### Daily Ceiling (`Giá trần`) and Floor (`Giá sàn`) — and what "Locked" means
+Each morning, the exchange calculates the highest (**Ceiling**) and lowest (**Floor**) prices allowed that day from the **Reference price**:
+- Example on **HOSE (`±7%`)** with Reference = **`50.00`** (`50,000 ₫`):
+  - **Ceiling (`▴`, purple in Vietnam-board theme):** `50.00 × 1.07` = **`53.50`**
+  - **Floor (`▾`, cyan in Vietnam-board theme):** `50.00 × 0.93` = **`46.50`**
+
+When overwhelming news hits, a stock can get **"locked" at Ceiling or Floor**:
+- **Locked at Ceiling (`Trắng bên bán` — empty Ask side):** Millions of shares sit queued to buy at `53.50`, while Ask volume is `0`. You can place a buy order at `53.50`, **but you join the back of the line** and only fill if sellers appear.
+- **Locked at Floor (`Trắng bên mua` — empty Bid side):** Millions of shares try to sell at `46.50`, while Bid volume is `0`.
+  > **Critical safety lesson:** A **stop-loss order is a trigger, NOT a guaranteed exit price**. If a stock gaps down to its `-7%` floor with zero buyers in the bid queue, your triggered sell order cannot fill until buyers step in — which on severe bad news may be one or two days lower! That is why **position sizing** (`0.5%–1%` risk per trade) matters just as much as setting a stop.
+
+---
+
+## 5. Order types in plain English
+
+| Order type | How it works | Best used when | Watch out for |
+|---|---|---|---|
+| **Limit (`LO`)** | Sets the **worst price** you accept (`Buy ≤ X` or `Sell ≥ X`). | Everyday entries & profit targets — prevents surprise bad prices. | Might not fill (or partially fill) if price moves away without enough depth. |
+| **Market (`MKT` / `MTL`)** | Fills immediately against the current best Ask (buy) or Bid (sell). | Urgent exits on liquid stocks during continuous sessions. | Slippage on thin order books; blocked if opposite depth is zero or during auctions. |
+| **Opening / Closing (`ATO` / `ATC`)** | Participates in the `09:00–09:15` or `14:30–14:45` batch auction without naming a price. | Capturing the official opening or closing print on liquid names. | Exact auction clearing price isn't locked until `09:15` or `14:45`; cannot cancel mid-auction. |
+| **Immediate (`IOC` / `FOK`)** | *Immediate-or-Cancel* grabs available shares now and cancels any remainder; *Fill-or-Kill* demands the entire size immediately or cancels all. | Testing available top-of-book liquidity cleanly without leaving resting orders behind. | Requires live continuous quotes (`<= 60s` old). |
+| **Stop-loss (`Stop market` / `Stop limit`)** | Sleeps quietly until live price falls to your trigger, then submits a market or limit sell. | Protecting settled holdings automatically while `vnt` is open. | Cannot sell **unsettled** (`T+2`) shares; overnight gaps can fill below your stop price. |
+| **Trailing stop** | Follows rising prices upward at a fixed distance (`₫` or `%`), locking in gains if price reverses. | Letting strong uptrends run without guessing the exact top. | Checked only while `vnt` is open; tight trails get shaken out on normal pullbacks. |
+| **Bracket (`After it settles`)** | Attaches both a **Stop-loss** and **Profit Target** to a buy; once settled (`T+2 13:00`), both arm automatically and whichever fills first cancels the other. | Default disciplined habit for every planned swing trade in **Paper**. | Shares remain unprotected between buy fill and `T+2 13:00` settlement! |
+
+---
+
+## 6. Vietnam's `T+2 at 13:00 ICT` settlement clock
+
+Unlike crypto or US intraday accounts where you can buy at `10:00` and sell at `10:05`, Vietnam equities settle on **`T+2` at `13:00 ICT`** (two business trading sessions after the buy day, skipping weekends and exchange holidays):
+
+| Day you BUY (`T`) | Day `T+1` *(still locked)* | When shares unlock & become sellable (`T+2`) |
+|---|---|---|
+| **Monday** *(morning or afternoon)* | Tuesday | **Wednesday at `13:00 ICT`** (afternoon session) |
+| **Tuesday** | Wednesday | **Thursday at `13:00 ICT`** |
+| **Wednesday** | Thursday | **Friday at `13:00 ICT`** |
+| **Thursday** | Friday | **Next Monday at `13:00 ICT`** *(spans weekend)* |
+| **Friday** | Monday | **Next Tuesday at `13:00 ICT`** *(spans weekend)* |
+
+*(If a public holiday falls between `T` and `T+2`, settlement shifts forward by each holiday day.)*
+
+**What this means for every beginner:**
+- Until `T+2 13:00`, your shares appear as **`◐ pending`** (`Can sell = 0`). Neither you nor an automatic stop-loss can sell them early.
+- Because you are locked into every buy for at least two trading days, **never chase impulsive ceiling spikes (`+6.9%`) right into major resistance or earnings announcements** without sizing small!
+
+---
+
+## 7. Fees, taxes & why stocks drop mechanically on dividend `Ex-dates`
+
+### Every real friction cost (`Paper` and `Backtest` include these!)
+1. **Broker commission (both Buy and Sell):** Typically **`0.10%` to `0.25%`** per side (`0.15%` default in `vnt`).
+2. **Vietnam personal income tax on stock sales (`0.10%`):** Charged on the **entire gross sale value** every time you sell shares — **even if you sold the trade at a loss!**
+   - *Quick math:* Round-trip friction (`0.15%` buy + `0.15%` sell + `0.10%` sell tax + 1 tick spread) costs roughly **`0.40%–0.60%`**. Tiny scalps aiming for `+0.5%` lose money to friction over time.
+3. **Cash dividend withholding tax (`5%`):** Deducted automatically when cash dividends pay out.
+
+### Why a stock drops on its Ex-dividend date (`Ex-date`) — don't panic!
+Suppose you hold `1,000` shares of a stock that closes at **`30.00`** (`30,000 ₫`) the day before its **`1,500 ₫` (`1.50` kVND) cash dividend ex-date**:
+- **Before ex-date:** `1,000 shares × 30,000 ₫ = 30,000,000 ₫` in stock.
+- **On ex-date morning:** Because `1,500 ₫` per share has left the company's cash box to be paid to shareholders, the exchange **mechanically adjusts today's Reference price down to `28.50`** (`28,500 ₫`).
+- **Your total pre-tax value:** `28,500,000 ₫` in stock + `1,500,000 ₫` upcoming cash entitlement (`1,425,000 ₫` net after 5% dividend tax) ≈ **unchanged!**
+
+**Two practical rules in `vnt`:**
+1. **Before ex-date (`Today → COMING UP` & `Records → Dividends`):** Check whether any open stop-loss sits above the adjusted reference price (`28.50`), or confirm the corporate event in **Records → Dividends** so `vnt` adjusts your paper account's protective stop and credits the dividend cleanly.
+2. **Adjusted historical charts vs raw fill prices:** Public daily-bar feeds (`Entrade`) retroactively adjust past historical candles downward after dividends/splits so moving averages (`MA20`, `MA50`) don't show fake crash gaps, whereas your actual Paper fill receipts keep the exact raw dong price you paid on trade day. Whenever `vnt` detects mixed or unverified adjustment bases (`Trade review`, `Chart study` on your own trades), it tells you plainly instead of drawing misleading lines!
+
+---
+
+## 8. Foreign investor flow (`Khối ngoại`) & Foreign room
+
+Vietnamese exchanges publish **real-time and daily foreign investor buying and selling** (`Market → Foreign flow`, `Stock → Summary`, `Chart study → Foreign flow`):
+- **Net foreign flow:** Shares (or `bn ₫` value) bought by foreign funds/investors minus shares sold. Multi-day net buying (`5+ sessions`) on `VN30` leaders often signals institutional accumulation; heavy multi-week net selling creates overhead supply while global funds rebalance.
+- **Foreign room (`Room ngoại`):** Vietnam caps total foreign ownership per company (commonly **`49%`**, or **`30%`** at many commercial banks). When `Foreign room` reaches `0`, foreign funds can no longer buy on the open board — so zero foreign net buying on a full-room bank (`0 room`) does **not** mean foreigners dislike the stock!
+- That is why `vnt` includes Foreign flow at **half weight (`±0.5`)** inside its 7-factor Grade: helpful institutional context, never an automatic buy or sell command.
+
+---
+
+## Where to go next
+
+1. Learn how candlesticks, support/resistance zones, moving averages, RSI, MACD, and `ATR14` work in [Reading charts & technical analysis](chart-reading.md).
+2. Learn how to size positions safely (`0.5%–1%` equity risk) in [Risk management & position sizing](risk-management.md).
+3. Keep [Stock terms (Glossary)](stock-terms.md) handy whenever you want a 1-sentence lookup of any term.

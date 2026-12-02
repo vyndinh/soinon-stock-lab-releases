@@ -31,6 +31,15 @@ cannot change or bypass them.
 All of it is in one SQLite file in your application-data folder, or the file
 you name with `--db`. Records → Backup saves a checked copy.
 
+**Upgrading safely between releases:** Before installing a newer `vnt` binary,
+close all `vnt` windows, disconnect any local MCP chat hosts, and save a
+verified backup (`vnt backup create pre-upgrade.db` followed by
+`vnt backup verify pre-upgrade.db`). Launch `vnt tui` once after upgrading
+before reconnecting `vnt mcp serve`: on its first write-capable open, `vnt`
+automatically writes a timestamped `data.db.pre-migrate-...bak` copy beside
+your database before migrating the schema (older binaries cannot open a newer
+schema in place).
+
 Data from public feeds can be late, missing or wrong. Pages say how old
 their data is and name gaps instead of filling them in.
 

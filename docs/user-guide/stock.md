@@ -29,6 +29,22 @@
 - **`FLOW AND STRENGTH`:** Ten-day foreign bars (`-86.3 bn` net, `4 buying days`) beside 20-session performance **`Against VN-Index: +1.8 pts`** (stronger than the market).
 - **`COMING UP`, `AGENT`, `NEWS`, `YOUR NOTES`:** Scheduled Auto paper checks or dividends, your agent's latest `VCB` lesson, cached 7-day headlines, and decision notes.
 
+### Connected research: `FROM FIND`, Source evidence & Saved decisions
+When you open a stock from **Find** (`Enter` or `F2`), **Stock → Summary** preserves a dedicated **`FROM FIND`** strip above **`CURRENT CONTEXT`** (and displays a neutral **`RESEARCH`** header badge whenever paper trading is disabled):
+
+![Stock Summary opened from Find showing preserved FROM FIND strip and Open source evidence action above Current Context](images/stock-from-find.png)
+
+- **Why `FROM FIND` stays separate:** Even if new bars arrive tomorrow or you re-run Find with different filters later, the exact scan timestamp and matched signals that brought you to this stock stay frozen.
+- **Saving a Research decision without trading:** Press `Enter` on **`Open source evidence`** to inspect the original scan checks (shown beside your decision on wide terminals, or stacked cleanly on 80-column screens) and press `Enter` on **`Save decision`**:
+
+![Source Evidence screen showing frozen Find match facts and Save decision action](images/research-source-evidence.png)
+
+You can record **`No change`**, **`Watch`**, **`Review plan`**, or **`Plan to act`** plus an optional 200-character note — either **account-free** (no paper account required) or linked to a specific paper account:
+
+![Saved Research Decision v1 screen showing Watch status, preserved Find source evidence link, and non-destructive v2 revision note](images/research-saved-decision.png)
+
+- **Immutable revisions (`v1`, `v2`, …):** Editing a decision later (`e`) writes **`v2`** while keeping **`v1`** intact (`h` opens full revision history). If a save outcome is ever interrupted, `Enter` checks the receipt; if a linked paper account was later reset or ended, your written note remains safe to read and copy. **Saving a decision never places an order** — if you later decide to trade in **Paper**, you can optionally attach that exact saved revision on the order ticket (`Research` field, `c` choose).
+
 ---
 
 ## 2. Chart

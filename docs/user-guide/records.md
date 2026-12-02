@@ -55,13 +55,21 @@ When importing a broker/spreadsheet CSV, `vnt` previews every row *before* writi
 
 ## 5. Exports & Standalone HTML pages
 
-**Purpose:** Export individual views or your entire year/account bundle as portable **CSV**, **JSON**, or **single-file offline HTML pages** under `~/vnt-exports`:
+**Purpose:** Export individual views or your entire year/account bundle as portable **CSV**, **JSON**, or **single-file offline HTML pages** under `~/vnt-exports` (readable comfortably at both wide 120-column and compact 80-column terminals, showing each file's source and sharing status when selected):
 
 ![Records Exports manager listing written CSV/JSON/HTML exports and bundle options](images/records-exports.png)
 
-Saving a **Backtest**, **Replay**, or **Trade review** as a static HTML page lets you open interactive-quality charts and tables in any browser cleanly:
+### Saving a `Page (HTML)` report & creating a redacted `Sharing copy` (`s`)
+Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons** ledger as **`Page (HTML)`** writes one self-contained static `.html` file (`~40 KB`, inline SVG chart, comfortable on desktop, narrow phone screens, and print, with **zero JavaScript and zero internet requests**):
 
 ![Save export screen writing a standalone static HTML Trade review page](images/records-export-html.png)
+
+- **Frozen Research & exact trade notation:** On **Trade review** HTML exports, any order with attached Research embeds the exact decision revision saved with that order (`Order #0005 · Review plan · v1` — later edits to `v2` never rewrite the trade report), keeping `#0005` order numbers and Vietnam-time fill timestamps down to the second:
+
+![Standalone exported Trade review HTML page rendered in a browser showing frozen Research v1, Your Plan, What Happened, and inline SVG price chart](images/records-export-trade-review-page.png)
+
+- **One-key Sharing preset (`s` for sharing):** Pressing **`s`** before saving switches all three privacy choices at once — hiding **`Amounts in ₫`** (leaving `%` and `R` only), hiding **`Your own words`** (redacting free-text "why", notes, and written Research words), and hiding **`Account name`** (`"paper account"`). Suggested filenames append **`-sharing`**, existing files are **never overwritten** (numbered `-2`, `-3` automatically), and **Records → Exports** labels the saved file as a sharing copy.
+  - *Privacy reminder:* Exported HTML is a static snapshot that does not auto-update, and **stock symbols, public prices, and dates remain visible** even in a sharing copy — always glance over the file before sending it to someone else.
 
 ---
 

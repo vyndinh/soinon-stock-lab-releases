@@ -65,6 +65,11 @@ Selecting any closed trade opens **Trade review**, putting **Your plan** beside 
 
 ![Trade review screen comparing your entry plan, what happened, daily price chart with buy/sell/plan-change marks, and fill receipts](images/paper-trade-review.png)
 
+#### Frozen Research on `Trade review` (`e`) & honest price-basis checks
+When an order carried an attached **Research decision** (such as `Review plan · v1`), **Trade review** displays that exact frozen revision right at the top (`e` opens the original source evidence — editing that decision into `v2` later never alters your historical trade record!). Notice also that whenever public daily bars lack a verified adjustment match against raw account fill prices, `Trade review` lists fills cleanly instead of plotting mismatched scales on one chart, and you can press **`x`** to save a standalone offline **HTML page** (or **`s`** for a redacted sharing copy; see [8 · Records — Exports](records.md#5-exports--standalone-html-pages)):
+
+![Trade review showing attached frozen Research v1 revision, account fill timestamps, and explicit price-basis disclosure](images/paper-trade-review-research.png)
+
 ### `5 Review` & `Your reasons`
 **Purpose:** Evaluate your *process* each week (stop usage, written reasons, benchmark vs agent & `VN-Index`), never grading or lecturing you:
 
@@ -101,11 +106,17 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 2. **`PROTECT IT`:** Set Stop-loss **`60.30`** (`-3.1%`, just under `support 61.20`) and Target **`66.00`** (`+6.1%`). Keep *After it settles* active so your protective bracket arms automatically on **`Tue 17 Nov 13:00`** when shares settle.
 3. **`STOP AGAINST A USUAL DAY`:** `vnt` checks `ATR14` (`1.8%` / `1.12`) and confirms your stop sits **`1.6 usual days`** away (hit on only `4 of 60` past days) — and warns clearly that unsettled shares are unprotected until `Tue 13:00`.
 4. **`SIZE IT FROM RISK`:** Risking `0.5%` of equity (`2,497,000 ₫`) allows up to `1,300` shares, so buying `300` shares (`-643,000 ₫`, `0.1%` risk) stays well within budget with `1.7×` reward-to-risk.
-5. **`2 Review`:** Confirm all engine checks (`all pass`) and the dated settlement timeline:
+5. **`RESEARCH` & `YOUR REASON` *(optional accountability links)*:**
+   - Move to the **`RESEARCH`** block (`c` choose, `r` remove, `Enter` inspect) to attach a saved [Research decision](stock.md#connected-research-from-find-source-evidence--saved-decisions) revision (such as `Watch · v1`) for this stock. The picker names the paper account and exact revision that will attach — **attaching research sets no price, size, stop, or reason, and places no order**:
+
+![Paper order Edit ticket showing optional attached Research revision v1 above Your Reason](images/paper-order-research-attached.png)
+
+   - Under **`YOUR REASON`**, optionally pick the primary technical fact (`Price above MA20`, `Volume confirmation`, `A level you named`), set **`Wrong if`**, and write a brief **`Why`** so **Your reasons** can verify 5 and 20 sessions later whether your premise held.
+6. **`2 Review`:** Confirm all engine checks (`all pass`) and the dated settlement timeline:
 
 ![Paper order Review screen confirming all checks pass and showing final timeline before submission](images/paper-order-review.png)
 
-6. **`3 Result`:** Once filled, see order confirmation, remaining cash, settlement timing, and an optional **`WHY YOU BOUGHT`** note saved to your Journal:
+7. **`3 Result`:** Once filled, see order confirmation, remaining cash, settlement timing, and an optional **`WHY YOU BOUGHT`** note saved to your Journal:
 
 ![Paper order Filled result confirming order #0012, settlement date, and optional journal note box](images/paper-order-result.png)
 
@@ -121,9 +132,9 @@ If you attempt something disallowed — such as selling shares bought yesterday 
 Open **Paper** via `F3` → `5`, `:portfolio`, or `P` on the Market board. Switch tabs with `←` `→` or `0`–`5`, and open **Accounts / Risk** with `m` (`Esc`/`q` closes Paper).
 
 ### Quick reference keys
-- **Order ticket (`B` buy / `X` sell anywhere):** `↑` `↓` field · `←` `→` choice · `t` order type · `r` size from risk · `c` list checks · `Enter` Review → submit (`r` refreshes stale quotes) · `Esc` discard.
+- **Order ticket (`B` buy / `X` sell anywhere):** `↑` `↓` field · `←` `→` choice · `t` order type · `r` size from risk (or remove attached research when on `Research`) · `c` choose research (on `Research` field) or list checks · `Enter` Review → submit (`r` refreshes stale quotes) · `Esc` discard.
 - **Positions:** `B` / `X` buy/sell · `p` edit stop/target plan · `n` note · `F2` open Stock page.
-- **Orders:** `Enter` details · `A` amend price/size · `C` cancel (asks first) · `f` filter · `d` drafts & queued orders.
+- **Orders:** `Enter` details (`e` inspect attached Research) · `A` amend price/size · `C` cancel (asks first) · `f` filter · `d` drafts & queued orders.
 - **Journal:** `n` new note · `A`/`Enter` edit/annotate · `D` delete (asks first) · `v` by trade/event · `/` filter · `r` note history · `x` export CSV.
-- **Performance & Review:** `Enter` open Trade review (`M` coach) · `s` save equity now · `w` open **Your reasons** · `A` Agent track record · `i` valuation details · `x` export.
+- **Performance & Review:** `Enter` open Trade review (`e` original Research · `M` coach · `x` export CSV/JSON/HTML page, `s` sharing copy) · `s` save equity now · `w` open **Your reasons** · `A` Agent track record · `i` valuation details.
 - **Accounts & Risk:** `Enter` switch/restore account · `n` new · `e` edit fees/limits · `R` reset (backs up first) · `g` toggle guards on Risk.

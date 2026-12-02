@@ -39,6 +39,17 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 
 From **Run**, you can inspect **d details** (full statistical report including **Profit factor**, **Return ex-best**, **MaxDD intrabar/trade**, **Sharpe ratio**, and **Degraded fills**), switch to **Saved runs** to reopen past results without recalculating, or switch to **Compare**:
 
+### Arriving from Find (`FROM FIND`) & reading `RUN DETAILS` (`d`)
+When you press **`b`** on an eligible single-signal match in **Find** (`Oversold` or `Golden cross`), Backtest opens with that stock, rule, 2-year window, and paper cost profile prefilled — **waiting cleanly until you press `R` to run** (if you already had an edited or unrun setup open, Backtest asks whether to **Keep** or **Replace** it first):
+
+![Lab Backtest setup opened from Find showing FROM FIND provenance and What R Will Test scope](images/lab-backtest-from-find.png)
+
+Notice **`WHAT R WILL TEST`** states **`Scope: One stock (VHM), not the Find search run across history`** — reminding beginners that testing one ticker you just spotted today is a single-stock history check, not a market-wide historical scan.
+
+Pressing **`d`** after running opens the unified **`RUN DETAILS`** page, grouping **`FROM FIND`** provenance, **`DATA USED`** (`Asked for` dates vs actual `Saved bars`, `51 warm-up bars`, `Left out` unfinished session bars, and any gaps in saved prices), **`RESULT IN NUMBERS`**, and **`FILLS`** (keeping signal dates paired right beside next-eligible open fill dates and prices):
+
+![Lab Backtest Run Details screen showing FROM FIND provenance, Data Used, Result in Numbers, and paired signal-to-open Fills](images/lab-backtest-run-details.png)
+
 The **Compare** tab benchmarks all four rules side-by-side from the exact same post-warmup bar (`bar 52`) against **Holding**, highlighting **Worst drop (max drawdown)**, **In market %**, and **Enough?** (`>= 30` trades required before drawing conclusions — 2 lucky trades prove nothing!). You can also test across every stock in your **Watchlist** (`w`) or jump straight into **Replay** on that exact period (`p`):
 
 ![Lab Backtest compare tab contrasting all 4 rules against Holding with 30-trade significance flag](images/lab-backtest-compare.png)
@@ -68,35 +79,49 @@ When finished, Replay reveals the stock and dates and compares **You vs Simple R
 
 ## 4. Chart study (Blind bar-by-bar chart reading)
 
-**Purpose:** Focus purely on **reading price, volume, and indicators** — no cash, no orders, faster to repeat than Replay.
+**Purpose:** Focus purely on **reading price, volume, levels, and indicators** — no cash, no orders, faster to repeat than Replay (`▌STUDY · no orders`).
 
 ### Step 1: Set up a study
-Choose a specific stock or let `vnt` pick blindly (`Hide dates: yes` shows **`Stock A`** and numbered bars), select overlays (`MA20`, `MA20 + MA50`, or `Bollinger`), choose a lower pane (`Volume`, `RSI14`, `MACD`, `Stochastic`, `RS vs VN-Index`, or `Foreign flow`), and leave **Limit days** on (`60` bars required before start + `20` hidden bars ahead; check data coverage in the **History library**):
+Choose a specific stock or let `vnt` pick blindly (`Hide name, dates: Yes` shows **`Stock A`** and relative day numbers `-40 … 0`), select overlays (`MA20`, `MA20 + MA50`, or `Bollinger`), choose a lower pane (`RSI14`, `MACD`, `Stochastic`, `vs VN-Index`, `Foreign flow`, or `None` — volume always shows), and leave **Limit days** on (`60` bars required before start + `20` hidden bars ahead; press **`Ctrl+L`** to inspect coverage or explicitly fetch history in the **History library**):
 
-![Chart study setup choosing blind mode, overlays like MA20, lower volume pane, and limit-day markers](images/lab-study-setup.png)
+![Chart study setup choosing blind mode, overlays, lower RSI14 pane, and limit-day markers](images/lab-study-setup.png)
 
-### Step 2: Study bar 60 & commit a call (future hidden)
-Notice **`20 bars hidden`** hides the future completely. Read `MA20 45.86`, `RSI14 62`, `volume 1.5×`, and `ATR14 1.05`, then record a call (`BUY`, `SELL`, or `WAIT`) with optional **Stop** (`44.50`), **Target** (`52.00`), and **Reason**:
+*(In blind studies, `Foreign flow` shows buying days only without VND amounts that could give away mega-cap stocks, `vs VN-Index` hides raw index point levels so dates stay masked, and confirmed ex-dividend bars mark `◆` on revealed bars only.)*
 
-![Chart study active screen at bar 60 with 20 bars hidden, MA20 overlay, volume, and BUY call draft](images/lab-study-call.png)
+### Step 2: Inspect revealed bars (`←` `→`), commit a call, then reveal (`n` / `Space`)
+Notice **`20 bars hidden`** hides the future completely. Chart study cleanly separates **inspecting past bars** from **revealing future bars**:
+- **`←` `→`** moves an inspection marker across already-revealed bars (`End` returns to the latest revealed bar) without truncating the chart.
+- **`n`** reveals the **next 1 hidden bar**, and **`Space`** reveals **5 bars** (`Tab` edits a call; trying to reveal or leave with an unfinished call draft safely asks `Record`, `Discard`, or `Keep editing`).
 
-### Step 3: Step forward & see `explain this bar` carefully
-Reveal 1 or 5 bars at a time and watch candles unfold against your entry marker and dashed stop/target levels:
+At day `0`, read `MA20 53.05`, `close 48.31`, `RSI14 30`, `volume 1.0×`, and `ATR14 1.65`, then record a call (`BUY`, `SELL`, or `WAIT`) with optional **Stop** (`45.90`), **Target** (`53.14`), and **Reason**:
 
-![Chart study stepped to bar 66 showing call entry dot, dashed stop and target lines](images/lab-study-stepped.png)
+![Chart study active screen at day 0 with 20 bars hidden, MA20 and RSI14, and BUY call draft](images/lab-study-call.png)
 
-If you need a breakdown of current indicators at any bar, **`explain this bar`** summarizes Trend, Momentum, Volume, and Levels — and `vnt` transparently logs whether Explain was open before you made a call:
+### Step 3: Step forward, draw levels (`d`), inspect `Level touches` & `Explain`
+Reveal bars with `n` or `Space` and watch candles unfold against your entry marker (`▲`) and dashed stop/target lines:
 
-![Chart study bar explanation showing trend, momentum, volume, and levels for the current bar](images/lab-study-explain.png)
+![Chart study stepped to day 6 showing earlier BUY call outcome and a new WAIT draft](images/lab-study-stepped.png)
 
-### Step 4: Review & Compare against the market baseline
-Once revealed, **Review** shows 5/10/20-bar follow-through, highest/lowest excursion, whether target or stop hit first, and net `R` result (plus room for your closing reflection):
+- **Draw mode (`d`) & `Level touches` (`±1%` zone):** Press **`d`** to open a bar-and-price cursor on revealed bars (`h` horizontal level, `t` trendline, `n` one-line note, `m` temporary swing measure, `x` delete — up to 20 saved drawings per study). Pressing **`Enter` on a drawn horizontal level** (or **`l` in Review**) shades its **`±1%` zone** and lists every revealed visit (`turned back`, `crossed`, `crossed on a gap`, or `still in the zone`, marking visits that began *after* you drew the level with `•`):
+
+![Chart study Level Touches shading a ±1% zone around 100.00 and listing causal outcomes on revealed bars](images/lab-study-level-touches.png)
+
+- **`Explain this bar` (`e`):** Summarizes each factor from revealed bars only (`Enter` on any factor explains how it is measured and what it cannot tell you), and transparently marks whether Explain was opened before you recorded your call:
+
+![Chart study bar explanation showing plain-English readings from revealed bars only](images/lab-study-explain.png)
+
+### Step 4: Review, study your own closed trades & compare against the market baseline
+Once revealed, **Review** shows `+5`, `+10`, and `+20` bar follow-through, highest/lowest excursion, whether stop or target hit first, and `R` multiples (`l` inspects level touches; descriptive counts only, never a skill score):
 
 ![Chart study Review showing what followed each call in bars, high/low excursions, and R outcome](images/lab-study-review.png)
 
-In **Your studies**, `vnt` aggregates across all studies — comparing your `BUY` win rate after 10 bars directly beside **the market's own 10-bar up/down base rate** across all days in those studies!
+You can also study **your own closed Paper trades** side-by-side — comparing your blind study call (`YOUR CALL · PRICE OUTCOME`) against the **`ORIGINAL · FROZEN RECORD`**, adding a written **`REFLECTION`** (`n`), and seeing an explicit reminder that study candles use adjusted daily bars while paper fills keep raw account prices:
 
-![Your studies list comparing your BUY calls against the market's own 10-bar baseline across studies](images/lab-study-list.png)
+![Chart study review of an own closed paper trade showing frozen trade record, reflection, and price-basis note](images/lab-study-own-trade.png)
+
+In **Your studies** (`S` on Lab Home), `vnt` aggregates across reviewed studies — keeping paused blind studies masked until finished, and comparing your `BUY`/`SELL` counts after 10 bars directly beside **the market's own 10-bar up/down base rate** across all complete 10-bar windows in those studies:
+
+![Your studies list comparing your calls against the market's own 10-bar base rate across reviewed studies](images/lab-study-list.png)
 
 ---
 
@@ -129,7 +154,7 @@ In **Your studies**, `vnt` aggregates across all studies — comparing your `BUY
 Open **Lab** via `F3` → `6` or `:lab` (`C` opens **Chart study** from Market/Stock/Lab; `:replay` lists saved replays).
 
 - **Lab Home:** `1`–`4` start workflow · `g` Grade check · `C` / `S` New Chart study / Your studies · `Enter` open work · `p` replay same period · `v` compare · `x` export.
-- **Backtest:** `↑` `↓` select rule · `Enter` open run · `w` run across watchlist (`Ctrl+X` cancels) · `p` replay period · `x` export.
-- **Replay session:** `→` close day & advance · `B`/`X` buy/sell at open · `p` save stop · `Space` pause/resume · `f` fast-forward · `q` end now · `R` restart · `x` export.
-- **Chart study:** `Enter` record call · `→` next bar · `Space` next 5 · `e` explain this bar · `r` reveal all · `Ctrl+L` history library · `Esc` pause & save.
+- **Backtest:** `R` run test · `↑` `↓` select rule/field · `d` **`RUN DETAILS`** (or settings details) · `w` run across watchlist (`Ctrl+X` cancels) · `v` compare · `p` replay period · `x` export (CSV/JSON/HTML page).
+- **Replay session:** `→` close day & advance 1 bar (manual/saved-decision) · `Space` step 5 bars in strategy replay (or pause in manual) · `B` buy · `X` sell (`X` again = Close all) · `p` save stop (or pause/resume in strategy replay) · `f` fast-forward · `q` end now · `R` restart · `x` export.
+- **Chart study:** `←` `→` inspect revealed bars (`End` latest) · `n` reveal next bar · `Space` reveal 5 bars · `Tab`/`Enter` edit & record call · `d` draw mode (`h` level, `t` trendline, `n` note, `m` measure, `x` delete, `Enter` on level = **Level touches**) · `l` **Level touches** in Review · `e` explain bar · `r` reveal all · `Ctrl+L` history library · `Esc` pause & save.
 - **Guided practice & Grade check:** `Enter` lock & reveal answer · `Ctrl+P` view Go rule · `r` rerun Grade check · `x` export.

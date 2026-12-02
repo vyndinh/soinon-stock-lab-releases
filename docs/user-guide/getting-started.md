@@ -2,7 +2,7 @@
 
 This chapter introduces Soinon Stock Lab (`vnt`): how every screen is organized, how Vietnamese prices and volumes are written, how the eight workspaces fit together, and how the app helps newcomers safely explore without accidentally placing orders or spending money.
 
-*(If you want to launch right away, skip to [How to install, open, and navigate](#how-to-install-open-and-navigate-keys) at the bottom after skimming the screens.)*
+*(Brand new to Vietnamese stocks, `100`-share lots, `±7%/10%/15%` bands, or `T+2 13:00` settlement? Read [Stock market basics & how Vietnam's exchanges work](vietnam-stock-basics.md) first — or skip to [How to install, open, and navigate](#how-to-install-open-and-navigate-keys) at the bottom after skimming the screens.)*
 
 ---
 
@@ -140,4 +140,4 @@ Once you are ready to run `vnt`, download the archive for your OS from the [down
 | `:` | Open the **Command bar** (`Tab` edits a suggestion, `↑` recalls history, `Enter` runs) |
 | `q` | Quit from Today or Market board (asks first if an unsaved draft exists) |
 
-*Note: Letter keys are case-sensitive (`a` adds a stock, `A` opens Alerts), and `F3` safely asks you to finish or `Esc` if you have unsaved edits in a form or order ticket.*
+*Note: Letter keys are intentionally case-sensitive for safety — lowercase keys inspect or navigate (`a` add stock, `r` size/refresh, `d` details/draw), while **capital letters** start runs, open tickets, or remove items (`A` Alerts/Approve/Amend, `B`/`X` Buy/Sell, `R` Run/Reset, `D` Delete — destructive actions always ask first). Pressing `F3` safely asks you to finish or `Esc` if you have unsaved edits in a form or order ticket.*
