@@ -27,7 +27,7 @@
 - **`WHY GRADE`:** All 7 daily checks (`+` for, `×` against), summing to `-0.5 of 7`.
 - **`LEVELS`:** Nearest ceilings (`63.00` at `+1.4%`, `64.10` at `+3.2%`), floors (`61.20` at `-1.4%`, `MA50 59.80` at `-3.7%`), plus **`ATR14 0.92 (1.5%) · a usual day moves about 0.90`** — telling you any stop closer than `0.90` can easily be hit by normal daily noise.
 - **`FLOW AND STRENGTH`:** Ten-day foreign bars (`-86.3 bn` net, `4 buying days`) beside 20-session performance **`Against VN-Index: +1.8 pts`** (stronger than the market).
-- **`COMING UP`, `AGENT`, `NEWS`, `YOUR NOTES`:** Scheduled Auto paper checks or dividends, your agent's latest `VCB` lesson, cached 7-day headlines, and decision notes.
+- **`COMING UP`, `AGENT`, `NEWS`, `YOUR NOTES`:** Scheduled Auto paper checks or dividends, your agent's latest `VCB` lesson, cached 7-day headlines, and grouped Briefing decisions + saved Find research decisions *(uppercase `D` is retired on Stock Summary so `D` means Delete/Discard consistently)*.
 
 ### Connected research: `FROM FIND`, Source evidence & Saved decisions
 When you open a stock from **Find** (`Enter` or `F2`), **Stock → Summary** preserves a dedicated **`FROM FIND`** strip above **`CURRENT CONTEXT`** (and displays a neutral **`RESEARCH`** header badge whenever paper trading is disabled):
@@ -35,7 +35,7 @@ When you open a stock from **Find** (`Enter` or `F2`), **Stock → Summary** pre
 ![Stock Summary opened from Find showing preserved FROM FIND strip and Open source evidence action above Current Context](images/stock-from-find.png)
 
 - **Why `FROM FIND` stays separate:** Even if new bars arrive tomorrow or you re-run Find with different filters later, the exact scan timestamp and matched signals that brought you to this stock stay frozen.
-- **Saving a Research decision without trading:** Press `Enter` on **`Open source evidence`** to inspect the original scan checks (shown beside your decision on wide terminals, or stacked cleanly on 80-column screens) and press `Enter` on **`Save decision`**:
+- **Saving a Research decision without trading:** Press `Enter` on **`Open research & evidence`** at the top of Summary to open the unified **Research & Evidence** screen (`Tab` moves between evidence, decision choice, and note; `Enter` in the note box saves):
 
 ![Source Evidence screen showing frozen Find match facts and Save decision action](images/research-source-evidence.png)
 
@@ -74,7 +74,7 @@ Anchor one date and move across any swing to read **sessions elapsed**, **% retu
 ![Stock Chart Measure tool comparing 8 sessions from Fri 23 Oct to Wed 4 Nov against VN-Index](images/stock-chart-measure.png)
 
 ### Personal price levels (`Your levels`)
-Mark up to **8 personal lines per stock** (snapped to valid exchange ticks) with short notes like `"gap from 04 Nov"` or `"top of the range"`. Saved levels persist on both daily and intraday charts, show up in Summary, can prefill price alerts directly, and act as quick snap points when moving stops:
+Mark up to **8 personal lines per stock** (snapped to valid exchange ticks) with short notes like `"gap from 04 Nov"` or `"top of the range"`. Saved levels persist on both daily and intraday charts, show up in Summary, can prefill price alerts directly, and act as quick snap points when moving stops. On daily charts (`YOUR LEVELS`), newly saved levels also derive **`±1%` zone level touches** checked against their stored original close (showing `saved close unverified` on older levels without a stored close, or `price basis changed` if later bar rewrites changed that close):
 
 ![Stock Chart Your level editor saving a custom line at 28.00 with note](images/stock-chart-your-level.png)
 
@@ -98,14 +98,14 @@ Adjust your **stop** or **target** visually against candlesticks and support lin
 
 ---
 
-## 4. Technicals, Why this grade & Model answer
+## 4. Technicals, Grade factors & Model answer
 
-**Purpose:** Show every scoring factor (`FOR AND AGAINST`), exact reading, score bar, multi-timeframe trend (`5m`, `15m`, `1D`, `1W`), levels ladder, and non-scored **`CONTEXT`** (**ADX14**, **OBV**, **1–3 bar candlestick signals**, **ATR14**, **7-day news sentiment**).
+**Purpose:** Show every scoring factor (`FOR AND AGAINST`), exact reading, score bar, **`WHAT WOULD CHANGE IT`** (the exact closing price needed to flip a factor), chronological **`THE GRADE OVER 20 SESSIONS`** history, multi-timeframe trend (`5m`, `15m`, `1D`, `1W`), levels ladder, and non-scored **`CONTEXT`** (**ADX14**, **OBV**, **1–3 bar candlestick signals**, **ATR14**, **7-day news sentiment**).
 
 ![Stock Technicals tab showing 7-factor FOR AND AGAINST table, score bars, LEVELS, and CONTEXT block](images/stock-technicals.png)
 
-### Why this grade (`All rules`)
-Drills down into the exact rule math behind every factor, calculates **`WHAT WOULD CHANGE IT`** (the exact closing price needed to flip a factor — arithmetic, not a forecast), and prints **`THE GRADE OVER 20 SESSIONS`** chronologically:
+### Factor rules & flip thresholds (`e` from Summary)
+Press **`e`** on Summary or Technicals to focus **`WHAT WOULD CHANGE IT`** and **`THE GRADE OVER 20 SESSIONS`** directly inside **Technicals**, and press **`Enter`** on any factor to expand its scoring rule in plain words (`Esc` collapses the guide first):
 
 ![Why this grade screen showing factor contributions, What Would Change It close threshold, and 20-session grade history](images/stock-why-grade.png)
 
@@ -152,9 +152,9 @@ Open any stock by pressing `Enter` or `F2` on a row anywhere in `vnt`, or open *
 | `B` / `X` | Open Paper BUY / SELL order ticket |
 | `p` | Plan or move your stop-loss / target |
 | `n` | Create a new price/indicator alert |
-| `e` | Open full **Why this grade** rules & 20-session history (from Summary / Technicals) |
-| `g` | Jump to **Lab → Grade check** (from Summary / Why grade) |
-| `d` | Note a briefing decision (from Summary) |
+| `e` | Jump to **What would change it** and **20-session grade** inside **Technicals** (`Enter` on a factor expands its rule) |
+| `g` | Jump to **Lab → Grade check** (from Summary / Technicals) |
+| `d` | Note a briefing decision (from Summary; `Enter` on `Open research & evidence` opens Find research decisions) |
 | `M` | Ask configured AI model to explain the score (shows `$` cost first; on Summary / Technicals) |
 
 ### Chart tab controls

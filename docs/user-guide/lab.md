@@ -22,7 +22,7 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 
 ## 2. Backtest (`Would a rule have worked?`)
 
-**Purpose:** Simulate fixed trading rules over saved daily bars cleanly — filling strictly at **next-day opens** (zero look-ahead), deducting Vietnam commission/sell tax/slippage (`0.15%` + `0.10%` tax + `5 bps`), snapping exchange ticks, and enforcing **`T+2` settlement** before any sell or re-entry.
+**Purpose:** Simulate fixed trading rules over saved daily bars cleanly — filling strictly at **next-day opens** (zero look-ahead), deferring fills past flat **floor- or ceiling-locked days** to the next unlocked open, deducting Vietnam commission/sell tax/slippage (`0.15%` + `0.10%` tax + `5 bps`), snapping exchange ticks, and enforcing **`T+2` settlement** before any sell or re-entry. All Backtest results — current runs, saved summaries, no-trade runs, and save-failure recovery (`s` retry / `D` discard) — share the same **Run** layout (`legacy_flat` summaries honestly show `costs unavailable` instead of guessing `0.0%`).
 
 *(New to backtesting? Read [Backtesting theory & how `vnt` tests rules](backtesting.md) for how look-ahead bias, `T+2`, costs, drawdowns, Profit Factor, Sharpe, and outlier checks work.)*
 
@@ -40,7 +40,7 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 From **Run**, you can inspect **d details** (full statistical report including **Profit factor**, **Return ex-best**, **MaxDD intrabar/trade**, **Sharpe ratio**, and **Degraded fills**), switch to **Saved runs** to reopen past results without recalculating, or switch to **Compare**:
 
 ### Arriving from Find (`FROM FIND`) & reading `RUN DETAILS` (`d`)
-When you press **`b`** on an eligible single-signal match in **Find** (`Oversold` or `Golden cross`), Backtest opens with that stock, rule, 2-year window, and paper cost profile prefilled — **waiting cleanly until you press `R` to run** (if you already had an edited or unrun setup open, Backtest asks whether to **Keep** or **Replace** it first):
+When you press **`b`** on an eligible single-signal match in **Find** (`Oversold`, `Golden cross`, or `Breakout` in Pick v3 / Idea 4 v2 without a liquidity minimum), Backtest opens with that stock, rule, 2-year window, and paper cost profile prefilled — **waiting cleanly until you press `R` to run** (if you already had an edited or unrun setup open, Backtest asks whether to **Keep** or **Replace** it first):
 
 ![Lab Backtest setup opened from Find showing FROM FIND provenance and What R Will Test scope](images/lab-backtest-from-find.png)
 
@@ -63,7 +63,7 @@ The **Compare** tab benchmarks all four rules side-by-side from the exact same p
 ![Replay library listing ongoing and finished manual and strategy replays](images/lab-replay-library.png)
 
 ### Recommended setup: Blind `Surprise me`
-Leaving Stock and Period on **`< surprise me >`** picks a random watchlist symbol and random 45-day window from the past 3 years with **stock name & dates hidden**, testing your genuine skill rather than your memory (`100,000,000 ₫` isolated replay cash):
+Leaving Stock and Period on **`< surprise me >`** picks a random watchlist symbol and random 45-day window from the past 3 years with **stock name & dates hidden**, testing your genuine skill rather than your memory (`100,000,000 ₫` isolated replay cash; optionally **copy one Paper account's guards** — stop-on-every-buy, per-stock cap, and drawdown pause):
 
 ![Replay New setup configuring Surprise me blind stock and 45-day window](images/lab-replay-setup.png)
 

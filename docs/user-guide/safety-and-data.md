@@ -52,7 +52,7 @@ cost nothing**. These optional features call a language model and are
 
 | Feature | Where |
 |---|---|
-| Explain a stock's score | `M` on a stock's score or Technicals |
+| Explain a stock's score | `M` on Stock → Summary or Technicals |
 | Describe a screen in words | Find → Describe, `:find` |
 | Research brief | `a` in the daily briefing, `:brief agent` |
 | Trade coach | `M` on a closed trade under Paper → Performance or Review |

@@ -57,7 +57,7 @@ Notice how **`NEEDS YOU`** puts risk gaps right up front (`VIX and TCX have no s
 ![Paper Journal tab pairing trade entries, reasons, and manual notes](images/paper-journal.png)
 
 ### `4 Performance` & `Trade review`
-**Purpose:** Judge closed trades after fees and sell tax — tracking equity against `VN-Index`, win/loss averages, stop discipline (*With a stop* vs *Stop kept*), and **`R` multiples**.
+**Purpose:** Judge closed trades after fees and sell tax — tracking equity against `VN-Index`, win/loss averages, stop discipline (*With a stop* vs *Stop kept*), and **`R` multiples**. Pressing **`i`** opens closed-trade **Details**, breaking down exact **1-VND closed-trade P&L** (gross capture, credited dividends, and actual fill fees/tax), **decision-to-fill slippage coverage**, and **excess stop-leak loss beyond `-1R`**.
 
 ![Paper Performance tab showing equity curve vs VN-Index and closed trades table with R-multiples](images/paper-performance.png)
 
@@ -84,7 +84,7 @@ Opening **Your reasons** groups closed trades by the structured entry reasons yo
 
 ![Paper Accounts manager listing DEMO_01 and other paper accounts](images/paper-accounts.png)
 
-- **Risk:** Review **hard limits enforced by the engine on every order** (`Daily loss` pauses new buys; `Open positions` blocks excess slots), toggle optional **Guards** (*Stop-loss on every buy*, *Cap per stock*, *Pause after a drawdown*), and measure current portfolio stop exposure:
+- **Risk:** Review **hard limits enforced by the engine on every order** (`Daily loss` pauses new buys; `Open positions` blocks excess slots), toggle optional **Guards** (*Stop-loss on every buy*, *Cap per stock*, *Pause after a drawdown*, which tracks both realized losses and marked open losses so new buys block while `Sell` and `Cancel` stay open), inspect **closed-gap stop notices** (`stays armed for the next open` when a stop level was crossed offline), and measure current portfolio stop exposure:
 
 ![Paper Risk view showing engine-enforced daily loss and open position caps alongside toggleable guards](images/paper-risk.png)
 
@@ -94,8 +94,8 @@ Opening **Your reasons** groups closed trades by the structured entry reasons yo
 
 ### How Paper validates and matches prices
 Before filling any order, the engine enforces Vietnam's exact market rules:
-- **Valid tick tiers (`HOSE` / `HNX` / `UPCoM`):** `< 10,000 ₫` uses **`10 ₫`** steps; `10,000–49,950 ₫` uses **`50 ₫`** steps; `≥ 50,000 ₫` uses **`100 ₫`** steps (`43,130 ₫` is rejected in favor of `43,100` or `43,150`).
-- **Quote freshness & bands:** Immediate fills require a live quote received within **`60 seconds`**, and limit/stop prices must sit within the daily **Floor–Ceiling** (`±7%` / `±10%` / `±15%`).
+- **Valid tick & rule tiers (`HOSE` / `HNX` / `UPCoM`):** HOSE stocks use `< 10,000 ₫` (`10 ₫`), `10,000–49,950 ₫` (`50 ₫`), and `≥ 50,000 ₫` (`100 ₫`); **HOSE ETFs** use flat `10 ₫` ticks (`43,130 ₫` is accepted for an ETF, rejected for a stock); **HNX** (`±10%` band) and **UPCoM** (`±15%` band, session-VWAP reference note) use `100 ₫` ticks; and **Covered Warrants** are guarded from accidental paper buys.
+- **Quote freshness & bands:** Immediate fills require a live quote received within **`60 seconds`**, and limit/stop prices must sit within the daily **Floor–Ceiling** (`±7%` HOSE / `±10%` HNX / `±15%` UPCoM).
 - **Top-of-book & depth matching:** **Limit buys** fill only when `BestAskPrice ≤ limit` (at the ask, capped by `BestAskVolume` — producing realistic partial fills on thin books); **Limit sells** fill when `BestBidPrice ≥ limit` (at the bid, capped by `BestBidVolume`). **Market** orders execute immediately at `BestAskPrice` / `BestBidPrice` (rejected if depth is zero).
 
 ### Worked beginner example: buying `300 VCB` with a full risk plan
@@ -116,7 +116,7 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 
 ![Paper order Review screen confirming all checks pass and showing final timeline before submission](images/paper-order-review.png)
 
-7. **`3 Result`:** Once filled, see order confirmation, remaining cash, settlement timing, and an optional **`WHY YOU BOUGHT`** note saved to your Journal:
+7. **`3 Result`:** Once filled, see order confirmation, remaining cash, settlement timing, and your read-only **`YOUR REASON`** summary (`Enter` opens **Positions** cleanly; any populated `Research`, `Which fact`, `Wrong if`, or `Why` on Edit suppresses duplicate post-fill prompts and carries `Why` straight into **Journal**, while an empty ticket keeps the optional post-fill note box):
 
 ![Paper order Filled result confirming order #0012, settlement date, and optional journal note box](images/paper-order-result.png)
 
@@ -136,5 +136,5 @@ Open **Paper** via `F3` → `5`, `:portfolio`, or `P` on the Market board. Switc
 - **Positions:** `B` / `X` buy/sell · `p` edit stop/target plan · `n` note · `F2` open Stock page.
 - **Orders:** `Enter` details (`e` inspect attached Research) · `A` amend price/size · `C` cancel (asks first) · `f` filter · `d` drafts & queued orders.
 - **Journal:** `n` new note · `A`/`Enter` edit/annotate · `D` delete (asks first) · `v` by trade/event · `/` filter · `r` note history · `x` export CSV.
-- **Performance & Review:** `Enter` open Trade review (`e` original Research · `M` coach · `x` export CSV/JSON/HTML page, `s` sharing copy) · `s` save equity now · `w` open **Your reasons** · `A` Agent track record · `i` valuation details.
+- **Performance & Review:** `Enter` open Trade review (`e` original Research · `M` coach · `x` export CSV/JSON/HTML page, `s` sharing copy) · `s` save equity now · `w` open **Your reasons** · `A` Agent track record · `i` closed-trade P&L & slippage details.
 - **Accounts & Risk:** `Enter` switch/restore account · `n` new · `e` edit fees/limits · `R` reset (backs up first) · `g` toggle guards on Risk.
