@@ -57,7 +57,7 @@ Notice how **`NEEDS YOU`** puts risk gaps right up front (`VIX and TCX have no s
 ![Paper Journal tab pairing trade entries, reasons, and manual notes](images/paper-journal.png)
 
 ### `4 Performance` & `Trade review`
-**Purpose:** Judge closed trades after fees and sell tax — tracking equity against `VN-Index`, win/loss averages, stop discipline (*With a stop* vs *Stop kept*), and **`R` multiples**. Pressing **`i`** opens closed-trade **Details**, breaking down exact **1-VND closed-trade P&L** (gross capture, credited dividends, and actual fill fees/tax), **decision-to-fill slippage coverage**, and **excess stop-leak loss beyond `-1R`**.
+**Purpose:** Judge closed trades after fees and sell tax — tracking equity against `VN-Index`, win/loss averages, stop discipline (*With a stop* vs *Stop kept*), and **`R` multiples**. Pressing **`i`** opens closed-trade **Details**, breaking down exact **1-VND closed-trade P&L** (gross capture, credited dividends, and actual fill fees/tax), **decision-to-fill slippage coverage**, and **loss beyond planned risk (`-1R`)**. This compares the total after-cost net loss with the original planned risk; it is separate from the stop-to-fill price shortfall.
 
 ![Paper Performance tab showing equity curve vs VN-Index and closed trades table with R-multiples](images/paper-performance.png)
 
@@ -84,7 +84,7 @@ Opening **Your reasons** groups closed trades by the structured entry reasons yo
 
 ![Paper Accounts manager listing DEMO_01 and other paper accounts](images/paper-accounts.png)
 
-- **Risk:** Review **hard limits enforced by the engine on every order** (`Daily loss` pauses new buys; `Open positions` blocks excess slots), toggle optional **Guards** (*Stop-loss on every buy*, *Cap per stock*, *Pause after a drawdown*, which tracks both realized losses and marked open losses so new buys block while `Sell` and `Cancel` stay open), inspect **closed-gap stop notices** (`stays armed for the next open` when a stop level was crossed offline), and measure current portfolio stop exposure:
+- **Risk:** Review **hard limits enforced by the engine on every order** (`Daily loss` pauses new buys; `Open positions` blocks excess slots), toggle optional **Guards** (*Stop-loss on every buy*, *Cap per stock*, *Pause after a drawdown*, which tracks both realized losses and marked open losses so new buys block while `Sell` and `Cancel` stay open), inspect **saved-close stop notices** (the dated saved close is below an active stop; this does not establish when it crossed or prove a gap, and a stop-limit may not fill below its limit), and measure current portfolio stop exposure:
 
 ![Paper Risk view showing engine-enforced daily loss and open position caps alongside toggleable guards](images/paper-risk.png)
 
