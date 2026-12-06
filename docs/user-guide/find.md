@@ -105,6 +105,7 @@ Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board (CLI equival
 | `Space` (on Pick signals) | Tick / untick a signal |
 | `R` | Run (or rerun) scan locally on saved daily bars |
 | `s` (on Pick signals) | Save checked signals as a custom Idea |
+| `S` (on Results) | Save the current search and frozen results as a custom Idea |
 | `m` (on Pick signals) | Configure lookback window (default `90` days) & time limit (`30s`) |
 | `Enter` / `F2` (on Results / Decisions) | Open that stock's full **Stock** page carrying `FROM FIND` when opened from Results |
 | `e` (on Results) | Open **Evidence** (`Why it matched`), save a Research decision, or hand off eligible rules with `b` |

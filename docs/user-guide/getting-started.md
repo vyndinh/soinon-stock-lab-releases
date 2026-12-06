@@ -44,7 +44,7 @@ Every screen in `vnt` shares the same three zones:
 | Workspace | Purpose |
 |---|---|
 | **1 · Today** | Calm daily starting screen: highlights holdings near stops/resistance, your paper book, agent alerts, upcoming ex-dates, and suggested next actions. |
-| **2 · Market** | Live multi-panel watchlist board, sector heat map, compact screener, news, foreign flow, alerts, and daily review briefing. |
+| **2 · Market** | Live multi-panel watchlist board, sector heat map, news, foreign flow, alerts, and daily review briefing; `S` opens Find for the active watchlist group. |
 | **3 · Stock** | Full single-stock workbench: Summary, interactive Chart, Order book, Technicals & Grade breakdown, Trades tape, and local Backtest preview. |
 | **4 · Find** | Stock scanner with 6 free ready-made quantitative Ideas, custom signal picker, and optional plain-English Describe scans. |
 | **5 · Paper** | Simulated portfolio workbench: Overview, Positions, Orders & Drafts, Trade Journal, Performance & Trade review, Risk guards, and Accounts. |
