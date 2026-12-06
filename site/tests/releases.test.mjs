@@ -203,3 +203,11 @@ test("publishes effective policies with the approved release manifest", async ()
   assert.match(notices, /^# Third-Party Notices/m);
   assert.doesNotMatch(notices, /owner provenance confirmation remains a public-release gate/);
 });
+
+test("exposes official User Guide links validated by validateRepositoryURL", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const want = "https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/docs/user-guide/README.md";
+  assert.match(html, new RegExp(`<a class="nav-gh-link" href="${want}"[^>]*>\\s*User Guide\\s*</a>`));
+  assert.match(html, new RegExp(`<li>Read the <a href="${want}"[^>]*>User Guide</a>`));
+  assert.equal(validateRepositoryURL(want, "user_guide_url"), want);
+});
