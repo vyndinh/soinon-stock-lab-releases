@@ -7,7 +7,7 @@
 ## Use cases & user stories (Benefits)
 
 - **Watching live movers without juggling windows:** *"I follow 10 bank and tech stocks and want live quotes, intraday candles, 7-factor grades, headlines, and foreign flow all updating together in one place."* → The **Market board** links all six panels cleanly as you step down your watchlist.
-- **Seeing the market mood at a glance:** *"When VN-Index drops, I want to tell whether selling is hitting every industry or only one sector — and which watched stocks actually fired technical signals."* → **Sector heat map** and **TA Screener** show industry breadth and live signals side-by-side.
+- **Seeing the market mood at a glance:** *"When VN-Index drops, I want to tell whether selling is hitting every industry or only one sector — or quickly scan my active watchlist group for technical signals."* → **Sector heat map** shows industry breadth, and **`S`** opens **Find** pre-scoped to the active watchlist group.
 - **Stepping away from the screen safely:** *"I can't stare at quotes all day. Tell me when FPT drops near support or crosses MA20."* → Set rule-based **Alerts** with clear distance readouts in **Alert inbox**.
 - **Two-minute end-of-day review:** *"Show me only what moved, changed grade, or approached a stop since my last check."* → Run the **Daily briefing** and advance your baseline only when you finish reviewing.
 
@@ -26,14 +26,10 @@ The Market board arranges six coordinated panels around your Watchlist. Highligh
 - **`WHY GRADE` (middle-right):** Shows a multi-timeframe direction strip (`5m ▼ · 15m ▼ · 1D ▲ · 1W ▼`) above the 7 factors (`+` for, `×` against).
 - **`NEWS` (bottom-left) & `FOREIGN FLOW` (bottom-right):** Matched CafeF headlines ranked by relevance/age, beside today's foreign investor net share flow (`DIG -124.7K net sold`, `VND +418.2K net bought`).
 
-> **After hours & compact screens:** Outside trading hours (`○ CLOSED`), the board displays saved closing quotes with clear timestamps rather than stale blanks. On compact **80×24** terminals, decorative borders and `TODAY` sparklines drop automatically so more stocks fit cleanly.
+> **After hours, compact screens & current `Enter` behavior:** Outside trading hours (`○ CLOSED`), the board displays saved closing quotes with clear timestamps rather than stale blanks. On compact **80×24** terminals, decorative borders and `TODAY` sparklines drop automatically so more stocks fit cleanly. In current builds, pressing `Enter` on the Watchlist opens the selected stock's **Stock** page *(the older sample screenshot footer above shows `Enter briefing`)*.
 
-### Live TA Screener & Sector Heat Map
-- **TA Screener:** Surfaces live or daily technical signals across the current watchlist group (such as *RSI hidden bearish divergence* or *Foreign net sell*) with plain-English signal explanations when inspected:
-
-![Market Screener panel highlighting live technical signals for watchlist stocks](images/market-screener.png)
-
-- **Sector heat map:** Summarizes average daily percentage return and stock count per industry (sectors come from **Records → Sectors**) so you spot sector rotation immediately:
+### Sector Heat Map (`H`) & Group Scanning (`S` → Find)
+- **Sector heat map (`H`):** Summarizes average daily percentage return and stock count per industry (sectors come from **Records → Sectors**) so you spot sector rotation immediately. *(Pressing **`S`** from the Market board opens **Find** directly pre-scoped to the active watchlist group to scan for technical signals across its symbols.)*
 
 ![Market board displaying Sector heat map across industry groups](images/market-sector-heatmap.png)
 
@@ -113,7 +109,7 @@ Open **Market** via `F3` → `2`, `:market`, or `2`/`Esc` from Today. Open **Ale
 | `K` / `J` | Reorder stocks manually up / down |
 | `s` `p` `v` `m` | Sort by code, % change, volume, or manual order |
 | `G`, `[` `]` | Manage watchlist groups (`n` new, `r` rename, `D` delete); switch prev/next group |
-| `S` / `H` | Toggle compact **TA Screener** (`d` explains signal) / **Sector heat map** |
+| `S` / `H` | Open **Find** for the active watchlist group / toggle **Sector heat map** |
 | `N` | Focus **News** (`D` 1/3/7/30 days, `R` relevance/time, `W` watchlist filter, `:news export`) |
 | `e` / `t` | Open full **Why this grade** breakdown / recent **Trades** prints |
 | `n` / `A` | New alert on selected stock / open **Alert inbox** |

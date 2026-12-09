@@ -110,10 +110,10 @@ At any moment during continuous trading, the **Order Book** (`Stock → Book`) s
 
 ### Legal lot size and tick steps
 - **Standard lot:** **`100` shares** (`100`, `200`, `300`, …).
-- **Minimum price step (`Tick size`):** Every order price must land on a valid tick step:
-  - Under `10.00` (`< 10,000 ₫`): **`0.01`** (`10 ₫`) — e.g. `9.63`, `9.64`
-  - `10.00` to `49.95` (`10,000–49,950 ₫`): **`0.05`** (`50 ₫`) — e.g. `27.35`, `27.40` *(typing `27.38` is invalid)*
-  - `50.00` and above (`≥ 50,000 ₫`): **`0.10`** (`100 ₫`) — e.g. `62.10`, `62.20`
+- **Minimum price step (`Tick size`):** Every order price must land on a valid exchange tick step:
+  - **HOSE stocks:** Under `10.00` (`< 10,000 ₫`): **`0.01`** (`10 ₫`, e.g. `9.63`); `10.00` to `49.95` (`10,000–49,950 ₫`): **`0.05`** (`50 ₫`, e.g. `27.35`, `27.40` — typing `27.38` is invalid); `50.00` and above (`≥ 50,000 ₫`): **`0.10`** (`100 ₫`, e.g. `62.10`, `62.20`).
+  - **HOSE ETFs:** Flat **`0.01`** (`10 ₫`) across all price tiers (e.g., `43.13` / `43,130 ₫` is valid for an ETF, rejected for a stock).
+  - **HNX & UPCoM:** Flat **`0.10`** (`100 ₫`) across all price tiers (e.g., `25.10`, `25.20`).
 
 ### Daily Ceiling (`Giá trần`) and Floor (`Giá sàn`) — and what "Locked" means
 Each morning, the exchange calculates the highest (**Ceiling**) and lowest (**Floor**) prices allowed that day from the **Reference price**:

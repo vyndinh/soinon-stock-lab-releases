@@ -24,7 +24,7 @@
 ### Example walkthrough: reading `VCB 62.10`
 - **Header:** Last price `62.10` (62,100 ₫), down `-0.5%`, grade `C-` *(note: amber text warns `was B at your review`)*, plus your last closed trade result (`+168,000 ₫`).
 - **`6 MONTHS`:** Daily sparkline showing the 6-month high (`64.10 on Wed 11 Nov`), low (`54.30 on Mon 08 Jun`), and distance off peak (`3.1% below`).
-- **`WHY GRADE`:** All 7 daily checks (`+` for, `×` against), summing to `-0.5 of 7`.
+- **`WHY GRADE`:** All 7 daily checks (`+` for, `×` against), summing to `-0.5 of 7` *(note: this older `VCB` sample screenshot shows earlier RSI/Volume factor labels; current builds follow the 7-factor rules in [Reading charts](chart-reading.md#how-vnt-computes-the-7-factor-grade-a-to-d), where `RSI14 30–50` and `Volume ≤ 1.5×` score `0` neutral)*.
 - **`LEVELS`:** Nearest ceilings (`63.00` at `+1.4%`, `64.10` at `+3.2%`), floors (`61.20` at `-1.4%`, `MA50 59.80` at `-3.7%`), plus **`ATR14 0.92 (1.5%) · a usual day moves about 0.90`** — telling you any stop closer than `0.90` can easily be hit by normal daily noise.
 - **`FLOW AND STRENGTH`:** Ten-day foreign bars (`-86.3 bn` net, `4 buying days`) beside 20-session performance **`Against VN-Index: +1.8 pts`** (stronger than the market).
 - **`COMING UP`, `AGENT`, `NEWS`, `YOUR NOTES`:** Scheduled Auto paper checks or dividends, your agent's latest `VCB` lesson, cached 7-day headlines, and grouped Briefing decisions + saved Find research decisions *(uppercase `D` is retired on Stock Summary so `D` means Delete/Discard consistently)*.

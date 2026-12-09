@@ -42,10 +42,10 @@ Whether an action comes from **manual Paper trading**, the **free deterministic 
 
 1. **Completed bar integrity (zero intra-day peeking):** When forming technical signals (`ActionWindow`), `vnt` excludes any daily bar fetched **before `15:00 ICT`** on that trading day (`as_of_bar_partial`) so unfinished morning/afternoon volume never masquerades as a finalized closing bar.
 2. **Live execution quote freshness (`<= 60 seconds`):** Any live Agent or immediate Paper decision requires a `VPS` quote received within the last **60 seconds**. Stale or missing quotes automatically force **`ABSTAIN`** / block submission.
-3. **Vietnam exchange tick tiers (`tick_table`):** Prices must align cleanly to legal increments across HOSE, HNX, and UPCoM:
-   - Below `10,000 ₫` (`< 10.00` kVND): **`10 ₫`** steps
-   - `10,000 – 49,950 ₫` (`10.00 – 49.95` kVND): **`50 ₫`** steps
-   - `50,000 ₫` and above (`>= 50.00` kVND): **`100 ₫`** steps
+3. **Vietnam exchange tick tiers (`tick_table`):** Prices must align cleanly to legal increments:
+   - **HOSE stocks:** `< 10,000 ₫` → **`10 ₫`**; `10,000 – 49,950 ₫` → **`50 ₫`**; `>= 50,000 ₫` → **`100 ₫`**
+   - **HOSE ETFs:** Flat **`10 ₫`** steps across all tiers
+   - **HNX & UPCoM:** Flat **`100 ₫`** steps across all tiers
 4. **Daily price bands & continuous-session cutoff:** Order prices must fall within exchange **Floor–Ceiling** limits (`±7%` HOSE, `±10%` HNX, `±15%` UPCoM). Agent `BUY`/`SELL` proposals only fire during **Continuous matching** (`09:15–11:30`, `13:00–14:30 ICT`, cutoff at **`14:30 ICT`**).
 5. **How execution price is chosen per mode:**
    - **Agent `BUY` candidate (`Go rule` & `Model`):** Uses `BestAskPrice` (or `Last`), rounded **up** to a legal tick (`CeilTick`), for strictly **100 shares (1 lot)** only when **`held == 0`**, paired with a Go protective **stop = `limit − 2 × ATR14`** rounded **down** to a legal tick (`FloorTick`).

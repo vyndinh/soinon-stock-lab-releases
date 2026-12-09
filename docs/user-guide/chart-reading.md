@@ -50,7 +50,7 @@ Low 1      --'                                '--    /        Low 2 (lower low)
 
 ![Stock Chart showing daily candlesticks, MA20 and MA50 lines, personal saved levels, and stop/target reference](images/stock-chart.png)
 
-In `vnt`'s chart above, you can visually inspect candlesticks against **`MA20`** / **`MA50`**, **`Your level`** (`75.85`), and your planned **Stop (`71.00`)** and **Target (`83.00`)** on one canvas — and toggle the **Measure** tool to check exact `%` and `vs VN-Index` gains between any two swings:
+In `vnt`'s **`GEX`** chart above, you can visually inspect candlesticks against current price (**`27.40 last`**), **`25.00 your cost`**, **`26.80 your stop`**, **`29.60 resistance`**, **`31.00 target`**, and **`MA20`** / **`MA50`** on one canvas — save personal levels (`Your level`), and toggle the **Measure** tool to check exact `%` and `vs VN-Index` gains between any two swings:
 
 ![Chart Measure tool comparing swing percentage return and VN-Index relative change between two bars](images/stock-chart-measure.png)
 
@@ -254,7 +254,7 @@ Static charts fool every beginner because the right half of the chart already sh
 
 ![Chart Study review Level Touches tab showing price touches inside a ±1% shaded support/resistance zone](images/lab-study-level-touches.png)
 
-- **Testing Ideas Across `VN30` / `VN100` (`Idea Check`):** Press `g` then `i` in Lab to compare `5D` / `20D` **median** returns (middle outcome across trades) and `10D` high/low **excursions** (peak upside and deepest dip during 10 days) split by **`VN-Index > MA50`** vs **`<= MA50`** (automatically suppressed below `30` trades per cohort so small samples never fool you), and press `v` (`Stock → Compare`) to contrast two stocks side-by-side before placing a plan.
+- **Testing Ideas Across `VN30` / `VN100` (`Idea Check`):** Press `g` then `i` in Lab to compare `5D` / `20D` **median** returns (middle outcome across trades) and `10D` high/low **excursions** (peak upside and deepest dip during 10 days) split by **`VN-Index > MA50`** vs **`<= MA50`** (automatically suppressed below `30` trades per cohort so small samples never fool you).
 
 ![Idea Check showing 5-day and 20-day outcomes and 10-day excursions split by VN-Index vs MA50](images/lab-idea-check.png)
 
