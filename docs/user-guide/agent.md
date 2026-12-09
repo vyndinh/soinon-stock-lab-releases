@@ -39,11 +39,15 @@
 
 ![Agent Auto paper setup screen selecting stocks, Go rule vs model, horizon, and hard risk limits](images/agent-auto-setup.png)
 
-Before starting, setup prints exact maximum checkpoints, model calls, and action limits (manual trading on that account pauses while Auto paper owns it; closing `vnt` pauses cleanly until resumed).
+Before starting, setup shows exact hard checks (`WHAT WILL HAPPEN` — `09:30` daily cadence, bracket stops arming on `T+2 13:00`, worst-case model `$` cost) beside **`YOUR LIMITS`** (`One buy <= 50 M ₫`, per-stock, account, `5` stocks, daily/open loss caps enforced in Go) and warns that manual buys/approvals on `AGENT_ACC` turn off while the session runs (`closing vnt pauses cleanly`).
 
-While running, you can inspect today's **reasons for (`+`)**, **reasons against (`×`)**, invalidation rule (**`Wrong if`**), and decide anytime to **Pause**, **End (keeping exits)**, or **Take over manually**:
+While running, you can inspect four live sections and decide anytime to **Pause (`P`)**, **End keeping exits (`E`)**, or **Take over manually (`T`)**:
 
 ![Agent Auto paper active screen showing today's reasoning for/against, invalidation criterion, and decision timeline](images/agent-auto-active.png)
+
+- **`TODAY` (`09:30`) & `NEXT`:** Today's decision (`No action`, `BUY`, `SELL`), balanced `Because` checks (`+` for vs `×` against), `Would act` trigger, `e evidence`, and `l lesson`.
+- **`POSITION` & `SO FAR`:** Open or last closed trade (`reasons held 2 of 3`) beside session equity vs buy-and-hold (`Difference`, `Too early to tell` when under threshold, `t track record`).
+- **`LAST DECISIONS` & `LIMITS`:** Chronological daily log plus `%` used today of your Go-enforced risk caps.
 
 ---
 
@@ -77,12 +81,19 @@ Look at the `BUY 100 FPT · limit 55.40` example:
 
 ## 5. Pre-trade Stress-Test & Habit Coach
 
-Two deterministic coaching tools compute **`$0` free Go yardsticks and behavioral facts first** before offering optional opt-in model commentary:
-- **Pre-trade Stress-Test (`M` on Paper ticket `2 Review`):** Reads the order draft read-only (never edits fields or blocks `Place`), reporting **`FREE $0 GO YARDSTICKS`** (`Stop / usual day` vs `ATR14`, `Nearest ceiling` in `R`, `Target reward`, `T+2 settlement` lock days, `Sector % after`, `Quote` vs `MA20`) and `QUESTIONS TO CHECK`. Asking the model for tensions requires explicit `y`/`n` consent (`free-text notes` stay quoted as untrusted data).
+Two deterministic coaching tools compute **`$0` free Go yardsticks and behavioral facts first** before any optional paid AI request can run:
+- **Pre-trade Stress-Test (`M` on Paper ticket `2 Review`):** Reads the order draft read-only (never edits fields or blocks `Place`):
+  - **First screen (`$0` yardsticks & consent):** Shows **`FREE $0 GO YARDSTICKS`** (`Stop / usual day` vs `ATR14`, `Nearest ceiling` in `R`, `Target reward`, `T+2 settlement` calendar lock days, `Sector % after`, `Quote` vs `MA20`) and **`QUESTIONS TO CHECK`** immediately, beside exact worst-case list-price cost before asking **`[y] ask model` / `[n] keep $0 yardsticks only`**:
+
+![Pre-trade Stress-Test consent screen showing free Go yardsticks and Questions to check before model call](images/agent-stress-consent.png)
 
 ![Pre-trade Stress-Test panel showing free Go yardsticks alongside model tensions](images/agent-stress-test.png)
 
-- **Habit Coach (`H` on Paper → `5 Review`):** Summarizes **`FREE $0 GO COHORT FACTS`** across up to `30` closed round-trips and `40` completed Chart Study calls (`win/loss R`, median — middle — hold days, stop adherence, reason breakdown) plus **`FREE LAB BLIND DRILLS`** (`t` launches a blind drill directly). A paid model summary unlocks only when the account meets the sample floor (**`>= 10` closed round-trips or `>= 15` completed study calls**).
+- **Habit Coach (`H` on Paper → `5 Review`):**
+  - **`FREE $0 GO COHORT FACTS` (always available):** Summarizes up to `30` closed round-trips and `40` completed Chart Study calls (`Win / loss R`, median — middle — hold days, `Stops kept vs not`, `Your reasons`) plus **`FREE LAB BLIND DRILLS`** (`t` launches a drill).
+  - **Sample floor gate (`agent-habit-floor`):** A paid model summary stays locked (`Sample floor not met`) until the account reaches at least **`>= 10` closed round-trips or `>= 15` completed study calls**:
+
+![Habit Coach panel before meeting the 10-trip or 15-study sample floor showing free Go facts and drills](images/agent-habit-floor.png)
 
 ![Habit Coach panel showing Go cohort facts and blind drill links](images/agent-habit-coach.png)
 
@@ -90,7 +101,7 @@ Two deterministic coaching tools compute **`$0` free Go yardsticks and behaviora
 
 ## 6. Model log
 
-**Purpose:** Audit every single AI model call made anywhere in `vnt` (score explanations, Find queries, Research briefs, Trade coach, Stress-Test, Habit Coach, Agent proposals) with timestamps, feature filters, and 30-day dollar spend:
+**Purpose:** Audit every single AI model call made anywhere in `vnt` with top tabs (`all features`, `explanations`, `scan explanations`, `trade coach`, `decisions`, `find`), table columns (`WHEN`, `FEATURE`, `SYMBOL`, `COST`, `OUTCOME`, `MODEL`), and **`SELECTED`** details (`Request` ID, `evidence sha256`, prompt identifier, and latency, plus 7-day answer / 30-day cost retention):
 
 ![Agent Model log listing saved AI requests, timestamps, costs, and status](images/agent-model-log.png)
 

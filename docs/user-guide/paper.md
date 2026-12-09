@@ -31,12 +31,20 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
 
 ![Paper Overview showing equity curve, Needs you alerts, open positions table, Risk bars, and open orders](images/paper-overview.png)
 
-Notice how **`NEEDS YOU`** puts risk gaps right up front (`VIX and TCX have no stop`, `GEX is 2.2% above its stop`, `TCX settles Mon 16 Nov 13:00`), while **`RISK`** displays live bars for hard **Daily loss** and **Open positions** limits plus **Decline to saved stops** (`To stops -21,000,000 ₫`).
+**What each block shows (illustrative `DEMO_01` synthetic screen):**
+- **Top summary strip:** Total `EQUITY` (`499,409,575 ₫` + mini curve), `TODAY` change (`-0.6%` vs `VN-Index -0.8%`), `SINCE START` (`-0.1%` vs `VN-Index -1.9%`), and `CASH YOU CAN USE` (`144,879,575 ₫` free vs `5,007,500 ₫` reserved by open buy orders).
+- **`NEEDS YOU`:** Flags urgent actions up front (`VIX and TCX have no stop`, `GEX is 2.2% above its stop`, `TCX settles Mon 16 Nov 13:00`). Pressing `p` adds a plan on the selected holding.
+- **`POSITIONS` table:** Lists `QTY`, `COST`, `LAST`, `VALUE ₫`, `WEIGHT`, `P&L`, active `STOP`, `TO STOP` distance, and `HELD` days (`Enter` opens full holding details).
+- **`RISK` & `OPEN ORDERS` (bottom):** Left side shows live bars for hard `Daily loss` and `Positions` (`5 of 10`), `To stops` (`-21,000,000 ₫` across `3` armed stops), and `Largest` stock/sector (`GEX 30.7% · Banks 37.2%`); right side lists open limits, armed bracket stops, and **`LAST CLOSED`** (`HPG +165,575 ₫ · +0.4 R`).
 
 ### `1 Positions` — Detailed holdings & `Can sell`
-**Purpose:** Check **Can sell** (settled shares not already reserved by open sell orders), individual entry lots, linked orders, and briefing notes per holding.
+**Purpose:** Check **Can sell**, individual FIFO lots, armed bracket orders, and briefing notes per holding.
 
 ![Paper Positions tab showing holdings table and selected position lot breakdown, orders, and notes](images/paper-positions.png)
+
+**What each block shows (illustrative `DEMO_01` synthetic screen):**
+- **Why `CAN SELL` can read `0`:** `CAN SELL` equals *settled shares minus shares already reserved by open SELL orders*. On `GEX` above, all `5,600` shares are settled, **yet `CAN SELL` shows `0`** because resting bracket orders (`SELL stop 26.80` + `SELL limit 31.00`) reserve all `5,600` shares (`IF YOU SELL NOW` explains why!). On `TCX`, `CAN SELL` is `0` because its `200` shares have not yet reached `T+2 13:00` settlement.
+- **`YOUR PLAN` & `LOTS` (bottom):** Shows entry cost vs last price (`+9.6%`), visual `stop ──●─────── target` gauge, dong loss at stop (`-3,360,000 ₫`), individual buy lots (`16 Oct 3,000 settled`, `23 Oct 2,600 settled` — or `◐ pending` until `T+2 13:00`), `ORDERS ON IT`, and your latest **`FROM THE BRIEFING`** note.
 
 ### `2 Orders`, Passive Limit Queues, Split Targets & Unsettled Sale Cash (`Receivables`)
 **Purpose:** Follow every resting, queued, filled, cancelled, or rejected order with plain-English triggers (**`IT FILLS WHEN`** and **`GOOD UNTIL`**) and saved **Drafts**.
@@ -66,6 +74,10 @@ Notice how **`NEEDS YOU`** puts risk gaps right up front (`VIX and TCX have no s
 
 ![Paper Journal tab pairing trade entries, reasons, and manual notes](images/paper-journal.png)
 
+**What each section shows (illustrative `DEMO_01` synthetic screen):**
+- **Top table (`BY TRADE` or `v by event`):** Lists `STOCK`, `OPENED -> CLOSED` window, `RESULT %`, your written **`WHY YOU BOUGHT`** (`no note` highlighted when blank), and **`PLAN`** (`stop 60.30 · target 66.00`, `stop kept`, `stop moved once`, or `no stop`).
+- **Bottom detail timeline:** Shows exact immutable fill timestamps and cost (`Fri 13 Nov 10:42 · BUY 300 at 62.20 · order #0012 · cost 18,687,990 ₫`) beside your editable **`Your note`** (`n` adds a note; `/ filter` searches; `r` shows edit history) and upcoming `planned shares settle` milestone.
+
 ### `4 Performance` & `Trade review`
 **Purpose:** Judge closed trades after fees, sell tax, and any cash-advance financing — tracking equity against `VN-Index`, win/loss averages, stop discipline (*With a stop* vs *Stop kept*), and **`R` multiples**.
 
@@ -91,6 +103,11 @@ When an order carried an attached **Research decision** (such as `Review plan ·
 **Purpose:** Evaluate your *process* each week (stop usage, written reasons, benchmark vs agent & `VN-Index`), never grading or lecturing you:
 
 ![Paper Review tab tracking weekly trades opened, stop discipline, benchmark comparison, and entry reasons](images/paper-review.png)
+
+**What each section shows (illustrative `DEMO_01` synthetic screen):**
+- **`THIS WEEK` & `YOU, THE AGENT AND THE INDEX`:** Summarizes weekly closed/opened counts with vs without stops, beside cumulative return against your `AGENT_ACC` book (`Too early to tell` when under 20 trades) and `VN-Index`.
+- **`WHAT YOUR CLOSED TRADES SHOW`:** Compares stop-protected trades (`3 trades · avg +0.6 R`) against unstopped trades (`two losses = 133% of total loss`) so emotional exceptions stand out immediately.
+- **`CLOSED TRADES` table & shortcuts:** Lists `CLOSED`, `STOCK`, `NET ₫`, `RESULT %`, `R`, `PLAN`, `NOTE`, and **`REVIEW`** status (`Enter` opens Trade review, `M` asks Trade coach, `w` opens **Your reasons**, `H` opens **Habit coach**, `A` opens Agent Track record).
 
 Opening **Your reasons (`w`)** groups closed trades by the structured entry reasons you chose on buy tickets (*Volume confirmation*, *Price above MA20*, *A level you named*) and checks how often each condition still held 5 and 20 sessions later (*blind replays are counted separately so practice stays clean*). Pressing **`H`** opens **Habit coach** across up to 30 closed round-trips and 40 completed Chart Study calls (`$0` Go cohort facts + blind drill links via `t`; model summary unlocks once the account reaches `>= 10` closed round-trips or `>= 15` study calls — see [7 · Agent](agent.md#5-pre-trade-stress-test--habit-coach)):
 

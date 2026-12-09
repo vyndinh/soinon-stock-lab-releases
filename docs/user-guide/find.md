@@ -66,15 +66,20 @@ Tick any combination of **Lean up** (bullish) and **Lean down** (bearish) signal
 | **Foreign buying:** net bought 5 sessions | **Foreign selling:** net sold 5 sessions |
 | **Bullish divergence:** `RSI14` or `MACD` diverges upward | **Bearish divergence:** `RSI14` or `MACD` diverges downward |
 
-Set **Match** (*any* / *all* ticked) and optional **`Min value`** (`Any`, `≥ 2`, `≥ 10`, or `≥ 30 bn ₫` 20-day average traded value over completed saved sessions; missing or broken-basis history reads `unavailable` and is excluded whenever a minimum is set). Pressing **`S`** on the Market board opens **Find** scoped to your active watchlist group.
+Set **`Match`** (*any* / *all* ticked), lookback window (`m`, default `90` days), and optional **`Min value`** (`Any`, `≥ 2`, `≥ 10`, or `≥ 30 bn ₫` 20-day average daily traded value across completed saved sessions; missing or inconsistent history reads `unavailable` and is excluded when a minimum is active). Pressing **`S`** on the Market board opens **Find** pre-scoped to your active watchlist group.
 
 ---
 
 ## 4. Results, Source Evidence & Find-to-Backtest (`b`)
 
-**Results** shows every matching stock with **directional lean counts** (`▲ up 1`), **`20D VAL`** average daily traded value, a word explanation of why it matched, and a visual **`support ├──────●──┤ resistance`** gauge underneath:
+**Results** summarizes how many stocks were checked and groups matches cleanly above a selected-stock breakdown:
 
 ![Find Results tab showing stocks checked, directional lean counts, matched signal explanations, and support/resistance gauge](images/find-results.png)
+
+**What each section shows (illustrative Watchlist synthetic screen):**
+- **Header & summary count:** Timestamp and total stocks checked (`10 of 10 checked · 3 lean up · 4 lean down · 3 mixed`; `f` filters, `s` sorts, `x` exports, `S` saves an unsaved search + frozen results as a custom idea). Near-support/resistance notes sit in Context and never create matches on their own.
+- **Results table columns:** `STOCK`, `GRADE`, `CLOSE`, `CHG%`, **`LEANS`** (`▲ up 2`, `· mixed`, `▼ down 1`), and **`SIGNALS, IN WORDS`** translating indicator rules into plain English.
+- **Bottom detail panel & price gauge:** Expands *why* the highlighted ticker matched (`VHM`: RSI & MACD bullish divergence on `Thu 12 Nov`), `1.1% above support 62.80 · 3.9% below resistance 66.00`, foreign flow, and a visual **`support ├──────●──┤ resistance`** slider (`Enter` opens **Stock**, `e` opens frozen Evidence).
 
 If you change the universe or settings after a scan finishes, Find clearly flags results as **out of date** so you never mistake old matches for current rules:
 

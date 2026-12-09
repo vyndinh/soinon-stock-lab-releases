@@ -99,7 +99,11 @@ Behind the scenes, your chat host talks to `vnt mcp serve` through tightly scope
 3. **Review and place inside `vnt` TUI:**
    - Your open screen stays undisturbed, while **`Needs you`** on **Agent Home** (and the top-bar yellow `N needs you` count + optional `--notify` / `:notify` local alerts) surfaces the waiting request.
    - Select it → `Enter` opens the exact **Paper order Review** ticket → verify fees/stop/chart → press **`Tab`** to **Place** → **`Enter`**, **`N`** to decline, or **`e`** to decline the chat request and copy its terms into an editable local draft.
-   - Soinon re-checks session state, cash, price bands, and limits at the moment you press **Place**.
+   - Soinon re-checks session state, cash, price bands, and limits at the moment you press **Place**. *(Notice in the reference screens below how queued proposals appear on [Agent Home](agent.md#1-agent-home) and confirm on [Paper Review](paper.md#3-placing-a-planned-order-1-edit--2-review--3-result).)*
+
+![Agent Home Needs you queue where incoming MCP order and decision requests wait safely](images/agent-home.png)
+
+![Paper order Review screen where only you can confirm Place with Enter](images/paper-order-review.png)
 4. **Follow up from chat:**
    > *"Check the status of `VCB` request `mcp_...` in `MAIN`."*
    - Chat calls `get_request_status`, reporting `pending_review`, `declined`, `expired`, `refused`, `submitted` (orders), or `confirmed` (research decisions) — plus the created paper order ID and live fill state (`waiting`, `partly filled`, or `filled`).

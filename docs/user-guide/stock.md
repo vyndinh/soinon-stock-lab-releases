@@ -92,20 +92,32 @@ Adjust your **stop** or **target** visually against candlesticks and support lin
 
 ## 3. Book
 
-**Purpose:** Inspect live best bid/ask depth queues when supplied by the public feed, plus daily reference/ceiling/floor limits, share volume, your holding, and support/resistance. When a feed supplies no depth levels, Book says so honestly instead of guessing.
+**Purpose:** Inspect live best bid/ask depth queues when supplied by the public feed, plus price impact estimates, foreign room, and nearby support/resistance. When a feed supplies no depth levels, Book says so honestly instead of guessing.
 
-![Stock Book tab showing bid/ask order depth, daily price band, position, and support/resistance](images/stock-book.png)
+![Stock Book tab showing bid/ask order depth, buy/sell impact estimates, foreign room, and support/resistance](images/stock-book.png)
+
+**What each section shows (illustrative `GEX` synthetic screen):**
+- **`ORDER BOOK` (top-left):** Lists the **3 best public price tiers** (`BUYERS` green bars, `PRICE`, `SELLERS` red bars around `last 27.40`), plus your active `your stop · sell 5,600` (`26.80`) and `your cost` (`25.00`) right underneath.
+- **`BALANCE` (bottom-left):** Compares total visible buyer volume vs seller volume (`47,700` vs `23,700` = `67% buyers`) across those top 3 tiers.
+- **Execution impact (`IF YOU SOLD ALL 5,600 NOW` / `IF YOU BOUGHT 5,600 MORE`, top-right):** Estimates average fill price against those visible levels (`27.40` sell vs `27.47` buy across `27.45` and `27.50`), reminding you a larger market order can slip further beyond level 3.
+- **`FOREIGN INVESTORS` & `NEAR THE PRICE` (bottom-right):** Today's net foreign shares + remaining room alongside nearby `Resistance` (`28.30 · 28.90`) and `Support` (`26.90 · 26.10`).
 
 ---
 
 ## 4. Technicals, Grade factors & Model answer
 
-**Purpose:** Show every scoring factor (`FOR AND AGAINST`), exact reading, score bar, **`WHAT WOULD CHANGE IT`** (the exact closing price needed to flip a factor), chronological **`THE GRADE OVER 20 SESSIONS`** history, multi-timeframe trend (`5m`, `15m`, `1D`, `1W`), levels ladder, and non-scored **`CONTEXT`** (**ADX14**, **OBV**, **1–3 bar candlestick signals**, **ATR14**, **7-day news sentiment**).
+**Purpose:** Show every scoring factor (`FOR AND AGAINST`), exact reading, score bar, **`WHAT WOULD CHANGE IT`** (the exact closing price needed to flip a factor), chronological **`THE GRADE OVER 20 SESSIONS`** history, multi-timeframe trend (`5m`, `15m`, `1D`, `1W`), levels ladder, and non-scored **`CONTEXT`**.
 
 ![Stock Technicals tab showing 7-factor FOR AND AGAINST table, score bars, LEVELS, and CONTEXT block](images/stock-technicals.png)
 
+**What each section shows (illustrative `FPT` synthetic screen):**
+- **Header strip:** Headline letter grade (`D · score -5.5 of 7 factors · was D+ at your review`, explicitly noting *"A summary of the rows below, not a forecast"*) plus multi-timeframe direction (`5m down`, `15m down`, `1D down`, `1W down`, with intraday age).
+- **`FOR AND AGAINST` (table):** Shows all 7 weighted factors (`Price vs MA20`, `Price vs MA50`, `MA20 vs MA50`, `RSI14`, `MACD histogram`, `Volume`, and half-weight `Foreign flow`), their exact `READING`, `SIDE` (`against`/`neutral`/`for`), and numeric `SCORE`.
+- **`LEVELS` (bottom-left):** Vertical ladder around `now` (`52.70`) showing % distance up to `resistance` (`54.00`, `54.80`) / `VWAP` and down to `support` (`52.50`, `52.40`).
+- **`CONTEXT · not in the score` (bottom-right):** Unscored background signals — **`ADX14`** trend strength (`48.1 · strong trend`), 5-day **`OBV`**, **`ATR14`** (`1.49` = `2.8%`), and 7-day news sentiment counts.
+
 ### Factor rules & flip thresholds (`e` from Summary)
-Press **`e`** on Summary or Technicals to focus **`WHAT WOULD CHANGE IT`** and **`THE GRADE OVER 20 SESSIONS`** directly inside **Technicals**, and press **`Enter`** on any factor to expand its scoring rule in plain words (`Esc` collapses the guide first):
+Press **`e`** on Summary or Technicals to focus **`WHAT WOULD CHANGE IT`** (exact closing prices needed to flip a factor) and **`THE GRADE OVER 20 SESSIONS`** directly inside **Technicals**, and press **`Enter`** on any factor to expand its scoring rule in plain words (`Esc` collapses the guide first):
 
 ![Why this grade screen showing factor contributions, What Would Change It close threshold, and 20-session grade history](images/stock-why-grade.png)
 
@@ -118,15 +130,21 @@ With an API key configured and explicit cost confirmation, asks a language model
 
 ## 5. Trades
 
-**Purpose:** View recent individual matched trade prints from KBS (timestamp, price, size, buyer- vs seller-initiated) alongside aggressive buy/sell volume totals and partial-day coverage percentages.
+**Purpose:** Inspect who drove matched trades (`Buyers lifting offers` vs `Sellers hitting bids`), where volume clustered across prices, and large block prints during today's session.
 
-![Stock Trades tab showing aggressive buyer vs seller volume, large prints, and trade tape](images/stock-trades.png)
+![Stock Trades tab showing aggressive buyer vs seller volume, volume-at-price histogram, large prints, and trade tape](images/stock-trades.png)
+
+**What each section shows (illustrative `GEX` synthetic screen):**
+- **`TODAY'S TRADES` coverage bar:** Shows total session volume (`4,210,300 shares`) and **what slice the public KBS feed delivered** (`last 12%: 14:10 to 14:45`), so you never mistake a partial tail window for the whole day.
+- **`WHO PUSHED THE PRICE` (top-left):** Compares buyer-initiated trades (`Buyers lifting offers 118,400`) vs seller-initiated trades (`Sellers hitting bids 262,900`), while isolating `14:45 closing auction` volume (`no side`).
+- **`WHERE THE VOLUME TRADED` & `LARGE PRINTS` (middle/bottom-left):** Horizontal volume-by-price histogram (`← close`, `day's low`, plus whether your `stop` and `cost` sit below the range) above prints over **`10× the usual trade`**.
+- **`LATEST` (right):** Tick-by-tick matched print tape (`TIME`, `PRICE`, `SHARES`, `SIDE`); press `f` to filter strictly to large prints.
 
 ---
 
 ## 6. Backtest preview
 
-**Purpose:** Preview immediately on open how four fixed strategies (`MA cross 20/50`, `Bollinger reversion`, `20-day breakout`, `RSI 30/70` — labeled `exit over 50` in the older sample screen below) would have performed from the exact same post-warmup start beside **Holding** and any open paper trade you already have on that stock — fetching nothing and saving no clutter. *(See [Backtesting theory & how `vnt` tests rules](backtesting.md) for how metrics, costs, and `T+2` work.)*
+**Purpose:** Compare four fixed strategies (`MA cross 20/50`, `Bollinger reversion`, `20-day breakout`, `RSI 30/70` — labeled `exit over 50` in the older sample screen below) on this stock's saved daily bars from the exact same post-warmup start beside **Holding** and your open paper position (`YOUR OWN TRADE`) — fetching nothing and saving no clutter. *(Columns match [Lab → Backtest Compare](lab.md#2-backtest-would-a-rule-have-worked); see [Backtesting theory](backtesting.md).)*
 
 ![Stock Backtest tab showing 4-rule comparison table against Buy-and-Hold](images/stock-backtest.png)
 
@@ -134,10 +152,13 @@ With an API key configured and explicit cost confirmation, asks a language model
 
 ## Daily prices (`:history CODE`)
 
-**Purpose:** Browse every saved daily OHLCV bar on your computer (newest first) alongside window performance summaries and a **`NOTES`** column highlighting your paper buys (`B`), sells (`S`), stop moves, decision notes, and high-volume days.
+**Purpose:** Browse every saved daily OHLCV bar on your computer (`newest first`), verify trading-window performance since your first buy, and spot annotated event days quickly.
 
 ![Daily prices screen showing daily OHLCV table, summary stats, and trading notes column](images/stock-daily-prices.png)
 
+**What each section shows (illustrative `GEX` synthetic screen):**
+- **Period summary (`SINCE FIRST BUY`):** Tracks sessions elapsed (`20 sessions`), later entries, and `%` gain from average cost (`w` switches to the whole saved window).
+- **Columns & `NOTES`:** Shows `DATE`, `OPEN`, `HIGH`, `LOW`, `CLOSE`, `CHANGE`, `VOLUME`, plus automatic annotations in **`NOTES`** (`1.6×` / `2.1×` usual volume, highest close since buy, or stop moves like `you moved the stop 26.00 -> 26.80`; press `n` to filter strictly to annotated days, `x` to export).
 *(Opening the daily chart `4` saves completed daily bars locally; today's bar finalizes only after `14:45` ICT.)*
 
 ---

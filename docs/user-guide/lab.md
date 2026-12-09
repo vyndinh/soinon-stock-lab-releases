@@ -30,6 +30,12 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 
 ![Lab Backtest setup comparing 100-share account sizing and band-deferred exit handling](images/lab-backtest-sizing.png)
 
+![Lab Backtest Run view using 100-share account sizing showing ending cash, fees paid, and individual fills](images/lab-backtest-result-sizing.png)
+
+**What the `100-sh account` Run screen shows (`s` toggles between `unit` and `100-sh account`):**
+- **`WHAT TO TEST` (left):** Select `Stock`, `Rule`, `Period` (`1y` / `2y` / `5y` / custom), `Costs`, **`Sizing`** (`unit` compounding vs `100-sh account`), **`Cash`** (`50 M ₫`), **`Max pos`** (`25%`), **`Risk`** (`1%`), **`Min fee`** (`25,000 ₫`), and **`T+2`** (`T+2 settled` vs `T+2 + advance` / `Instant`).
+- **`RESULT` & `TRADES` (right):** Compares `Return`, `Worst drop`, `In the market`, and `Trades` beside `HOLDING` and `DIFFERENCE`, then shows exact cash & settlement state (`Account: 50 M ₫ -> 48.9 M ₫ equity`, `T+2 pending`), exact `Fees paid` (`comm`, `sell tax`, `slip`), `Skipped buys` (`lot/risk`, `T+2 cash`), and trade exit notes (`sold: averages crossed back`).
+
 ### The four built-in strategies
 
 | Rule | Buys when (signal at close → fills next open) | Sells when |
@@ -48,7 +54,11 @@ When you press **`b`** on an eligible single-signal match in **Find** (`Oversold
 
 Notice **`WHAT R WILL TEST`** states **`Scope: One stock (VHM), not the Find search run across history`** — reminding beginners that testing one ticker you just spotted today is a single-stock history check, not a market-wide historical scan.
 
-Pressing **`d`** after running opens the unified **`RUN DETAILS`** page, grouping **`FROM FIND`** provenance, **`DATA USED`** (`Asked for` dates vs actual `Saved bars`, `51 warm-up bars`, `Left out` unfinished session bars, and any gaps in saved prices), **`RESULT IN NUMBERS`**, and **`FILLS`** (keeping signal dates paired right beside next-eligible open fill dates and prices):
+Pressing **`d`** after running opens the unified **`RUN DETAILS`** page, grouping four audit sections together:
+- **`FROM FIND`:** Provenance banner when handed off from Find (`Scope: One stock`, not a market-wide historical scan).
+- **`DATA USED`:** `Asked for` dates vs actual `Saved bars`, `51 warm-up bars`, `Left out` unfinished session bars, and any price gaps.
+- **`RESULT IN NUMBERS`:** Full metrics (`Profit factor`, `Return ex-best`, `MaxDD intrabar / trade-seq`, `Sharpe ratio`, and `Degraded fills`).
+- **`FILLS`:** Paired signal-date close beside next-eligible open fill date and price (including any `Band-deferred` waits).
 
 ![Lab Backtest Run Details screen showing FROM FIND provenance, Data Used, Result in Numbers, and paired signal-to-open Fills](images/lab-backtest-run-details.png)
 
@@ -166,7 +176,13 @@ In **Your studies** (`S` on Lab Home), `vnt` aggregates across reviewed studies 
 
 ![Lab Idea Check showing 5-day and 20-day outcomes and 10-day high/low excursions split by VN-Index vs MA50](images/lab-idea-check.png)
 
-- **Why the 30-trade threshold matters:** **`Idea Check`** splits **`VN-Index > MA50`** vs **`VN-Index <= MA50`** only when both cohorts reach at least **`30` completed `20D` trades** (suppressing the split below 30 so small sample sizes never mislead you). Press `t` on any setup to launch a blind **Chart Study** drill directly.
+![Lab Idea Check showing suppressed regime split notice when fewer than 30 20-day trades exist per cohort](images/lab-idea-check-suppressed.png)
+
+**What each column in Idea Check shows:**
+- **`COHORT` & `SIGS` / `20D`:** Setup row (`All VN30 signals`, `VN-Index > MA50`, `VN-Index <= MA50`), deduplicated signal count, and completed `20`-day trades.
+- **`5D MED` / `5D EXC` and `20D MED` / `20D EXC`:** Median `%` return over `5` and `20` sessions plus percentage-point excess (`EXC`) vs `VN-Index`.
+- **`10D HI / LO`:** Median best peak and deepest adverse dip (`excursion`) touched within `10` days of the signal.
+- **`REGIME AT SIGNAL` & `Exclusions`:** Splits `VN-Index > MA50` vs `<= MA50` only when **both cohorts reach at least `30` completed `20D` trades**; otherwise displays `Regime split suppressed: needs >= 30 trades per cohort` (`> MA50: 12, <= MA50: 7`) and lists `Exclusions` (`de-clustered <=5d`, `gaps`, `rewrites`). Press `t` on any setup to launch a blind **Chart Study** drill directly.
 
 ---
 

@@ -23,19 +23,22 @@ Records puts local health, Real vs Paper **Fees & tax**, backup reminders (`▲ 
 ## 2. Real holdings (`:portfolio real`)
 
 **Purpose:** Private read-only ledger organized across three tabs (`←`/`→`):
-1. **`Holdings & Plans`:** Reconciles holdings from imported snapshots and logged fills (`f` logs manual BUY/SELL fills; `s` sets planned stop-loss and target), showing cost, saved value, weight, P&L, grade, and upcoming events.
-2. **`Closed Trips`:** Isolated FIFO round-trip ledger reporting win rate, median win/loss `R`, fees, sell tax, and realized P&L (`x` exports CSV/JSON).
+1. **`Holdings & Plans`:** Reconciles holdings from imported snapshots and logged fills (`f` logs manual BUY/SELL fills; `s` sets planned stop-loss and target), showing `STOCK`, `QTY`, `COST`, `LAST`, `VALUE ₫`, `WEIGHT`, `P&L ₫`, `%`, `GRADE`, and `COMING UP` — plus bottom panels (**`WHAT THE APP KNOWS`** and **`ELSEWHERE IN THE APP`** linking Daily briefing, Paper account, Agent, and Alerts).
+2. **`Closed Trips`:** Isolated FIFO round-trip ledger reporting win rate, median (middle) win/loss `R`, `OPEN -> CLOSE`, `NET P&L ₫`, `REAL R`, fees, `0.10%` sell tax, and **`REASON AT ENTRY`** (`x` exports CSV/JSON).
 3. **`Real Reasons`:** Saved entry reasons with `Enter` expand and offline `r` re-reads.
 
 ![Records Real holdings table showing Holdings and Plans tab, cost, saved value, weight, P&L, grade, and upcoming events](images/records-real-holdings.png)
 
 ![Records Real holdings Closed Trips tab reconciling FIFO round-trip net P&L, commissions, and 0.10% sell tax](images/records-real-closed.png)
 
-### Safe CSV import with broker presets (`Tab`) & snapshot rollback
+### Safe CSV import with broker presets (`Tab`), reconciliation warnings & snapshot rollback
 - **What to do:** Press `i` on **Real holdings**, then press **`Tab`** or **`↑`/`↓`** on the file path step to select a broker format (**`Auto`**, **`VPS`**, **`SSI`**, **`TCBS`**, **`VNDirect`**, or **`Standard`**, matching CLI `--preset`) for holdings snapshots or fill CSVs.
-- **Why it helps:** `vnt` previews every row *before* writing (`+` new, `*` updated, `!` needs fix like fractional shares), lets you pick *Add and update* vs *Replace*, and takes an automatic **snapshot** beforehand so you can restore anytime:
+- **Why it helps:** `vnt` previews every row *before* writing (`+` new, `*` updated, `!` needs fix like fractional shares), lets you pick *Add and update* vs *Replace*, and takes an automatic **snapshot** beforehand so you can restore anytime.
+- **How conflict detection protects your ledger (`records-real-reconcile-conflict`):** If a broker statement snapshot disagrees with partial earlier fills (for example preserving snapshot `200 SSI @ 30,000 ₫` over older `26,000 ₫` fills, or marking unpriced holdings as `N/A`), `vnt` displays exact warning banners up top instead of silently overwriting data or inventing values:
 
 ![Real holdings CSV import preview flagging invalid rows and showing safe snapshot guarantee](images/records-real-import.png)
+
+![Real holdings conflict banner preserving broker snapshot quantities and cost basis over mismatched partial fills](images/records-real-reconcile-conflict.png)
 
 ---
 
@@ -83,7 +86,7 @@ Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons*
 
 ## 6. Health, Sectors, Theme & About
 
-- **Health:** Runs the same diagnostics as `vnt doctor` — verifying database integrity, exchange calendar coverage, last backup age, live connection & latency to all four public feeds (`VPS`, `Entrade`, `KBS`, `CafeF RSS`), agent status, and terminal geometry:
+- **Health:** Runs the same diagnostics as `vnt doctor` across four clear blocks — **`THE DATA YOU RELY ON`** (watchlist count, daily bars, briefing baseline, VSDC dividends, exchange calendar coverage, and last backup status), **`PUBLIC FEEDS`** (`VPS`, `Entrade`, `KBS`, `CafeF RSS` status and response time in ms), **`THE AGENT`**, and **`THIS COMPUTER`** (terminal geometry `120×32` and theme):
 
 ![Records Health diagnostics showing local data checks, public feed response times, and terminal status](images/records-health.png)
 
@@ -95,7 +98,7 @@ Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons*
 
 ![Records Theme picker choosing terminal background and directional color palette](images/records-theme.png)
 
-- **About:** Summarizes local data boundaries, opens Terms / Third-party notices / Support / Security docs, opens your data folder, and exports a clean bug report containing zero private account data:
+- **About:** Breaks down **`WHAT THIS APP IS`** (simulation notice), **`YOUR DATA`** (on-computer vs internet feeds vs opt-in model calls, plus `d` data folder and `m` Model log shortcuts), readable **`DOCUMENTS`** (`Terms`, `Third-party notices`, `Support`, `Security`), and **`HELP`** (`x` exports a redacted bug report containing zero private account data):
 
 ![Records About screen summarizing local data boundaries, legal documents, and bug-report export](images/records-about.png)
 
