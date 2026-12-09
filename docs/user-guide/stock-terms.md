@@ -56,15 +56,19 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 
 ## Buying, selling, settlement, and risk management
 
-- **Settlement (`T+2` at `13:00`):** Shares bought on day `T` settle and become sellable at **13:00 two trading sessions later** (`T+2`, so Monday's buy settles Wednesday `13:00`). Until then they show as *settling* (`◐ pending`) and **cannot be sold** — even if price drops below your stop. Under `T+2 settled` or `T+2 + advance` sale-cash modes, proceeds from a sale also wait until `T+2 13:00` (`Pending T+2` receivables) before becoming settled free cash.
-- **Cash advance (`Ứng trước`):** Under `T+2 + advance` sale-cash mode, BUY shortfalls against unsettled `T+2` sale proceeds borrow automatically at **`3.5 bps/day` (minimum `10,000 ₫` fee per order)**. Advance fees are disclosed separately in **Paper → Performance**, including any fee charged on orders canceled or expired before filling (`Unfilled-order advances`).
+- **Basis point (`bps`):** One hundredth of one percent (`1 bps = 0.01%`), so `15 bps = 0.15%`, `10 bps = 0.10%`, and `3.5 bps = 0.035%`.
+- **Receivable:** Cash owed to your account from a completed stock sale that has not yet finished `T+2 13:00` clearing into free settled cash.
+- **Settlement (`T+2` at `13:00`):**
+  - *Bought shares (`Risk → Settling (T+2)`):* Shares bought on day `T` settle at **13:00 two trading sessions later** (`T+2`). Until then they show as *settling* (`◐ pending`) and **cannot be sold** or covered by an active stop — even if price drops below your stop.
+  - *Sale cash (`2 Orders → UNSETTLED T+2 SALE RECEIVABLES`):* Under `T+2 settled` or `T+2 + advance` sale-cash modes, proceeds from a completed sale wait separately as **receivables** until `T+2 13:00` before becoming settled free cash.
+- **Cash advance (`Ứng trước`):** Under `T+2 + advance` sale-cash mode, BUY shortfalls against unsettled `T+2` sale proceeds borrow automatically using **`vnt`'s paper-simulation defaults of `3.5 bps/day` (`0.035%/day`) with a `10,000 ₫` minimum fee per order** (real broker rates and charging policies vary). Advance fees are disclosed separately in **Paper → Performance**, including any fee charged on orders canceled or expired before filling (`Unfilled-order advances`).
 - **Can sell:** Settled shares minus any shares already reserved by open sell orders.
 - **Limit order:** Buy at this price or lower, or sell at this price or higher.
 - **Market / ATO / ATC order:** Execute at best available live price (or at the opening/closing auction price).
 - **Immediate orders (`IOC` / `FOK`):** *Immediate-or-Cancel* (fills what it can immediately, cancels rest) or *Fill-or-Kill* (fills completely now or cancels). Requires fresh live checks at submission.
 - **Stop-loss & Stop order:** Your pre-committed exit price to cap losses (**invalidation**). A stop order waits until live price hits your trigger, then submits a sell (warning: overnight **gaps** or floor locks can cause fills worse than your stop price).
 - **Target:** Pre-planned price where you take profits (`SELL limit`).
-- **Bracket & Split-target bracket:** Paired **stop** and **target** orders placed together once shares settle; when one fills, the other cancels automatically. On a BUY of at least `200` shares (`s` inside `1 Edit`), a **split-target bracket** pairs `Target 1` + `Runner Target 2` and shrinks the active `STOP` atomically to remaining runner shares when `Target 1` fills (without changing stop price).
+- **Bracket & Split-target bracket:** Paired **stop** and **target** orders placed together once shares settle; when one fills, the other cancels automatically. On a BUY of at least `200` shares (`s` inside `1 Edit`), a **split-target bracket** pairs `Target 1` + `Runner Target 2` and **reduces the stop quantity automatically** to remaining runner shares when `Target 1` fills (without changing stop price).
 - **Protection states (Paper & Briefing):**
   - `● order active`: Live protective stop order is armed right now.
   - `◐ pending`: Buy hasn't settled yet; bracket stop will arm automatically at `T+2 13:00`.
@@ -74,7 +78,7 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 - **Fee and sell tax:** Each paper account applies broker commission on buys/sells (for example `0.15%`) plus Vietnam's `0.10%` sell tax on sales.
 - **Position, Cost, Unrealized P&L:** Shares held, weighted average price paid (**cost**), and open paper gain/loss (**unrealized** until sold).
 - **Equity & Weight:** Account cash + market value of all positions (**equity**); single stock or sector share of total equity (**weight**).
-- **Drawdown & Portfolio heat:** **Drawdown** is the percentage decline from peak equity (Paper separates a latched **Realized drawdown** pause requiring manual clear in Risk from **Marked drawdown**, recalculated dynamically from open saved closes). **Portfolio heat** totals at-cost decline to active stops (including exit costs) plus unstopped or settling notional exposure.
+- **Drawdown & Portfolio heat:** **Drawdown** is the percentage decline from peak equity (Paper separates a latched **Realized drawdown** pause requiring manual clear in Risk from **Marked drawdown**, recalculated dynamically from open saved closes). **Portfolio heat** totals (1) decline to active stops measured from each settled stock's **eligible saved close** (falling back to purchase cost only when unavailable) plus exit fees/tax, (2) unstopped or `T+2` settling shares (`shares × mark`), and (3) **open BUY commitments** (`entry cost + buy fee`); the Risk guard divides that total by **equity at cost**.
 - **Risk (`R` multiple) & Expectancy:** Planned entry-to-stop dong risk = `1R`. A trade netting `+2.0 R` earned twice your planned risk; `-1.0 R` lost roughly your planned risk. **Expectancy** is `(Win% × Avg Win R) − (Loss% × Avg Loss R)`. See [Risk management & position sizing](risk-management.md).
 - **Risk guards (Engine limits):** Deterministic rules checked locally in Go on every manual and agent order: daily loss limit, max open positions, plus **five guards**: stop-loss on every buy, cap per stock, pause on drawdown, cap per sector, and cap on portfolio heat.
 
@@ -109,6 +113,7 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 *(See [Backtesting theory & how `vnt` tests rules](backtesting.md) for a full guide to evaluating strategy statistics.)*
 
 - **Ex-date (Ex-dividend date):** Shares bought *before* this date receive the dividend (cash minus 5% Vietnam dividend tax, or bonus shares). On ex-date morning, the exchange drops the reference price by roughly the payout — tight stops can trigger unexpectedly if unadjusted.
+- **Median & Excursion (`Idea Check`):** **Median** is the middle sorted value (half of outcomes sit above, half below, reducing skew from outliers). **Excursion** (`10D HI / LO`) measures the highest peak gain and deepest trough loss touched during the window regardless of where price closed at day 10 or 20.
 - **Backtest:** Simulating a fixed trading rule over saved daily bars (next-day open fills, exchange tick snapping, fees/tax/slippage, and `T+2` settlement; needs `>= 30` trades to judge reliably).
 - **Warm-up bars:** Leading historical days (`51` bars by default across Lab comparisons) excluded from trading so indicators like `MA50` stabilize before both rules and **Holding** start on equal footing.
 - **Against holding (`Alpha`, `pts`):** Strategy return minus buy-and-hold return over identical dates (`percentage points`).

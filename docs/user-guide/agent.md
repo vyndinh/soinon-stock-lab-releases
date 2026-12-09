@@ -63,7 +63,11 @@ Look at the `BUY 100 FPT · limit 55.40` example:
 
 ## 4. Track record, Smart-Veto Audit & Lessons
 
-**Purpose:** Keep full historical accountability across every Auto paper and approval session — benchmarking **`MODEL`** sessions side-by-side against the matched free **`GO RULE`** cohort (`0` extra model calls from saved bars), auditing **`DIFFERING CHOICES VS GO RULE`** (`Model HOLD/ABSTAIN on Go BUY`, keeping `UNFILLED` limit orders separate from `5d`/`20d` avoided-loss vs missed-gain outcomes, `Model SELL when Go HOLD`, and `Model HOLD/ABSTAIN on Go SELL`) plus **`RECENT VETO EXAMPLES`**, and drilling into **Lessons** comparing **`Before`** (`Wrong if`) against **`After`** (`DID THE REASONS HOLD?`):
+- **What it means (`Track Record`):** Benchmarks **`MODEL`** sessions side-by-side against the matched free **`GO RULE`** cohort (`0` extra model calls from saved bars) and audits **`DIFFERING CHOICES VS GO RULE`**:
+  - `Model HOLD/ABSTAIN on Go BUY` (keeping **`UNFILLED`** limit orders separate from filled `5d`/`20d` avoided-loss vs missed-gain outcomes)
+  - `Model SELL when Go HOLD` and `Model HOLD/ABSTAIN on Go SELL`
+  - **`RECENT VETO EXAMPLES`** right underneath
+- **Why it matters:** Shows whether AI overrides actually saved losses or missed gains relative to the deterministic rule, while **Lessons** compares **`Before`** (`Wrong if`) against **`After`** (`DID THE REASONS HOLD?`):
 
 ![Agent Track record comparing Model vs Go Rule cohorts, differing veto choices, and outcomes](images/agent-track-record.png)
 
@@ -78,7 +82,7 @@ Two deterministic coaching tools compute **`$0` free Go yardsticks and behaviora
 
 ![Pre-trade Stress-Test panel showing free Go yardsticks alongside model tensions](images/agent-stress-test.png)
 
-- **Habit Coach (`H` on Paper → `5 Review`):** Summarizes **`FREE $0 GO COHORT FACTS`** across up to `30` closed round-trips and `40` completed Chart Study calls (`win/loss R`, median hold, stop adherence, reason breakdown) plus **`FREE LAB BLIND DRILLS`** (`t` launches a blind drill directly). A paid model summary unlocks only when the account meets the sample floor (**`>= 10` closed round-trips or `>= 15` completed study calls**).
+- **Habit Coach (`H` on Paper → `5 Review`):** Summarizes **`FREE $0 GO COHORT FACTS`** across up to `30` closed round-trips and `40` completed Chart Study calls (`win/loss R`, median — middle — hold days, stop adherence, reason breakdown) plus **`FREE LAB BLIND DRILLS`** (`t` launches a blind drill directly). A paid model summary unlocks only when the account meets the sample floor (**`>= 10` closed round-trips or `>= 15` completed study calls**).
 
 ![Habit Coach panel showing Go cohort facts and blind drill links](images/agent-habit-coach.png)
 

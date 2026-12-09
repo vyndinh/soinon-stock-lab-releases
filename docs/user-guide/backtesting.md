@@ -100,26 +100,32 @@ No single indicator works in every market condition. Knowing **when each rule th
 
 ## 6. Shared-Cash Portfolio Pool Backtests & Idea Check (`v0.2.0-rc.8`)
 
-Testing one ticker at a time can create an illusion: **"If `Breakout` worked on `MWG`, `VCB`, and `FPT` individually, wouldn't owning all 30 `VN30` stocks have multiplied my money?"** In reality, signals cluster together in market rallies, competing for the same cash and position slots while **`T+2` sale-cash settlement** holds proceeds between exits and re-entries.
+- **What it means:** Testing one ticker at a time hides **capital contention**: signals cluster together in rallies, competing for the same cash and position slots while **`T+2 13:00` settlement** holds sale proceeds (`receivables`) between exits and re-entries.
+- **Why it matters:** A strategy that looked great across 30 separate single-stock backtests behaves very differently when all 30 stocks share one finite pool of cash.
 
 ### Portfolio Pool Backtest (`Lab → Backtest → P` or `vnt backtest portfolio`)
 
 ![Shared-cash VN30 20-day breakout pool backtest showing capital contention, T+2 settlement, and per-stock contributors](images/lab-pool-summary.png)
 
-In **Shared-Pool** mode (`500,000,000 ₫` pool, `Max 5 slots` = `20%` per slot, `100-sh` round lots, `Locked floor/ceiling waits`), all 30 `VN30` stocks (or your Watchlist) share one cash ledger and rank simultaneous entries by `20d RS vs VNI`:
-- **Worked `VN30` session example (`29 Sep 2026 – 13 Nov 2026`):** `15` `20-day breakout` entry signals fired (`6/30` stocks eligible), **only `5` filled** (`33.3%` capture), and **`10` signals were skipped** because all `5` slots were full. Even during a `-6.6%` equal-weight `VN30` pullback (`466.8M ₫`), slot caps and winners (`MWG +12.75M ₫`, `VCB +8.34M ₫`, `FPT +3.73M ₫` offsetting `SSI -4.11M ₫` and `HPG -8.87M ₫`) kept the pool at **`511,837,330 ₫` (`+2.4%` net)**.
-- Press `Enter` to inspect individual entry/exit **`POOL FILLS`**, or `s` to compare against single-stock **`100-sh account`** sizing (`Cash`, `Max pos`, `Risk`, `Min fee`, `T+2`).
-- **Survivorship caveat:** Evaluates today's `VN30` constituents backwards over saved bars (delisted or replaced former index members are absent unless manually tracked).
+- **What the picture shows (illustrative example using synthetic test bars):** Running **`20-day breakout`** across synthetic `VN30` bars (`29 Sep 2026 – 13 Nov 2026`, `500,000,000 ₫` pool, `Max 5 slots` = `20%` per slot, `100-sh` round lots, `T+2` cash lock, `20d RS vs VNI` ranking):
+  - `15` signals fired across `6/30` eligible names, **only `5` executed (`33.3%` capture)**, and **`10` signals were skipped** because all `5` slots were occupied.
+  - Pool equity finished at **`511,837,330 ₫` (`+2.4%` net)** vs `466,830,395 ₫` (`-6.6%`) Equal-Wt `VN30`, led by synthetic contributors `MWG (+12.75M ₫)`, `VCB (+8.34M ₫)`, `FPT (+3.73M ₫)` offsetting `SSI (-4.11M ₫)` and `HPG (-8.87M ₫)`.
+  - **Survivorship caveat:** Evaluates today's `VN30` constituent list backwards over saved bars (delisted or replaced former index members are absent unless tracked separately).
+- **What to do:** Press `Enter` to inspect individual **`POOL FILLS`**, or `s` to compare single-stock **`100-sh account`** sizing (`Cash`, `Max pos`, `Risk`, `Min fee`, and `T+2` settlement).
 
 ![Portfolio Pool individual fills log and equity ledger](images/lab-pool-fills.png)
 
 ### Idea Check (`Lab → Grade check → Ideas (i)`)
 
-Before spending time on a setup, **Idea Check** evaluates `6` built-in scanner patterns across all saved **`VN30`** or **`VN100`** names (`0` network calls), de-clustering repeat signals (`<= 5d`), stripping data gaps/rewrites, and splitting results by market regime (**`VN-Index > MA50`** vs **`<= MA50`**) once **both cohorts reach at least `30` completed `20D` trades** (otherwise suppressing the split cleanly so small numbers cannot mislead you).
+Before diving into a chart, **Idea Check** measures two plain summary stats across saved **`VN30`** or **`VN100`** names (`0` network calls):
+- A **median** is the middle sorted outcome (half of trades finished higher, half lower), so one extreme lucky outlier cannot pull it up like a plain average does.
+- An **excursion** (`10D HI / LO`) measures the highest favorable peak and deepest adverse dip reached inside those `10` sessions, even if price reversed by day `20`.
+
+**Idea Check** de-clusters repeat signals (`<= 5d`), strips gaps/rewrites, and splits results by market regime (**`VN-Index > MA50`** vs **`<= MA50`**) only once **both cohorts reach at least `30` completed `20D` trades** (suppressing small splits cleanly).
 
 ![Lab Idea Check showing 5-day and 20-day cohort returns and 10-day high/low excursions split by VN-Index vs MA50](images/lab-idea-check.png)
 
-- **Reading the example (`Oversold near support · VN30`):** Across `72` completed `20D` trades (`78` signals), setups fired when `VN-Index > MA50` delivered **`+3.1%` 5D median / `+6.4%` 20D median** (`+3.4 pts` vs index), whereas buying the exact same oversold signal when `VN-Index <= MA50` gave **`-1.2%` 20D median** (`-4.6%` typical `10D` downside excursion!). Press `t` directly on any Idea Check setup to drill it blind in **Chart Study**.
+- **What the picture shows (illustrative cohort example):** For `Oversold near support · VN30` (`72` completed `20D` trades), signals when `VN-Index > MA50` posted **`+3.1%` 5D median / `+6.4%` 20D median** (`+3.4 pts` vs index), whereas firing when `VN-Index <= MA50` saw **`-1.2%` 20D median** (`-4.6%` typical `10D` adverse excursion). Press `t` directly on any setup to drill it blind in **Chart Study**.
 
 ---
 

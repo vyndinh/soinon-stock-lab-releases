@@ -156,18 +156,23 @@ Unlike crypto or US intraday accounts where you can buy at `10:00` and sell at `
 
 *(If a public holiday falls between `T` and `T+2`, settlement shifts forward by each holiday day.)*
 
-**What this means for every beginner:**
-- Until `T+2 13:00`, your shares appear as **`◐ pending`** (`Can sell = 0`). Neither you nor an automatic stop-loss can sell them early.
-- **Sale proceeds settle on `T+2 13:00` too:** When you sell shares today, the exchange settles the cash at `13:00` two sessions later (`Pending T+2` receivables). Under `T+2 settled` mode, you wait for `T+2 13:00` before reusing that cash for a new buy. Under **`T+2 + advance (Ứng trước)`**, buying immediately against unsettled sale receivables borrows an advance automatically at **`3.5 bps/day` (`0.035%/day`, minimum `10,000 ₫` fee per order)**—for example, selling **`VNM`** for **`21,180,000 ₫`** net settles `Wed 18 Nov 13:00`, and using it early on a **`BUY 500 VNM`** ticket shows the exact advance fee right beside the reserve checks. Because real brokers charge financing as soon as credit is reserved or used, `vnt` also tracks and discloses any advance fees from orders that were canceled or expired before filling separately in **Paper → Performance (`Unfilled-order advances`)** so accounting always reconciles cleanly.
-- Because you are locked into every buy for at least two trading days, **never chase impulsive ceiling spikes (`+6.9%`) right into major resistance or earnings announcements** without sizing small!
+- **Real Vietnamese market settlement example ([VSDC settlement announcement](https://vsdc.vn/vi/ad/152750)):** Under VSDC's shortened `T+2` schedule starting late August 2022, shares bought on **Thursday 25 August 2022 (`T`)** waited through **Friday 26 August (`T+1`)** and the **Saturday–Sunday weekend (27–28 August)**, then completed securities/cash clearing by late morning on **Monday 29 August 2022 (`T+2`)**—allowing investors to sell those settled shares starting at the **`13:00 ICT`** afternoon session that same Monday.
+
+**Settlement rules and paper defaults (definitions first):**
+- A **receivable** is cash owed to your account from a completed stock sale that has not yet finished clearing.
+- One **basis point (`bps`)** equals **`0.01%`** (`0.0001`), so `15 bps = 0.15%` and `3.5 bps = 0.035%`.
+- **Unsettled bought shares vs. unsettled sale cash (`T+2 13:00`):**
+  - **What it means:** Newly bought shares (`Risk → Settling (T+2)`) show as **`◐ pending`** (`Can sell = 0`) and cannot be sold or stop-protected until `T+2 13:00`. Cash from a stock sale (`2 Orders → UNSETTLED T+2 SALE RECEIVABLES`) likewise waits until `T+2 13:00` before turning into free settled cash.
+  - **Why it matters:** Under `T+2 settled` mode, new buys wait for `T+2 13:00` cash settlement. Under `vnt`'s **`T+2 + advance (Ứng trước)`** mode, BUY shortfalls against unsettled sale receivables automatically incur a paper cash-advance charge using **`vnt`'s paper-simulation defaults of `3.5 bps/day` (`0.035%/day`) with a `10,000 ₫` minimum fee per order** (real broker advance rates and minimum-fee policies vary).
+  - **What to do:** Never chase `+6.9%` ceiling spikes before risky news, and inspect **Paper → Performance (`Unfilled-order advances`)** if a resting limit order backed by an advance was canceled or expired before filling—`vnt` discloses that simulation charge separately so every dong reconciles cleanly.
 
 ### Passive order-book queues (`FIFO`) & amending live orders
-Vietnamese continuous matching executes limit orders in **Price–Time Priority (`FIFO`)**: better prices match first, and at the same price level, orders entered earlier fill before later ones.
-- **Real example (`BUY 400 VCB @ 61.80`):** Suppose you place a passive limit buy on **VCB** during continuous matching when `185,000` shares are already resting on the `61.80` bid ahead of you (`QUEUE · ~142,300 sh ahead (42,700 traded)` after partial volume trades). Your order fills in Paper simulation only after enough real trades clear the volume ahead of you (remember that cancellations ahead between public polls cannot be observed).
-- **What happens when you amend (`A`) a resting order on HOSE/HNX?**
-  - **Reduce share quantity** (e.g., cut `400` → `200` shares at `61.80`): **keeps your queue spot**.
-  - **Change price** (e.g., raise `61.80` → `62.00`): **resets priority** to the back of the new price level's queue.
-  - **Want more shares?** Quantity cannot be amended upward in `vnt`—leave your older order in place to protect its queue position and submit a **separate new order** for the extra shares.
+- **What it means:** Vietnamese continuous matching executes limit orders in **Price–Time Priority (`FIFO`)**: better prices match first, and at the same price level, earlier orders fill before later ones.
+- **Why it matters (illustrative example using synthetic data):** In a simulated **`BUY 400 VCB @ 61.80`** order placed when `185,000` shares are already queued ahead at `61.80` (`QUEUE · ~142,300 sh ahead (42,700 traded)`), your order fills only after enough volume trades past the queue ahead (remember public feeds do not show cancellations ahead between polls).
+- **What to do when amending (`A`) a resting order on HOSE/HNX:**
+  - **Reduce share quantity** (e.g., `400` → `200` shares at `61.80`): **keeps your queue spot**.
+  - **Change price** (e.g., `61.80` → `62.00`): **resets priority** to the back of the new price level.
+  - **Want more shares?** Quantity cannot be amended upward in `vnt`—leave your older order in place to protect its spot and submit a **separate new order** for the extra shares.
 
 ---
 
@@ -190,7 +195,7 @@ Suppose you hold `1,000` shares of a stock that closes at **`30.00`** (`30,000 �
 2. **Adjusted historical charts vs raw fill prices:** Public daily-bar feeds (`Entrade`) retroactively adjust past historical candles downward after dividends/splits so moving averages (`MA20`, `MA50`) don't show fake crash gaps, whereas your actual Paper and Real Holdings receipts keep the exact raw dong price you paid on trade day. Whenever `vnt` detects mixed or unverified adjustment bases (`Trade review`, `Chart study` on your own trades), it tells you plainly instead of drawing misleading lines!
 3. **Annual Fees & Tax ledger (`Records → Fees & tax` / `:fees`):** Real-broker and Paper costs are tracked year by year across buys/sells, commissions, `0.10%` sell tax, and `5%` dividend withholding—**always separated cleanly so simulated costs never mix with your real tax records**.
 
-*Official market & depository references:* [HOSE (`hsx.vn`)](https://www.hsx.vn) · [HNX (`hnx.vn`)](https://www.hnx.vn) · [VSDC (`vsd.vn`)](https://www.vsd.vn) · See also [5 · Paper](paper.md) and [8 · Records](records.md).
+*Reference:* [VSDC T+2 settlement announcement (`152750`)](https://vsdc.vn/vi/ad/152750) · See also [5 · Paper](paper.md) and [8 · Records](records.md).
 
 ---
 

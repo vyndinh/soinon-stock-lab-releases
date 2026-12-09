@@ -57,7 +57,8 @@ The **Compare** tab benchmarks all four rules side-by-side from the exact same p
 ![Lab Backtest compare tab contrasting all 4 rules against Holding with 30-trade significance flag](images/lab-backtest-compare.png)
 
 ### Shared-pool portfolio backtest (`P`)
-Tests one strategy across **`VN30`** or **`WATCHLIST`** using a single shared cash pool, concurrent slot cap (`Max 5 slots`), `100-sh` round lots, and **`T+2` sale-cash settlement** (`0` network calls), reporting **`CAPITAL CONTENTION & T+2 LOCK ACCOUNTING`** (`Skipped (N slots full)`, `Skipped (T+2 cash)`, `Band-locked exit delays`), top/bottom stock contributors, and the constituent survivorship disclosure (`Enter` toggles **`POOL FILLS`**):
+- **What it means:** Runs one strategy across **`VN30`** or **`WATCHLIST`** using one shared cash ledger, a slot cap (e.g., `Max 5 slots`), `100-sh` round lots, and **`T+2` sale-cash settlement** (`0` network calls; `1` `bps` = `0.01%`).
+- **What the pictures show (illustrative synthetic `VN30` test data):** Shows pool equity vs equal-weight hold, **`CAPITAL CONTENTION & T+2 LOCK ACCOUNTING`** (`Skipped (N slots full)`, `Skipped (T+2 cash)`, `Band-locked exit delays`), top/bottom contributors, and the constituent survivorship caveat. Press `Enter` to toggle **`POOL FILLS`**:
 
 ![Shared-pool VN30 20-day breakout backtest showing pool equity vs equal-weight hold, slot contention, and contributors](images/lab-pool-summary.png)
 
@@ -130,7 +131,7 @@ Once revealed, switch Review tabs with `1`–`3` or `Tab`:
 ![Chart study Review showing what followed each call in bars, high/low excursions, and R outcome](images/lab-study-review.png)
 
 - **`[2 Touches]`:** Shows `LEVEL TOUCHES` across drawn `±1%` zones (`←`/`→` or `[`/`]` switches levels).
-- **`[3 Trade]`:** Compares **`YOUR CALL · PRICE OUTCOME`** beside **`ORIGINAL · FROZEN RECORD`** and your written **`REFLECTION`** (`n`) when studying your own closed Paper trades, noting adjusted study candles vs raw paper fill prices:
+- **`[3 Trade]`:** Compares **`YOUR CALL · PRICE OUTCOME`** beside **`ORIGINAL · FROZEN RECORD`** and your written **`REFLECTION`** (`n`) when studying your own **closed Paper trades** (`Study your trades`), noting adjusted study candles vs raw paper fill prices:
 
 ![Chart study review of an own closed paper trade showing frozen trade record, reflection, and price-basis note](images/lab-study-own-trade.png)
 
@@ -158,13 +159,14 @@ In **Your studies** (`S` on Lab Home), `vnt` aggregates across reviewed studies 
 
 ## 6. Grade check & Idea Check (`Grades (g)` / `Ideas (i)`)
 
-**Purpose:** Audit statistically whether `A`-graded setups actually beat `D`-graded setups in **your own saved database** over the next 5 and 20 sessions vs `VN-Index` (minimum `100` graded sessions; displays **`A − D` spread** and a **90% confidence interval** flagging *"spans zero"* when the gap could be chance), or switch tabs (`i` / `Tab`) to **Idea Check** to evaluate `6` built-in scanner patterns across saved **`VN30`** or **`VN100`** names (`0` network calls):
+- **What Grade check means (`g`):** Audits statistically whether `A`-graded setups actually beat `D`-graded setups in **your own saved database** over the next `5` and `20` sessions vs `VN-Index` (needs `>= 100` graded sessions; shows **`A − D` spread** and a **90% confidence interval**).
+- **What Idea Check means (`i` / `Tab`):** Tests `6` built-in scanner rules across saved **`VN30`** or **`VN100`** names (`0` network calls), reporting **median** `5D` / `20D` outcomes (middle sorted trade result) and `10D` high/low **excursions** (best peak and worst dip during 10 days), deduplicated within `<= 5d`:
 
 ![Lab Grade check comparing 5-day and 20-day excess returns vs VN-Index across grade buckets A through D](images/lab-grade-check.png)
 
 ![Lab Idea Check showing 5-day and 20-day outcomes and 10-day high/low excursions split by VN-Index vs MA50](images/lab-idea-check.png)
 
-**Idea Check** de-clusters repeat triggers (`<= 5d`), discloses excluded gaps/rewrites and constituent dates, and splits **`VN-Index > MA50`** vs **`VN-Index <= MA50`** whenever both cohorts reach at least **`30` completed `20D` trades** (suppressing the split below 30 so small sample sizes never mislead you). Press `t` on any setup to launch a blind **Chart Study** drill directly.
+- **Why the 30-trade threshold matters:** **`Idea Check`** splits **`VN-Index > MA50`** vs **`VN-Index <= MA50`** only when both cohorts reach at least **`30` completed `20D` trades** (suppressing the split below 30 so small sample sizes never mislead you). Press `t` on any setup to launch a blind **Chart Study** drill directly.
 
 ---
 

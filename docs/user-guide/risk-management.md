@@ -34,17 +34,17 @@ Look at how `vnt` checks every number automatically before you submit:
 
 ### Worked example 2: Account-free Trade Calculator (`:plan FPT`)
 
-Don't want to open an account or ticket yet? Open **`:plan [SYMBOL]`** from anywhere (or press `p` on a Stock page where you have no open position or plan) to plan a real-broker or paper trade side-by-side:
+- **What it means:** Open **`:plan [SYMBOL]`** from anywhere (or press `p` on a flat Stock page with no position or plan) to calculate lot-rounded size, cash outlay, `R` reward, and `T+2` dates before creating an order.
+- **Why it matters:** Trying sizing numbers inside `:plan` lets you test stops and capital impact in seconds with zero accidental orders. *(Remember **`1 bps` = `0.01%`**, so `15 bps = 0.15%` buy/sell fee and `10 bps = 0.10%` sell tax.)*
+- **What the pictures show (illustrative HOSE example using synthetic data):**
 
 ![Plan a Trade calculator sizing 500 FPT on HOSE from 0.80% risk with fee, tax, ATR14 multiple, T+2 settlement, and broker checklist](images/paper-plan-calc.png)
 
-- **Real-session HOSE numbers (`FPT`):** With **`250,000,000 ₫`** custom capital and **`0.80%`** risk (`2,000,000 ₫`), entering **`88,500 ₫`**, stop **`84,900 ₫`** (`-3,600 ₫` = `4.1%`, **`0.8× ATR14`**), and target **`96,000 ₫`** sizes cleanly to **`500` shares (`5` lots)**:
-  - **Cash needed:** `44,316,375 ₫` (including `66,375 ₫` buy commission at `0.15%`).
-  - **Stopped net loss:** `-1,972,500 ₫` (`-0.8%` of capital including entry/exit commissions + `0.10%` sell tax).
-  - **Target net gain:** `+3,563,625 ₫` (**`+1.81 R`**).
-  - **T+2 unlock:** Shows exact sellable timestamp (**`Tue 17 Nov 13:00`**).
-  - **Account cap check (`paper-plan-calc-caps`):** If you also use a paper account, `:plan` checks `17.7% vs 25% stock cap` and `Technology: 17.7% vs 40% sector cap` right alongside sizing.
-- **Zero-pressure handoffs:** Press `c` (`Ctrl+Y`) to copy the plain-text **`BROKER ORDER CHECKLIST`**, press `d` to save a frozen **`Plan to act`** Research decision (`no order placed`), or press `B` to prefill an editable paper BUY limit draft while preserving validated exchange metadata (for example opening **`SHS / HNX`** cleanly even before a live quote is cached).
+In this generated **`FPT`** scenario (`250,000,000 ₫` custom capital, **`0.80%`** risk = `2,000,000 ₫`, entry **`88,500 ₫`**, stop **`84,900 ₫`** (`-3,600 ₫` = `4.1%`, `0.8× ATR14`), and target **`96,000 ₫`**):
+- **Lot-rounded size:** **`500` shares (`5` lots)** requiring **`44,316,375 ₫`** (including `66,375 ₫` buy commission).
+- **Outcomes:** Stopping out at `84,900 ₫` nets **`-1,972,500 ₫`** (`-0.8%` of capital including commissions and `0.10%` sell tax); hitting target nets **`+3,563,625 ₫`** (**`+1.81 R`**). Shares unlock for sale at **`Tue 17 Nov 13:00`**.
+- **Account caps check (`paper-plan-calc-caps`):** When paired with an active paper account, `:plan` checks `17.7% vs 25% stock cap` and `Technology: 17.7% vs 40% sector cap`.
+- **What to do next:** Press `c` (`Ctrl+Y`) to copy the plain-text **`BROKER ORDER CHECKLIST`**, press `d` to save a frozen **`Plan to act`** Research decision (`no order placed`), or press `B` to prefill an editable paper BUY limit draft while preserving validated exchange metadata (for example carrying **`SHS / HNX`** even when no live quote is cached yet).
 
 ![Plan a Trade calculator showing stock and sector concentration cap checks for FPT](images/paper-plan-calc-caps.png)
 
@@ -83,7 +83,7 @@ If your stop sits too close (`0.5%` away on a stock averaging `±2.5%` daily swi
 
 ## 5. Vietnam-specific risk hazards every trader must respect
 
-1. **`T+2` at `13:00 ICT` settlement lock:** Shares bought today **cannot be sold** until **`13:00` two trading sessions later** — even if price plunges right past your stop the next morning. Because of that lock, avoid oversized buys before risky earnings, policy announcements, or stretched spikes.
+1. **`T+2` at `13:00 ICT` settlement lock:** Shares bought today **cannot be sold** until **`13:00` two trading sessions later** — even if price plunges right past your stop the next morning. For example, VSDC's shortened settlement rollout ([VSDC settlement announcement](https://vsdc.vn/vi/ad/152750)) documents how shares bought on **Thursday 25 August 2022** remained locked across Friday and the 27–28 August weekend before settling on **Monday 29 August 2022** prior to the `13:00 ICT` afternoon session. Because of that lock, avoid oversized buys before risky earnings, policy announcements, or stretched spikes.
 2. **Floor locks (`-7%` HOSE / `-10%` HNX / `-15%` UPCoM) & overnight gaps:** A protective stop is a trigger, **not a price guarantee**. If bad news causes a gap down or locks the bid queue at daily floor (`▾`), a stop order queues and fills only when buyers return — potentially much lower than your stop line.
 3. **Ex-dividend (`ex-date`) reference drops:** On ex-dividend morning, exchanges adjust the reference price downward for cash/stock dividends. Check **Today (`COMING UP`)** and **Records → Dividends** so an expected mechanical price drop doesn't trip an unprepared stop.
 4. **App must be open for paper stops/targets:** In `vnt` Paper trading, resting limit/stop orders evaluate live quotes **only while `vnt` is running**.
@@ -92,16 +92,32 @@ If your stop sits too close (`0.5%` away on a stock averaging `±2.5%` daily swi
 
 ## 6. Deterministic Risk Guards & Portfolio Heat built into `vnt`
 
-![Paper Risk view showing five guards, settling T+2 cash, stop decline, and unstopped exposure](images/paper-risk.png)
+![Paper Risk view showing five guards, unsettled T+2 shares, stop decline, and unstopped exposure](images/paper-risk.png)
 
 Inside **Paper → More → Risk**, every manual trade **and every AI agent trade** must pass non-bypassable checks written directly in Go code before an order can enter:
 - **Hard Engine Limits:** **Daily loss cap** (blocks new buys once realized/open daily loss hits limit) and **Max open positions** (prevents over-diversified clutter).
 - **Five Guards you can toggle (`g`):**
-  1. **Stop-loss on every buy** (requires a protective stop; for `>= 200` shares you can also use **Split Targets** `s`, where filling `Target 1` shrinks the `STOP` atomically to remaining runner shares without widening stop price).
+  1. **Stop-loss on every buy** (requires a protective stop; for `>= 200` shares you can also use **Split Targets** `s`, where filling `Target 1` reduces the stop quantity automatically to remaining runner shares without moving stop price).
   2. **Cap per stock** (`at cost`, e.g., refusing a single name above `35%`).
-  3. **Pause on drawdown** — tracks **`Realized drawdown`** (closing losses latch a pause until you resume in Risk) separately from **`Marked drawdown`** (open losses at saved daily closes, recalculated at Review and submit—if a later saved close recovers, buys automatically re-allow without manual clearing).
+  3. **Pause on drawdown** — tracks **`Realized drawdown`** (closing losses latch a pause until you manually resume in Risk) separately from **`Marked drawdown`** (open losses at saved daily closes, recalculated at Review and submit—if a later saved close recovers, buys automatically re-allow without manual clearing).
   4. **Cap per sector** (grouped by sector tags via `s → Sectors`, flagging untagged holdings separately).
-  5. **Cap on portfolio heat** (`at cost` decline to active stops including exit costs **plus** unstopped or unsettled `T+2` notional exposure—never inventing fake historical floor bands).
-- **Pre-trade `M` Stress-Test & Book Stress Gauges:** From any `2 Review` ticket, pressing `M` calculates **`FREE $0 GO YARDSTICKS`** (`ATR14` stop multiple, ceiling room in `R`, `T+2` lock days, sector `%` after) without blocking `Place`. Meanwhile, **Risk** separates **`Settling (T+2)`** receivables, **`Decline to active stops`**, **`Unstopped / settling notional`**, and active vs pending risk rows (`PgUp`/`PgDn`):
+  5. **Cap on portfolio heat** (`Total heat ÷ Equity at cost`).
+
+### How `vnt` calculates Portfolio Heat (`What it means → Worked example`)
+- **What it means:** `Total heat` adds three parts together without inventing fake historical floor percentages:
+  1. **Decline to active stops:** For settled shares covered by an active SELL stop order, `vnt` measures downside from each stock's **eligible saved closing price** down to its stop price (falling back to **purchase cost** only when no eligible saved close is available), plus estimated sell commission and `0.10%` sell tax at the stop price.
+  2. **Unstopped or unsettled shares:** Any settled shares without an active stop—plus newly bought shares still awaiting `T+2` settlement—count at full value (`shares × eligible saved close`, or purchase cost if unavailable).
+  3. **Open BUY commitments:** Resting open BUY orders (and any candidate BUY on an order ticket) count at full entry cost (`shares × entry price + buy fee`), because newly bought shares cannot be protected by an active stop until `T+2 13:00`.
+- **Guard percentage:** `vnt` compares **`Total heat ÷ Equity at cost`** against your chosen cap (`MaxPortfolioHeat`, e.g. `6%`).
+- **Illustrative worked example (synthetic `100,000,000 ₫` equity at cost):**
+  - `1,000` settled `VCB` shares closed at `60,000 ₫` with an armed `57,000 ₫` stop (`0.15%` sell fee + `0.10%` sell tax = `142,500 ₫`) → `(1,000 × 3,000) + 142,500` = **`3,142,500 ₫`**.
+  - `100` newly bought `FPT` shares still settling (`T+2`) at `80,000 ₫` close → **`8,000,000 ₫`**.
+  - `1` resting open BUY (`100 HPG @ 28,000 ₫` + `4,200 ₫` buy fee) → **`2,804,200 ₫`**.
+  - **Total portfolio heat:** `3,142,500 + 8,000,000 + 2,804,200` = **`13,946,700 ₫`** (**`13.95%`** of `100,000,000 ₫` equity at cost).
+
+### Separating unsettled shares (`Risk`) from unsettled sale cash (`Orders`)
+- **Unsettled bought shares (`Paper → More → Risk → Settling (T+2)`):** Summarizes bought shares awaiting settlement (`200 sh · 5,300,000 ₫` in the screenshot above). **Consequence:** those shares cannot be sold and cannot arm a protective stop until `T+2 13:00`.
+- **Unsettled sale cash (`Paper → 2 Orders → UNSETTLED T+2 SALE RECEIVABLES`):** Tracks cash owed from completed sales (`receivables`). **Consequence:** that cash cannot be reused for new BUY orders until `T+2 13:00` unless `T+2 + advance` mode is enabled (using `vnt`'s default `3.5 bps/day`, min `10,000 ₫` simulation fee).
+- **Pre-trade `M` Stress-Test:** On any `2 Review` ticket, `M` shows **`FREE $0 GO YARDSTICKS`** (`ATR14` stop multiple, ceiling room in `R`, `T+2` lock days, sector `%` after) read-only without blocking `Place`.
 
 ![Paper Risk details showing portfolio heat cap, active vs pending risk, and VN-Index context](images/paper-risk-heat.png)

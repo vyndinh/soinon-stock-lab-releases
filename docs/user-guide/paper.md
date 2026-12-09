@@ -38,15 +38,20 @@ Notice how **`NEEDS YOU`** puts risk gaps right up front (`VIX and TCX have no s
 
 ![Paper Positions tab showing holdings table and selected position lot breakdown, orders, and notes](images/paper-positions.png)
 
-### `2 Orders`, Passive Limit Queues, Split Targets & `UNSETTLED T+2` Receivables
+### `2 Orders`, Passive Limit Queues, Split Targets & Unsettled Sale Cash (`Receivables`)
 **Purpose:** Follow every resting, queued, filled, cancelled, or rejected order with plain-English triggers (**`IT FILLS WHEN`** and **`GOOD UNTIL`**) and saved **Drafts**.
 
 ![Paper Orders tab showing passive limit FIFO queue estimate, split-target bracket legs, and unsettled T+2 sale receivables](images/paper-orders.png)
 
-Look at all three real-session protections shown on **`2 Orders`**:
-- **Passive limit queue (`PASSIVE LIMIT QUEUE`):** Open limit buys estimate shares ahead at that bid tier from public top-of-book depth and matched trades (for example `BUY 400 VCB @ 61.80` showing `QUEUE · ~142,300 sh ahead (42,700 traded) of 185,000 initial`; cancellations ahead between polls are not observable). Amending (`A`) a resting order follows FIFO priority strictly: **reducing quantity** keeps your place in line, **changing price** resets your priority to the back of the new tier, and **increasing shares is refused (`cannot amend upward`)** so you must place a separate order instead of jumping ahead or losing existing priority.
-- **Split-target brackets:** On a BUY of at least `200` shares (`s` inside `1 Edit`), split-target brackets show **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`), and the armed **`STOP`** shrinks atomically to the remaining runner shares (`600 -> 300`) when `Target 1` fills—without ever shifting your stop price automatically.
-- **`UNSETTLED T+2 SALE RECEIVABLES`:** Under `T+2` sale-cash modes, the bottom ledger tracks pending cash proceeds beside `Settled free cash` and exact `SETTLES AT (T+2)` timestamps (`#0010 VNM 21,180,000 ₫` settling `Wed 18 Nov 13:00`). Both Review and Submit recognize due sale proceeds consistently once `T+2 13:00` passes, even before an explicit sweep runs.
+**What the picture shows (illustrative examples using synthetic data):**
+- **Passive limit queue (`PASSIVE LIMIT QUEUE`):**
+  - *What it means:* Vietnamese exchanges fill same-price limit orders in **first-in, first-out (`FIFO`)** order. Open limit buys estimate shares ahead from public top-of-book depth and matched trades (for example `BUY 400 VCB @ 61.80` showing `QUEUE · ~142,300 sh ahead (42,700 traded) of 185,000 initial`; cancellations ahead between polls are not observable).
+  - *What to do when amending (`A`):* **Reducing shares** keeps your place in line; **changing price** moves your order to the back of the new tier; **increasing shares is refused**, so place a separate new order for extra shares instead of disturbing your older spot.
+- **Split-target brackets (`FPT` example):**
+  - *What it means:* On a BUY of `200+` shares (`s` inside `1 Edit`), you can split profit exits across **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`). When `Target 1` fills, `vnt` **reduces the stop quantity automatically** (`600 -> 300` runner shares) without moving your stop price.
+- **Unsettled sale cash (`UNSETTLED T+2 SALE RECEIVABLES`):**
+  - *What it means:* A **receivable** is cash owed to your account from a completed sale waiting to finish clearing (`#0010 VNM 21,180,000 ₫` settling `Wed 18 Nov 13:00`).
+  - *Why it matters:* Unlike unsettled *bought shares* shown under Risk, this table tracks **sale cash** you cannot reuse for new buys until `T+2 13:00` (unless `T+2 + advance` mode is on). Both Review and Submit recognize sale cash that has reached `T+2 13:00` consistently.
 
 **Understanding stop protection states:**
 - `● order active` — Live stop order armed and watching quotes while `vnt` runs.
@@ -62,7 +67,12 @@ Look at all three real-session protections shown on **`2 Orders`**:
 ![Paper Journal tab pairing trade entries, reasons, and manual notes](images/paper-journal.png)
 
 ### `4 Performance` & `Trade review`
-**Purpose:** Judge closed trades after fees, sell tax, and cash-advance financing — tracking equity against `VN-Index`, win/loss averages, stop discipline (*With a stop* vs *Stop kept*), and **`R` multiples**. Pressing **`i`** opens **`PERFORMANCE DETAILS`**, breaking down exact **1-VND closed-trade P&L** (gross capture, credited dividends, commissions, sell tax, and **Advance fees** — matching `Positions` `LAST CLOSED` to the exact dong!), **decision-to-fill slippage coverage**, **loss beyond planned risk (`-1R`)**, and a separate **`Unfilled-order advances`** / **`Net after unfilled adv.`** reconciliation whenever advance financing was charged on an order that later cancelled or expired without filling (retained cleanly even after account resets).
+**Purpose:** Judge closed trades after fees, sell tax, and any cash-advance financing — tracking equity against `VN-Index`, win/loss averages, stop discipline (*With a stop* vs *Stop kept*), and **`R` multiples**.
+
+**What `i` (`PERFORMANCE DETAILS`) shows:**
+- **Exact 1-VND P&L bridge:** Sums gross price capture, credited dividends, commissions, sell tax, and **Advance fees** — matching `Positions` `LAST CLOSED` cleanly on the exact same closed round-trip.
+- **Unfilled-order advance disclosure:** If a cash-advance limit order was canceled or expired before filling, its financing fee appears separately as **`Unfilled-order advances`** beside **`Net after unfilled adv.`** (and remains visible even after account resets) instead of vanishing or altering unrelated trades.
+- **Slippage & risk beyond `-1R`:** Shows decision-to-fill slippage coverage and total net loss beyond original planned risk (`-1R`).
 
 ![Paper Performance tab showing equity curve vs VN-Index, advance-fee P&L bridge, and closed trades table](images/paper-performance.png)
 
@@ -87,15 +97,18 @@ Opening **Your reasons (`w`)** groups closed trades by the structured entry reas
 ![Your reasons ledger grouping trades by entry reason such as Volume confirmation and Price above MA20](images/paper-your-reasons.png)
 
 ### `More` → `Accounts` & `Risk`
-- **Accounts:** Switch active accounts, create new sandboxes, edit fees, limits, and **Sale cash** policy (`Instant (legacy)`, `T+2 settled`, or **`T+2 + advance (Ứng trước)`** at `3.5 bps/day`, min `10,000 ₫` fee per order) for future orders cleanly without rewriting past fills, or reset an account with an automatic backup first (preserving historical evidence):
+- **Accounts:** Switch active accounts, create new sandboxes, or edit fees, limits, and **Sale cash** policy (`Instant (legacy)`, `T+2 settled`, or **`T+2 + advance (Ứng trước)`**, which uses `vnt`'s paper-simulation defaults of `3.5 bps/day` — `1 bps = 0.01%` — and a `10,000 ₫` minimum fee per order; real broker policies vary). Changes apply strictly from the next order without rewriting past fills, and resetting an account saves a backup and keeps retained advance disclosures first:
 
 ![Paper Accounts manager listing DEMO_01 and other paper accounts](images/paper-accounts.png)
 
 ![Editing paper account fees, limits, and T+2 sale-cash policy](images/paper-account-policy.png)
 
-- **Risk:** Review **hard limits enforced by the engine on every order** (`Daily loss` pauses new buys; `Open positions` blocks excess slots), select with `↑`/`↓` and toggle **`g`** across **Five Guards** (*Stop-loss on every buy*, *Cap per stock `at cost`*, *Pause on drawdown* — separating a latched **Realized drawdown** pause requiring manual resume in Risk from **Marked drawdown**, which recalculates open close losses at Review and submit so a recovering saved close automatically restores BUY eligibility — *Cap per sector* with `s` Sectors tagging, and *Cap on portfolio heat* combining active stop losses with unstopped/settling notional), inspect **saved-close stop notices** when a holding closed below its active stop, and scroll **What is at risk now** (`Settling (T+2)`, `Decline to active stops`, `Unstopped / settling notional`, `VN-Index` context) via `PgUp`/`PgDn`:
+- **Risk (`5` toggleable guards + settled shares vs. heat):**
+  - **What it enforces:** Hard engine caps (`Daily loss` pauses new buys; `Open positions` blocks extra slots) plus **Five Guards** (`↑`/`↓` select, `g` toggle): *Stop-loss on every buy*, *Cap per stock (`at cost`)*, *Pause on drawdown* (closing losses latch a **Realized drawdown** pause until cleared in Risk, whereas **Marked drawdown** recalculates open close losses dynamically at Review and submit so a recovery close automatically re-allows BUYs), *Cap per sector* (`s` Sectors tagging), and *Cap on portfolio heat* (`Total heat ÷ Equity at cost`).
+  - **How Portfolio Heat works:** `vnt` normally computes active-stop decline from each settled stock's **eligible saved closing price** down to its stop price (falling back to **purchase cost** only when unavailable) plus exit fees/tax, then adds unstopped or unsettled shares (`shares × mark`) and **open BUY commitments** (`entry cost + buy fee`) — divided by **equity at cost**. See the [worked Portfolio Heat example](risk-management.md#how-vnt-calculates-portfolio-heat-what-it-means--worked-example).
+  - **Unsettled shares (`Settling (T+2)`) vs. sale cash:** Risk's **`Settling (T+2)`** row (`200 sh · 5,300,000 ₫`) tracks **bought shares awaiting settlement** (cannot be sold or stop-protected yet), whereas **unsettled sale cash** (`receivables`) appears separately under **`2 Orders → UNSETTLED T+2 SALE RECEIVABLES`**. Press `PgUp`/`PgDn` in Risk to read `Decline to active stops`, `Unstopped / settling notional`, active vs pending rows, and the bottom **`VN-Index`** context line.
 
-![Paper Risk view showing five guards, settling T+2 cash, stop decline, and unstopped exposure](images/paper-risk.png)
+![Paper Risk view showing five guards, unsettled T+2 shares, stop decline, and unstopped exposure](images/paper-risk.png)
 
 ![Paper Risk details showing portfolio heat cap, active vs pending risk, and VN-Index context](images/paper-risk-heat.png)
 
@@ -117,22 +130,31 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 2. **`PROTECT IT`:** Set Stop-loss **`60.30`** (`-3.1%`, just under `support 61.20`) and Target **`66.00`** (`+6.1%`). Keep *After it settles* active so your protective bracket arms automatically on **`Tue 17 Nov 13:00`** when shares settle.
 3. **`STOP AGAINST A USUAL DAY`:** `vnt` checks `ATR14` (`1.8%` / `1.12`) and confirms your stop sits **`1.6 usual days`** away (hit on only `4 of 60` past days) — and warns clearly that unsettled shares are unprotected until `Tue 13:00`.
 4. **`SIZE IT FROM RISK`:** Risking `0.5%` of equity (`2,497,000 ₫`) allows up to `1,300` shares, so buying `300` shares (`-643,000 ₫`, `0.1%` risk) stays well within budget with `1.7×` reward-to-risk.
-5. **Optional **`SPLIT TARGETS`** (`s` on BUY `>= 200` shares) & **`RESEARCH` / `YOUR REASON`:**
-   - Press **`s`** on any BUY of `200+` shares to split exits between **`Target 1`** and **`Runner Target 2`**, previewing net P&L across all stop-out, partial target + runner stop, and full hit (`Target 1` shrinks the active stop atomically to runner shares):
-
-![Split Targets configuration showing Target 1 and Runner Target 2 outcomes and T+2 cash-advance impact](images/paper-split-target.png)
-
-   - Move to **`RESEARCH`** (`c` choose, `r` remove, `Enter` inspect) to attach a saved [Research decision](stock.md#connected-research-from-find-source-evidence--saved-decisions) revision (`Watch · v1`) and record **`Which fact`**, **`Wrong if`**, and **`Why`**:
+5. **`RESEARCH` & `YOUR REASON` *(optional accountability links)*:**
+   - Move to the **`RESEARCH`** block (`c` choose, `r` remove, `Enter` inspect) to attach a saved [Research decision](stock.md#connected-research-from-find-source-evidence--saved-decisions) revision (`Watch · v1`) and record **`Which fact`**, **`Wrong if`**, and **`Why`**:
 
 ![Paper order Edit ticket showing optional attached Research revision v1 above Your Reason](images/paper-order-research-attached.png)
 
-6. **`2 Review` & Pre-trade `STRESS-TEST` (`M`):** Confirm all engine checks (`all pass`) and the dated settlement timeline (or press **`M`** for `$0` Go yardsticks vs `ATR14`, ceiling room, `T+2` lock, and sector `%` — read-only, never blocking `Place`):
+6. **`2 Review` (`300 VCB`) & Pre-trade `STRESS-TEST` (`M`):** Confirm all engine checks (`all pass`) and the dated settlement timeline (`Tue 17 Nov 13:00`, or press **`M`** for `$0` Go yardsticks vs `ATR14`, ceiling room, `T+2` lock, and sector `%` — read-only, never blocking `Place`):
 
-![Paper order Review screen showing VNM BUY 500 at 42.30 with settlement date and checks](images/paper-order-review.png)
+![Paper order Review screen confirming all checks pass for BUY 300 VCB at 62.20 before submission](images/paper-order-review.png)
 
-7. **`3 Result`:** Once filled, see order confirmation, remaining cash, settlement timing, and your read-only **`YOUR REASON`** summary (`Enter` opens **Positions** cleanly; any populated `Research`, `Which fact`, `Wrong if`, or `Why` on Edit suppresses duplicate post-fill prompts and carries `Why` straight into **Journal**, while an empty ticket keeps the optional post-fill note box):
+7. **`3 Result` (`300 VCB`):** Once filled, see order confirmation (`#0012`), remaining cash, settlement timing, and your read-only **`YOUR REASON`** summary (`Enter` opens **Positions** cleanly; any populated `Research`, `Which fact`, `Wrong if`, or `Why` on Edit suppresses duplicate post-fill prompts and carries `Why` straight into **Journal**, while an empty ticket keeps the optional post-fill note box):
 
-![Paper order Filled result confirming order #0012, settlement date, and optional journal note box](images/paper-order-result.png)
+![Paper order Filled result confirming order #0012 for 300 VCB, settlement date, and optional journal note box](images/paper-order-result.png)
+
+### Separate walkthrough A: Split-target BUY bracket (`600 FPT`, synthetic data)
+- **What it means:** On any BUY order of `200` shares or more, pressing **`s`** inside `1 Edit` splits exit profit-taking into **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`) while leaving one protective **`STOP`** (`600 @ 84.80`).
+- **Why it matters:** If `Target 1` fills, `vnt` **reduces the stop quantity automatically** from `600` to `300` runner shares without moving your stop price—letting you lock in partial gains while letting the remaining half run.
+- **What the picture shows:** Below, `SPLIT TARGETS` previews net outcomes after fees, `0.10%` sell tax, and estimated `T+2` advance cost across stop-out (`-2,463,915 ₫`), `Target 1` + runner stop (`+289,185 ₫`), and full target hit (`+4,688,160 ₫`).
+
+![Split Targets configuration for synthetic 600 FPT order showing Target 1, Runner Target 2, and net outcomes](images/paper-split-target.png)
+
+### Separate walkthrough B: Reviewing a cash-advance order (`500 VNM`, synthetic data)
+- **What it means:** In an account using `T+2 + advance (Ứng trước)`, `2 Review` shows how a BUY limit order draws against unsettled sale receivables (`Cash after 0 ₫ of 16,551 ₫` remaining settled cash in the synthetic `500 VNM @ 42.30` preview below) using `vnt`'s paper-simulation defaults (`3.5 bps/day`, `10,000 ₫` minimum fee per order; actual broker policies vary).
+- **What to check:** Verify the exact `Until Wed 18 Nov 13:00` settlement warning and **Checks** list (`Cash covers the reserve`, `Stop-loss set`) before pressing `Enter` on `Place`.
+
+![Paper order Review screen for synthetic 500 VNM cash-advance order at 42.30](images/paper-order-review-advance.png)
 
 ### What happens when an order violates a rule (`Not accepted`)
 If you attempt something disallowed — such as selling shares bought yesterday before `T+2 13:00` settlement — `vnt` refuses cleanly, illustrates the timeline, and offers immediate next actions (set a reminder when settled, schedule a post-settlement stop, or edit the order):
@@ -149,7 +171,7 @@ Open **`:plan [SYMBOL]`** from anywhere — or press **`p`** on a flat Stock pag
 
 ![Plan a Trade calculator showing stock and sector concentration cap checks for FPT](images/paper-plan-calc-caps.png)
 
-- **Nine inputs (`Symbol`, `Venue`, `Capital VND`, `Risk %`, `Entry VND`, `Stop VND`, `Target VND`, `Fee bps`, `Sell tax bps`):** Automatically outputs lot-rounded shares (`500` shares = `5` lots on `FPT`), total cash outlay + fee (`44,316,375 ₫`), stopped loss net of fees/tax (`-1,972,500 ₫` / `-0.8%`), target return (`+3,563,625 ₫` / `+1.81 R`), `ATR14` stop distance (`0.8× ATR14`), **`T+2 13:00`** sellable timestamp, and account stock/sector cap checks when an active paper account sets caps.
+- **Nine inputs (`Symbol`, `Venue`, `Capital VND`, `Risk %`, `Entry VND`, `Stop VND`, `Target VND`, `Fee bps`, `Sell tax bps`; note `1 bps = 0.01%`):** In this **illustrative synthetic `FPT` example**, the calculator automatically outputs lot-rounded shares (`500` shares = `5` lots), total cash outlay + fee (`44,316,375 ₫`), stopped loss net of fees/tax (`-1,972,500 ₫` / `-0.8%`), target return (`+3,563,625 ₫` / `+1.81 R`), `ATR14` stop distance (`0.8× ATR14`), **`T+2 13:00`** sellable timestamp, and account stock/sector cap checks when an active paper account sets caps.
 - **Zero-pressure handoffs (`Tab`/`↑`/`↓` field, `←`/`→` venue, when not typing in `Symbol`):**
   - **`c` (or `Ctrl+Y` from anywhere):** Copy the plain-text **`BROKER ORDER CHECKLIST`** (`zero credentials in vnt`).
   - **`d` save decision:** Save your calculated `entry`, `stop`, optional `target`, and sized shares as a frozen **`Plan to act`** Research decision (`no order placed`, returning to `:plan` on save or `Esc`).

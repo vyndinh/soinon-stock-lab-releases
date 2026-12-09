@@ -32,7 +32,8 @@ Records puts local health, Real vs Paper **Fees & tax**, backup reminders (`▲ 
 ![Records Real holdings Closed Trips tab reconciling FIFO round-trip net P&L, commissions, and 0.10% sell tax](images/records-real-closed.png)
 
 ### Safe CSV import with broker presets (`Tab`) & snapshot rollback
-When importing a broker/spreadsheet CSV (`i`), press **`Tab`** or **`↑`/`↓`** on the file path step to cycle built-in presets (**`Auto`**, **`VPS`**, **`SSI`**, **`TCBS`**, **`VNDirect`**, or **`Standard`**, matching CLI `--preset`) for either holdings snapshots or fill ledgers. `vnt` previews every row *before* writing (`+` new, `*` updated, `!` needs fix like fractional shares), lets you pick *Add and update* vs *Replace*, and takes an automatic **snapshot** beforehand so you can restore anytime:
+- **What to do:** Press `i` on **Real holdings**, then press **`Tab`** or **`↑`/`↓`** on the file path step to select a broker format (**`Auto`**, **`VPS`**, **`SSI`**, **`TCBS`**, **`VNDirect`**, or **`Standard`**, matching CLI `--preset`) for holdings snapshots or fill CSVs.
+- **Why it helps:** `vnt` previews every row *before* writing (`+` new, `*` updated, `!` needs fix like fractional shares), lets you pick *Add and update* vs *Replace*, and takes an automatic **snapshot** beforehand so you can restore anytime:
 
 ![Real holdings CSV import preview flagging invalid rows and showing safe snapshot guarantee](images/records-real-import.png)
 
