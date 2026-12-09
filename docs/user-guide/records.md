@@ -1,12 +1,12 @@
 # 8 · Records
 
-**Purpose:** Manage everything private on your computer — read-only tracking of shares you actually own, corporate dividends and ex-dates, verified SQLite database backups, CSV/JSON/HTML exports, feed & calendar diagnostics, industry sector tags, visual themes, and terms/bug reports. **Nothing in Records sends private account data anywhere or places broker orders.**
+**Purpose:** Manage everything private on your computer — read-only tracking of shares you actually own across **`Holdings & Plans`**, **`Closed Trips`**, and **`Real Reasons`**, corporate dividends and ex-dates, **Annual Fees & Tax** separated cleanly between Real and Paper, verified SQLite database backups, CSV/JSON/HTML exports, feed & calendar diagnostics, industry sector tags, visual themes, and terms/bug reports. **Nothing in Records sends private account data anywhere or places broker orders.**
 
 ---
 
 ## Use cases & user stories (Benefits)
 
-- **Monitoring real broker stocks privately:** *"I own 3 real stocks at my broker and want `vnt` to show their technical grades, support/resistance, news, and dividend payouts without touching any broker login."* → Keep them in **Real holdings** (completely separate from Paper cash).
+- **Monitoring real broker stocks & round-trip tax privately:** *"I own 3 real stocks at my broker and want `vnt` to show their technical grades, planned stops, closed FIFO profit after fees/tax, and annual tax totals without touching any broker login."* → Keep them in **Real holdings** (`:portfolio real`) and **Annual Fees & Tax** (`:fees`).
 - **Preventing surprise ex-dividend stop triggers:** *"Why did my stock drop `-4%` at open on ex-dividend day and hit my stop?"* → Track upcoming dates in **Dividends** so warnings appear ahead of time on Today, Briefing, and Stock charts.
 - **Peace-of-mind backups & shareable offline reports:** *"Before updating `vnt`, I want a verified database backup — plus clean standalone HTML reports I can view in any browser."* → Run **Backup** and **Save as page (HTML)**.
 
@@ -14,32 +14,39 @@
 
 ## 1. Records Home
 
-Records puts local health, backup reminders (`▲ No backup yet`), calendar warnings (`2027 calendar not loaded`), and uncategorized sector reminders in one clean index:
+Records puts local health, Real vs Paper **Fees & tax**, backup reminders (`▲ No backup yet`), calendar warnings (`2027 calendar not loaded`), and uncategorized sector reminders in one clean index:
 
-![Records Home showing Real holdings, Dividends, Backup status, Exports, Health, Sectors, Theme, and About](images/records-home.png)
+![Records Home showing Real holdings, Dividends, Annual fees and tax, Backup status, Exports, Health, Sectors, Theme, and About](images/records-home.png)
 
 ---
 
 ## 2. Real holdings (`:portfolio real`)
 
-**Purpose:** Private read-only ledger of real-world shares, cost basis, unrealized P&L against saved daily closes, weights, grades, and upcoming corporate events.
+**Purpose:** Private read-only ledger organized across three tabs (`←`/`→`):
+1. **`Holdings & Plans`:** Reconciles holdings from imported snapshots and logged fills (`f` logs manual BUY/SELL fills; `s` sets planned stop-loss and target), showing cost, saved value, weight, P&L, grade, and upcoming events.
+2. **`Closed Trips`:** Isolated FIFO round-trip ledger reporting win rate, median win/loss `R`, fees, sell tax, and realized P&L (`x` exports CSV/JSON).
+3. **`Real Reasons`:** Saved entry reasons with `Enter` expand and offline `r` re-reads.
 
-![Records Real holdings table showing shares, cost, saved value, weight, P&L, grade, and upcoming events](images/records-real-holdings.png)
+![Records Real holdings table showing Holdings and Plans tab, cost, saved value, weight, P&L, grade, and upcoming events](images/records-real-holdings.png)
 
-### Safe CSV import with pre-save verification & snapshot rollback
-When importing a broker/spreadsheet CSV, `vnt` previews every row *before* writing (`+` new, `*` updated, `!` needs fix like fractional shares), lets you pick *Add and update* vs *Replace*, and takes an automatic **snapshot** beforehand so you can restore anytime:
+![Records Real holdings Closed Trips tab reconciling FIFO round-trip net P&L, commissions, and 0.10% sell tax](images/records-real-closed.png)
+
+### Safe CSV import with broker presets (`Tab`) & snapshot rollback
+When importing a broker/spreadsheet CSV (`i`), press **`Tab`** or **`↑`/`↓`** on the file path step to cycle built-in presets (**`Auto`**, **`VPS`**, **`SSI`**, **`TCBS`**, **`VNDirect`**, or **`Standard`**, matching CLI `--preset`) for either holdings snapshots or fill ledgers. `vnt` previews every row *before* writing (`+` new, `*` updated, `!` needs fix like fractional shares), lets you pick *Add and update* vs *Replace*, and takes an automatic **snapshot** beforehand so you can restore anytime:
 
 ![Real holdings CSV import preview flagging invalid rows and showing safe snapshot guarantee](images/records-real-import.png)
 
 ---
 
-## 3. Dividends & corporate actions
+## 3. Dividends & Annual Fees & Tax
 
-**Purpose:** Track upcoming cash dividends (net of Vietnam's `5%` dividend cash tax) and bonus share issues across both paper and real holdings, and catch unexplained ex-date price drops cleanly:
+- **Dividends:** Track upcoming cash dividends (net of Vietnam's `5%` dividend cash tax) and bonus share issues across both paper and real holdings, and catch unexplained ex-date price drops cleanly *(Paper accounts credit dividends automatically on the ex-date; Real holdings display estimated payouts)*:
 
 ![Records Dividends screen showing upcoming ex-dates, cash/share entitlements, and items to review](images/records-dividends.png)
 
-*(Paper accounts credit dividends automatically on the ex-date; Real holdings display estimated payouts.)*
+- **Annual fees & tax (`:fees` or `:tax`):** Separately totals your **Real** and **Paper** commissions, `0.10%` sell tax, `5%` dividend withholding (distinguishing local estimates from delivered payouts), `Buys / Sells`, and `Subtotal paid` per year—Real and Paper ledgers are never combined into one number (`←`/`→` year, `r` refresh, `x` export):
+
+![Records Annual Fees and Tax view separating Real broker costs and Paper account costs by year](images/records-fees-tax.png)
 
 ---
 
@@ -97,8 +104,8 @@ Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons*
 
 Open **Records** via `F3` → `8` or `:records` (`↑` `↓` and `Enter` open rows; `b` backs up immediately).
 
-- **Real holdings (`:portfolio real`):** `Enter` open stock · `i` CSV import (`e` fix invalid row, `A` confirm save) · `e` edit · `D` remove · `p` refresh prices · `b` include in Daily briefing · `h` restore snapshot · `x` export CSV/JSON.
-- **Dividends:** `n` add manually · `e` edit · `f` fetch VSDC notices · `r` view received this year.
+- **Real holdings (`:portfolio real`):** `←` `→` switch tabs (`Holdings & Plans`, `Closed Trips`, `Real Reasons`) · `Enter` open stock (or expand reason) · `i` CSV import (`Tab`/`↑`/`↓` presets, `e` fix invalid row, `A` confirm save) · `f` log manual BUY/SELL fill · `s` edit planned stop & target · `e` edit · `D` remove · `p` refresh prices · `n` new alert · `b` include in Daily briefing · `r` offline reason re-reads · `h` restore snapshot · `x` export holdings, `Closed Trips`, receipt, or snapshot.
+- **Dividends & Fees & tax (`:fees` / `:tax`):** `n` add dividend · `e` edit · `f` fetch VSDC notices · `r` received this year / refresh · `←` `→` switch year on Fees & tax · `x` export.
 - **Backup & Restore:** `Enter` back up now · `p` pick folder · `←` `→` reminder schedule · `v` verify backup file. To restore, close `vnt` and run in a terminal:
   ```text
   vnt backup verify FILE

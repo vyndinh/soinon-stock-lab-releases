@@ -1,8 +1,8 @@
-# Soinon in Codex and Claude Code (MCP)
+# Soinon in Codex, Claude Code, Desktop and Cursor (MCP)
 
-Connect a local **Codex** or **Claude Code** chat directly to Soinon Stock Lab (`vnt`) through the **Model Context Protocol (MCP)**. You can ask natural-language questions across your watchlist, troubleshoot missing quotes, check 7-factor grades against your saved trading notes, run exact Vietnam-rule paper order previews, and even send a time-limited draft order to `vnt`'s TUI for final human confirmation — all while your TUI remains open beside the chat.
+Connect a local **Codex**, **Claude Code**, **Claude Desktop**, or **Cursor** chat directly to Soinon Stock Lab (`vnt`) through the **Model Context Protocol (MCP)**. Use built-in `/` prompts, run saved-data quant and trade-review tools, view script-free inline SVG charts, troubleshoot missing quotes, queue research decisions (`Needs you`), and send time-limited paper-order drafts to `vnt`'s TUI for final human confirmation — all while your TUI remains open beside the chat.
 
-Your chat host supplies the AI model through its own sign-in and usage plan (requiring **no OpenAI API key inside `vnt`**). MCP opens your SQLite database **read-only**, **never exposes credentials, real holdings, SQL, or file paths**, and **never places an order from chat** without you pressing **Place** inside `vnt`.
+Your chat host supplies the AI model through its own sign-in and usage plan (requiring **no OpenAI API key inside `vnt`**). MCP opens your SQLite database **read-only**, **never exposes credentials, real holdings, SQL, or file paths**, and **never places an order or writes a research note from chat** without you pressing **Place** or confirming inside `vnt`.
 
 ---
 
@@ -13,21 +13,30 @@ Your chat host supplies the AI model through its own sign-in and usage plan (req
 | **Morning market triage** | Summarize your whole watchlist + paper book in one conversational prompt, highlighting missing sessions, price jumps, and Grade shifts. | Reads saved SQLite + optional bounded public fetches; **real broker holdings are never exposed**. |
 | **Thesis reality-check** | Pull today's live/saved bars + 7-factor grade right beside your *own past decision note* (quoted verbatim) so hindsight never rewrites why you bought. | Past notes return as **`quoted_*` untrusted data**, not instructions or rewritten history. |
 | **Risk-checked sizing math** | Test buy/sell share counts against Vietnam `100`-share lots, `floor_vnd` / `ceiling_vnd` daily bands, fees/sell tax, and `T+2` sellable shares before submitting anything. | `preview_paper_order` creates **no order, reservation, or draft**; identical Go rules as TUI Review. |
-| **Chat-assisted order workflow** | Queue a day-limit paper order (with stop/target bracket protection) straight into `vnt`'s **`Agent → Needs you`** inbox while keeping your hands free to verify the chart visually in the TUI. | Off by default per account; requires TUI `o` opt-in, expires in **5 minutes**, max **3 waiting**, and **cannot submit without manual TUI `Place`**. |
+| **Chat-assisted orders & decision notes** | Queue a day-limit paper order (with stop/target bracket protection) or a Research decision (`no_change`, `watch`, `review_plan`, `plan_to_act`) into **`Needs you`** without stealing focus. | Off by default per account for orders; expires in **5 minutes**, max **3 waiting**, `e` copies an order into an editable local draft, and nothing commits without TUI confirmation. |
 
 ---
 
-## 2. What the chat AI can actually see and do (The 7 MCP tools)
+## 2. Built-in `/` prompts, Quant tools & Inline SVG charts
 
-Behind the scenes, Codex and Claude Code talk to `vnt mcp serve` through seven tightly scoped tools:
+### Built-in `/` prompts (`prompts/list`)
+Soinon exposes five MCP prompts (`morning-triage`, `thesis-check`, `plan-and-preview-order`, `trade-postmortem`, and `rule-comparison`). Each prompt returns structured **guardrail instructions** asking the host model to follow integer `VND` sizing, `T+2` settlement, `< 30`-trade disclosures, and `quoted_*` text isolation — **while deterministic arithmetic, risk limits, and order checks are enforced by Soinon's Go tools and paper order engine**.
+
+### What the chat AI can see and do (Read-only, Quant/Review & Inbox tools)
+
+Behind the scenes, your chat host talks to `vnt mcp serve` through tightly scoped tools:
 
 1. **`get_briefing`:** Captures one frozen briefing (`report_id`) of your watchlist and permitted `--account` paper holdings from saved local data.
 2. **`get_stock_review`:** Inspects one stock inside that `report_id` — expected session vs latest saved session, `price_status` (`current`, `behind_expected_session`, or `unavailable`), 60-session coverage, and gap/limitation reasons.
-3. **`get_stock`:** Reads the latest quote (plus timestamp), the last **30 daily bars**, the Go-computed grade & 7-factor breakdown, and coverage. If saved bars are stale/missing for a valid listed stock, performs a bounded single fetch from public feeds (labelled with fetch time, never altering SQLite).
-4. **`get_saved_decision`:** Looks up a specific decision note (`decision_id`) or recent list for a stock (`symbol`), returning your recorded timestamp, saved close, evidence references, and **verbatim quoted note**.
-5. **`preview_paper_order`:** Runs the **exact same dry-run check** as TUI Paper Review (`buy`/`sell`, quantity, day limit in `VND`, optional `stop_loss_vnd`, `target_vnd`, `place_protection`), returning `floor_vnd`, `ceiling_vnd`, fees/tax, remaining cash/sellable shares, or exact refusal reasons.
-6. **`request_paper_order`:** Re-runs the preview and, only if every check passes, writes a signed request into the owner-only `.mcp-inbox` folder with an `idempotency_key` (`pending_review`, valid **5 minutes**, max **3 waiting per account**).
-7. **`get_request_status`:** Checks whether a queued `request_id` is `pending_review`, `declined`, `expired`, `refused`, or `submitted` (along with the Paper Order ID and waiting/partial/filled status).
+3. **`get_stock`:** Reads the latest quote, last **30 daily bars**, the Go-computed grade & 7-factor breakdown, coverage, and an inline SVG chart link (running at most a bounded public fetch if saved bars are behind for a listed stock without altering SQLite).
+4. **`get_saved_decision` & `list_saved_decisions`:** Reads a stock's saved decision revisions (`v1`, `v2`, …), timestamps, evidence references, and **verbatim quoted notes**.
+5. **`scan_stocks`, `size_from_risk`, `get_portfolio_risk`, `get_level_touches`, `get_trade_review`, `get_reason_ledger`, `preview_backtest`:** Eight read-only quant & review tools running locally over saved bars and permitted paper accounts (`100`-share lots, exchange ticks, fees/`0.10%` sell tax, `ATR14` stop multiple, `T+2 13:00` settlement, portfolio heat, `Settling (T+2)`, `±1%` level touches, closed trade post-mortems, and normalized backtest comparisons).
+6. **`preview_paper_order`:** Runs the **exact same dry-run check** as TUI Paper Review (`buy`/`sell`, quantity, day limit in `VND`, optional `stop_loss_vnd`, `target_vnd`, `place_protection`), returning `floor_vnd`, `ceiling_vnd`, fees/tax, remaining cash/sellable shares, or exact refusal reasons.
+7. **`request_paper_order` & `queue_research_decision`:** Writes a time-limited request (`5 minutes`, max `3` pending) into owner-only (`0700`) `.mcp-inbox` with an `idempotency_key` (`pending_review`). Nothing submits until you confirm in the TUI (or press `e` to edit an order draft locally).
+8. **`get_request_status`:** Polls whether a `request_id` is `pending_review`, `declined`, `expired`, `refused`, `submitted` (orders), or `confirmed` (research decisions).
+
+### Script-free Inline SVG Charts (`soinon://chart/<id>.svg`)
+`get_stock` and `preview_backtest` also expose script-free `image/svg+xml` charts plotting **public daily candles or normalized rule curves only** — never embedding your private account balances or dong holdings.
 
 ---
 
@@ -88,20 +97,27 @@ Behind the scenes, Codex and Claude Code talk to `vnt mcp serve` through seven t
    > *"Ask `soinon` to queue a paper buy request for `200 VCB` in `MAIN` at limit `62,000 VND`, stop `59,500 VND`, target `67,000 VND`, with bracket protection on."*
    - Chat calls `request_paper_order` with a unique `idempotency_key` and returns `request_id` (`mcp_...`), `status: "pending_review"`, and the **5-minute expiration time**. *(If your chat host asks you to confirm running the tool, approving the tool call only queues `.mcp-inbox`; no order is placed yet.)*
 3. **Review and place inside `vnt` TUI:**
-   - Your open screen stays undisturbed, while **`Needs you`** on **Agent Home** shows the waiting request.
-   - Select it → `Enter` opens the exact **Paper order Review** ticket → verify fees/stop/chart → press **`Tab`** to **Place** → **`Enter`** (or **`N`** to decline).
+   - Your open screen stays undisturbed, while **`Needs you`** on **Agent Home** (and the top-bar yellow `N needs you` count + optional `--notify` / `:notify` local alerts) surfaces the waiting request.
+   - Select it → `Enter` opens the exact **Paper order Review** ticket → verify fees/stop/chart → press **`Tab`** to **Place** → **`Enter`**, **`N`** to decline, or **`e`** to decline the chat request and copy its terms into an editable local draft.
    - Soinon re-checks session state, cash, price bands, and limits at the moment you press **Place**.
 4. **Follow up from chat:**
    > *"Check the status of `VCB` request `mcp_...` in `MAIN`."*
-   - Chat calls `get_request_status`, reporting `pending_review`, `declined`, `expired`, `refused`, or `submitted` — plus the created paper order ID and live fill state (`waiting`, `partly filled`, or `filled`).
+   - Chat calls `get_request_status`, reporting `pending_review`, `declined`, `expired`, `refused`, `submitted` (orders), or `confirmed` (research decisions) — plus the created paper order ID and live fill state (`waiting`, `partly filled`, or `filled`).
 
 ---
 
-## 4. Connect Codex or Claude Code
+## 4. Connect Codex, Claude Code, Claude Desktop or Cursor
 
 1. **Start `vnt` once first (`vnt tui`):** After any upgrade, launch the TUI once before reconnecting MCP so the SQLite schema is migrated (MCP opens the database read-only and never runs migrations).
-2. **Find your absolute `vnt` path:** Run `command -v vnt` on macOS/Linux (or full `C:\...\vnt.exe` path on Windows).
-3. **Register the local STDIO server:**
+2. **Run setup & doctor in a terminal (easiest path):**
+
+```sh
+vnt mcp setup --account MAIN
+vnt mcp doctor --account MAIN
+```
+
+`vnt mcp setup` checks database and `.mcp-inbox` readiness and prints ready-to-copy snippets for **Codex**, **Claude Code**, **Claude Desktop**, and **Cursor**; `vnt mcp doctor` verifies read-only compatibility and owner-only (`0700`) `.mcp-inbox` permissions without starting the server.
+3. **Or register manually (`command -v vnt` finds your path on macOS/Linux, or full `C:\...\vnt.exe` on Windows):**
 
 **Codex**
 

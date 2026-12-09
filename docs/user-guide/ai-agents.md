@@ -109,26 +109,30 @@ Whenever you trigger an AI feature (or an Auto paper checkpoint hits `09:30 ICT`
 
 | Feature | Mode & Key needed | What goes to a model | What you get back |
 |---|---|---|---|
-| **Market data, Charts, `Find` Ideas & Pick, `Backtest`, `Replay`, `Chart study`, `Paper`, `Go rule` agent** | **100% Free** (no key) | **Nothing leaves your computer** | All quotes, indicators, backtests, simulations, and the `Go rule` baseline |
+| **Market data, Charts, `Find` Ideas & Pick, `Backtest`, `Replay`, `Chart study`, `Paper`, `Go rule` agent, `$0` Pre-trade yardsticks & Habit drills** | **100% Free** (no key) | **Nothing leaves your computer** | All quotes, indicators, backtests, simulations, `$0` Go stress yardsticks/drills, and the `Go rule` baseline |
 | **Ask the model (`Stock → Technicals / Summary`)** | Paid per call (`OPENAI_API_KEY`) | Frozen 7-factor score, bars, levels & quoted notes | Plain-English explanation of what helps/hurts the score and exact levels where factors flip |
 | **Research brief (`Market → Daily briefing → a`)** | Paid per call (`OPENAI_API_KEY`) | Focused watchlist movers, book weights, events & quoted news | Cross-stock priority (`look_first`), `tension` alerts, and follow-up questions *(zero trade advice)* |
 | **Find in words (`Find → Describe`)** | Paid per call (`OPENAI_API_KEY`) | Your search sentence + available factor vocabulary | Deterministic filter preview run locally across saved stocks |
+| **Pre-trade stress-test (`M` on Paper Review)** | `$0` Go first; model tensions opt-in (`y`/`n`) | Frozen draft terms, `$0` yardsticks & quoted notes | `$0` ATR/ceiling/`T+2`/sector checks at once; optional model tensions (never edits or blocks Place) |
+| **Habit coach (`H` on Paper Review)** | `$0` Go first; model locked until `>= 10` trips or `>= 15` studies | Up to 30 closed trips + 40 study calls & drills | Behavioral pattern facts + blind drill links (`t`) without coaching predictions |
 | **Trade coach (`Paper → Review`, `Agent → Lesson → M`)** | Paid per call (`OPENAI_API_KEY`) | Frozen entry/exit facts, your reason & round-trip outcome | Post-mortem critique of timing, stop discipline, and thesis consistency |
 | **Model decisions (`Agent → Decisions / Auto paper`, `Lab → Agent practice`)** | Paid per call (`OPENAI_API_KEY`) | Frozen action window, account limits & risk budget | Structured `BUY`/`SELL`/`CANCEL`/`HOLD`/`ABSTAIN` with factor citations + `Wrong if` |
-| **External Chat (`vnt mcp serve`)** | Your **Codex / Claude Code** plan | Quotes/holdings/notes you ask your chat host about | Read-only research & **queued** paper limit requests (`Needs you` approval still required in TUI) |
+| **External Chat (`vnt mcp serve`)** | Your **Codex / Claude / Cursor** plan | Quotes/holdings/notes you ask your chat host about | Built-in `/` prompts, 8 quant/review tools, inline SVG charts & queued orders/decisions |
 
 ---
 
-## 6. Inside Agent Decisions, Auto paper, Lessons & Model log
+## 6. Inside Agent Decisions, Smart-Veto Audit, Stress-Test, Habit Coach & MCP
 
-### Decision anatomy & Accountability (`Decisions` & `Lessons`)
+### Decision anatomy, Smart-Veto Audit & Accountability (`Track Record` & `Lessons`)
 
 ![Agent Decisions tab showing pending BUY 100 FPT proposal, reasons for/against, after-trade cash impact, and Approve/Decline buttons](images/agent-decisions.png)
 
 Every decision cycle records three permanent layers in SQLite:
 1. **What it saw & proposed:** Exact cited evidence (`Close above MA20`, `RSI14 56.2`, `Volume 1.3×`, `Foreign net sold`), explicit invalidation rule (**`Wrong if: a close below 53.90 (MA50)`**), notional cost, exact `Risk to stop` (`-158,000 ₫`), and remaining cash.
 2. **Engine checks at publication & submission:** Capital limits, stop-loss guard, `T+2` settlement rules, and session timing are checked **both** when proposed and again when executed.
-3. **Closed-trade audit (`Lessons`):** Once closed, `vnt` checks every cited technical factor **`THEN`** vs **`AT EXIT`** to distinguish skill from luck:
+3. **Smart-Veto Audit (`Agent → Track Record`) & Closed-trade `Lessons`:** Track Record runs `$0` extra model calls over saved bars to audit **`MODEL`** against **`GO RULE`** cohorts (`Model HOLD/ABSTAIN on Go BUY`, keeping `UNFILLED` limit orders separate from `5d`/`20d` avoided losses vs missed gains, plus `Model SELL when Go HOLD` and `Model HOLD/ABSTAIN on Go SELL`), while **Lessons** grades every closed trade `THEN` vs `AT EXIT`:
+
+![Agent Track Record comparing Model vs Go Rule outcomes and veto disagreements](images/agent-track-record.png)
 
 ![Agent Lesson view comparing Before thesis and Wrong-if line against After 5/20-day outcomes and Did the reasons hold table](images/agent-lesson.png)
 
@@ -137,17 +141,25 @@ Every decision cycle records three permanent layers in SQLite:
 - **`Paid anyway`:** Profitable exit despite the technical reasons breaking along the way (**warning sign of luck**).
 - **`Broke, and it lost`:** Factors flipped against the trade and it lost money (review why exit/invalidation waited).
 
+### Pre-Trade Stress-Test (`M`) & Habit Coach (`H`)
+
+Two review helpers give deterministic **`$0` Go yardsticks first** before any paid AI call is allowed:
+- **Pre-trade Stress-Test (`M` on Paper `2 Review`):** Reads your draft without editing or blocking `Place`, computing **`FREE $0 GO YARDSTICKS`** (`Stop / usual day` vs `ATR14`, nearest ceiling in `R`, `T+2` lock days, `Sector % after`, `Quote` vs `MA20`) immediately; asking the model for tensions requires explicit `y`/`n` consent.
+- **Habit Coach (`H` on Paper `5 Review`):** Summarizes up to `30` closed round-trips and `40` completed study calls (`win/loss R`, median hold, stop adherence, reason breakdown) and links blind drills (`t`); paid coaching unlocks only after **`>= 10` closed round-trips or `>= 15` completed study calls**.
+
+![Pre-trade Stress-Test panel showing free Go yardsticks alongside model tensions](images/agent-stress-test.png)
+
+![Habit Coach panel showing Go cohort facts and blind drill links](images/agent-habit-coach.png)
+
 ### Benchmarking & Cost Transparency (`Model log`)
 
 ![Agent Model log listing saved AI requests, timestamps, costs, and status](images/agent-model-log.png)
 
 Every call made anywhere in `vnt` writes an entry to **Agent → Model log** showing **feature**, **symbol**, **exact micro-USD cost**, **status**, **evidence SHA-256 hash**, **prompt identifier**, and latency — plus a **30-day spend summary**. Answers stay readable for 7 days and cost records stay saved for 30 days.
 
-### External AI via MCP (`vnt mcp serve`)
+### External AI via MCP (`vnt mcp setup | doctor | serve`)
 
-Prefer talking to **Claude Code** or **Codex**? Connecting `vnt mcp serve` gives your local AI chat seven read/preview/queue tools (`get_briefing`, `get_stock_review`, `get_stock`, `get_saved_decision`, `preview_paper_order`, `request_paper_order`, `get_request_status`).
-
-In practice, traders use it to triage morning stale prices before `09:00 ICT`, pull a stock's 7-factor breakdown right beside their own old verbatim decision note, catch `T+2 13:00` settlement or ceiling/floor blocks via `preview_paper_order`, and queue a 5-minute draft into `Needs you` — **while keeping `Approve / Place` locked strictly inside `vnt`'s TUI** and keeping real holdings completely hidden. See worked prompts and all 5 end-to-end trading scenarios in [Soinon in Codex and Claude Code (MCP)](mcp.md).
+Prefer talking to **Codex**, **Claude Code**, **Claude Desktop**, or **Cursor**? Run `vnt mcp setup --account ACCOUNT` and `vnt mcp doctor --account ACCOUNT` to verify read-only DB compatibility and owner-only (`0700`) `.mcp-inbox` permissions, then connect `vnt mcp serve`. Alongside built-in `/` prompts (which pass **instructions** asking the host model to keep VND math integer-accurate and respect `< 30`-trade and `T+2` disclosures, while Go tools and the order engine enforce every check deterministically), your host gets 8 read-only quant/review tools (`scan_stocks`, `size_from_risk`, `get_portfolio_risk`, `get_level_touches`, `list_saved_decisions`, `get_trade_review`, `get_reason_ledger`, `preview_backtest`), script-free inline SVG charts (`soinon://chart/<id>.svg`, public price/rule curves only with zero private cash), and safe queues (`queue_research_decision`, `request_paper_order`) surfacing under `Needs you`—where `e` copies a queued chat order into an editable local draft before any `Place` confirmation. See [Soinon in Codex, Claude Code, Desktop and Cursor](mcp.md).
 
 ---
 

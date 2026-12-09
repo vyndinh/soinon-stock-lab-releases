@@ -150,7 +150,7 @@ Open any stock by pressing `Enter` or `F2` on a row anywhere in `vnt`, or open *
 | Key | Action |
 |---|---|
 | `B` / `X` | Open Paper BUY / SELL order ticket |
-| `p` | Plan or move your stop-loss / target |
+| `p` | Plan or move your stop-loss / target (or open the account-free `:plan` Trade Calculator when flat with no position or plan) |
 | `n` | Create a new price/indicator alert |
 | `e` | Jump to **What would change it** and **20-session grade** inside **Technicals** (`Enter` on a factor expands its rule) |
 | `g` | Jump to **Lab → Grade check** (from Summary / Technicals) |

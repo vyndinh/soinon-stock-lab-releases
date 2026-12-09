@@ -22,7 +22,7 @@ Every screen in `vnt` shares the same three zones:
    - App name (`Soinon Stock Lab`)
    - Exchange status and Vietnam clock (`● CONTINUOUS 10:42:06` while trading, or `○ CLOSED`, `○ PRE-OPEN`, `ATO`, `LUNCH`, `ATC`)
    - Broad market indices (`VNI`, `VN30`)
-   - Active paper account badge on the right (`▌PAPER DEMO_01` or `STUDY · no orders`)
+   - Active paper account badge on the right (`▌PAPER DEMO_01` or `STUDY · no orders`). Outside `Today` and `Agent home`, a yellow `N needs you` badge (`· until HH:MM` when space permits) counts pending agent proposals and MCP order or decision requests; opt-in local alerts (`--notify`, `VNT_NOTIFY`, or `:notify off|bell|desktop`) can also chime or notify when a price alert fires or a chat order request arrives.
 2. **Place bar & Tabs:** Names the workspace you are in (`TODAY`, `STOCK · VCB`, `PORTFOLIO · DEMO_01`), shows sibling tabs with the open tab inside `[brackets]`, and draws one clean horizontal rule underneath.
 3. **Bottom footer bar:** Names the active mode on the left, lists only actions available right now on this screen, keeps full help one keypress away (`? all keys`), and pins the exit/back control to the right edge.
 
@@ -57,9 +57,9 @@ Every screen in `vnt` shares the same three zones:
 ### 2. Guided onboarding (`Get started`)
 **Purpose:** Give beginners five safe starting workflows with plain-English privacy and cost disclosures before doing anything.
 
-![Get started checklist showing five beginner tasks, data used, privacy, and cost](images/get-started.png)
+![Get started checklist showing five beginner tasks, starter history seeding, data used, privacy, and cost](images/get-started.png)
 
-Notice each row clearly states **what you get**, **what local data it reads**, **whether anything leaves your machine**, and **cost** (`free` vs `model asks first`), and automatically ticks off goals as you try them.
+Notice each row clearly states **what you get**, **what local data it reads**, **whether anything leaves your machine**, and **cost** (`free` vs `model asks first`), and automatically ticks off goals as you try them. When any watched stock has fewer than `60` saved completed daily sessions, a **`STARTER HISTORY`** block lets you press `f` to seed daily bars from public feeds (sending only stock codes at roughly one request per second; `Ctrl+X` stops early while keeping partial saves). Nothing on Get started places an order or sends a model request.
 
 ---
 
@@ -75,7 +75,7 @@ Notice each row clearly states **what you get**, **what local data it reads**, *
 
 ![Command bar suggesting a corrected alert command from misspelled input](images/command-bar.png)
 
-For example, typing `:alrt fpt 54` suggests `:alert FPT above 54.00`, explains why it chose `above` relative to the current quote, and waits cleanly until you confirm.
+For example, typing `:alrt fpt 54` suggests `:alert FPT above 54.00`, explains why it chose `above` relative to the current quote, and waits cleanly until you confirm. Helpful direct commands include `:plan FPT` (account-free trade calculator, or `p` on a flat Stock page), `:fees` / `:tax` (annual Real vs Paper fees & tax ledger), `:notify desktop` (`off` / `bell` / `desktop`), `:brief`, `:history FPT`, `:backtest`, `:portfolio real`, and `:backup`.
 
 ---
 

@@ -98,10 +98,35 @@ No single indicator works in every market condition. Knowing **when each rule th
 
 ---
 
-## 6. Recommended beginner workflow
+## 6. Shared-Cash Portfolio Pool Backtests & Idea Check (`v0.2.0-rc.8`)
+
+Testing one ticker at a time can create an illusion: **"If `Breakout` worked on `MWG`, `VCB`, and `FPT` individually, wouldn't owning all 30 `VN30` stocks have multiplied my money?"** In reality, signals cluster together in market rallies, competing for the same cash and position slots while **`T+2` sale-cash settlement** holds proceeds between exits and re-entries.
+
+### Portfolio Pool Backtest (`Lab → Backtest → P` or `vnt backtest portfolio`)
+
+![Shared-cash VN30 20-day breakout pool backtest showing capital contention, T+2 settlement, and per-stock contributors](images/lab-pool-summary.png)
+
+In **Shared-Pool** mode (`500,000,000 ₫` pool, `Max 5 slots` = `20%` per slot, `100-sh` round lots, `Locked floor/ceiling waits`), all 30 `VN30` stocks (or your Watchlist) share one cash ledger and rank simultaneous entries by `20d RS vs VNI`:
+- **Worked `VN30` session example (`29 Sep 2026 – 13 Nov 2026`):** `15` `20-day breakout` entry signals fired (`6/30` stocks eligible), **only `5` filled** (`33.3%` capture), and **`10` signals were skipped** because all `5` slots were full. Even during a `-6.6%` equal-weight `VN30` pullback (`466.8M ₫`), slot caps and winners (`MWG +12.75M ₫`, `VCB +8.34M ₫`, `FPT +3.73M ₫` offsetting `SSI -4.11M ₫` and `HPG -8.87M ₫`) kept the pool at **`511,837,330 ₫` (`+2.4%` net)**.
+- Press `Enter` to inspect individual entry/exit **`POOL FILLS`**, or `s` to compare against single-stock **`100-sh account`** sizing (`Cash`, `Max pos`, `Risk`, `Min fee`, `T+2`).
+- **Survivorship caveat:** Evaluates today's `VN30` constituents backwards over saved bars (delisted or replaced former index members are absent unless manually tracked).
+
+![Portfolio Pool individual fills log and equity ledger](images/lab-pool-fills.png)
+
+### Idea Check (`Lab → Grade check → Ideas (i)`)
+
+Before spending time on a setup, **Idea Check** evaluates `6` built-in scanner patterns across all saved **`VN30`** or **`VN100`** names (`0` network calls), de-clustering repeat signals (`<= 5d`), stripping data gaps/rewrites, and splitting results by market regime (**`VN-Index > MA50`** vs **`<= MA50`**) once **both cohorts reach at least `30` completed `20D` trades** (otherwise suppressing the split cleanly so small numbers cannot mislead you).
+
+![Lab Idea Check showing 5-day and 20-day cohort returns and 10-day high/low excursions split by VN-Index vs MA50](images/lab-idea-check.png)
+
+- **Reading the example (`Oversold near support · VN30`):** Across `72` completed `20D` trades (`78` signals), setups fired when `VN-Index > MA50` delivered **`+3.1%` 5D median / `+6.4%` 20D median** (`+3.4 pts` vs index), whereas buying the exact same oversold signal when `VN-Index <= MA50` gave **`-1.2%` 20D median** (`-4.6%` typical `10D` downside excursion!). Press `t` directly on any Idea Check setup to drill it blind in **Chart Study**.
+
+---
+
+## 7. Recommended beginner workflow
 
 Never judge any idea from a single number on a single stock:
 
-1. **Quick glance in Stock (`Backtest` tab):** Check all 4 presets on the stock you are researching alongside any trade you already hold on that name (`YOUR OWN TRADE`).
-2. **Check robustness in Lab (`Compare` & `Watchlist`):** Switch across `1y`, `2y`, `5y` and run across your entire **watchlist** (`VN30` / `VN100`) so one lucky stock cannot fool you. Inspect `d details` (full report) for **Profit factor**, **Return ex-best**, and **Degraded fills**.
-3. **Verify your own execution with Replay:** Once you find an interesting period, use **Replay same period (`p`)** in Lab to step through those exact dates **blindly day by day**, seeing whether *you* actually have the discipline to take every signal, respect `T+2`, and survive the drawdowns in real time!
+1. **Quick glance in Stock (`Backtest` tab) & Idea Check (`i`):** Compare all 4 presets on one stock alongside **Idea Check** across `VN30`/`VN100` to see whether a setup works across the broad universe and which `VN-Index` regime favors it.
+2. **Test Capital Realism in Lab (`Compare` & `Shared Pool P`):** Switch across `1y`, `2y`, `5y`, toggle `s` (`unit` vs `100-sh account` sizing), and inspect `P` (**Shared-Pool**) plus `d details` (`Profit factor`, `Return ex-best`, `Degraded fills`, `Band-deferred` exits).
+3. **Verify your own execution with Replay & Chart Study:** Use **Replay same period (`p`)** or **Chart Study (`t` / `C`)** to step through exact past dates **blindly day by day**, verifying whether *you* actually take signals cleanly, respect `T+2`, and survive drawdowns!

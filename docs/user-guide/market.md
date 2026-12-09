@@ -64,7 +64,7 @@ Supported triggers:
 ![Alert inbox showing fired alerts at top and waiting triggers with live distances below](images/market-alerts.png)
 
 - **`FIRED`** sits at the top (`●` marks unread) showing when it fired, the trigger price, and current price.
-- **`WAITING`** tracks every active rule alongside **`DISTANCE`** (e.g., `+1.9% to level`) so you know immediately which watches are getting close. *(Alerts only check live quotes while `vnt` is open; moves while closed are not replayed.)*
+- **`WAITING`** tracks every active rule alongside **`DISTANCE`** (e.g., `+1.9% to level`) so you know immediately which watches are getting close. When a trading day reaches the closing transition (`14:45` post-close or `15:00` closed), `vnt` performs a single daily-bar refresh bypassing the normal 5-minute cooldown so end-of-day indicator alerts reflect the official close promptly (subsequent refreshes retain the 5-minute interval). *(Alerts only check live quotes while `vnt` is open; moves while closed are not replayed. Start with `--notify bell|desktop` or run `:notify` to opt into local alert notifications, rate-limited to one per 30 seconds.)*
 
 ---
 

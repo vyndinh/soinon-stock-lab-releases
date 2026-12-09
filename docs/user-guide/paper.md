@@ -38,10 +38,15 @@ Notice how **`NEEDS YOU`** puts risk gaps right up front (`VIX and TCX have no s
 
 ![Paper Positions tab showing holdings table and selected position lot breakdown, orders, and notes](images/paper-positions.png)
 
-### `2 Orders` & Protection states
+### `2 Orders`, Passive Limit Queues, Split Targets & `UNSETTLED T+2` Receivables
 **Purpose:** Follow every resting, queued, filled, cancelled, or rejected order with plain-English triggers (**`IT FILLS WHEN`** and **`GOOD UNTIL`**) and saved **Drafts**.
 
-![Paper Orders tab showing active bracket stops, waiting limit orders, and order lifecycle](images/paper-orders.png)
+![Paper Orders tab showing passive limit FIFO queue estimate, split-target bracket legs, and unsettled T+2 sale receivables](images/paper-orders.png)
+
+Look at all three real-session protections shown on **`2 Orders`**:
+- **Passive limit queue (`PASSIVE LIMIT QUEUE`):** Open limit buys estimate shares ahead at that bid tier from public top-of-book depth and matched trades (for example `BUY 400 VCB @ 61.80` showing `QUEUE · ~142,300 sh ahead (42,700 traded) of 185,000 initial`; cancellations ahead between polls are not observable). Amending (`A`) a resting order follows FIFO priority strictly: **reducing quantity** keeps your place in line, **changing price** resets your priority to the back of the new tier, and **increasing shares is refused (`cannot amend upward`)** so you must place a separate order instead of jumping ahead or losing existing priority.
+- **Split-target brackets:** On a BUY of at least `200` shares (`s` inside `1 Edit`), split-target brackets show **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`), and the armed **`STOP`** shrinks atomically to the remaining runner shares (`600 -> 300`) when `Target 1` fills—without ever shifting your stop price automatically.
+- **`UNSETTLED T+2 SALE RECEIVABLES`:** Under `T+2` sale-cash modes, the bottom ledger tracks pending cash proceeds beside `Settled free cash` and exact `SETTLES AT (T+2)` timestamps (`#0010 VNM 21,180,000 ₫` settling `Wed 18 Nov 13:00`). Both Review and Submit recognize due sale proceeds consistently once `T+2 13:00` passes, even before an explicit sweep runs.
 
 **Understanding stop protection states:**
 - `● order active` — Live stop order armed and watching quotes while `vnt` runs.
@@ -57,9 +62,11 @@ Notice how **`NEEDS YOU`** puts risk gaps right up front (`VIX and TCX have no s
 ![Paper Journal tab pairing trade entries, reasons, and manual notes](images/paper-journal.png)
 
 ### `4 Performance` & `Trade review`
-**Purpose:** Judge closed trades after fees and sell tax — tracking equity against `VN-Index`, win/loss averages, stop discipline (*With a stop* vs *Stop kept*), and **`R` multiples**. Pressing **`i`** opens closed-trade **Details**, breaking down exact **1-VND closed-trade P&L** (gross capture, credited dividends, and actual fill fees/tax), **decision-to-fill slippage coverage**, and **loss beyond planned risk (`-1R`)**. This compares the total after-cost net loss with the original planned risk; it is separate from the stop-to-fill price shortfall.
+**Purpose:** Judge closed trades after fees, sell tax, and cash-advance financing — tracking equity against `VN-Index`, win/loss averages, stop discipline (*With a stop* vs *Stop kept*), and **`R` multiples**. Pressing **`i`** opens **`PERFORMANCE DETAILS`**, breaking down exact **1-VND closed-trade P&L** (gross capture, credited dividends, commissions, sell tax, and **Advance fees** — matching `Positions` `LAST CLOSED` to the exact dong!), **decision-to-fill slippage coverage**, **loss beyond planned risk (`-1R`)**, and a separate **`Unfilled-order advances`** / **`Net after unfilled adv.`** reconciliation whenever advance financing was charged on an order that later cancelled or expired without filling (retained cleanly even after account resets).
 
-![Paper Performance tab showing equity curve vs VN-Index and closed trades table with R-multiples](images/paper-performance.png)
+![Paper Performance tab showing equity curve vs VN-Index, advance-fee P&L bridge, and closed trades table](images/paper-performance.png)
+
+![Paper Performance Details reconciling closed-trade P&L with separate unfilled-order advance fees](images/paper-unfilled-advances.png)
 
 Selecting any closed trade opens **Trade review**, putting **Your plan** beside **What happened** over an enlarged price chart marking entry (`B`), exit (`S`), plan edits (`◆`), and fill receipts (plus an optional paid AI Trade coach reading objective facts only):
 
@@ -75,18 +82,22 @@ When an order carried an attached **Research decision** (such as `Review plan ·
 
 ![Paper Review tab tracking weekly trades opened, stop discipline, benchmark comparison, and entry reasons](images/paper-review.png)
 
-Opening **Your reasons** groups closed trades by the structured entry reasons you chose on buy tickets (*Volume confirmation*, *Price above MA20*, *A level you named*) and checks how often each condition still held 5 and 20 sessions later (*blind replays are counted separately so practice stays clean*):
+Opening **Your reasons (`w`)** groups closed trades by the structured entry reasons you chose on buy tickets (*Volume confirmation*, *Price above MA20*, *A level you named*) and checks how often each condition still held 5 and 20 sessions later (*blind replays are counted separately so practice stays clean*). Pressing **`H`** opens **Habit coach** across up to 30 closed round-trips and 40 completed Chart Study calls (`$0` Go cohort facts + blind drill links via `t`; model summary unlocks once the account reaches `>= 10` closed round-trips or `>= 15` study calls — see [7 · Agent](agent.md#5-pre-trade-stress-test--habit-coach)):
 
 ![Your reasons ledger grouping trades by entry reason such as Volume confirmation and Price above MA20](images/paper-your-reasons.png)
 
 ### `More` → `Accounts` & `Risk`
-- **Accounts:** Switch active accounts, create new sandboxes, edit fees/limits for future orders cleanly (never rewriting past fills), or reset an account with an automatic backup first:
+- **Accounts:** Switch active accounts, create new sandboxes, edit fees, limits, and **Sale cash** policy (`Instant (legacy)`, `T+2 settled`, or **`T+2 + advance (Ứng trước)`** at `3.5 bps/day`, min `10,000 ₫` fee per order) for future orders cleanly without rewriting past fills, or reset an account with an automatic backup first (preserving historical evidence):
 
 ![Paper Accounts manager listing DEMO_01 and other paper accounts](images/paper-accounts.png)
 
-- **Risk:** Review **hard limits enforced by the engine on every order** (`Daily loss` pauses new buys; `Open positions` blocks excess slots), toggle optional **Guards** (*Stop-loss on every buy*, *Cap per stock*, *Pause after a drawdown*, which tracks both realized losses and marked open losses so new buys block while `Sell` and `Cancel` stay open), inspect **saved-close stop notices** (the dated saved close is below an active stop; this does not establish when it crossed or prove a gap, and a stop-limit may not fill below its limit), and measure current portfolio stop exposure:
+![Editing paper account fees, limits, and T+2 sale-cash policy](images/paper-account-policy.png)
 
-![Paper Risk view showing engine-enforced daily loss and open position caps alongside toggleable guards](images/paper-risk.png)
+- **Risk:** Review **hard limits enforced by the engine on every order** (`Daily loss` pauses new buys; `Open positions` blocks excess slots), select with `↑`/`↓` and toggle **`g`** across **Five Guards** (*Stop-loss on every buy*, *Cap per stock `at cost`*, *Pause on drawdown* — separating a latched **Realized drawdown** pause requiring manual resume in Risk from **Marked drawdown**, which recalculates open close losses at Review and submit so a recovering saved close automatically restores BUY eligibility — *Cap per sector* with `s` Sectors tagging, and *Cap on portfolio heat* combining active stop losses with unstopped/settling notional), inspect **saved-close stop notices** when a holding closed below its active stop, and scroll **What is at risk now** (`Settling (T+2)`, `Decline to active stops`, `Unstopped / settling notional`, `VN-Index` context) via `PgUp`/`PgDn`:
+
+![Paper Risk view showing five guards, settling T+2 cash, stop decline, and unstopped exposure](images/paper-risk.png)
+
+![Paper Risk details showing portfolio heat cap, active vs pending risk, and VN-Index context](images/paper-risk-heat.png)
 
 ---
 
@@ -106,15 +117,18 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 2. **`PROTECT IT`:** Set Stop-loss **`60.30`** (`-3.1%`, just under `support 61.20`) and Target **`66.00`** (`+6.1%`). Keep *After it settles* active so your protective bracket arms automatically on **`Tue 17 Nov 13:00`** when shares settle.
 3. **`STOP AGAINST A USUAL DAY`:** `vnt` checks `ATR14` (`1.8%` / `1.12`) and confirms your stop sits **`1.6 usual days`** away (hit on only `4 of 60` past days) — and warns clearly that unsettled shares are unprotected until `Tue 13:00`.
 4. **`SIZE IT FROM RISK`:** Risking `0.5%` of equity (`2,497,000 ₫`) allows up to `1,300` shares, so buying `300` shares (`-643,000 ₫`, `0.1%` risk) stays well within budget with `1.7×` reward-to-risk.
-5. **`RESEARCH` & `YOUR REASON` *(optional accountability links)*:**
-   - Move to the **`RESEARCH`** block (`c` choose, `r` remove, `Enter` inspect) to attach a saved [Research decision](stock.md#connected-research-from-find-source-evidence--saved-decisions) revision (such as `Watch · v1`) for this stock. The picker names the paper account and exact revision that will attach — **attaching research sets no price, size, stop, or reason, and places no order**:
+5. **Optional **`SPLIT TARGETS`** (`s` on BUY `>= 200` shares) & **`RESEARCH` / `YOUR REASON`:**
+   - Press **`s`** on any BUY of `200+` shares to split exits between **`Target 1`** and **`Runner Target 2`**, previewing net P&L across all stop-out, partial target + runner stop, and full hit (`Target 1` shrinks the active stop atomically to runner shares):
+
+![Split Targets configuration showing Target 1 and Runner Target 2 outcomes and T+2 cash-advance impact](images/paper-split-target.png)
+
+   - Move to **`RESEARCH`** (`c` choose, `r` remove, `Enter` inspect) to attach a saved [Research decision](stock.md#connected-research-from-find-source-evidence--saved-decisions) revision (`Watch · v1`) and record **`Which fact`**, **`Wrong if`**, and **`Why`**:
 
 ![Paper order Edit ticket showing optional attached Research revision v1 above Your Reason](images/paper-order-research-attached.png)
 
-   - Under **`YOUR REASON`**, optionally pick the primary technical fact (`Price above MA20`, `Volume confirmation`, `A level you named`), set **`Wrong if`**, and write a brief **`Why`** so **Your reasons** can verify 5 and 20 sessions later whether your premise held.
-6. **`2 Review`:** Confirm all engine checks (`all pass`) and the dated settlement timeline:
+6. **`2 Review` & Pre-trade `STRESS-TEST` (`M`):** Confirm all engine checks (`all pass`) and the dated settlement timeline (or press **`M`** for `$0` Go yardsticks vs `ATR14`, ceiling room, `T+2` lock, and sector `%` — read-only, never blocking `Place`):
 
-![Paper order Review screen confirming all checks pass and showing final timeline before submission](images/paper-order-review.png)
+![Paper order Review screen showing VNM BUY 500 at 42.30 with settlement date and checks](images/paper-order-review.png)
 
 7. **`3 Result`:** Once filled, see order confirmation, remaining cash, settlement timing, and your read-only **`YOUR REASON`** summary (`Enter` opens **Positions** cleanly; any populated `Research`, `Which fact`, `Wrong if`, or `Why` on Edit suppresses duplicate post-fill prompts and carries `Why` straight into **Journal**, while an empty ticket keeps the optional post-fill note box):
 
@@ -127,14 +141,30 @@ If you attempt something disallowed — such as selling shares bought yesterday 
 
 ---
 
+## 4. Account-Free Trade Calculator (`:plan` / `p`)
+
+Open **`:plan [SYMBOL]`** from anywhere — or press **`p`** on a flat Stock page — to size a trade before committing to any order or even creating a paper account:
+
+![Plan a Trade calculator sizing 500 FPT from 0.80% risk with fee, tax, ATR14 multiple, T+2 settlement, and broker checklist](images/paper-plan-calc.png)
+
+![Plan a Trade calculator showing stock and sector concentration cap checks for FPT](images/paper-plan-calc-caps.png)
+
+- **Nine inputs (`Symbol`, `Venue`, `Capital VND`, `Risk %`, `Entry VND`, `Stop VND`, `Target VND`, `Fee bps`, `Sell tax bps`):** Automatically outputs lot-rounded shares (`500` shares = `5` lots on `FPT`), total cash outlay + fee (`44,316,375 ₫`), stopped loss net of fees/tax (`-1,972,500 ₫` / `-0.8%`), target return (`+3,563,625 ₫` / `+1.81 R`), `ATR14` stop distance (`0.8× ATR14`), **`T+2 13:00`** sellable timestamp, and account stock/sector cap checks when an active paper account sets caps.
+- **Zero-pressure handoffs (`Tab`/`↑`/`↓` field, `←`/`→` venue, when not typing in `Symbol`):**
+  - **`c` (or `Ctrl+Y` from anywhere):** Copy the plain-text **`BROKER ORDER CHECKLIST`** (`zero credentials in vnt`).
+  - **`d` save decision:** Save your calculated `entry`, `stop`, optional `target`, and sized shares as a frozen **`Plan to act`** Research decision (`no order placed`, returning to `:plan` on save or `Esc`).
+  - **`B` open in paper:** Launch an editable Paper BUY limit draft prefilled with your sized shares, limit, stop, and target while **preserving validated exchange metadata** (for instance carrying **`SHS / HNX`** cleanly even without a cached quote; never auto-submitted).
+
+---
+
 ## How to open and use Paper (Controls)
 
-Open **Paper** via `F3` → `5`, `:portfolio`, or `P` on the Market board. Switch tabs with `←` `→` or `0`–`5`, and open **Accounts / Risk** with `m` (`Esc`/`q` closes Paper).
+Open **Paper** via `F3` → `5`, `:portfolio`, or `P` on the Market board (`:plan [SYMBOL]` opens the calculator). Switch tabs with `←` `→` or `0`–`5`, and open **Accounts / Risk** with `m` (`Esc`/`q` closes Paper).
 
 ### Quick reference keys
-- **Order ticket (`B` buy / `X` sell anywhere):** `↑` `↓` field · `←` `→` choice · `t` order type · `r` size from risk (or remove attached research when on `Research`) · `c` choose research (on `Research` field) or list checks · `Enter` Review → submit (`r` refreshes stale quotes) · `Esc` discard.
+- **Order ticket (`B` buy / `X` sell anywhere):** `↑` `↓` field · `←` `→` choice · `t` order type · `r` size from risk (or remove attached research when on `Research`) · `s` Split Targets (`>= 200` BUY shares) · `M` (`2 Review`) Pre-trade `STRESS-TEST` · `c` choose research (on `Research` field) or list checks · `Enter` Review → submit (`r` refreshes stale quotes) · `Esc` discard.
 - **Positions:** `B` / `X` buy/sell · `p` edit stop/target plan · `n` note · `F2` open Stock page.
-- **Orders:** `Enter` details (`e` inspect attached Research) · `A` amend price/size · `C` cancel (asks first) · `f` filter · `d` drafts & queued orders.
+- **Orders:** `Enter` details (`e` inspect attached Research) · `A` amend (reduces qty keeping FIFO priority, changes price moving to back; extra shares need a new order) · `C` cancel (asks first) · `f` filter · `d` drafts & queued orders.
 - **Journal:** `n` new note · `A`/`Enter` edit/annotate · `D` delete (asks first) · `v` by trade/event · `/` filter · `r` note history · `x` export CSV.
-- **Performance & Review:** `Enter` open Trade review (`e` original Research · `M` coach · `x` export CSV/JSON/HTML page, `s` sharing copy) · `s` save equity now · `w` open **Your reasons** · `A` Agent track record · `i` closed-trade P&L & slippage details.
-- **Accounts & Risk:** `Enter` switch/restore account · `n` new · `e` edit fees/limits · `R` reset (backs up first) · `g` toggle guards on Risk.
+- **Performance & Review:** `Enter` open Trade review (`e` original Research · `M` coach · `x` export CSV/JSON/HTML page, `s` sharing copy) · `s` save equity now · `w` open **Your reasons** · `A` Agent track record · `H` Habit coach · `i` **`PERFORMANCE DETAILS`** (incl. unfilled advances).
+- **Accounts & Risk:** `Enter` switch/restore account · `n` new · `e` edit fees/limits/Sale cash (`←`/`→` policy) · `R` reset (retaining unfilled advance disclosures) · `g` toggle guards on Risk · `s` Sector tags · `PgUp`/`PgDn` scroll risk details.

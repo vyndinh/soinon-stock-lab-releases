@@ -17,10 +17,10 @@
 
 Each paper account has limits checked by the app's own code on every order,
 yours and the agent's alike: the daily loss limit, the number of open
-positions, and the guards you turn on (a stop on every buy, a cap per
-stock, a pause on drawdown). Agent sessions add their own limits on buy
-size, holdings, stock count, daily loss and the number of actions. A model
-cannot change or bypass them.
+positions, and the five guards you turn on (a stop on every buy, a cap per
+stock, a pause on drawdown, a cap per sector, and a cap on portfolio heat).
+Agent sessions add their own limits on buy size, holdings, stock count, daily
+loss, and the number of actions. A model cannot change or bypass them.
 
 ## Where your data lives
 
@@ -55,6 +55,8 @@ cost nothing**. These optional features call a language model and are
 | Explain a stock's score | `M` on Stock → Summary or Technicals |
 | Describe a screen in words | Find → Describe, `:find` |
 | Research brief | `a` in the daily briefing, `:brief agent` |
+| Pre-trade stress-test | `M` on Paper ticket `2 Review` (`$0` Go yardsticks first; model tensions opt-in; never blocks Place) |
+| Habit coach | `H` on Paper → `5 Review` (`$0` Go cohort facts & drills first; model unlocks at `>= 10` trips or `>= 15` study calls) |
 | Trade coach | `M` on a closed trade under Paper → Performance or Review |
 | Model decisions | Agent: Auto paper or approvals with the model; agent practice |
 
@@ -75,7 +77,11 @@ models on their own.
 
 The [local MCP connection](mcp.md) uses the chat host's model and usage
 plan. Requested quotes, paper holdings, notes and decisions can enter the
-host's conversation and reach its model provider.
+host's conversation and reach its model provider. Pending chat order and
+research-decision requests appear in the top-bar `N needs you` count (and
+optional `:notify` alerts) without stealing focus; pressing `e` on a queued
+order request declines the chat request and copies its terms into an editable
+local draft before anything can be submitted.
 
 ## Reporting a problem
 

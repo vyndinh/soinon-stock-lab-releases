@@ -240,6 +240,22 @@ Whenever you inspect a stock in **`3 · Stock`**, answer these five questions in
 4. **Is momentum healthy or stretched?** Avoid combining 3 oscillators that measure the exact same thing (`RSI` + `Stochastic` + `MACD` = **indicator redundancy**). Pick **one factor per category**: Trend + Level + Volume + Momentum.
 5. **Where am I wrong, and does math favor me?** Place your **Stop-loss** slightly *under* support and at least **`1.0×–1.5× ATR14`** away, verify reward is **`>= 1.5R–2R`**, size shares from **`0.5%–1%` account risk**, and remember **`T+2 13:00` settlement** locks new buys for two trading days!
 
+### Curing hindsight bias: Blind Chart Study, Regime Packs & Idea Check (`v0.2.0-rc.8`)
+Static charts fool every beginner because the right half of the chart already shows who won. In **`6 · Lab`**, you can train your eye without peeking:
+- **Regime Packs (`Lab → Chart study → Regime packs`):** Drills `5` blind windows (`Stock A–E`, 60 visible bars + 20 hidden bars) grouped strictly on pre-reveal bars `0..59` (**`Uptrend`**, **`Downtrend`**, or **`Sideways`**) across `VN30`, `VN100`, or your saved history—so you practice matching strategy to regime before seeing the ticker or date.
+
+![Chart Study Regime Pack selecting Uptrend blind drills across 5 hidden stocks](images/lab-study-regime-pack.png)
+
+- **Blind Canvas & Drawn Level Touches (`±1%`):** Step bar-by-bar (`n` / `Space`), draw support/resistance lines (`d`), and commit your call (`Tab` to edit `Call`/`Stop`/`Target`/`Reason`, `Enter` to save). Afterward, the 3-tab Review grades `+5`/`+10`/`+20`-bar outcomes (`[1 Calls]`) and plots your drawn **`±1%` Level touches** (`[2 Touches]`) alongside your real/paper trade history (`[3 Trade]`).
+
+![Chart Study active blind canvas hiding ticker and dates](images/lab-study-stepped.png)
+
+![Chart Study review Level Touches tab showing price touches inside a ±1% shaded support/resistance zone](images/lab-study-level-touches.png)
+
+- **Testing Ideas Across `VN30` / `VN100` (`Idea Check`):** Before trusting any indicator pattern, press `g` then `i` in Lab to compare `5D` / `20D` median returns and `10D` high/low excursions split by **`VN-Index > MA50`** vs **`<= MA50`** (automatically suppressed below `30` trades per cohort so small samples never fool you), and press `v` (`Stock → Compare`) to contrast two stocks side-by-side before placing a plan.
+
+![Idea Check showing 5-day and 20-day outcomes and 10-day excursions split by VN-Index vs MA50](images/lab-idea-check.png)
+
 ### Treating grades as descriptions, never predictions
 `vnt`'s 7-factor Grade (`A+` to `D`) simply adds 7 transparent daily checks. Verify how grades performed on your own saved history using **Lab → Grade check** and practise reading charts blind in **Lab → Chart study** before risking real convictions.
 

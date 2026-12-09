@@ -49,7 +49,7 @@ While running, you can inspect today's **reasons for (`+`)**, **reasons against 
 
 ## 3. Decisions (`Needs you`)
 
-**Purpose:** Co-pilot approval workflow where every proposal expires automatically (**60 seconds** after publication, with frozen evidence expiring permanently after **5 minutes** or after `14:30 ICT`) and **nothing is placed until you confirm** in the Paper order Review step. Validated agent runs can explicitly output **`HOLD`** (complete evidence favors waiting) or **`ABSTAIN`** (insufficient/conflicting evidence — never guessing), and expired proposals within the 5-minute window can be **Revalidated** locally in Go with zero extra AI spend.
+**Purpose:** Co-pilot approval workflow where every agent proposal expires automatically (**60 seconds** after publication, with frozen evidence expiring permanently after **5 minutes** or after `14:30 ICT`) and **nothing is placed until you confirm** in the Paper order Review step. Queued **MCP paper-order** and **research-decision** requests from Codex / Claude / Cursor also appear under **`Needs you`** (press `A` to open Paper Review, `N` to decline, or **`e` to decline the chat request and copy its terms into an editable local paper draft**; confirm queued research notes into saved Research & Evidence notes). Validated agent runs can explicitly output **`HOLD`** (complete evidence favors waiting) or **`ABSTAIN`** (insufficient/conflicting evidence — never guessing), and expired proposals within the 5-minute window can be **Revalidated** locally in Go with zero extra AI spend.
 
 ![Agent Decisions tab showing pending BUY 100 FPT proposal, reasons for/against, after-trade cash impact, and Approve/Decline buttons](images/agent-decisions.png)
 
@@ -61,19 +61,32 @@ Look at the `BUY 100 FPT · limit 55.40` example:
 
 ---
 
-## 4. Track record & Lessons
+## 4. Track record, Smart-Veto Audit & Lessons
 
-**Purpose:** Keep full historical accountability across every Auto paper and approval session — then drill into individual **Lessons** comparing **`Before`** (the original thesis, factors, and `Wrong if` condition) against **`After`** (5/20-day return vs `VN-Index` and **`DID THE REASONS HOLD?`**):
+**Purpose:** Keep full historical accountability across every Auto paper and approval session — benchmarking **`MODEL`** sessions side-by-side against the matched free **`GO RULE`** cohort (`0` extra model calls from saved bars), auditing **`DIFFERING CHOICES VS GO RULE`** (`Model HOLD/ABSTAIN on Go BUY`, keeping `UNFILLED` limit orders separate from `5d`/`20d` avoided-loss vs missed-gain outcomes, `Model SELL when Go HOLD`, and `Model HOLD/ABSTAIN on Go SELL`) plus **`RECENT VETO EXAMPLES`**, and drilling into **Lessons** comparing **`Before`** (`Wrong if`) against **`After`** (`DID THE REASONS HOLD?`):
 
-![Agent Track record listing sessions, hit rates, returns, and decision counts](images/agent-track-record.png)
+![Agent Track record comparing Model vs Go Rule cohorts, differing veto choices, and outcomes](images/agent-track-record.png)
 
 ![Agent Lesson view comparing Before thesis and Wrong-if line against After 5/20-day outcomes and Did the reasons hold table](images/agent-lesson.png)
 
 ---
 
-## 5. Model log
+## 5. Pre-trade Stress-Test & Habit Coach
 
-**Purpose:** Audit every single AI model call made anywhere in `vnt` (score explanations, Find queries, Research briefs, Trade coach, Agent proposals) with timestamps, feature filters, and 30-day dollar spend:
+Two deterministic coaching tools compute **`$0` free Go yardsticks and behavioral facts first** before offering optional opt-in model commentary:
+- **Pre-trade Stress-Test (`M` on Paper ticket `2 Review`):** Reads the order draft read-only (never edits fields or blocks `Place`), reporting **`FREE $0 GO YARDSTICKS`** (`Stop / usual day` vs `ATR14`, `Nearest ceiling` in `R`, `Target reward`, `T+2 settlement` lock days, `Sector % after`, `Quote` vs `MA20`) and `QUESTIONS TO CHECK`. Asking the model for tensions requires explicit `y`/`n` consent (`free-text notes` stay quoted as untrusted data).
+
+![Pre-trade Stress-Test panel showing free Go yardsticks alongside model tensions](images/agent-stress-test.png)
+
+- **Habit Coach (`H` on Paper → `5 Review`):** Summarizes **`FREE $0 GO COHORT FACTS`** across up to `30` closed round-trips and `40` completed Chart Study calls (`win/loss R`, median hold, stop adherence, reason breakdown) plus **`FREE LAB BLIND DRILLS`** (`t` launches a blind drill directly). A paid model summary unlocks only when the account meets the sample floor (**`>= 10` closed round-trips or `>= 15` completed study calls**).
+
+![Habit Coach panel showing Go cohort facts and blind drill links](images/agent-habit-coach.png)
+
+---
+
+## 6. Model log
+
+**Purpose:** Audit every single AI model call made anywhere in `vnt` (score explanations, Find queries, Research briefs, Trade coach, Stress-Test, Habit Coach, Agent proposals) with timestamps, feature filters, and 30-day dollar spend:
 
 ![Agent Model log listing saved AI requests, timestamps, costs, and status](images/agent-model-log.png)
 
@@ -85,5 +98,5 @@ Open **Agent** via `F3` → `7`, `:agent`, or `A` from Today. Navigate tabs with
 
 - **Agent Home:** `1`–`5` start/open workflow · `Enter` open selected running/waiting item · `l` open Lesson · `h` Model log · `o` allow/block MCP chat order requests.
 - **Auto paper:** `L` configure hard limits · `P` pause · `E` end (keeps armed exits) · `T` take over (cancels agent exits) · `e` view decision evidence.
-- **Decisions:** `A` approve into Paper order Review (re-runs all checks) · `N` decline · `e` evidence · `l` lesson · `f` filter history · `Esc` decide later.
-- **Track record & Model log:** `Enter` open decisions/answer · `l` lessons · `/` search · `c` 30-day model cost · `x` export.
+- **Decisions:** `A` approve into Paper order Review (re-runs all checks) · `N` decline · `e` view evidence (or decline queued MCP order & copy to local draft) · `l` lesson · `f` filter history · `Esc` decide later.
+- **Track record, Stress-test (`M`), Habit coach (`H`) & Model log:** `Enter` open decisions/answer · `l` lessons · `PgUp`/`PgDn` scroll · `d` inputs · `u` rate · `t` launch drill · `/` search · `c` 30-day model cost · `x` export.

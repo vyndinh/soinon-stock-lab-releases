@@ -22,7 +22,7 @@ $$\text{Max shares} = \frac{\text{Account equity} \times \text{Risk \%}}{\text{E
 
 *(Rounded down to Vietnam's **100-share lot**.)*
 
-### Worked example from `vnt` (`300 VCB`)
+### Worked example 1: From the Paper Order Ticket (`300 VCB`)
 
 ![Paper order Edit screen buying 300 VCB with stop-loss, target, ATR usual-day comparison, risk sizing, and dated timeline](images/paper-order-edit.png)
 
@@ -31,6 +31,22 @@ Look at how `vnt` checks every number automatically before you submit:
 2. **Your invalidation (`Stop-loss`):** Chart support sits at `61.20` (`61,200 ₫`), so you set your stop safely underneath at **`60.30`** with entry limit **`62.20`**. Risk per share is `62.20 − 60.30 = 1.90 kVND` (`1,900 ₫`).
 3. **Result (`SIZE IT FROM RISK`):** `2,497,000 ÷ 1,900 ≈ 1,314 shares` → **`1,300` shares max** (`13` lots). Buying just `300` shares risks only `-643,000 ₫` (`~0.1%` of equity including fees/tax), keeping plenty of headroom for other positions.
 4. **Reward-to-risk ratio:** Target **`66.00`** offers `+3.80 kVND` upside against `1.90 kVND` risk (`1.7×` net after estimated fees/tax).
+
+### Worked example 2: Account-free Trade Calculator (`:plan FPT`)
+
+Don't want to open an account or ticket yet? Open **`:plan [SYMBOL]`** from anywhere (or press `p` on a Stock page where you have no open position or plan) to plan a real-broker or paper trade side-by-side:
+
+![Plan a Trade calculator sizing 500 FPT on HOSE from 0.80% risk with fee, tax, ATR14 multiple, T+2 settlement, and broker checklist](images/paper-plan-calc.png)
+
+- **Real-session HOSE numbers (`FPT`):** With **`250,000,000 ₫`** custom capital and **`0.80%`** risk (`2,000,000 ₫`), entering **`88,500 ₫`**, stop **`84,900 ₫`** (`-3,600 ₫` = `4.1%`, **`0.8× ATR14`**), and target **`96,000 ₫`** sizes cleanly to **`500` shares (`5` lots)**:
+  - **Cash needed:** `44,316,375 ₫` (including `66,375 ₫` buy commission at `0.15%`).
+  - **Stopped net loss:** `-1,972,500 ₫` (`-0.8%` of capital including entry/exit commissions + `0.10%` sell tax).
+  - **Target net gain:** `+3,563,625 ₫` (**`+1.81 R`**).
+  - **T+2 unlock:** Shows exact sellable timestamp (**`Tue 17 Nov 13:00`**).
+  - **Account cap check (`paper-plan-calc-caps`):** If you also use a paper account, `:plan` checks `17.7% vs 25% stock cap` and `Technology: 17.7% vs 40% sector cap` right alongside sizing.
+- **Zero-pressure handoffs:** Press `c` (`Ctrl+Y`) to copy the plain-text **`BROKER ORDER CHECKLIST`**, press `d` to save a frozen **`Plan to act`** Research decision (`no order placed`), or press `B` to prefill an editable paper BUY limit draft while preserving validated exchange metadata (for example opening **`SHS / HNX`** cleanly even before a live quote is cached).
+
+![Plan a Trade calculator showing stock and sector concentration cap checks for FPT](images/paper-plan-calc-caps.png)
 
 ---
 
@@ -74,11 +90,18 @@ If your stop sits too close (`0.5%` away on a stock averaging `±2.5%` daily swi
 
 ---
 
-## 6. Deterministic Risk Guards built into `vnt`
+## 6. Deterministic Risk Guards & Portfolio Heat built into `vnt`
 
-![Paper Risk view showing engine-enforced daily loss and open position caps alongside toggleable guards](images/paper-risk.png)
+![Paper Risk view showing five guards, settling T+2 cash, stop decline, and unstopped exposure](images/paper-risk.png)
 
-Inside **Paper → Risk**, every manual trade **and every AI agent trade** must pass non-bypassable checks written directly in Go code before an order can enter:
+Inside **Paper → More → Risk**, every manual trade **and every AI agent trade** must pass non-bypassable checks written directly in Go code before an order can enter:
 - **Hard Engine Limits:** **Daily loss cap** (blocks new buys once realized/open daily loss hits limit) and **Max open positions** (prevents over-diversified clutter).
-- **Optional Guards you can enforce:** **Stop-loss required on every buy**, **Single-stock concentration cap**, and **Auto-pause after drawdown**.
-- **Live book stress gauge (`To stops`):** Paper Overview continuously totals the exact dong loss if every position dropped to its saved stop right now — letting you check total portfolio heat in one glance.
+- **Five Guards you can toggle (`g`):**
+  1. **Stop-loss on every buy** (requires a protective stop; for `>= 200` shares you can also use **Split Targets** `s`, where filling `Target 1` shrinks the `STOP` atomically to remaining runner shares without widening stop price).
+  2. **Cap per stock** (`at cost`, e.g., refusing a single name above `35%`).
+  3. **Pause on drawdown** — tracks **`Realized drawdown`** (closing losses latch a pause until you resume in Risk) separately from **`Marked drawdown`** (open losses at saved daily closes, recalculated at Review and submit—if a later saved close recovers, buys automatically re-allow without manual clearing).
+  4. **Cap per sector** (grouped by sector tags via `s → Sectors`, flagging untagged holdings separately).
+  5. **Cap on portfolio heat** (`at cost` decline to active stops including exit costs **plus** unstopped or unsettled `T+2` notional exposure—never inventing fake historical floor bands).
+- **Pre-trade `M` Stress-Test & Book Stress Gauges:** From any `2 Review` ticket, pressing `M` calculates **`FREE $0 GO YARDSTICKS`** (`ATR14` stop multiple, ceiling room in `R`, `T+2` lock days, sector `%` after) without blocking `Place`. Meanwhile, **Risk** separates **`Settling (T+2)`** receivables, **`Decline to active stops`**, **`Unstopped / settling notional`**, and active vs pending risk rows (`PgUp`/`PgDn`):
+
+![Paper Risk details showing portfolio heat cap, active vs pending risk, and VN-Index context](images/paper-risk-heat.png)

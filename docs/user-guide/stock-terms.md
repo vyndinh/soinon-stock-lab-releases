@@ -46,7 +46,7 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
   *(Newly listed or post-suspension stocks can have wider bands; `Chart` marks ceiling/floor closes with `▴` / `▾`.)*
 - **Tick size:** Minimum legal price increment on HOSE/HNX/UPCoM (`< 10,000 ₫`: **10 ₫**; `10,000–49,950 ₫`: **50 ₫**; `≥ 50,000 ₫`: **100 ₫**). `vnt` snaps order prices and saved chart levels to valid ticks automatically.
 - **Lot size:** Standard trading unit of **100 shares** on HOSE/HNX.
-- **Bid and ask / Order book / Spread:** Best price buyers are currently bidding (**bid**) and sellers are offering (**ask**), plus queued share depth at each tier when supplied by the feed. The gap between best bid and best ask is the **spread**; orders at the same price match in **price-time priority** (first placed, first filled; changing price or raising quantity resets time priority under Vietnam's KRX rules).
+- **Bid and ask / Order book / Spread / Passive limit queue (`FIFO`):** Best price buyers are currently bidding (**bid**) and sellers are offering (**ask**), plus queued share depth at each tier when supplied by the feed. The gap between best bid and best ask is the **spread**; orders at the same price match in **price-time priority (`FIFO`)** (`QUEUE · ~N sh ahead`, estimated from top-of-book and matched trades — cancellations ahead between polls are unobservable). Reducing quantity retains your queue priority, changing price resets priority to the back of the queue, and adding shares is not supported as an amendment (place a separate order instead).
 - **Ceiling / Floor lock (`Trắng bên bán / bên mua`):** When price hits the daily ceiling (`▴`) or floor (`▾`) and one side of the order book empties out (`0` sellers at ceiling or `0` buyers at floor), new orders wait in a long queue and stops cannot fill until opposite liquidity returns.
 - **Last:** Most recent matched trade price.
 - **Volume:** Total shares traded (`4.6M` = 4.6 million shares).
@@ -56,14 +56,15 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 
 ## Buying, selling, settlement, and risk management
 
-- **Settlement (`T+2` at `13:00`):** Shares bought on day `T` settle and become sellable at **13:00 two trading sessions later** (`T+2`, so Monday's buy settles Wednesday `13:00`). Until then they show as *settling* (`◐ pending`) and **cannot be sold** — even if price drops below your stop.
+- **Settlement (`T+2` at `13:00`):** Shares bought on day `T` settle and become sellable at **13:00 two trading sessions later** (`T+2`, so Monday's buy settles Wednesday `13:00`). Until then they show as *settling* (`◐ pending`) and **cannot be sold** — even if price drops below your stop. Under `T+2 settled` or `T+2 + advance` sale-cash modes, proceeds from a sale also wait until `T+2 13:00` (`Pending T+2` receivables) before becoming settled free cash.
+- **Cash advance (`Ứng trước`):** Under `T+2 + advance` sale-cash mode, BUY shortfalls against unsettled `T+2` sale proceeds borrow automatically at **`3.5 bps/day` (minimum `10,000 ₫` fee per order)**. Advance fees are disclosed separately in **Paper → Performance**, including any fee charged on orders canceled or expired before filling (`Unfilled-order advances`).
 - **Can sell:** Settled shares minus any shares already reserved by open sell orders.
 - **Limit order:** Buy at this price or lower, or sell at this price or higher.
 - **Market / ATO / ATC order:** Execute at best available live price (or at the opening/closing auction price).
 - **Immediate orders (`IOC` / `FOK`):** *Immediate-or-Cancel* (fills what it can immediately, cancels rest) or *Fill-or-Kill* (fills completely now or cancels). Requires fresh live checks at submission.
 - **Stop-loss & Stop order:** Your pre-committed exit price to cap losses (**invalidation**). A stop order waits until live price hits your trigger, then submits a sell (warning: overnight **gaps** or floor locks can cause fills worse than your stop price).
 - **Target:** Pre-planned price where you take profits (`SELL limit`).
-- **Bracket order:** Paired **stop** and **target** orders placed together once shares settle; when one fills, the other cancels automatically.
+- **Bracket & Split-target bracket:** Paired **stop** and **target** orders placed together once shares settle; when one fills, the other cancels automatically. On a BUY of at least `200` shares (`s` inside `1 Edit`), a **split-target bracket** pairs `Target 1` + `Runner Target 2` and shrinks the active `STOP` atomically to remaining runner shares when `Target 1` fills (without changing stop price).
 - **Protection states (Paper & Briefing):**
   - `● order active`: Live protective stop order is armed right now.
   - `◐ pending`: Buy hasn't settled yet; bracket stop will arm automatically at `T+2 13:00`.
@@ -73,9 +74,9 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 - **Fee and sell tax:** Each paper account applies broker commission on buys/sells (for example `0.15%`) plus Vietnam's `0.10%` sell tax on sales.
 - **Position, Cost, Unrealized P&L:** Shares held, weighted average price paid (**cost**), and open paper gain/loss (**unrealized** until sold).
 - **Equity & Weight:** Account cash + market value of all positions (**equity**); single stock or sector share of total equity (**weight**).
-- **Drawdown:** Percentage decline from an account's highest historical equity peak.
+- **Drawdown & Portfolio heat:** **Drawdown** is the percentage decline from peak equity (Paper separates a latched **Realized drawdown** pause requiring manual clear in Risk from **Marked drawdown**, recalculated dynamically from open saved closes). **Portfolio heat** totals at-cost decline to active stops (including exit costs) plus unstopped or settling notional exposure.
 - **Risk (`R` multiple) & Expectancy:** Planned entry-to-stop dong risk = `1R`. A trade netting `+2.0 R` earned twice your planned risk; `-1.0 R` lost roughly your planned risk. **Expectancy** is `(Win% × Avg Win R) − (Loss% × Avg Loss R)`. See [Risk management & position sizing](risk-management.md).
-- **Risk guards (Engine limits):** Deterministic rules checked locally in Go on every manual and agent order: daily loss limit, max open positions, stop-loss-on-every-buy guard, single-stock concentration cap, and pause-on-drawdown.
+- **Risk guards (Engine limits):** Deterministic rules checked locally in Go on every manual and agent order: daily loss limit, max open positions, plus **five guards**: stop-loss on every buy, cap per stock, pause on drawdown, cap per sector, and cap on portfolio heat.
 
 ---
 
@@ -94,7 +95,7 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 - **Stochastic:** Momentum gauge comparing today's close against the 14-session high–low range.
 - **Bollinger bands:** Upper and lower volatility bands placed 2 standard deviations around `MA20`.
 - **VWAP:** Volume-Weighted Average Price for the current trading day.
-- **ATR14 ("a usual day"):** Average True Range over 14 sessions — normal daily movement including overnight gaps, used to test whether a stop-loss is dangerously tight.
+- **ATR14 ("a usual day"):** Average True Range over 14 sessions — normal daily movement including overnight gaps, used by the Paper order ticket, `:plan` Trade Calculator, and `M` Pre-trade stress-test to check whether a stop-loss is dangerously tight.
 - **ADX14:** Trend strength meter (`0–100`). Under `20` = sideways chop; above `25` = strong trend.
 - **On-balance volume (`OBV`):** Cumulative running total adding volume on up days and subtracting on down days over 5 sessions.
 - **Relative strength (`vs VN-Index`):** Stock `%` return minus `VN-Index` `%` return over identical dates.

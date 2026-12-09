@@ -78,7 +78,9 @@ vnt scan --help
 | `vnt scan` | Scan stock codes, files, or watchlist groups with filters and export |
 | `vnt brief` | Print daily briefing (`--refresh`, `--account`, `--json`, `--mark-reviewed`) |
 | `vnt brief --agent` | Show saved research brief (`--provider-consent` + typed confirmation for new model calls) |
-| `vnt mcp serve` | Launch local STDIO MCP server for [Codex or Claude Code](mcp.md) |
+| `vnt mcp setup [--account ACCOUNT]` | Check DB & `.mcp-inbox` readiness and print snippets for Codex, Claude Code, Claude Desktop & Cursor |
+| `vnt mcp doctor [--account ACCOUNT]` | Verify read-only DB compatibility, `.mcp-inbox` `0700` permissions, and `--account` access without starting the server |
+| `vnt mcp serve` | Launch local STDIO MCP server for [Codex, Claude Code, Desktop & Cursor](mcp.md) |
 | `vnt alert ls` | List alerts & trigger history (`ack`, `rearm`, `rm`, `export`) |
 
 ### Testing on past prices (`Lab`)
@@ -86,6 +88,7 @@ vnt scan --help
 | Command | Does |
 |---|---|
 | `vnt backtest FPT ma-cross` | Run & save one rule (`ma-cross`, `bb-reversion`, `breakout`, `rsi-reversal`; `--from`, `--to`) |
+| `vnt backtest portfolio [strategy]` | Shared-cash multi-stock pool backtest from saved bars (`--universe VN30\|watchlist`, `--cash`, `--slots`, `--from`, `--to`, `--no-t2-cash`, `--json`, `--csv`) |
 | `vnt backtest history` | List saved backtest runs |
 | `vnt replay …` | Manage daily replays (`step`, `action`, `run`, `report`, `list`, plus `replay practice`) |
 
@@ -129,6 +132,7 @@ It runs from dedicated ledger files (often under `~/vnt-ledgers/`):
 |---|---|---|
 | `--db PATH` | OS application-data folder | Target a specific SQLite file |
 | `--board` | off | Launch straight into **Market** board instead of **Today** |
+| `--notify` / `VNT_NOTIFY` | `off` | Local alerts (`off`, `bell`, `desktop`) when price alerts fire or MCP order requests arrive (max 1 per 30s) |
 | `--experiment` | off | Show experimental forward daily portfolios on **Agent Home** |
 | `VNT_POLL_INTERVAL` | `1s` | Live quote polling interval during open sessions |
 
