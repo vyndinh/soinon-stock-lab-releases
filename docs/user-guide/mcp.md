@@ -9,34 +9,27 @@ New to MCP? Start with [Connect a chat host](#4-connect-codex-claude-code-claude
 
 Read [what the connection can do](#2-built-in--prompts-quant-tools--inline-svg-charts), or jump to the [paper-order walkthrough](#situation-5--follow-one-paper-order-from-chat-to-an-accepted-unfilled-order), [Watch-note walkthrough](#situation-6--save-a-watch-note-without-placing-any-order), [sizing example](#situation-7--calculate-a-size-then-check-whether-this-account-can-actually-buy-it), or [troubleshooting](#troubleshooting-by-symptom).
 
-```text
-Your question in chat
-        | host selects a tool
-        v
-Local vnt MCP server -> saved facts / Go calculations -> dated answer in chat
-        |
-        | only if you ask to queue an order or note
-        v
-Needs you in vnt -> you review and confirm -> Paper order or saved Research note
-```
+## How chat uses Soinon
 
-**Three different things:** a *prompt* is a reusable set of instructions for the host model; a *tool* reads or calculates something (two tools can queue requests); a *resource* is supporting content such as a chart. Chat explanations are written by the host model. The server does not automatically apply the built-in Agent's numeric-citation or wording validators to that free-form chat answer. Check the tool's dated values; execution checks remain enforced locally.
+First, [connect and enable Soinon in your chat app](#4-connect-codex-claude-code-claude-desktop-or-cursor). The app starts the local server and learns which tools it offers, what they do and which inputs they need. That tool menu lets the AI turn an ordinary request into specific calls.
+
+![MCP flow: connect once, ask in ordinary language, the host AI chooses tools, MCP carries requests to local Soinon, and dated results return for the AI to explain. An explicit order or note request follows a separate Needs you confirmation path.](images/mcp-how-it-works.png)
+
+[Open the scalable illustration](images/mcp-how-it-works.svg).
+
+**The AI understands your request; MCP carries the messages; Soinon reads data and runs its local checks.** For the example above, the AI can request a frozen watchlist briefing, inspect missing-price evidence and read the permitted account’s risk snapshot. This can take several tool calls. It then explains the returned dates, amounts and limitations in chat. The diagram shows a saved-data workflow; other tools can make bounded public-data fetches as described below.
+
+You can ask in your own words, including Vietnamese:
+
+> Dùng Soinon kiểm tra danh sách theo dõi và tài khoản mô phỏng DEMO_01. Giá lưu đã cập nhật chưa? Mã nào thiếu dữ liệu? Giải thích mức tập trung theo ngành và rủi ro danh mục. Chỉ đọc thông tin, không gửi yêu cầu đặt lệnh hay lưu ghi chú.
+
+Use your actual permitted account ID. If it is unclear, the host should ask. Tool names and fields later in this chapter are optional technical detail for inspecting a result; you can keep using normal language. This is the [MCP tool-discovery flow](https://modelcontextprotocol.io/specification/2025-06-18/server/tools). Host/model behavior varies, so check that the answer uses a real, dated Soinon result. Requested facts can enter the host’s conversation and model provider; only share accounts you intend to expose.
+
+**Reading and acting are separate paths.** A question about risk does not authorize an order. If you explicitly ask to queue an order or note, it waits in **Needs you** in Soinon. Approving a host tool call is not pressing **Place**: you still review the exact terms in Soinon, where local checks apply. A Paper order is simulated and never reaches a real broker.
+
+**Three different things:** a *prompt* is a reusable set of instructions for the host model; a *tool* reads or calculates something (two tools can queue requests); a *resource* is supporting content such as a chart. The host model writes chat explanations. The server does not automatically apply the built-in Agent's numeric-citation or wording validators to that free-form answer.
 
 ---
-
-### Do I need to remember tool names?
-
-**No. Ask for the outcome in your own words.** The host model reads Soinon's tool descriptions and input requirements, then chooses the calls. You do not need to type names such as `get_stock_review` or fields such as `price_status`. Those names below help you inspect a tool result or troubleshoot a connection; they are optional technical detail. This is the [MCP model-controlled tool flow](https://modelcontextprotocol.io/specification/2025-06-18/server/tools).
-
-For example:
-
-> Use Soinon to check my watchlist and paper account DEMO_01. Are the saved prices up to date? Which holdings need attention? Explain any missing data and the latest available dates. Do not queue an order or note.
-
-Or ask in Vietnamese:
-
-> Dùng Soinon kiểm tra danh sách theo dõi và tài khoản mô phỏng DEMO_01. Giá lưu đã cập nhật chưa? Mã nào cần chú ý, mã nào thiếu dữ liệu và dữ liệu mới nhất là ngày nào? Chỉ đọc thông tin, không gửi yêu cầu đặt lệnh hay lưu ghi chú.
-
-The server must be connected and its tools enabled. Use your actual permitted account ID; the host should ask if the account is unclear. A built-in prompt is another optional starting point, not a keyword you must memorize. Tool choice and language understanding depend on the host/model, so look for a real, dated Soinon tool result. If the answer is vague, ask it to check the saved evidence and explain the limitation. An information request alone does not authorize an order request.
 
 ## 1. Why use Soinon with Codex or Claude Code? (Use cases & benefits)
 
