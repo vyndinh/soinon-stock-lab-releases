@@ -29,7 +29,10 @@ The Market board arranges six coordinated panels around your Watchlist. Highligh
 > **After hours, compact screens & current `Enter` behavior:** Outside trading hours (`○ CLOSED`), the board displays saved closing quotes with clear timestamps rather than stale blanks. On compact **80×24** terminals, decorative borders and `TODAY` sparklines drop automatically so more stocks fit cleanly. In current builds, pressing `Enter` on the Watchlist opens the selected stock's **Stock** page *(the older sample screenshot footer above shows `Enter briefing`)*.
 
 ### Sector Heat Map (`H`) & Group Scanning (`S` → Find)
-- **Sector heat map (`H`):** Summarizes average daily percentage return and stock count per industry (sectors come from **Records → Sectors**) so you spot sector rotation immediately. *(Pressing **`S`** from the Market board opens **Find** directly pre-scoped to the active watchlist group to scan for technical signals across its symbols.)*
+- **Sector heat map (`H`):** Summarizes equal-weighted average daily percentage return and stock count per tagged industry (**Records → Sectors**). *(Pressing **`S`** from the Market board opens **Find** directly pre-scoped to the active watchlist group to scan for technical signals across its symbols.)*
+- **Interpretation cautions (`Market` panels):**
+  - **Sector averages & missing sector tags:** Any stock without an assigned sector tag is **excluded** from sector averages, and a tiny ticker can swing an equal-weighted small sector average just as much as a mega-cap leader. Tag your stocks under **Records → Sectors** (`vnt sectors import`) first.
+  - **Partial news & foreign-flow coverage:** `NEWS` shows recent matched headlines only (not full company disclosures), and `FOREIGN FLOW` reflects the public intraday window available — compare across multi-day windows (`Stock → Summary`) before reacting to one headline or one hour of flow.
 
 ![Market board displaying Sector heat map across industry groups](images/market-sector-heatmap.png)
 
@@ -61,6 +64,10 @@ Supported triggers:
 
 - **`FIRED`** sits at the top (`●` marks unread) showing when it fired, the trigger price, and current price.
 - **`WAITING`** tracks every active rule alongside **`DISTANCE`** (e.g., `+1.9% to level`) so you know immediately which watches are getting close. When a trading day reaches the closing transition (`14:45` post-close or `15:00` closed), `vnt` performs a single daily-bar refresh bypassing the normal 5-minute cooldown so end-of-day indicator alerts reflect the official close promptly (subsequent refreshes retain the 5-minute interval). *(Alerts only check live quotes while `vnt` is open; moves while closed are not replayed. Start with `--notify bell|desktop` or run `:notify` to opt into local alert notifications, rate-limited to one per 30 seconds.)*
+- **Alert lifecycle example (`trigger → fired → acknowledge/re-arm`):**
+  1. **Set trigger:** Press `n` on `FPT` (`54.00`), pick `Price below 52.50` (`SUPPORT`), and save while checking valid tick steps.
+  2. **Fired notification:** If live quotes touch `<= 52.50` while `vnt` is open, `FPT` moves from **`WAITING`** to **`FIRED ●`** (and chimes once if `:notify` is on).
+  3. **Acknowledge or re-arm:** Inspect `FPT` (`Enter`), press `u` to mark read (`●` clears), `R` if you want to arm the same watch again after a bounce, or `D` (`y` confirms) to delete it.
 
 ---
 

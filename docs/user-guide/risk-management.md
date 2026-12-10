@@ -1,6 +1,6 @@
 # Risk management & position sizing (Beginner guide)
 
-Predicting where a stock goes tomorrow is uncertain. **Controlling how much you can lose when a trade goes wrong is 100% under your control before you ever click Buy.** This guide explains the **risk-first math behind `vnt`'s Paper order ticket, `ATR14` check, and hard account guards** so one bad call never wipes out weeks of careful progress.
+Predicting where a stock goes tomorrow is uncertain. **While no one can cap a worst-case market gap, your position size and planned risk before clicking Buy are directly in your hands** (provided you also leave a buffer for `T+2` settlement locks, gaps below stops, and transaction costs). This guide explains the **risk-first math behind `vnt`'s Paper order ticket, `:plan` calculator, `ATR14` check, and hard account guards** so one bad call never wipes out weeks of careful progress.
 
 *(To place or review simulated orders inside the TUI, see [5 · Paper](paper.md).)*
 
@@ -29,7 +29,7 @@ $$\text{Max shares} = \frac{\text{Account equity} \times \text{Risk \%}}{\text{E
 Look at how `vnt` checks every number automatically before you submit:
 1. **Your account & risk budget:** Suppose total equity is `499,400,000 ₫` and your chosen risk limit is **`0.5%`** = **`2,497,000 ₫` (`1R`)**.
 2. **Your invalidation (`Stop-loss`):** Chart support sits at `61.20` (`61,200 ₫`), so you set your stop safely underneath at **`60.30`** with entry limit **`62.20`**. Risk per share is `62.20 − 60.30 = 1.90 kVND` (`1,900 ₫`).
-3. **Result (`SIZE IT FROM RISK`):** `2,497,000 ÷ 1,900 ≈ 1,314 shares` → **`1,300` shares max** (`13` lots). Buying just `300` shares risks only `-643,000 ₫` (`~0.1%` of equity including fees/tax), keeping plenty of headroom for other positions.
+3. **Result (`SIZE IT FROM RISK` vs `:plan`):** The Paper ticket's `SIZE IT FROM RISK` helper divides your `2,497,000 ₫` risk budget by **price distance alone** (`2,497,000 ÷ 1,900 ≈ 1,314` → **`1,300` shares max**, `13` lots). At `1,300` shares, the raw price decline to `60.30` is `2,470,000 ₫`, **but** adding default `0.15%` buy commission (`121,290 ₫`), `0.15%` sell commission (`117,585 ₫`), and `0.10%` sell tax (`78,390 ₫`) raises total stopped-out loss to **`2,787,265 ₫`** (above your `2,497,000 ₫` budget). By contrast, **`:plan`** accounts for commissions and `0.10%` sell tax directly in sizing, and the Paper ticket's **`At the stop`** preview includes estimated fees and tax. Buying just `300` shares here (`-643,000 ₫`, `~0.1%` of equity after fees/tax) keeps ample headroom below your risk budget.
 4. **Reward-to-risk ratio:** Target **`66.00`** offers `+3.80 kVND` upside against `1.90 kVND` risk (`1.7×` net after estimated fees/tax).
 
 ### Worked example 2: Account-free Trade Calculator (`:plan FPT`)
@@ -87,6 +87,16 @@ If your stop sits too close (`0.5%` away on a stock averaging `±2.5%` daily swi
 2. **Floor locks (`-7%` HOSE / `-10%` HNX / `-15%` UPCoM) & overnight gaps:** A protective stop is a trigger, **not a price guarantee**. If bad news causes a gap down or locks the bid queue at daily floor (`▾`), a stop order queues and fills only when buyers return — potentially much lower than your stop line.
 3. **Ex-dividend (`ex-date`) reference drops:** On ex-dividend morning, exchanges adjust the reference price downward for cash/stock dividends. Check **Today (`COMING UP`)** and **Records → Dividends** so an expected mechanical price drop doesn't trip an unprepared stop.
 4. **App must be open for paper stops/targets:** In `vnt` Paper trading, resting limit/stop orders evaluate live quotes **only while `vnt` is running**.
+5. **Real-market precedent (Thursday 3 April 2025 vs. synthetic examples):** Synthetic examples below illustrate math cleanly, whereas real market shocks combine multiple hazards at once. On **3 April 2025**, **`VN-Index` plunged `-87.99 pts` (`-6.68%`) to `1,229.84`** on `> 1.76B` HOSE shares as hundreds of stocks locked at **`-7%` floor** ([The Investor report](https://theinvestor.vn/vietnams-benchmark-vn-index-loses-nearly-200-points-since-trumps-tariff-announcement-d15024.html)). Investors who bought on `1–2 April` faced both `T+2` settlement lock and empty bid queues — underscoring why sizing small (`0.5%–1%`) matters even when stops are set.
+
+### Combined scenario: Planned risk vs. Estimated stopped loss vs. Realized gap loss (`1,000 VCB`)
+Suppose you buy `1,000 shares` at `60,000 ₫` (`T`) with a planned stop at `57,000 ₫` (`-3,000 ₫` per share):
+
+| Loss measure | What it includes | Example amount | Why it can still increase |
+|---|---|---|---|
+| **1. Planned price risk** | Raw `(Entry − Stop) × Shares` before trading costs | **`-3,000,000 ₫`** (`3,000 × 1,000`) | Omits commissions (`0.15%`) and `0.10%` sell tax. |
+| **2. Estimated stopped loss** | Price risk + buy fee (`90,000 ₫`) + sell fee (`85,500 ₫`) + sell tax (`57,000 ₫`) if filled cleanly at `57.00` | **`-3,232,500 ₫`** (`+232,500 ₫` friction) | Assumes continuous liquidity right at `57.00` after `T+2 13:00`. |
+| **3. Possible realized loss (`T+2` + `-7%` floor gap)** | Suppose shock hits on `T+1` while shares are **locked unsettled (`Can sell = 0`)**: stock opens locked down `-7%` at `55,800`, then sells after `T+2 13:00` settlement at `53,500 ₫` after fees & tax | **`~-6,723,750 ₫`** (`> 2×` planned `-3M ₫`!) | `T+2` lock prevents exiting on `T+1`, and floor-locks gap past your stop trigger. |
 
 ---
 
@@ -100,7 +110,8 @@ Inside **Paper → More → Risk**, every manual trade **and every AI agent trad
   1. **Stop-loss on every buy** (requires a protective stop; for `>= 200` shares you can also use **Split Targets** `s`, where filling `Target 1` reduces the stop quantity automatically to remaining runner shares without moving stop price).
   2. **Cap per stock** (`at cost`, e.g., refusing a single name above `35%`).
   3. **Pause on drawdown** — tracks **`Realized drawdown`** (closing losses latch a pause until you manually resume in Risk) separately from **`Marked drawdown`** (open losses at saved daily closes, recalculated at Review and submit—if a later saved close recovers, buys automatically re-allow without manual clearing).
-  4. **Cap per sector** (grouped by sector tags via `s → Sectors`, flagging untagged holdings separately).
+  4. **Cap per sector** (grouped strictly by assigned sector tags via `s → Sectors` in Risk or `Records → Sectors`). **Important limit:** `Cap per sector` checks only holdings and orders that carry a sector tag — **an untagged symbol bypasses the sector-specific check completely** (though `Cap per stock` and `Cap on portfolio heat` still apply). Assign sector tags before relying on `Cap per sector`.
+     - *Tagged vs. untagged example:* Suppose `Cap per sector` is `40%` and tagged `Banking` positions already equal `36%` of equity at cost. A `+10%` BUY in another stock **tagged** `Banking` (`46%`) is refused, whereas a `+10%` BUY in an **untagged** bank stock passes the sector guard until you tag it.
   5. **Cap on portfolio heat** (`Total heat ÷ Equity at cost`).
 
 ### How `vnt` calculates Portfolio Heat (`What it means → Worked example`)

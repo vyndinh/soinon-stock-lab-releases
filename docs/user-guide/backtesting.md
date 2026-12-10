@@ -11,7 +11,7 @@ This guide explains **the theory behind honest backtesting**, **why naive backte
 ## 1. Use cases & why beginners need backtesting
 
 - **Testing textbook rules against reality:** *"Everyone says buy when `RSI < 30` or when `MA20` crosses `MA50`. Does that actually beat simply holding the stock on Vietnamese equities?"* → Run all four built-in rules side-by-side against **Holding** over 1–5 years.
-- **Separating cash preservation from real edge:** *"A rule says `+3.1 pts` vs Holding — is that because it picked great entries, or simply because the stock crashed while the rule sat in cash?"* → Check **In the market %**, **Win rate**, **Trades**, and **Worst drop** together.
+- **Separating cash preservation from real edge:** *"A rule says `+0.4 pts` vs Holding — is that because it picked great entries, or simply because the stock dropped while the rule sat in cash?"* → Check **In the market %**, **Win rate**, **Trades**, and **Worst drop** together.
 - **Exposing fragile "lucky break" rules:** *"Total return is `+40%`, should I follow it?"* → Check **Trades (`>= 30`?)**, **Top winner share**, and **Return ex-best** before trusting any average.
 
 ---
@@ -63,7 +63,7 @@ No single indicator works in every market condition. Knowing **when each rule th
 |---|---|---|---|
 | **Moving-average cross 20/50** (`ma-cross`) | **Buy** when `MA20` crosses above `MA50`. **Sell** when `MA20` crosses back below `MA50`. | Long, sustained uptrends lasting months (captures multi-week leadership and avoids deep multi-month bear slides). | Sideways, choppy markets — buys near the top of a mini-bounce and exits after a pullback (**whipsaw**). Slow to react at sudden tops. |
 | **20-day breakout** (`breakout`) | **Buy** when Close breaks above prior 20-day high **with** volume `> 1.5×` prior 20-day average. **Sell** when Close breaks below prior 20-day low **or** closes `>= 5%` below entry (optional `2× ATR14` stop via CLI config). | Strong accumulation breakouts backed by institutional volume that follow through immediately. | Range-bound markets full of **false breakouts / bull traps**, causing repeated `-5%` stop-outs. |
-| **RSI under 30, exit over 70** (`rsi-reversal`) | **Buy** when `RSI14` closes below `30` (oversold). **Sell** when `RSI14` closes above `70` (overbought). *(Note: sample screenshots from an earlier design label this row `exit over 50`; current builds use `> 70`.)* | Stable oscillating ranges where quality stocks bounce repeatedly between panic dips and rallies. | **Falling knives** — buying `RSI < 30` early in a crash where a stock stays oversold (`RSI 20 → 18 → 15`) all the way down. |
+| **RSI under 30, exit over 70** (`rsi-reversal`) | **Buy** when `RSI14` closes below `30` (oversold). **Sell** when `RSI14` closes above `70` (overbought). | Stable oscillating ranges where quality stocks bounce repeatedly between panic dips and rallies. | **Falling knives** — buying `RSI < 30` early in a crash where a stock stays oversold (`RSI 20 → 18 → 15`) all the way down. |
 | **Bollinger reversion** (`bb-reversion`) | **Buy** when Close drops below the lower 20-day Bollinger Band (`-2 SD`). **Sell** when Close rises above the upper band (`+2 SD`). | Mean-reverting sideways markets where sharp emotional selloffs snap back to the 20-day mean and beyond. | Strong downtrends **"walking the lower band"** down week after week without touching the upper band. |
 
 ---
@@ -74,9 +74,9 @@ No single indicator works in every market condition. Knowing **when each rule th
 
 ### Core summary table metrics
 - **Return (`Total return MTM` vs `Realized Net`):** Net `%` profit/loss after fees, sell tax, and slippage. **MTM** marks any open position at the final bar's close; **Realized** counts only closed trades.
-- **Holding (`Buy & hold`) & Difference (`Alpha`):** Return of buying the stock once at the first tradable post-warmup open and holding until the end, minus the rule's return (**percentage points**, `pts`).
-  - *Example from the `FPT` screenshot above:* `MA cross 20/50` lost **`-7.6%`** while Holding `FPT` lost **`-10.7%`**, giving **`+3.1 pts`** difference — **but** both completed trades lost money (`0 above zero`), and it held cash 62% of the time during a downtrend! That `+3.1 pts` is capital preservation, not a winning bull signal.
-  - *Example from `GEX` in `Stock → Backtest`:* Holding `GEX` made **`+24.6%`** in an uptrend while `MA cross 20/50` made **`+18.4%`** (`-6.2 pts`), `Breakout` made `+21.0%` (`-3.6 pts`), and `RSI` made only `+6.3%` (`-18.3 pts`) — because trendless pullbacks weren't deep enough and exiting on strength sat out part of the trend!
+- **Holding (`Buy & hold`) & Difference (`Alpha`):** Holding measures the return of buying once at the first tradable post-warmup open and holding until the end; **Difference (`Alpha`)** equals **`strategy return − holding return`**, measured in **percentage points (`pts`)** (`+` means the strategy beat holding; `−` means it trailed).
+  - *Example from the `FPT` Run screenshot above:* `MA cross 20/50` lost **`-9.2%`** while Holding `FPT` lost **`-7.0%`**, giving **`-2.2 pts`** (`-9.2 - (-7.0) = -2.2 pts`). Even though its worst drop was larger (`-12.1%` vs `-9.1%`), it spent `45.8%` of days in the market across `4` losing trades (`0` above zero).
+  - *Example from the `Compare` (`100-sh account`) screenshot below:* Over that same period using `100 M ₫` 100-share sizing, `MA cross 20/50` lost **`-8.8%`** (**`-1.8 pts`** vs `-7.0%` holding) and `RSI under 30, exit over 70` lost **`-12.6%`** (**`-5.5 pts`**), while `20-day breakout` and `Bollinger reversion` did not trigger any trades. Contrast that with [Stock → Backtest](stock.md#6-backtest-preview), where over May–October `MA cross 20/50` lost `-2.4%` vs Holding `-2.7%` (**`+0.4 pts`** — still `0` winning trades, just sitting in cash safely!).
 
 ![Lab Backtest compare tab contrasting all 4 rules against Holding with 30-trade significance flag](images/lab-backtest-compare.png)
 
@@ -103,12 +103,21 @@ No single indicator works in every market condition. Knowing **when each rule th
 - **What it means:** Testing one ticker at a time hides **capital contention**: signals cluster together in rallies, competing for the same cash and position slots while **`T+2 13:00` settlement** holds sale proceeds (`receivables`) between exits and re-entries.
 - **Why it matters:** A strategy that looked great across 30 separate single-stock backtests behaves very differently when all 30 stocks share one finite pool of cash.
 
+### Comparing Backtest Modes (`unit` vs `100-sh account` vs `Shared-pool`)
+
+| Mode | Where | Capital & Position Size | Simulates Cash Contention & Lot Rounding? | Best used for |
+|---|---|---|---|---|
+| **`unit` compounding** | `Lab → Run / Compare`, `Stock → Backtest` (`default`) | Normalized return curve with fixed benchmark friction (`100M ₫` trade reference) | **No** (`T+2` defers exits; ignores cash/100-sh rounding shrinkage) | Fast, clean signal comparison across single tickers (`4 rules` side-by-side). |
+| **`100-sh account`** | Press `s` on `Lab → Run / Compare` | Realistic account (`Cash`, `Max pos %`, `Risk %`, `Min fee`, `T+2 settled` vs `immediate`) | Partial (`100`-share lots, `Skipped buys: lot/risk` & `T+2 cash` on 1 stock) | Checking whether minimum fees, small capital, or `T+2` cash lock ruin a single-stock rule. |
+| **`Shared-pool` (`P`)** | `Lab → Backtest → P` or `vnt backtest portfolio` | Shared cash pool across `VN30` / `WATCHLIST` capped at `Max slots` (e.g., `5` slots) | **Yes** (`100`-share lots + multi-stock slot/`T+2` cash contention) | Seeing how signal clustering fills slots (`5/15`) while skipping competing signals (`10 skipped`). |
+
 ### Portfolio Pool Backtest (`Lab → Backtest → P` or `vnt backtest portfolio`)
 
 ![Shared-cash VN30 20-day breakout pool backtest showing capital contention, T+2 settlement, and per-stock contributors](images/lab-pool-summary.png)
 
 - **What the picture shows (illustrative example using synthetic test bars):** Running **`20-day breakout`** across synthetic `VN30` bars (`29 Sep 2026 – 13 Nov 2026`, `500,000,000 ₫` pool, `Max 5 slots` = `20%` per slot, `100-sh` round lots, `T+2` cash lock, `20d RS vs VNI` ranking):
-  - `15` signals fired across `6/30` eligible names, **only `5` executed (`33.3%` capture)**, and **`10` signals were skipped** because all `5` slots were occupied.
+  - **`6/30 eligible` meaning:** Only **`6` out of the `30` `VN30` constituents** had sufficient saved daily bars in this test database (`24` were skipped due to missing history) — **never mistake `6/30 eligible` for a complete historical test across all 30 index members!**
+  - Across those `6` eligible names, `15` signals fired, **only `5` executed (`33.3%` capture)**, and **`10` signals were skipped** because all `5` slots were filled (`Skipped (slots/cash)`).
   - Pool equity finished at **`511,837,330 ₫` (`+2.4%` net)** vs `466,830,395 ₫` (`-6.6%`) Equal-Wt `VN30`, led by synthetic contributors `MWG (+12.75M ₫)`, `VCB (+8.34M ₫)`, `FPT (+3.73M ₫)` offsetting `SSI (-4.11M ₫)` and `HPG (-8.87M ₫)`.
   - **Survivorship caveat:** Evaluates today's `VN30` constituent list backwards over saved bars (delisted or replaced former index members are absent unless tracked separately).
 - **What to do:** Press `Enter` to inspect individual **`POOL FILLS`**, or `s` to compare single-stock **`100-sh account`** sizing (`Cash`, `Max pos`, `Risk`, `Min fee`, and `T+2` settlement).

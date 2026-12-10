@@ -178,7 +178,12 @@ Compares where today's close sits inside the 14-day High–Low range (`0–100`)
 A **divergence** happens when price makes a fresh extreme that momentum refuses to match:
 - **Regular Bullish Divergence:** Price makes a **lower low**, while `RSI14` or `MACD` prints a **higher low** → downward selling force is fading (early reversal alert).
 - **Regular Bearish Divergence:** Price makes a **higher high**, while `RSI14`/`MACD` prints a **lower high** → upside rally is losing internal fuel.
-- **Hidden Bullish / Bearish Divergence:** Price holds a **higher low** during a healthy uptrend dip while `RSI14` pulls back lower (continuation clue).
+- **Hidden Bullish Divergence:** During an **uptrend**, price holds a **higher low** while `RSI14`/`MACD` dips to a **lower low** → momentum reset without breaking uptrend structure (bullish continuation clue).
+- **Hidden Bearish Divergence:** During a **downtrend**, price bounces only to a **lower high** while `RSI14`/`MACD` reaches a **higher high** → bounce used up overbought fuel beneath resistance (bearish continuation clue).
+
+### Paired examples: Confirmation vs Failure (Why waiting for volume/structure matters)
+- **Oversold bounce vs. falling-knife continued decline:** Two stocks both print `RSI14 = 27`. *Stock A* tests prior multi-week support with a `Hammer` candle on `1.6×` volume while `ADX14` is mild (`18`) → bounce holds. *Stock B* breaks straight through support in a steep `ADX14 = 38` downtrend (`Price < MA20 < MA50`) → `RSI14` drops further (`27 → 21 → 16`) as price "walks the lower Bollinger band" down. **Takeaway:** `RSI14 < 30` needs support + stabilizing price, never blind catching.
+- **Confirmed breakout vs. failed breakout (bull trap):** *Breakout A* clears its 20-day high on **`1.8×` average volume** and closes in the upper third of the day's bar, holding above that broken ceiling for 2 sessions. *Breakout B* pokes above the 20-day high intraday on thin **`0.7×` volume**, leaves a long upper wick (`Shooting Star`), and closes back inside the prior range → trapped breakout buyers fuel a fast drop back to range support.
 
 ---
 
@@ -248,7 +253,7 @@ Static charts fool every beginner because the right half of the chart already sh
 
 - **Blind Canvas & Drawn Level Touches (`±1%`):**
   - **What to do:** Reveal future candles step-by-step using **`n` to reveal 1 bar** or **`Space` to reveal 5 bars**, draw horizontal support/resistance lines (`d`), and commit a call (`Enter` saves a quick default `BUY`, or press `Tab` first to edit `Call`/`Stop`/`Target`/`Reason` and press `Enter` to record).
-  - **What Review shows:** After finishing, **`[1 Calls]`** grades `+5`/`+10`/`+20`-bar outcomes, **`[2 Touches]`** plots every bar visit inside your drawn **`±1%` zone**, and **`[3 Trade]`** compares your study call directly against your saved **closed Paper trades** (`Study your trades`).
+  - **What Review shows:** After finishing, **`[1 Calls]`** grades `+5`/`+10`/`+20`-bar outcomes, **`[2 Touches]`** plots every bar visit inside your drawn **`±1%` zone**, and **`[3 Trade]`** compares your study call directly against your saved **closed Paper trades** (`Study your trades`). Remember that a single `BUY` call can drop first (`-6.1%` at `+5 bars`) before rallying (`+9.8%` at `+20 bars`) — those are **descriptive close-to-close price observations**, not filled net P&L after fees, sell tax, or `T+2` locks.
 
 ![Chart Study active blind canvas hiding ticker and dates](images/lab-study-stepped.png)
 

@@ -75,6 +75,13 @@ Look at the `BUY 100 FPT · limit 55.40` example:
 
 ![Agent Track record comparing Model vs Go Rule cohorts, differing veto choices, and outcomes](images/agent-track-record.png)
 
+- **Reading the Track Record denominators above:**
+  - **Paired checkpoints (`18` total):** Across `18` paired `09:30` checkpoints in the `14`-session `VCB, FPT` watch, Model and Go rule agreed **`6` times** and disagreed **`12` times**: `9` **`Model HOLD/ABSTAIN on Go BUY`**, `2` **`Model SELL when Go HOLD`**, and `1` **`Model HOLD/ABSTAIN on Go SELL`**.
+  - **BUY-veto funnel (`9` → `2` unfilled → `7` filled candidates):** Out of those `9` Go BUY proposals vetoed by Model, **`2` (`UNFILLED`)** would never have filled at the limit price anyway, leaving **`7` filled candidate trades** audited post-`T+2`:
+    - At **`5d`**: **`5` avoided loss/stop** (`-4.6% avg`) + **`2` missed gain** (`+2.4%`) = `7` completed outcomes.
+    - At **`20d`**: **`4` avoided loss/stop** (`-5.8% avg`) + **`2` missed gain** (`+3.1%`) + **`1` pending** = `7` outcomes.
+  - **Hypothetical veto outcomes vs realized account P&L:** Keep `avoided loss` strictly separate from real account results. `Model` closed `3` actual simulated trades totaling **`+642,000 ₫`** (`+232,000 ₫` vs Holding) against Go rule's `4` trades (`+195,000 ₫`); by contrast, `5 avoided loss/stop (-4.6% avg)` measures a **hypothetical post-`T+2` what-if** had the vetoed BUY filled, not cash actually earned in the account.
+
 ![Agent Lesson view comparing Before thesis and Wrong-if line against After 5/20-day outcomes and Did the reasons hold table](images/agent-lesson.png)
 
 ---

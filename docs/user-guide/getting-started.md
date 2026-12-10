@@ -61,6 +61,11 @@ Every screen in `vnt` shares the same three zones:
 
 Notice each row clearly states **what you get**, **what local data it reads**, **whether anything leaves your machine**, and **cost** (`free` vs `model asks first`), and automatically ticks off goals as you try them. When any watched stock has fewer than `60` saved completed daily sessions, a **`STARTER HISTORY`** block lets you press `f` to seed daily bars from public feeds (sending only stock codes at roughly one request per second; `Ctrl+X` stops early while keeping partial saves). Nothing on Get started places an order or sends a model request.
 
+#### What to do after starter history finishes (or stops early)
+- **What partial completion means:** If you stop with `Ctrl+X` or one ticker fails to respond, bars already downloaded remain saved in SQLite — your work is never lost, and pressing `f` later picks up only missing tickers.
+- **Why `60` sessions is only a beginning:** `60` saved daily sessions unlocks the 7-factor **Grade** (`Stock`), **Today**'s `VN-Index` context (`needs 50`), and short **Chart Study** checks, **but is still too short for a serious 2-year Backtest** (since `51` warm-up bars alone are consumed before a `MA50` trade even starts, leaving barely any room to reach `>= 30` completed trades). Fetch longer history (`2y` via `Daily briefing` `f` or `vnt history CODE --days 500`) before trusting backtest comparisons.
+- **Where to go right after `Get started`:** Open **`Today`** (`F3` → `1`) for your daily triage, **`Market`** (`2`) to inspect live quotes and news, or **`Stock`** (`Enter` on any ticker) to read trends and `ATR14`.
+
 ---
 
 ### 3. Contextual reference (`Help`)

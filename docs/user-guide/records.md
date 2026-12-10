@@ -31,6 +31,17 @@ Records puts local health, Real vs Paper **Fees & tax**, backup reminders (`▲ 
 
 ![Records Real holdings Closed Trips tab reconciling FIFO round-trip net P&L, commissions, and 0.10% sell tax](images/records-real-closed.png)
 
+### Worked Real Holdings examples: CSV import, FIFO lots, closed accounting (`HPG`) & `Real Reasons`
+- **Tiny importable `Standard` holdings CSV (`symbol,quantity,avg_cost_vnd,currency,valuation_at,provenance`):**
+  ```csv
+  symbol,quantity,avg_cost_vnd,currency,valuation_at,provenance
+  FPT,300,82000,VND,2026-10-18,broker_statement
+  SSI,500,29500,VND,2026-10-18,broker_statement
+  ```
+- **FIFO round-trip walkthrough (`BUY → partial SELL → final SELL`):** Suppose you buy **`1,000 FPT @ 84,200 ₫`** on `01 Oct`, log a partial sell of **`400 FPT @ 89,100 ₫`** (`400` earliest shares close cleanly, leaving `600 FPT` at `84,200 ₫` cost basis), then sell the final **`600 FPT`** later to complete the closed trip in **`Closed Trips`**.
+- **Closed-trade accounting & why `REAL R` can be `n/a` (`#R002 HPG` above):** Selling **`500 HPG`** (`28.00 → 27.00`) reconciles dollar-for-dollar in selectable text as: **`-500,000 ₫` gross − `41,250 ₫` commissions − `13,500 ₫` sell tax (`0.10%`) = `-554,750 ₫` net (`-4.0%`)**. **`REAL R`** reads **`n/a`** because no initial entry stop (`planned_stop_vnd`) was logged on the HPG buy, whereas `#R001 FPT` displays **`+1.90R`** because a planned stop was saved.
+- **Concrete `Real Reasons` example:** Logging `"A level you named · Breakout above 84k"` when adding `1,000 FPT` (stop `81.50`) saves strictly in `Real Reasons` (`real_reasons`) and checks saved daily closes `5` and `20` sessions later on `r` without touching Paper's `Your reasons` statistics.
+
 ### Safe CSV import with broker presets (`Tab`), reconciliation warnings & snapshot rollback
 - **What to do:** Press `i` on **Real holdings**, then press **`Tab`** or **`↑`/`↓`** on the file path step to select a broker format (**`Auto`**, **`VPS`**, **`SSI`**, **`TCBS`**, **`VNDirect`**, or **`Standard`**, matching CLI `--preset`) for holdings snapshots or fill CSVs.
 - **Why it helps:** `vnt` previews every row *before* writing (`+` new, `*` updated, `!` needs fix like fractional shares), lets you pick *Add and update* vs *Replace*, and takes an automatic **snapshot** beforehand so you can restore anytime.
@@ -51,6 +62,8 @@ Records puts local health, Real vs Paper **Fees & tax**, backup reminders (`▲ 
 - **Annual fees & tax (`:fees` or `:tax`):** Separately totals your **Real** and **Paper** commissions, `0.10%` sell tax, `5%` dividend withholding (distinguishing local estimates from delivered payouts), `Buys / Sells`, and `Subtotal paid` per year—Real and Paper ledgers are never combined into one number (`←`/`→` year, `r` refresh, `x` export):
 
 ![Records Annual Fees and Tax view separating Real broker costs and Paper account costs by year](images/records-fees-tax.png)
+
+  - *Interpretation warning:* Notice **`5% div withholding: 25,000 ₫ (est. local)`** inside Real's `137,500 ₫` subtotal above. That **`(est. local)`** amount is a local mathematical estimate computed from logged/known corporate events — **it is not proof** of what your broker actually withheld or remitted to the Vietnamese tax authority. Use official broker statements for real tax filing.
 
 ---
 

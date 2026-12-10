@@ -42,6 +42,10 @@ Instead of listing all 30 stocks in your watchlist, Today highlights only stocks
 ### 4. `DO NEXT` — prioritized actions
 Instead of making you memorize what to check next, **`DO NEXT`** suggests up to four logical steps based on your actual state (inspect `GEX`, decide on `FPT`'s proposal, or open the live **Market** board).
 
+### After hours or missing history: what Today shows & what to do next
+- **Outside trading hours (`○ CLOSED`) or when `VN-Index` history has `< 50` saved sessions:** Today shows saved closing prices rather than live ticks and marks `VN-Index unavailable · needs 50 completed sessions`. Open **Daily briefing** (`v` → `f`) to fetch completed daily bars cleanly, or check saved holdings offline with zero network calls.
+- **When `NEEDS YOU` flags a holding lacking an armed stop (`plan only` or `no plan`):** Press `p` on the flagged row in Today (or in `Paper → Overview → a`) to inspect support/`ATR14` and review a protective stop order rather than assuming a planned number sells automatically.
+
 ---
 
 ## Beginner morning routine example

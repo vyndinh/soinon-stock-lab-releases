@@ -108,6 +108,16 @@ Behind the scenes, your chat host talks to `vnt mcp serve` through tightly scope
    > *"Check the status of `VCB` request `mcp_...` in `MAIN`."*
    - Chat calls `get_request_status`, reporting `pending_review`, `declined`, `expired`, `refused`, `submitted` (orders), or `confirmed` (research decisions) — plus the created paper order ID and live fill state (`waiting`, `partly filled`, or `filled`).
 
+### Situation 6 · Queuing a Research decision & recovering expired/refused requests
+- **Research-decision queue (`queue_research_decision`):** Ask chat *"Save a `watch` Research decision for `FPT` in `MAIN` noting the `MA50` test."* `vnt` writes a time-limited item to `.mcp-inbox`, surfaces it under **`Needs you`** (`N needs you` badge), and saves the immutable **`v1` Research decision** only when you press **`A` / `Enter` Confirm** in the TUI (zero orders created).
+- **Expired or refused request recovery:** Every queued MCP order or decision expires after **5 minutes** if unreviewed (`status: "expired"`), or becomes **`refused`** if live TUI checks fail on submission (e.g., settled cash dropped or `14:30` continuous cutoff passed). Run `preview_paper_order` again with updated terms (`status: "refused"`/`"expired"` is never retried silently) and ask chat to queue with a **new `idempotency_key`**, or press **`e`** in `Needs you` to copy the terms straight into an editable local draft.
+
+| Action in chat / TUI | Where it writes | Does it place a Paper order? | Does it touch a real broker? |
+|---|---|---|---|
+| **Approving a host MCP tool call** | Only lets chat read SQLite or enqueue to `.mcp-inbox` | **No** (`pending_review`) | Never |
+| **Confirming a queued Research decision (`Needs you`)** | Saves a dated `v1` note in `Research Decisions` | **No** (note/plan only) | Never |
+| **Pressing `Enter` on `Place` in Paper Review** | Submits the simulated order under Go engine checks | **Yes** (`Paper` ledger only) | Never |
+
 ---
 
 ## 4. Connect Codex, Claude Code, Claude Desktop or Cursor

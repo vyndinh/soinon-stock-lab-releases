@@ -42,7 +42,7 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 |---|---|---|
 | **Moving-average cross 20/50** | `MA20` crosses above `MA50` | `MA20` crosses below `MA50` |
 | **20-day breakout** | Close > prior 20D high on volume `> 1.5×` 20D avg | Close < prior 20D low, or `>= 5%` below entry (uses closes) |
-| **RSI under 30, exit over 70** | `RSI14` closes below `30` | `RSI14` closes above `70` *(older mockup screenshots show `exit over 50`)* |
+| **RSI under 30, exit over 70** | `RSI14` closes below `30` | `RSI14` closes above `70` |
 | **Bollinger reversion** | Close below lower 20-day Bollinger band (`-2 SD`) | Close above upper Bollinger band (`+2 SD`) |
 
 From **Run**, you can inspect **d details** (full statistical report including **Profit factor**, **Return ex-best**, **MaxDD intrabar/trade**, **Sharpe ratio**, and **Degraded fills**), switch to **Saved runs** to reopen past results without recalculating, or switch to **Compare**:
@@ -140,6 +140,8 @@ Once revealed, switch Review tabs with `1`–`3` or `Tab`:
 
 ![Chart study Review showing what followed each call in bars, high/low excursions, and R outcome](images/lab-study-review.png)
 
+- **Why the same call shows `-6.1%` at 5 bars and `+9.8%` at 20 bars (`lab-study-review.png`):** After committing `BUY FPT @ 48.31`, price dipped first to `44.47` (`-8.0%`) on day `6` (`+5 BARS: -6.1%`, `+10 BARS: -4.3%`) before rallying to close at `53.02` (`+20 BARS: +9.8%`, `high 53.82` on day `20`). Neither `40.00` stop nor `99.00` target was hit (`FIRST HIT: neither hit`). Remember: `+5`/`+10`/`+20` figures in Chart Study are **raw close-to-close price observations**, not realized net trading profit after commissions, `0.10%` sell tax, slippage, or `T+2` locks.
+
 - **`[2 Touches]`:** Shows `LEVEL TOUCHES` across drawn `±1%` zones (`←`/`→` or `[`/`]` switches levels).
 - **`[3 Trade]`:** Compares **`YOUR CALL · PRICE OUTCOME`** beside **`ORIGINAL · FROZEN RECORD`** and your written **`REFLECTION`** (`n`) when studying your own **closed Paper trades** (`Study your trades`), noting adjusted study candles vs raw paper fill prices:
 
@@ -173,6 +175,10 @@ In **Your studies** (`S` on Lab Home), `vnt` aggregates across reviewed studies 
 - **What Idea Check means (`i` / `Tab`):** Tests `6` built-in scanner rules across saved **`VN30`** or **`VN100`** names (`0` network calls), reporting **median** `5D` / `20D` outcomes (middle sorted trade result) and `10D` high/low **excursions** (best peak and worst dip during 10 days), deduplicated within `<= 5d`:
 
 ![Lab Grade check comparing 5-day and 20-day excess returns vs VN-Index across grade buckets A through D](images/lab-grade-check.png)
+
+- **How to read the actual Grade Check intervals above (`A − D` row):**
+  - **`next 5` (`+0.33%`, 90% interval `-0.02% … +0.69%`, `spans zero`):** Even though `A`-graded sessions beat `D`-graded sessions on average over `5` days in this saved `38`-stock sample, the confidence interval crosses `0%` (`-0.02%` on the low end) — too noisy over `5` sessions to treat as a reliable separation.
+  - **`next 20` (`+1.02%`, 90% interval `+0.21% … +1.85%`, `above zero`):** Across `20` sessions, the `90%` interval sits cleanly above zero (`+0.21%` to `+1.85%`), showing consistent historical separation on **your saved database**. **What it does not prove:** future profitability, fill feasibility, or survivability after commissions, sell tax, daily limit locks, or delisted/unsaved stocks.
 
 ![Lab Idea Check showing 5-day and 20-day outcomes and 10-day high/low excursions split by VN-Index vs MA50](images/lab-idea-check.png)
 

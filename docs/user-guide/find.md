@@ -81,6 +81,10 @@ Set **`Match`** (*any* / *all* ticked), lookback window (`m`, default `90` days)
 - **Results table columns:** `STOCK`, `GRADE`, `CLOSE`, `CHG%`, **`LEANS`** (`▲ up 2`, `· mixed`, `▼ down 1`), and **`SIGNALS, IN WORDS`** translating indicator rules into plain English.
 - **Bottom detail panel & price gauge:** Expands *why* the highlighted ticker matched (`VHM`: RSI & MACD bullish divergence on `Thu 12 Nov`), `1.1% above support 62.80 · 3.9% below resistance 66.00`, foreign flow, and a visual **`support ├──────●──┤ resistance`** slider (`Enter` opens **Stock**, `e` opens frozen Evidence).
 
+**Interpreting non-matching stocks (`not matched` vs `not evaluable`):**
+- **Passed technical signal, failed `Min value` (`not matched`):** Suppose `ABC` triggers `Oversold` (`RSI14 = 24.5`), **but** its 20-day average traded value is `4.2 bn ₫` while you set `Min value ≥ 10 bn ₫`. `vnt` evaluated `ABC` cleanly and excluded it because liquidity failed your threshold (`not matched`).
+- **Insufficient history (`not evaluable` / `unavailable`):** Suppose `XYZ` lacks enough completed daily bars or has broken history (`20d traded value unavailable` or `history unavailable`). `Find` cannot test `RSI14` or liquidity honestly, so `XYZ` counts as **unavailable** (`N unavailable`) rather than silently pretending it failed or passed the technical rule.
+
 If you change the universe or settings after a scan finishes, Find clearly flags results as **out of date** so you never mistake old matches for current rules:
 
 ![Find Results out of date warning showing changed settings before rerunning](images/find-results-stale.png)

@@ -76,17 +76,17 @@ During the 15-minute `ATO` (`09:00–09:15`) and `ATC` (`14:30–14:45`) windows
 | Candidate Price | Total Buy Shares Willing at This Price or Higher | Total Sell Shares Willing at This Price or Lower | Shares That Can Match (`min`) |
 |---|---|---|---|
 | `25.00` | `1,200,000` | `200,000` | `200,000` |
-| **`25.50`** | **`1,200,000`** | **`800,000`** | **`800,000` ← Chosen Opening Price** |
-| `26.00` | `800,000` | `1,050,000` | `800,000` *(larger imbalance)* |
-| `26.50` | `500,000` | `1,050,000` | `500,000` |
+| **`25.50`** | **`1,000,000`** | **`850,000`** | **`850,000` ← Chosen Opening Price** |
+| `26.00` | `700,000` | `1,050,000` | `700,000` |
+| `26.50` | `450,000` | `1,050,000` | `450,000` |
 
-Every matched buyer and seller in that auction receives **`25.50`**, and any unmatched `ATO`/`ATC` order cancels automatically when the auction ends.
+Here **`25.50`** matches more shares (`850,000`) than every other price, so every matched buyer and seller receives **`25.50`**, and any unmatched `ATO`/`ATC` order cancels automatically when the auction ends. *(If two candidate prices ever tie for the exact same maximum matched volume, published exchange tie-breakers select one price using remaining order imbalance and proximity to the prior closing/reference price — see [HOSE trading rules (PDF)](https://staticfile.hsx.vn/Uploads/News/437a3bc734a845fc853283b0c627a593/20250429_20250429%20-%20HOSE%20-%20Quy%20dinh%20giao%20dich%20dang%20website%20HOSE.pdf).)*
 
 ### Practical KRX trading rules in Vietnam (since May 2025)
 Vietnam's modern **KRX** exchange platform introduced three habits worth knowing:
 1. **`ATO` / `ATC` no longer jump ahead of Ceiling/Floor Limit orders:** Placing an early `Limit` order at ceiling (for buys) or floor (for sells) now competes on fair price-time priority rather than getting pushed behind `ATO`/`ATC` orders.
 2. **`MTL` (Market-to-Limit) replaced old `MP` market orders on HOSE:** If a market order sweeps the best opposite price and still has shares left over, the remainder converts into a limit order one tick further instead of canceling blindly.
-3. **Order amendments affect your place in line:** Reducing share quantity keeps your original time priority, whereas **changing your price or increasing quantity moves your order to the back of the queue** (and orders cannot be amended or canceled while `ATO` or `ATC` auctions are running).
+3. **Order amendments affect your place in line:** Under KRX, reducing share quantity keeps your original time priority, whereas changing price or adding shares restarts priority at the back of the queue (and orders cannot be amended or canceled while `ATO` or `ATC` auctions run). *In `vnt` Paper trading, amending an open order (`A`) supports reducing quantity or changing price; to buy or sell more shares, place a separate new order.*
 
 ---
 
@@ -174,6 +174,13 @@ Unlike crypto or US intraday accounts where you can buy at `10:00` and sell at `
   - **Change price** (e.g., `61.80` → `62.00`): **resets priority** to the back of the new price level.
   - **Want more shares?** Quantity cannot be amended upward in `vnt`—leave your older order in place to protect its spot and submit a **separate new order** for the extra shares.
 
+### Real-world dated Vietnam trading sessions (distinct from synthetic `vnt` fixtures)
+Sourced market history shows why daily price bands, `T+2 13:00` settlement, and KRX rules matter far more than indicator theory alone:
+- **Floor-lock liquidity shock — Thursday 3 April 2025 (`VN-Index 1,229.84`):** Following U.S. reciprocal tariff announcements, HOSE logged its sharpest single-day point drop to that date: **`VN-Index` fell `-87.99 pts` (`-6.68%`) to `1,229.84`**, with **`> 1.76 billion` HOSE shares** traded and hundreds of stocks locked at their daily **`-7%` floor (`Trắng bên mua`)** ([The Investor report](https://theinvestor.vn/vietnams-benchmark-vn-index-loses-nearly-200-points-since-trumps-tariff-announcement-d15024.html)). Any stop triggered after bids disappeared at `-7%` — or any buy from `1–2 April` still locked inside `T+2 13:00` settlement — could not exit cleanly until liquidity reopened sessions later.
+- **KRX trading-platform go-live — Monday 5 May 2025 (`VN-Index 1,240.05`):** At `09:00 ICT`, HOSE, HNX, and VSDC officially switched onto the KRX platform, closing that session at **`1,240.05` (`+13.75 pts` / `+1.12%`)** under the updated `ATO`/`ATC` priority and `MTL` order rules ([SSC announcement](https://ssc.gov.vn/en/web/guest/introduction/-/view_content/detail/553315)).
+
+*(The app screenshots elsewhere in this guide use generated/synthetic test fixtures so numbers remain offline and reproducible; real sessions are always dated and cited separately.)*
+
 ---
 
 ## 7. Fees, taxes & why stocks drop mechanically on dividend `Ex-dates`
@@ -189,6 +196,12 @@ Suppose you hold `1,000` shares of a stock that closes at **`30.00`** (`30,000 �
 - **Before ex-date:** `1,000 shares × 30,000 ₫ = 30,000,000 ₫` in stock.
 - **On ex-date morning:** Because `1,500 ₫` per share has left the company's cash box to be paid to shareholders, the exchange **mechanically adjusts today's Reference price down to `28.50`** (`28,500 ₫`).
 - **Your total pre-tax value:** `28,500,000 ₫` in stock + `1,500,000 ₫` upcoming cash entitlement (`1,425,000 ₫` net after 5% dividend tax) ≈ **unchanged!**
+
+### Real-world dividend timeline vs `vnt` Paper simulation
+1. **Last cum-dividend trading day (before `Ex-date`):** You must hold shares through market close on this day to receive the dividend.
+2. **Ex-dividend date (`Ex-date`):** Shares trade **without** the upcoming dividend from market open; the exchange mechanically adjusts the Reference price downward (`30.00 → 28.50` above). Selling on or after `Ex-date` still keeps your entitlement.
+3. **Record date (`Ngày đăng ký cuối cùng`):** Official shareholder list snapshot (`T+1` / `T+2` clearing catches trades executed before `Ex-date`).
+4. **Payment date (when cash actually arrives at a real broker):** Typically **2 to 4 weeks later** at real brokerages before cash hits your real account (minus `5%` personal income tax). *In `vnt`'s Paper simulation, confirmed cash dividends credit automatically on `Ex-date` (`-5%` tax), whereas real broker arrival dates can lag!*
 
 **Two practical rules in `vnt`:**
 1. **Before ex-date (`Today → COMING UP` & `Records → Dividends`):** Check whether any open stop-loss sits above the adjusted reference price (`28.50`), or confirm the corporate event in **Records → Dividends** so `vnt` adjusts your paper account's protective stop and credits the dividend cleanly.

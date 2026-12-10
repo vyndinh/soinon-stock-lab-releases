@@ -31,6 +31,15 @@ loss, and the number of actions. A model cannot change or bypass them.
 All of it is in one SQLite file in your application-data folder, or the file
 you name with `--db`. Records → Backup saves a checked copy.
 
+### What a SQLite backup includes vs excludes
+
+| Item / artifact | Included in `Records → Backup` / `vnt backup create`? | Notes |
+|---|---|---|
+| **Main SQLite database** *(watchlists, alerts, saved daily bars, Paper accounts/orders/fills/journal, Real holdings/trips/reasons, Research decisions, Backtests, Replays, Chart studies, Model log metadata)* | **Yes** | Consistent fsynced snapshot verified against schema & integrity checks. |
+| **Pending MCP queue (`.mcp-inbox`)** | **No** | Ephemeral `5`-minute JSON requests waiting outside SQLite until confirmed (`submitted`/`confirmed` actions saved in DB are kept). |
+| **Debug logs (`--debug` / `VNT_DEBUG=1`)** | **No** | Temporary diagnostic logs stay outside the database file. |
+| **HTML/CSV/JSON exports (`~/vnt-exports`) & `vnt forward` experimental ledgers** | **No** | Separate standalone files; copy or back up those folders separately if needed. |
+
 **Upgrading safely between releases:** Before installing a newer `vnt` binary,
 close all `vnt` windows, disconnect any local MCP chat hosts, and save a
 verified backup (`vnt backup create pre-upgrade.db` followed by

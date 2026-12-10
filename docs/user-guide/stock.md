@@ -98,7 +98,7 @@ Adjust your **stop** or **target** visually against candlesticks and support lin
 
 **What each section shows (illustrative `GEX` synthetic screen):**
 - **`ORDER BOOK` (top-left):** Lists the **3 best public price tiers** (`BUYERS` green bars, `PRICE`, `SELLERS` red bars around `last 27.40`), plus your active `your stop · sell 5,600` (`26.80`) and `your cost` (`25.00`) right underneath.
-- **`BALANCE` (bottom-left):** Compares total visible buyer volume vs seller volume (`47,700` vs `23,700` = `67% buyers`) across those top 3 tiers.
+- **`BALANCE` (bottom-left):** Compares total visible buyer volume vs seller volume (`47,700` vs `23,700` = `67% buyers`) across those top 3 tiers. **What it does not prove:** `67% buyers` describes only those **top 3 visible depth levels** right now — hidden institutional orders, deeper price tiers, and future cancellations never appear here.
 - **Execution impact (`IF YOU SOLD ALL 5,600 NOW` / `IF YOU BOUGHT 5,600 MORE`, top-right):** Estimates average fill price against those visible levels (`27.40` sell vs `27.47` buy across `27.45` and `27.50`), reminding you a larger market order can slip further beyond level 3.
 - **`FOREIGN INVESTORS` & `NEAR THE PRICE` (bottom-right):** Today's net foreign shares + remaining room alongside nearby `Resistance` (`28.30 · 28.90`) and `Support` (`26.90 · 26.10`).
 
@@ -135,7 +135,7 @@ With an API key configured and explicit cost confirmation, asks a language model
 ![Stock Trades tab showing aggressive buyer vs seller volume, volume-at-price histogram, large prints, and trade tape](images/stock-trades.png)
 
 **What each section shows (illustrative `GEX` synthetic screen):**
-- **`TODAY'S TRADES` coverage bar:** Shows total session volume (`4,210,300 shares`) and **what slice the public KBS feed delivered** (`last 12%: 14:10 to 14:45`), so you never mistake a partial tail window for the whole day.
+- **`TODAY'S TRADES` coverage bar:** Shows total session volume (`4,210,300 shares`) and **what slice the public KBS feed delivered** (`last 12%: 14:10 to 14:45`), so you never mistake a partial tail window (such as 381K matched shares late in the afternoon) for the buying/selling balance of the whole 4.21M-share day.
 - **`WHO PUSHED THE PRICE` (top-left):** Compares buyer-initiated trades (`Buyers lifting offers 118,400`) vs seller-initiated trades (`Sellers hitting bids 262,900`), while isolating `14:45 closing auction` volume (`no side`).
 - **`WHERE THE VOLUME TRADED` & `LARGE PRINTS` (middle/bottom-left):** Horizontal volume-by-price histogram (`← close`, `day's low`, plus whether your `stop` and `cost` sit below the range) above prints over **`10× the usual trade`**.
 - **`LATEST` (right):** Tick-by-tick matched print tape (`TIME`, `PRICE`, `SHARES`, `SIDE`); press `f` to filter strictly to large prints.
@@ -144,9 +144,11 @@ With an API key configured and explicit cost confirmation, asks a language model
 
 ## 6. Backtest preview
 
-**Purpose:** Compare four fixed strategies (`MA cross 20/50`, `Bollinger reversion`, `20-day breakout`, `RSI 30/70` — labeled `exit over 50` in the older sample screen below) on this stock's saved daily bars from the exact same post-warmup start beside **Holding** and your open paper position (`YOUR OWN TRADE`) — fetching nothing and saving no clutter. *(Columns match [Lab → Backtest Compare](lab.md#2-backtest-would-a-rule-have-worked); see [Backtesting theory](backtesting.md).)*
+**Purpose:** Compare four fixed strategies (`MA cross 20/50`, `Bollinger reversion`, `20-day breakout`, and `RSI under 30, exit over 70`) on this stock's saved daily bars from the exact same post-warmup start beside **Holding** and your open paper position (`YOUR OWN TRADE`) — fetching nothing and saving no clutter. *(Columns match [Lab → Backtest Compare](lab.md#2-backtest-would-a-rule-have-worked); see [Backtesting theory](backtesting.md).)*
 
-![Stock Backtest tab showing 4-rule comparison table against Buy-and-Hold](images/stock-backtest.png)
+![Stock Backtest tab showing 4-rule comparison table against Buy-and-Hold and open paper position](images/stock-backtest.png)
+
+In the synthetic **`FPT`** example above (`Fri 01 May to Tue 27 Oct`), `MA cross 20/50` lost `-2.4%` (`+0.4 pts` vs Holding `-2.7%`, with a smaller `-5.5%` worst drop), while `RSI under 30, exit over 70` lost `-3.8%` (`-1.1 pts`) and the other two rules stayed flat in cash (`0` trades). **`YOUR OWN TRADE`** shows an active `100 FPT` holding entered `Tue 01 Sep` at `42.00` (`+24.7% at saved close, before exit costs`) overlapping `21` of the rule's `57` held sessions — too few trades (`<= 2`, vs `30` minimum) to prefer a mechanical signal over holding.
 
 ---
 

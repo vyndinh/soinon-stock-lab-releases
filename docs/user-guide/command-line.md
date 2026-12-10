@@ -19,11 +19,24 @@ vnt brief --refresh --account DEMO_01
 vnt quote FPT,VCB,GEX --json
 ```
 
-*(Append `--mark-reviewed` to `vnt brief` once you finish reviewing to save today's baseline for tomorrow.)*
+**Expected `vnt doctor` output (healthy vs feed/calendar failure):**
+```text
+🩺 VN Terminal Doctor
+
+  Go runtime:    OK
+  Calendar:      OK — exchange calendar ready
+  SQLite:        OK  (watchlist: 10 in default, 2 groups, 12 distinct, cached quotes: 12, symbol master: 12)
+  VPS quote:     OK — 42ms
+  Entrade bars:  OK — 65ms
+
+All checks passed.
+```
+If offline or a calendar year is missing, the failing check prints `ERROR — ...` and exits nonzero (`Some checks failed.`). *(Append `--mark-reviewed` to `vnt brief` once you finish reviewing to save today's baseline for tomorrow.)*
 
 ### Safe SQLite backup & non-destructive restore
 Verify integrity and restore into a **new** file cleanly so your original database stays untouched:
 
+**macOS / Linux (`bash` / `zsh`):**
 ```sh
 vnt backup create ~/vnt-backup-2026-11.db
 vnt backup verify ~/vnt-backup-2026-11.db
@@ -31,6 +44,25 @@ vnt backup verify ~/vnt-backup-2026-11.db
 vnt backup restore ~/vnt-backup-2026-11.db ~/vnt-restored.db
 vnt --db ~/vnt-restored.db doctor
 ```
+
+**Windows (`PowerShell`):**
+```powershell
+.\vnt.exe backup create "$HOME\vnt-backup-2026-11.db"
+.\vnt.exe backup verify "$HOME\vnt-backup-2026-11.db"
+.\vnt.exe backup restore "$HOME\vnt-backup-2026-11.db" "$HOME\vnt-restored.db"
+.\vnt.exe --db "$HOME\vnt-restored.db" doctor
+```
+
+**Expected `vnt backup create` / `verify` output:**
+```text
+backup created: /Users/you/vnt-backup-2026-11.db
+timestamp: 2026-11-16T08:30:00Z
+app: v0.2.0-rc.8
+schema: v79
+```
+If the destination file already exists (`backup destination already exists`) or the database is locked by a running `vnt tui` session, `vnt` stops cleanly without overwriting anything.
+
+**Shell environment syntax (`--debug`):** Use `VNT_DEBUG=1 vnt doctor` on macOS/Linux vs `$env:VNT_DEBUG="1"; .\vnt.exe doctor` in Windows PowerShell.
 
 ### Scanning & exporting backtest history
 Run rules or custom scans straight from shell pipelines:
