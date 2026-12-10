@@ -4,7 +4,6 @@ Connect a local **Codex**, **Claude Code**, **Claude Desktop**, or **Cursor** ch
 
 **MCP is the connection, not another trading model.** Your chat host supplies the AI model through its own sign-in and usage plan (requiring **no OpenAI API key inside `vnt`**). MCP opens your SQLite database **read-only**, **never exposes credentials, real holdings, SQL, or file paths**, and **never places an order or writes a research note from chat** without you pressing **Place** or confirming inside `vnt`.
 
-
 New to MCP? Start with [Connect a chat host](#4-connect-codex-claude-code-claude-desktop-or-cursor), then try the read-only morning check before enabling order requests. For a first visit, follow the connection steps and Situation 1; the tool/field tables are optional reference. Examples below are illustrative; a passing preview depends on your own account, session and current quote.
 
 Read [what the connection can do](#2-built-in--prompts-quant-tools--inline-svg-charts), or jump to the [paper-order walkthrough](#situation-5--follow-one-paper-order-from-chat-to-an-accepted-unfilled-order), [Watch-note walkthrough](#situation-6--save-a-watch-note-without-placing-any-order), [sizing example](#situation-7--calculate-a-size-then-check-whether-this-account-can-actually-buy-it), or [troubleshooting](#troubleshooting-by-symptom).
@@ -30,16 +29,7 @@ Both Soinon boxes use the same installed `vnt` program: the host starts `vnt mcp
 
 **Connect once, then ask normally.** [Register and enable Soinon](#4-connect-codex-claude-code-claude-desktop-or-cursor), using the same database and only the paper accounts you want to share. The host reads the available tools and their input requirements. A normal question can then lead to several tool calls; you do not need to type those names yourself.
 
-The map shows components, not a timeline. Start with the short examples below for what happens in order: [an old saved price](#situation-1--morning-pre-market-check--stale-price-triage-0845-ict), [a sizing calculation](#situation-7--calculate-a-size-then-check-whether-this-account-can-actually-buy-it), [a Paper order](#situation-5--follow-one-paper-order-from-chat-to-an-accepted-unfilled-order), or [a Watch note](#situation-6--save-a-watch-note-without-placing-any-order). These are illustrative workflows and offline figures, not live prices or recorded host conversations.
-
-<details>
-<summary>Optional: detailed sequence for reading saved facts</summary>
-
-![Read-only MCP sequence with three lifelines: you, the chat app and its AI, and local Soinon MCP. The host initializes Soinon and discovers tools. Your request becomes a saved briefing call, followed optionally by a stock review using the same report ID. Dated results return for the AI to explain.](images/mcp-how-it-works.png)
-
-[Open the scalable read-only sequence](images/mcp-how-it-works.svg). Read from top to bottom: vertical lines are participants, solid arrows are requests and dashed arrows are replies. The chat app and its model share one column. This saved-data path makes no public-data fetch or SQLite write; other tools have different capabilities. A host may ask permission or choose a different sequence.
-
-</details>
+The map shows components, not a timeline. Follow [one detailed Paper-order sequence](#situation-5--follow-one-paper-order-from-chat-to-an-accepted-unfilled-order) for the full workflow. The other examples are explained in text: [an old saved price](#situation-1--morning-pre-market-check--stale-price-triage-0845-ict), [a sizing calculation](#situation-7--calculate-a-size-then-check-whether-this-account-can-actually-buy-it), or [a Watch note](#situation-6--save-a-watch-note-without-placing-any-order). These are illustrative workflows and offline figures, not live prices or recorded host conversations.
 
 You can ask in your own words, including Vietnamese:
 
@@ -136,10 +126,7 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 ### Situation 1 · Morning pre-market check & stale-price triage (`08:45 ICT`)
 **Context:** Before HOSE opens at `09:00 ICT`, you want a 30-second health summary of your watchlist and active paper book (`DEMO_01`), including spotting any stock missing the previous completed trading session (which is not always yesterday).
 
-![Price example in three steps: collect a saved briefing, inspect VNM’s expected 27 October 2026 session versus its latest saved 9 October session, and explain that the close is behind rather than inventing a current price.](images/mcp-example-freshness.png)
-
-[Open the scalable price example](images/mcp-example-freshness.svg). The dates are one illustrative saved-data case. Reading the report explains the gap; it does not refresh your database. Use Daily briefing → `f` when you want to save refreshed history.
-
+For example, on 28 October 2026 the expected completed session might be **27 October**, while VNM’s latest saved close is **9 October**. The answer should say the saved close is behind, identify the missing session and avoid calling the old close live. Reading the report does not refresh your database; Daily briefing → `f` saves refreshed history.
 
 - **Prompt to Codex / Claude Code:**
   > *"Use `soinon` to brief me on my watchlist and paper account `DEMO_01`. List holdings near a saved stop or with a big move. For any missing latest close, explain the latest retained session, the session expected and why the price is unavailable. Only read information; do not queue anything."*
@@ -195,18 +182,9 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 
 This separate screenshot walkthrough uses **Wednesday 16 September, 10:00 ICT**, `DEMO_01`, and **`100 FPT` at a DAY limit of `42,900 VND`**, stop `41,000`, target `45,000`. The current ask is `43,050`, so a `42,900` buy limit waits rather than paying the higher ask. All figures are offline examples.
 
-![Paper-order example in four stages: preview estimates 4,296,435 VND without reserving cash; an explicitly queued request waits five minutes; you select Place in Soinon and Go reruns checks; if accepted, the illustrated order is waiting with zero of 100 shares filled because its limit is below the ask.](images/mcp-example-order.png)
-
-[Open the scalable order example](images/mcp-example-order.svg). The important pauses are **before queueing** and **before Place in Soinon**. Reading a preview or approving a host tool call does not buy the shares. Keep the TUI running to review requests and match submitted orders.
-
-<details>
-<summary>Optional: detailed preview, inbox, confirmation and status sequence</summary>
-
 ![Detailed order sequence: you, chat app and AI, local MCP server, and Soinon TUI. The server re-previews and leaves a five-minute inbox request only after you ask to queue. You review and select Place; Go rechecks submission, and chat can later read the receipt and filled quantity.](images/mcp-order-sequence.png)
 
-[Open the scalable order sequence](images/mcp-order-sequence.svg). The server leaves a file in the local inbox; the running TUI notices it under **Needs you**. It does not remotely click the screen. A failed re-preview queues nothing. A successful queue needs your separate Place action; a submitted limit order may remain unfilled.
-
-</details>
+[Open the full-size sequence diagram](images/mcp-order-sequence.svg). Read from top to bottom: vertical lines are participants, solid arrows are requests and dashed arrows are replies. The chat app and its AI share one column. The server leaves a file in the local inbox; the running TUI notices it under **Needs you**. It does not remotely click the screen. A failed re-preview queues nothing. A successful queue needs your separate Place action; a submitted limit order may remain unfilled.
 
 1. **Allow requests once:** In TUI Agent Home select the ordinary account, then `o` → `y`. This enables requests for that account lifetime; it does not place an order. The host registration must also include `--account DEMO_01`.
 2. **Preview, then ask to queue:**
@@ -233,13 +211,13 @@ This separate screenshot walkthrough uses **Wednesday 16 September, 10:00 ICT**,
    To queue, `request_paper_order` takes the same fields plus a new `idempotency_key`, such as `fpt-demo-20260916-1000`. The response contains an opaque `request_id`, `pending_review` and an expiry. Host permission to call that tool approves **queueing only**.
 3. **Open Needs you:** The illustrated queue contains both an order and a separate Research-note request. Arrival leaves your current screen/focus alone. The static `until 10:05` means the five-minute deadline on this computer's clock, not a recommendation to rush.
 
-![MCP Needs you showing a 100 FPT day-limit order request and a separate FPT Watch note awaiting human review](images/mcp-needs-you.png)
+[Optional screenshot: Needs you with an order and a separate note request](images/mcp-needs-you.png)
 
 The `Model spend ... 0 requests` line counts Soinon’s built-in model calls, not this external chat. Your chat host may charge for its own model usage even while that local count remains zero.
 
 4. **Review the order:** Select its row and press `Enter`. The **From chat** line distinguishes this immutable request from an ordinary local draft. Read the money, protection and checks; use `End` if necessary to reach the final rows. `Enter` on its own does not approve it. Press `Tab` to select **Place paper order**, then a separate `Enter` to submit. Go reruns the checks using the state at submission.
 
-![MCP order Review showing exact FPT limit and bracket terms, 4,296,435 dong cost, checks, expiry and separate Place confirmation](images/mcp-order-review.png)
+[Optional screenshot: FPT order Review and separate Place confirmation](images/mcp-order-review.png)
 
 In this example, a stop-price exit would net **`-206,685 ₫`**, while a target-price exit would net **`+192,315 ₫`**, so the displayed reward/risk is about **`0.9×`** after fees and tax. `0.0% of equity` is display rounding on a large account, **not zero possible loss**. `2.3 usual days` compares the stop distance with saved ATR14 volatility; it is not a prediction or protection against a gap. See [Risk management](risk-management.md).
 
@@ -252,15 +230,13 @@ In this example, a stop-price exit would net **`-206,685 ₫`**, while a target-
 
 5. **Read the Result and receipt:** This order is **WAITING**, with **zero shares filled**, because its buy limit is below the ask. Cash is reserved only after submission, not while it is merely queued. The bracket exits arm when filled shares settle; in this example that is **Friday 18 September at 13:00**. Until then there is no active stop protection on those unsettled shares.
 
-![MCP order Result showing WAITING, not filled yet, 4,296,435 dong reserved and the next available actions](images/mcp-order-result.png)
+[Optional screenshot: order accepted but still waiting, with no shares filled](images/mcp-order-result.png)
 
 6. **Ask chat for status:** *“Check the FPT order request you just queued in DEMO_01. Has it been accepted, and how many shares have actually filled?”* The host uses the returned request ID to read its receipt; if the chat no longer has that ID, identify the intended request before checking. `get_request_status` may return request `status: "submitted"` alongside `order.status: "pending"`, `quantity: 100` and `filled_quantity: 0`. **Submitted means accepted into Paper, not bought.** Keep `vnt` running for matching; manage a submitted order under Paper → Orders. Declining the old chat request cannot cancel an already submitted order.
 
 ### Situation 6 · Save a Watch note without placing any order
 
-![Watch-note example: ask to queue a Watch decision, review its proposed note and frozen evidence in Needs you, then select Confirm with Tab and Enter in Soinon. The saved v1 note creates no order, alert, level or stop.](images/mcp-example-note.png)
-
-[Open the scalable note example](images/mcp-example-note.svg). This is a new-note example; revising an existing decision retains its earlier revisions. Compare it with the order example: the final action is **Confirm & save decision**, not **Place paper order**.
+For a new Watch note, the workflow is **ask to queue → review the proposed note and evidence → Tab to Confirm → Enter**. Its final action is **Confirm & save decision**, not **Place paper order**. Confirming saves a dated note; it creates no trade, technical level or protective stop.
 
 Ask: *“Queue a Watch Research note for FPT in DEMO_01: ‘Watch the 41.00 level; check again after the close.’ Save no order.”* `queue_research_decision` accepts the fields below:
 
@@ -278,13 +254,13 @@ Ask: *“Queue a Watch Research note for FPT in DEMO_01: ‘Watch the 41.00 leve
 - `no_change`, `watch`, `review_plan` and `plan_to_act` are decision labels, not engine commands. Even **Plan to act** places no order. Notes are single-line text up to `200` characters.
 - Under Needs you, select the **Chat note** row. The **CHAT DECISION REQUEST** panel shows the proposed choice/note and **FROM MCP** evidence. `Enter` alone does not save it: `Tab` selects **Confirm & save decision**, then `Enter` confirms. `n` declines; `Esc` keeps it waiting. The order request's `e` edit shortcut does not apply to this note screen.
 
-![MCP Research request showing proposed Watch choice, quoted note, frozen evidence and separate Confirm action](images/mcp-research-review.png)
+[Optional screenshot: proposed Watch note and its frozen evidence](images/mcp-research-review.png)
 
 The left pane freezes the saved-bar evidence: **`Grade B+ (+3.0)`**, nearby support **`42.47`** and resistance **`43.00`**, plus selected factor checks. The source's time describes that retained bar evidence, not a live quote or a trade execution. The note’s `41.00` is your chosen watch level; confirming it creates neither a technical support level nor an active stop order.
 
 After confirmation, **SAVED · v1** and request `status: "confirmed"` mean a Research decision was saved, with no new order. Use `list_saved_decisions` to find it later. The screenshot comes after the order walkthrough, so that earlier waiting order remains a separate item.
 
-![Saved MCP Research decision showing Watch, the original note and SAVED version 1 provenance](images/mcp-research-saved.png)
+[Optional screenshot: confirmed Watch decision, saved as v1](images/mcp-research-saved.png)
 
 To revise an existing Research decision, pass its string `decision_id` in a **new** queue request. Confirming creates the next revision while retaining the earlier one. If another window changed the decision in the meantime, do not overwrite blindly: re-read it and queue a fresh request based on the current revision. Full original evidence/history remains available in the TUI.
 
@@ -292,9 +268,7 @@ To revise an existing Research decision, pass its string `decision_id` in a **ne
 
 > Use Soinon to calculate a board-lot size for FPT with 250 million VND capital and a 0.8% risk budget. Entry is 88,500 VND per share, stop 84,900 and target 96,000. Include fees and sell tax. Show the share count, cost and modeled loss at the stop. Do not queue anything. Then explain what an account-specific order preview still needs to check.
 
-![Sizing example: a 0.8 percent budget on 250 million VND is 2 million VND. Go calculates 500 FPT shares with a 44,316,375 VND cost and 1,972,500 VND modeled stopped loss. A separate account-specific preview still checks cash, bands and limits; no order is placed.](images/mcp-example-sizing.png)
-
-[Open the scalable sizing example](images/mcp-example-sizing.svg). All prices are **VND per share**. The size result is arithmetic under the chosen assumptions, not a promise of available cash, a future fill or a maximum possible loss.
+All prices below are **VND per share**. First calculate the size under your chosen assumptions, then request a separate account-specific order preview. A size result does not promise available cash, a future fill or a maximum possible loss.
 
 With the default `15` bps buy/sell commission and `10` bps sell tax, the calculator returns **`500` shares (`5` board lots)**:
 
@@ -325,7 +299,6 @@ For example, one call uses `{"symbol":"FPT","strategy":"ma-cross","days":365}`. 
 Return fields are percentages; `alpha` is the difference from holding in **percentage points**, not another cash profit. An open position and marked return can differ from closed-trade results. A profit factor of `"+Inf"` can mean no losing trades in a tiny sample, not unlimited future profitability. See [Backtesting theory](backtesting.md).
 
 This preview creates no saved Backtest row. To use account cash, 100-share portfolio sizing or the shared-cash VN30/Watchlist pool, open Lab or [use the backtest CLI](command-line.md); those controls are not MCP tool arguments.
-
 
 ### Situation 10 · Understand sector concentration and portfolio heat
 
