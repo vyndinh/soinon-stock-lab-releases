@@ -57,7 +57,9 @@ Vietnam trades public equities across three venues, all supported in `vnt`:
 |---|---|---|---|
 | **Ordinary share** *(e.g. `FPT`, `VCB`)* | Direct equity ownership in one listed company | `10`/`50`/`100 ₫` tiers; `±7%` (`±10%` HNX, `±15%` UPCoM) | **Yes** — full market charts, Research, Backtest, Replay, and Paper orders |
 | **ETF** *(e.g. `E1VFVN30`, `FUEVFVND`)* | Basket tracking an index/sector traded like a share ([Investor.gov ETF basics](https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-2)) | **Flat `10 ₫` tick** (`0.01 kVND`); `±7%` band | **Yes** — Paper buys/sells supported using ETF `10 ₫` tick rules |
-| **Covered Warrant (`CW`)** *(e.g. `CFPT…`)* | Bank-issued leveraged derivative with a strike price and expiry date ([SSI warrant overview](https://www.ssi.com.vn/khach-hang-ca-nhan/tong-quan-ve-chung-quyen-co-dam-bao)) | `10 ₫` tick; large leveraged swings & time decay to zero | **Blocked on new Paper buys** — new Paper buys support **shares and ETFs only** because expiry and warrant exercise mechanics are not simulated |
+| **Covered Warrant (`CW`)** *(e.g. `CFPT…`)* | Leveraged product issued by a securities company, with an underlying stock, strike price and expiry date ([SSI warrant overview](https://www.ssi.com.vn/khach-hang-ca-nhan/tong-quan-ve-chung-quyen-co-dam-bao)) | `10 ₫` tick; high leverage; time value vanishes at expiry | **Blocked on new Paper buys** — new Paper buys support **shares and ETFs only** because expiry and warrant exercise mechanics are not simulated |
+
+At expiry, a call warrant can receive a cash settlement when the underlying settlement price exceeds its strike, adjusted for the conversion ratio; otherwise it can expire worthless. Its time value disappears, while any settlement value depends on the contract terms ([SSI explanation](https://www.ssi.com.vn/khach-hang-ca-nhan/tong-quan-ve-chung-quyen-co-dam-bao)).
 
 ---
 

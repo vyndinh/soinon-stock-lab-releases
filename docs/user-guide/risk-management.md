@@ -18,7 +18,7 @@ Predicting where a stock goes tomorrow is uncertain. **While no one can cap a wo
 
 Beginners usually start with *"How much cash do I have?"* or *"Let me put `50,000,000 ₫` into this."* Experienced traders ask **how much equity they are willing to lose if wrong**:
 
-$$\text{Max shares} = \frac{\text{Account equity} \times \text{Risk \%}}{\text{Entry price} - \text{Stop price}}$$
+$$\text{Suggested shares before costs} = \frac{\text{Account equity} \times \text{Risk \%}}{\text{Entry price} - \text{Stop price}}$$
 
 *(Rounded down to Vietnam's **100-share lot**.)*
 
@@ -26,21 +26,24 @@ $$\text{Max shares} = \frac{\text{Account equity} \times \text{Risk \%}}{\text{E
 
 ![Paper order Edit screen buying 500 FPT with stop-loss, target, risk sizing, Research attachment, and Your Reason](images/paper-order-edit.png)
 
-Look at how `vnt` checks every number automatically before you submit:
-1. **Your account risk budget:** Equity at cost is `454,200,000 ₫` (`450,000,000 ₫` cash + `100 FPT` already held at `42,000 ₫`), and your chosen risk limit is **`0.5%`** = **`2,271,000 ₫` maximum budget** *(do not confuse this account limit with your chosen trade's `1R`!)*.
+The ticket separates your sizing choices from the account checks enforced before submission:
+
+1. **Your selected sizing budget:** Equity at cost is `454,200,000 ₫` (`450,000,000 ₫` cash + `100 FPT` already held at `42,000 ₫`). Choosing **`0.5%`** gives the sizing helper a **`2,271,000 ₫` budget**. Pressing `r` applies its suggested quantity; you can edit Shares afterward. This percentage does not independently block an oversized order: cash and configured account guards are enforced separately.
 2. **Your invalidation (`Stop-loss`):** At Market ask **`43.00`** (`43,000 ₫`), you set your stop safely underneath at **`41.00`** (`41,000 ₫`, under support `41.20`). Risk per share is `43.00 − 41.00 = 2.00 kVND` (`2,000 ₫`).
-3. **Result (`SIZE IT FROM RISK` vs `:plan`):** The Paper ticket's `SIZE IT FROM RISK` helper divides your `2,271,000 ₫` risk budget by **price distance alone** (`2,271,000 ÷ 2,000 = 1,135` → **`1,100` shares max**, `11` lots). At `1,100` shares, the raw price decline to `41.00` is `2,200,000 ₫`, **but** adding default `0.15%` buy commission (`70,950 ₫`), `0.15%` sell commission (`67,650 ₫`), and `0.10%` sell tax (`45,100 ₫`) raises total stopped-out loss to **`2,383,700 ₫`** (above your `2,271,000 ₫` budget). By contrast, **`:plan`** accounts for commissions and `0.10%` sell tax directly in sizing, and the Paper ticket's **`At the stop`** preview includes estimated fees and tax. Buying `500` shares here (`-1,083,500 ₫`, `0.2%` of equity after fees/tax) keeps ample headroom below your account budget.
+3. **Result (`SIZE IT FROM RISK` vs `:plan`):** The Paper ticket's `SIZE IT FROM RISK` helper divides your `2,271,000 ₫` risk budget by **price distance alone** (`2,271,000 ÷ 2,000 = 1,135` → **`1,100` suggested shares**, `11` lots). At `1,100` shares, the raw price decline to `41.00` is `2,200,000 ₫`, **but** adding default `0.15%` buy commission (`70,950 ₫`), `0.15%` sell commission (`67,650 ₫`), and `0.10%` sell tax (`45,100 ₫`) raises total stopped-out loss to **`2,383,700 ₫`** (above your `2,271,000 ₫` budget). By contrast, **`:plan`** accounts for commissions and `0.10%` sell tax directly in sizing, and the Paper ticket's **`At the stop`** preview includes estimated fees and tax. Buying `500` shares here (`-1,083,500 ₫`, `0.2%` of equity after fees/tax) keeps ample headroom below your selected sizing budget.
 4. **Reward-to-risk ratio:** Target **`46.00`** offers `+3.00 kVND` upside against `2.00 kVND` risk (`1.3×` net after estimated fees/tax, `+1,410,250 ₫`).
 
 #### Distinguishing Risk Budget, Planned Trade Risk (`1R`), Ticket `1.3×`, and Closed-Trade `R`
-Beginners often assume the `2,271,000 ₫` account cap equals `1R` for every order. In `vnt`, four distinct figures do four different jobs on this **`500 FPT @ 43.00`** trade:
+Your `2,271,000 ₫` sizing budget, the planned risk of an isolated `500 FPT @ 43.00` entry, and the R shown after a full position cycle closes measure different things:
 
 | Measure | `500 FPT` value | What it measures and why it differs |
 |---|---|---|
-| **Account risk budget** | **`2,271,000 ₫`** | Ceiling set by your account (`0.5% × 454,200,000 ₫` equity at cost) — caps how large a new trade may be sized (`1,100 sh` max). |
-| **Planned trade risk (`1R` denominator)** | **`1,000,000 ₫`** | Your actual chosen quantity × entry-to-stop price distance **before costs**: `500 × (43,000 − 41,000)`. Determines `1R` for that trade (`0` / `n/a` without a stop below entry). |
+| **Selected sizing budget** | **`2,271,000 ₫`** | Your chosen helper input (`0.5% × 454,200,000 ₫` equity at cost), producing a suggestion of `1,100` shares before costs; separate account guards enforce their configured limits. |
+| **Planned price risk of an isolated entry** | **`1,000,000 ₫`** | For a standalone `500`-share position: `500 × (43,000 − 41,000)` **before costs**. This is its `1R` denominator when a valid stop is saved. |
 | **Ticket reward / risk (`At the target`)** | **`1.3×`** | Pre-trade estimate comparing **net** outcomes after fees and `0.10%` sell tax (`+1,410,250 ₫ ÷ 1,083,500 ₫ = 1.30×`). |
-| **Closed-trade `R` (`Performance`)** | **`Net P&L ÷ 1,000,000 ₫`** | After closing, **Performance** divides realized **net** P&L (after commissions, sell tax, and advance fees) by your saved **planned price risk before costs** (`n/a` if a dividend or split hit during the hold). |
+| **Closed-trade `R` (`Performance`)** | **Net P&L ÷ the cycle's planned price risk** | One cycle runs from the first BUY while flat until all shares are sold. Its planned risk is total BUY value minus the first available saved BUY plan's stop × all shares bought, before costs. Net P&L includes commissions, sell tax, and advance fees (`n/a` without positive planned risk or if a dividend/bonus was credited during the cycle). |
+
+**Adding to an existing holding:** This screenshot already holds `100 FPT @ 42,000 ₫`. If those shares and the new `500 @ 43,000 ₫` belong to one cycle whose saved stop is `41,000 ₫`, planned risk is `100 × 1,000 + 500 × 2,000 = 1,100,000 ₫`. Selling only `500` leaves `100` shares open, so Performance has no closed-cycle R yet. The isolated `1,000,000 ₫` example above should not be used as that combined cycle's denominator.
 
 ### Worked example 2: Account-free Trade Calculator (`:plan FPT`)
 

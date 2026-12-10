@@ -68,7 +68,7 @@ Look at the `BUY 100 FPT · limit 55.40` example:
 ## 4. Track record, Smart-Veto Audit & Lessons
 
 - **What it means (`Track Record`):** Benchmarks **`MODEL`** sessions side-by-side against the matched free **`GO RULE`** cohort (`0` extra model calls from saved bars) and audits **`DIFFERING CHOICES VS GO RULE`**:
-  - `Model HOLD/ABSTAIN on Go BUY` (showing the reconciled **`%d filled · %d unfilled`** breakdown directly beside the **`UNFILLED`** column — aligned cleanly with `—` on rows without unfilled limit tracking — before listing `5d`/`20d` avoided-loss vs missed-gain outcomes)
+  - `Model HOLD/ABSTAIN on Go BUY`: a breakdown such as **`7 filled · 2 unfilled`** separates hypothetical fills from unfilled limits. Pending entries and missing entry bars are listed separately and excluded from the filled count. The `5d`/`20d` avoided-loss vs missed-gain outcomes follow; rows without unfilled limit tracking show `—`.
   - `Model SELL when Go HOLD` and `Model HOLD/ABSTAIN on Go SELL`
   - **`RECENT VETO EXAMPLES`** right underneath
 - **Why it matters:** Shows whether AI overrides actually saved losses or missed gains relative to the deterministic rule, while **Lessons** compares **`Before`** (`Wrong if`) against **`After`** (`DID THE REASONS HOLD?`):
