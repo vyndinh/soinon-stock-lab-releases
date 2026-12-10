@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1700" viewBox="0 0 1840 1700" role="img" aria-labelledby="title desc">
+<title id="title">MCP sequence: preview, queue, then confirm</title>
+<desc id="desc">Four participants: you, chat app and AI, local Soinon MCP server, and Soinon TUI with the paper engine. A preview runs without writing. After the user asks to queue exact terms, MCP re-previews and stores a pending inbox request. The running TUI shows Needs you. Only the user selects Place in Soinon, after which Go rechecks limits and can submit or refuse. Submitted orders may still have zero fills. Chat status is read on request, not pushed automatically.</desc>
+<rect width="1840" height="1700" fill="#ffffff"/>
+<text x="42.0" y="64.0" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#172640">MCP sequence: preview, queue, then confirm</text>
+<text x="44.0" y="110.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#526077">Example: BUY 100 FPT, DAY limit 42,900 VND, stop 41,000, target 45,000; bracket on.</text>
+<polyline points="140,239 140,1570" fill="none" stroke="#c0b9e9" stroke-width="2" stroke-dasharray="8 8"/>
+<polyline points="650,239 650,1570" fill="none" stroke="#c0b9e9" stroke-width="2" stroke-dasharray="8 8"/>
+<polyline points="1170,239 1170,1570" fill="none" stroke="#c0b9e9" stroke-width="2" stroke-dasharray="8 8"/>
+<polyline points="1690,239 1690,1570" fill="none" stroke="#c0b9e9" stroke-width="2" stroke-dasharray="8 8"/>
+<rect x="30.0" y="154" width="220" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="114.0" y="188.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">You</text>
+<text x="43.5" y="218.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Choose and confirm</text>
+<rect x="475.0" y="154" width="350" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="561.0" y="188.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Chat app + AI</text>
+<text x="536.5" y="218.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Translates your request</text>
+<rect x="1000.0" y="154" width="340" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="1089.0" y="188.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Soinon MCP</text>
+<text x="1090.5" y="218.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Local tool server</text>
+<rect x="1560.0" y="154" width="260" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="1616.5" y="188.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Soinon TUI</text>
+<text x="1626.0" y="218.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Paper engine</text>
+<rect x="35" y="260" width="1770" height="48" rx="6" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="53.0" y="292.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#26374e">1 · PREVIEW ONLY · permitted account required; no order or cash reservation</text>
+<rect x="275.5" y="314" width="239.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="283.5" y="335.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#233954">Preview these terms.</text>
+<rect x="257.5" y="360" width="275.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="265.5" y="379.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">Do not queue anything yet.</text>
+<polyline points="140,352 650,352" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="650,352 637,346 637,358" fill="#233954"/>
+<rect x="809.0" y="388" width="202.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="817.0" y="409.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#233954">Run order checks</text>
+<rect x="800.0" y="434" width="220.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="808.0" y="453.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">preview_paper_order</text>
+<polyline points="650,426 1170,426" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="1170,426 1157,420 1157,432" fill="#233954"/>
+<rect x="723.5" y="462" width="373.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="731.5" y="482.6" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#087660">Ready or refusals + estimated cost</text>
+<polyline points="1170,500 650,500" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="650,500 663,494 663,506" fill="#087660"/>
+<rect x="175.0" y="534" width="440.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="183.0" y="554.6" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#087660">Explain checks and ask before queueing.</text>
+<polyline points="650,572 140,572" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="140,572 153,566 153,578" fill="#087660"/>
+<rect x="35" y="622" width="1770" height="48" rx="6" fill="#fff8eb" stroke="#dce1ec" stroke-width="2"/>
+<text x="53.0" y="654.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#26374e">2 · QUEUE ONLY IF YOU ASK · account order opt-in must also be on</text>
+<rect x="201.0078125" y="676" width="387.984375" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="209.0" y="696.6" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#233954">Queue those exact terms for review.</text>
+<rect x="199.515625" y="722" width="390.96875" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="207.5" y="741.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">A new request uses a unique retry key.</text>
+<polyline points="140,714 650,714" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="650,714 637,708 637,720" fill="#233954"/>
+<rect x="760.5" y="750" width="299.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="768.5" y="771.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#233954">Re-preview; queue if ready</text>
+<rect x="801.5" y="796" width="217.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="809.5" y="815.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">request_paper_order</text>
+<polyline points="650,788 1170,788" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="1170,788 1157,782 1157,794" fill="#233954"/>
+<rect x="1274.0" y="824" width="312.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1282.0" y="843.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#233954">Save request in the local inbox</text>
+<rect x="1248.5" y="870" width="363.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1256.5" y="889.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">Running TUI polls it into Needs you.</text>
+<polyline points="1170,862 1690,862" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="1690,862 1677,856 1677,868" fill="#233954"/>
+<rect x="710.0" y="899" width="400.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="718.0" y="919.6" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#087660">pending_review + request ID + expiry</text>
+<polyline points="1170,937 650,937" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="650,937 663,931 663,943" fill="#087660"/>
+<rect x="489" y="968" width="1308" height="57" rx="8" fill="#fff8eb" stroke="#e5c895" stroke-width="2"/>
+<text x="888.0" y="1003.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#8a4a08">No Place yet. A failed re-preview queues nothing.</text>
+<rect x="35" y="1050" width="1770" height="48" rx="6" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="53.0" y="1082.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#26374e">3 · YOU CONFIRM IN SOINON · within the five-minute review window</text>
+<rect x="542.0234375" y="1104" width="745.953125" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="550.0" y="1127.1" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#233954">Open Needs you → review exact terms → Tab to Place → Enter</text>
+<rect x="608.0" y="1150" width="614.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="616.0" y="1169.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">The host cannot press Place for you through these MCP tools.</text>
+<polyline points="140,1142 1690,1142" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="1690,1142 1677,1136 1677,1148" fill="#233954"/>
+<rect x="1325" y="1194" width="492" height="72" rx="8" fill="#eef8f4" stroke="#bee1d3" stroke-width="2"/>
+<text x="1390.5" y="1223.6" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#087660">Go reruns checks at submission.</text>
+<text x="1401.5" y="1257.6" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#087660">It may submit or refuse the order.</text>
+<rect x="688.5078125" y="1282" width="452.984375" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="696.5" y="1305.1" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#087660">Result: admitted into Paper, or refused</text>
+<rect x="581.0078125" y="1328" width="667.984375" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="589.0" y="1347.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">An accepted limit order can still be WAITING with zero shares filled.</text>
+<polyline points="1690,1320 140,1320" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="140,1320 153,1314 153,1326" fill="#087660"/>
+<rect x="35" y="1370" width="1770" height="48" rx="6" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="53.0" y="1402.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#26374e">4 · OPTIONAL STATUS CHECK · replies arrive when the host asks, not as automatic chat pushes</text>
+<rect x="772.0" y="1429" width="276.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="780.0" y="1450.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#233954">Read the request receipt</text>
+<rect x="708.5" y="1475" width="403.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="716.5" y="1494.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">get_request_status(request_id, account)</text>
+<polyline points="650,1467 1170,1467" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="1170,1467 1157,1461 1157,1473" fill="#233954"/>
+<rect x="731.0" y="1498" width="358.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="739.0" y="1518.6" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#087660">Request status + order / fill status</text>
+<polyline points="1170,1536 650,1536" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="650,1536 663,1530 663,1542" fill="#087660"/>
+<rect x="30.0" y="1593" width="220" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="114.0" y="1627.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">You</text>
+<text x="43.5" y="1657.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Choose and confirm</text>
+<rect x="475.0" y="1593" width="350" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="561.0" y="1627.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Chat app + AI</text>
+<text x="536.5" y="1657.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Translates your request</text>
+<rect x="1000.0" y="1593" width="340" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="1089.0" y="1627.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Soinon MCP</text>
+<text x="1090.5" y="1657.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Local tool server</text>
+<rect x="1560.0" y="1593" width="260" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="1616.5" y="1627.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Soinon TUI</text>
+<text x="1626.0" y="1657.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Paper engine</text>
+</svg>

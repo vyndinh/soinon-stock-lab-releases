@@ -16,7 +16,7 @@
 
 ## 1. Ready-made Ideas (Best place for beginners, 100% free)
 
-![Find Ideas tab showing 6 ready-made ideas, universe picker, natural-language box, and matched results](images/find-ideas.png)
+![Find Ideas tab showing 6 ready-made ideas, universe picker, natural-language box, and a saved Oversold near support result table](images/find-ideas.png)
 
 ### The 6 built-in ideas
 
@@ -29,8 +29,8 @@
 | **5 · Strong trend, pulling back** | `ADX14 > 25` and close within `2%` of `MA20` | Healthy pullbacks inside established trends |
 | **6 · My stocks with a warning** | Held or watched stocks showing a bearish signal today | Quick risk check across your own symbols |
 
-### Example: finding `VN100` bounce setups
-In the screenshot above, searching **`VN100`** with **`Oversold near support`** returns 4 matches (`FPT`, `VHM`, `KDH`, `VIX`), showing each stock's **Grade**, **Close**, **5-day foreign flow**, **why it matched in plain words** (`RSI14 19.0 · 0.4% above support 52.50`), and whether you already watch or hold it (`held 500`).
+### Example: running an Idea across `Watchlist` or `VN100`
+Press **`1`–`6`** (or `Enter` / `R`) on any ready-made Idea to view its matches either directly in the bottom **`RESULT`** pane on Ideas (as shown for `Oversold near support · VN100 · 4 of 100 match` on `FPT`, `VHM`, `KDH`, and `VIX` above) or in **Results** — showing each matching stock's **Grade**, **Close**, **`FLOW 5d`** / **`20D VAL`**, **why it matched in plain words**, and whether you already watch or hold it *(the `BACKTEST` line above `RESULT` also reminds you which single-signal Pick scans hand off to Backtest via `b`)*.
 
 ---
 
@@ -55,7 +55,7 @@ Once approved, the model proposes rules — and **`CHECK THE FILTER`** displays 
 
 Tick any combination of **Lean up** (bullish) and **Lean down** (bearish) signals, choose whether stocks must satisfy **any ticked** or **all ticked** rules, and optionally save frequent setups as reusable custom Ideas:
 
-![Find Pick signals tab showing two-column bullish and bearish checkboxes](images/find-pick-signals.png)
+![Find Pick signals tab showing bullish/bearish checkboxes with prior VN100 run counts, Min value ≥ 10 bn ₫ filter, and Run prompt](images/find-pick-signals.png)
 
 | Lean up signals | Lean down signals |
 |---|---|
@@ -66,15 +66,24 @@ Tick any combination of **Lean up** (bullish) and **Lean down** (bearish) signal
 | **Foreign buying:** net bought 5 sessions | **Foreign selling:** net sold 5 sessions |
 | **Bullish divergence:** `RSI14` or `MACD` diverges upward | **Bearish divergence:** `RSI14` or `MACD` diverges downward |
 
-Set **Match** (*any* / *all* ticked) and optional **`Min value`** (`Any`, `≥ 2`, `≥ 10`, or `≥ 30 bn ₫` 20-day average traded value over completed saved sessions; missing or broken-basis history reads `unavailable` and is excluded whenever a minimum is set). Pressing **`S`** on the Market board opens **Find** scoped to your active watchlist group.
+Set **`Match`** (*any* / *all* ticked), lookback window (`m`, default `90` days), and optional **`Min value`** (`Any`, `≥ 2`, `≥ 10`, or `≥ 30 bn ₫` 20-day average daily traded value across completed saved sessions; missing or inconsistent history reads `unavailable` and is excluded when a minimum is active). Pressing **`S`** on the Market board opens **Find** pre-scoped to your active watchlist group.
 
 ---
 
 ## 4. Results, Source Evidence & Find-to-Backtest (`b`)
 
-**Results** shows every matching stock with **directional lean counts** (`▲ up 1`), **`20D VAL`** average daily traded value, a word explanation of why it matched, and a visual **`support ├──────●──┤ resistance`** gauge underneath:
+**Results** summarizes how many stocks were checked and groups matches cleanly above a selected-stock breakdown:
 
-![Find Results tab showing stocks checked, directional lean counts, matched signal explanations, and support/resistance gauge](images/find-results.png)
+![Find Results tab showing 10 Watchlist stocks, VN-Index context, liquidity filter exclusions, directional lean counts, VHM divergence breakdown, and support/resistance gauge](images/find-results.png)
+
+**What each section shows (illustrative Watchlist synthetic screen with `Min value ≥ 10 bn ₫`):**
+- **Header & summary count:** `VN-Index 1,731.75 (13 Nov)` context strip above timestamp and total stocks checked (`10 of 10 checked · 4 lean up · 2 lean down · 2 mixed`, beside `Filter: ≥ 10 bn ₫ · 8 of 10 match · 2 skipped under 10 bn ₫`; `f` filters, `s` sorts, `x` exports, `S` saves an unsaved search + frozen results as a custom idea). Near-support/resistance notes sit in Context and never create matches on their own.
+- **Results table columns:** `STOCK`, `GRADE`, `CLOSE`, `CHG%`, **`20D VAL`** (`78.2 bn` matching on `VHM` and `94.5 bn` on `HPG`, while lower-liquidity `QCG` `1.4 bn` and `DLG` `0.8 bn` read `Below minimum traded value`), **`LEANS`** (`▲ up 2`), and **`SIGNALS, IN WORDS`** translating indicator rules into plain English.
+- **Bottom detail panel & price gauge:** Expands *why* the highlighted ticker matched (`VHM`: RSI14 & MACD bullish divergence on `Thu 12 Nov` plus oversold RSI14), flags **`Backtest unavailable: the preset cannot apply this liquidity minimum`** because a `Min value` filter is active, lists `1.1% above support 62.80 · 3.8% below resistance 66.00 · flow 5d -48 bn ₫`, and plots a visual **`support ├─────●──────────────────────┤ resistance`** slider (`Enter` opens **Stock**, `e` opens frozen Evidence).
+
+**Interpreting non-matching stocks (`not matched` vs `not evaluable`):**
+- **Passed technical signal, failed `Min value` (`not matched`):** Suppose `QCG` triggers `Oversold` (`RSI14 = 24.5`), **but** its 20-day average traded value is `1.4 bn ₫` while you set `Min value ≥ 10 bn ₫`. `vnt` evaluated `QCG` cleanly and excluded it because liquidity failed your threshold (`not matched`).
+- **Insufficient history (`not evaluable` / `unavailable`):** Suppose `XYZ` lacks enough completed daily bars or has broken history (`20d traded value unavailable` or `history unavailable`). `Find` cannot test `RSI14` or liquidity honestly, so `XYZ` counts as **unavailable** (`N unavailable`) rather than silently pretending it failed or passed the technical rule.
 
 If you change the universe or settings after a scan finishes, Find clearly flags results as **out of date** so you never mistake old matches for current rules:
 
@@ -83,12 +92,12 @@ If you change the universe or settings after a scan finishes, Find clearly flags
 ### Inspecting `Why it matched` (`e`), saving Research decisions & testing in Backtest (`b`)
 Pressing **`e`** on any matched stock opens its frozen **Evidence** screen (`WHY IT MATCHED`), keeping the exact checks from that scan separate from later reruns:
 
-![Find Evidence screen for an eligible single-signal Oversold match showing b backtest handoff and Enter stock page](images/find-backtest-evidence.png)
+![Find Evidence screen for an eligible single-signal Breakout match on HPG showing b backtest handoff and Enter stock page](images/find-backtest-evidence.png)
 
 From a match in **Find**, you have three safe research paths — **none of which place an order**:
 1. **Open the stock with `FROM FIND` preserved (`Enter` or `F2`):** Jumps to **Stock** while keeping an immutable `FROM FIND` banner and **`Open research & evidence`** action at the top, so you can compare the scan's original numbers against live quotes and charts (see [3 · Stock — Connected research](stock.md#connected-research-from-find-source-evidence--saved-decisions)).
 2. **Save and review dated Research decisions:** Press `Enter` on `Open research & evidence` to record `No change`, `Watch`, `Review plan`, or `Plan to act` (with an optional 200-character note), either **account-free** or scoped to a paper account. Browse saved Find and Briefing decisions together in the read-only **`Decisions`** tab (also `:decisions` or Briefing `D`), showing each row's `ORIGIN` (`Find` vs `Briefing`).
-3. **Hand off single-signal scans to Backtest (`b`):** When a **Pick signals** search uses a supported single-signal entry rule without a liquidity minimum (**`Oversold`** → `RSI <30, exit >70`; **`Golden cross`** → `MA cross 20/50`; or **`Breakout`** in Pick v3 / Idea 4 v2 → `20-day breakout`), pressing **`b`** opens **Lab → Backtest** prefilled with that stock, rule, 2-year window, and active paper cost profile — **waiting for `R` before running** (`Esc` returns straight back to Evidence).
+3. **Hand off single-signal scans to Backtest (`b`):** When a **Pick signals** search uses a supported single-signal entry rule without a liquidity minimum (**`Oversold`** → `RSI under 30, exit over 70`; **`Golden cross`** → `MA cross 20/50`; or **`Breakout`** in Pick v3 / Idea 4 v2 → `20-day breakout`, as shown on **`HPG`** above), pressing **`b`** opens **Lab → Backtest** prefilled with that stock, rule, 2-year window, and active paper cost profile — **waiting for `R` before running** (`Esc` returns straight back to Evidence).
    - *Why multi-signal scans, liquidity minimums, and legacy Breakout don't map to `b`:* Searches with an extra signal, a `Min value` threshold, legacy v1 Breakout, or most ready-made Ideas add rules the single Backtest preset cannot reproduce. Instead of silently dropping part of your filter, `vnt` explains inline why `b` refuses that search.
 
 ---
@@ -107,7 +116,9 @@ Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board (CLI equival
 | `s` (on Pick signals) | Save checked signals as a custom Idea |
 | `S` (on Results) | Save an unsaved search and its frozen results as a custom idea. |
 | `m` (on Pick signals) | Configure lookback window (default `90` days) & time limit (`30s`) |
-| `Enter` / `F2` (on Results / Decisions) | Open that stock's full **Stock** page carrying `FROM FIND` when opened from Results |
+| `Enter` / `F2` (on Results) | Open that stock's full **Stock** page carrying `FROM FIND` |
+| `Enter` (on saved Research rows in Decisions) | Open the saved Research decision and its original evidence |
+| `F2` (on Decisions) | Open the full **Stock** page with current context |
 | `e` (on Results) | Open **Evidence** (`Why it matched`), save a Research decision, or hand off eligible rules with `b` |
 | `b` (on eligible single-signal match) | Open **Lab → Backtest** prefilled with this stock and rule (waits for `R` to run) |
 | `a` / `n` | Add match to watchlist / set price alert |

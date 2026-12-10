@@ -22,7 +22,7 @@ Every screen in `vnt` shares the same three zones:
    - App name (`Soinon Stock Lab`)
    - Exchange status and Vietnam clock (`● CONTINUOUS 10:42:06` while trading, or `○ CLOSED`, `○ PRE-OPEN`, `ATO`, `LUNCH`, `ATC`)
    - Broad market indices (`VNI`, `VN30`)
-   - Active paper account badge on the right (`▌PAPER DEMO_01` or `STUDY · no orders`)
+   - Active paper account badge on the right (`▌PAPER DEMO_01` or `STUDY · no orders`). Outside `Today` and `Agent home`, a yellow `N needs you` badge (`· until HH:MM` when space permits) counts pending agent proposals and MCP order or decision requests; opt-in local alerts (`--notify`, `VNT_NOTIFY`, or `:notify off|bell|desktop`) can also chime or notify when a price alert fires or a chat order request arrives.
 2. **Place bar & Tabs:** Names the workspace you are in (`TODAY`, `STOCK · VCB`, `PORTFOLIO · DEMO_01`), shows sibling tabs with the open tab inside `[brackets]`, and draws one clean horizontal rule underneath.
 3. **Bottom footer bar:** Names the active mode on the left, lists only actions available right now on this screen, keeps full help one keypress away (`? all keys`), and pins the exit/back control to the right edge.
 
@@ -57,16 +57,22 @@ Every screen in `vnt` shares the same three zones:
 ### 2. Guided onboarding (`Get started`)
 **Purpose:** Give beginners five safe starting workflows with plain-English privacy and cost disclosures before doing anything.
 
-![Get started checklist showing five beginner tasks, data used, privacy, and cost](images/get-started.png)
+![Get started checklist showing five beginner tasks, starter history seeding, data used, privacy, and cost](images/get-started.png)
 
-Notice each row clearly states **what you get**, **what local data it reads**, **whether anything leaves your machine**, and **cost** (`free` vs `model asks first`), and automatically ticks off goals as you try them.
+Notice each row clearly states **what you get**, **what local data it reads**, **whether anything leaves your machine**, and **cost** (`free` vs `model asks first`), and automatically ticks off goals as you try them. When any watched stock has fewer than `60` saved completed daily sessions, a **`STARTER HISTORY`** block lets you press `f` to seed daily bars from public feeds (sending only stock codes at roughly one request per second; `Ctrl+X` stops early while keeping partial saves). Nothing on Get started places an order or sends a model request.
+
+#### What to do after starter history finishes (or stops early)
+- **What partial completion means:** If you stop with `Ctrl+X` or one ticker fails to respond, bars already downloaded remain saved in SQLite — your work is never lost, and pressing `f` later picks up only missing tickers.
+- **Why `60` sessions is only a beginning (and what Starter history does not fetch):** `60` saved daily sessions on watched stocks provides the indicator context for **Stock**'s 7-factor **Grade**, **but** Starter history (`f`) fetches watched stocks only (it does **not** fetch `VN-Index`), **Chart Study** additionally needs hidden bars (at least **`70` saved bars** overall for the shortest study, or **`80` bars** for the default 20-bar study), and `60` sessions is far too short for a serious Backtest (since `MA50` needs `51` warm-up bars before trading even starts, leaving barely any room to reach `>= 30` completed trades).
+- **How to fetch and save longer stock + `VN-Index` history into SQLite:** Use **Daily briefing (`:brief` → `f`)** to download and save **`400` calendar days** of daily bars for your watched stocks **and `VN-Index`** (plus foreign flow), or open the **History library** (`Ctrl+L` in Chart Study setup / `h` in Replay setup → `f` preview → `y` confirm) to fetch and store multi-year custom date ranges into SQLite. *(Note: the CLI command `vnt history CODE --days N` fetches `N` **calendar** days and prints them to your terminal without saving to SQLite.)*
+- **Where to go right after `Get started`:** Open **`Today`** (`F3` → `1`) for your daily triage, **`Market`** (`2`) to inspect live quotes and news, or **`Stock`** (`Enter` on any ticker) to read trends and `ATR14`.
 
 ---
 
 ### 3. Contextual reference (`Help`)
 **Purpose:** Instant built-in reference scoped automatically to whichever screen you currently have open, plus searchable **Tasks** and exact recovery commands for your open database. Both Help search (`/` inside `?`) and the `:` command bar accept Vietnamese trading terms — with or without accents (such as `cắt lỗ`, `chốt lời`, `khối ngoại`, `cổ tức`, `giá sàn`/`giá trần`, and `hỗ trợ`/`kháng cự`) — and map them to the matching English topics and commands while keeping the interface in English.
 
-![Help screen with live search input, section tabs, and beginner task list](images/help.png)
+![Help screen showing live search input, I WANT TO beginner tasks with direct keys, KEYS ON THE BOARD shortcuts, ONE RULE FOR EVERY KEY safety rule, and STUCK? recovery actions](images/help.png)
 
 ---
 
@@ -75,7 +81,7 @@ Notice each row clearly states **what you get**, **what local data it reads**, *
 
 ![Command bar suggesting a corrected alert command from misspelled input](images/command-bar.png)
 
-For example, typing `:alrt fpt 54` suggests `:alert FPT above 54.00`, explains why it chose `above` relative to the current quote, and waits cleanly until you confirm.
+For example, typing `:alrt fpt 54` suggests `:alert FPT above 54.00`, explains why it chose `above` relative to the current quote, and waits cleanly until you confirm. Helpful direct commands include `:plan FPT` (account-free trade calculator, or `p` on a flat Stock page), `:fees` / `:tax` (annual Real vs Paper fees & tax ledger), `:notify desktop` (`off` / `bell` / `desktop`), `:brief`, `:history FPT`, `:backtest`, `:portfolio real`, and `:backup`.
 
 ---
 

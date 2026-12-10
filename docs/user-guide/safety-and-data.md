@@ -17,10 +17,10 @@
 
 Each paper account has limits checked by the app's own code on every order,
 yours and the agent's alike: the daily loss limit, the number of open
-positions, and the guards you turn on (a stop on every buy, a cap per
-stock, a pause on drawdown). Agent sessions add their own limits on buy
-size, holdings, stock count, daily loss and the number of actions. A model
-cannot change or bypass them.
+positions, and the five guards you turn on (a stop on every buy, a cap per
+stock, a pause on drawdown, a cap per sector, and a cap on portfolio heat).
+Agent sessions add their own limits on buy size, holdings, stock count, daily
+loss, and the number of actions. A model cannot change or bypass them.
 
 ## Where your data lives
 
@@ -30,6 +30,15 @@ cannot change or bypass them.
 
 All of it is in one SQLite file in your application-data folder, or the file
 you name with `--db`. Records → Backup saves a checked copy.
+
+### What a SQLite backup includes vs excludes
+
+| Item / artifact | Included in `Records → Backup` / `vnt backup create`? | Notes |
+|---|---|---|
+| **Main SQLite database** *(watchlists, alerts, saved daily bars, Paper accounts/orders/fills/journal, Real holdings/trips/reasons, Research decisions, Backtests, Replays, Chart studies, Model log metadata)* | **Yes** | Consistent fsynced snapshot verified against schema & integrity checks. |
+| **Pending MCP queue (`.mcp-inbox`)** | **No** | Ephemeral `5`-minute JSON requests waiting outside SQLite until confirmed (`submitted`/`confirmed` actions saved in DB are kept). |
+| **Debug logs (`--debug` / `VNT_DEBUG=1`)** | **No** | Temporary diagnostic logs stay outside the database file. |
+| **HTML/CSV/JSON exports (`~/vnt-exports`) & `vnt forward` experimental ledgers** | **No** | Separate standalone files; copy or back up those folders separately if needed. |
 
 **Upgrading safely between releases:** Before installing a newer `vnt` binary,
 close all `vnt` windows, disconnect any local MCP chat hosts, and save a
@@ -55,13 +64,17 @@ cost nothing**. These optional features call a language model and are
 | Explain a stock's score | `M` on Stock → Summary or Technicals |
 | Describe a screen in words | Find → Describe, `:find` |
 | Research brief | `a` in the daily briefing, `:brief agent` |
+| Pre-trade stress-test | `M` on Paper ticket `2 Review` (`$0` Go yardsticks first; model tensions opt-in; never blocks Place) |
+| Habit coach | `H` on Paper → `5 Review` (`$0` Go cohort facts & drills first; model unlocks at `>= 10` trips or `>= 15` study calls) |
 | Trade coach | `M` on a closed trade under Paper → Performance or Review |
 | Model decisions | Agent: Auto paper or approvals with the model; agent practice |
 
 Before a request, the app shows what will be sent and its estimated cost,
 and waits for you to confirm. Some requests need the typed word `send`.
 News and notes included in a request are sent as quoted data. Agent → Model
-log lists every request with its cost.
+log lists these built-in model requests with their costs. External MCP chat
+usage is billed and recorded by its host/provider instead; see the
+[MCP permissions and data guide](mcp.md).
 
 To turn model features on, set `OPENAI_API_KEY` in your shell or in a `.env`
 file in the folder you start `vnt` from. Never put the key in a command argument
@@ -75,7 +88,11 @@ models on their own.
 
 The [local MCP connection](mcp.md) uses the chat host's model and usage
 plan. Requested quotes, paper holdings, notes and decisions can enter the
-host's conversation and reach its model provider.
+host's conversation and reach its model provider. Pending chat order and
+research-decision requests appear in the top-bar `N needs you` count (and
+optional `:notify` alerts) without stealing focus; pressing `e` on a queued
+order request declines the chat request and copies its terms into an editable
+local draft before anything can be submitted.
 
 ## Reporting a problem
 

@@ -51,6 +51,16 @@ Vietnam trades public equities across three venues, all supported in `vnt`:
 - **`VN-Index` (`VNI`):** Tracks all stocks listed on `HOSE` weighted by market capitalization — the main barometer of the Vietnamese market.
 - **`VN30` & `VN100`:** The 30 and 100 largest, most liquid stocks on `HOSE`. If you are a beginner, scanning `VN30` or `VN100` in **Find** avoids tiny, illiquid stocks where you might struggle to buy or sell cleanly.
 
+### Instrument types & what `vnt` supports (`Stock`, `ETF`, `Covered Warrant`)
+
+| Instrument | What it represents | Tick / Band on HOSE | Supported in `vnt`? |
+|---|---|---|---|
+| **Ordinary share** *(e.g. `FPT`, `VCB`)* | Direct equity ownership in one listed company | `10`/`50`/`100 ₫` tiers; `±7%` (`±10%` HNX, `±15%` UPCoM) | **Yes** — full market charts, Research, Backtest, Replay, and Paper orders |
+| **ETF** *(e.g. `E1VFVN30`, `FUEVFVND`)* | Basket tracking an index/sector traded like a share ([Investor.gov ETF basics](https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-2)) | **Flat `10 ₫` tick** (`0.01 kVND`); `±7%` band | **Yes** — Paper buys/sells supported using ETF `10 ₫` tick rules |
+| **Covered Warrant (`CW`)** *(e.g. `CFPT…`)* | Leveraged product issued by a securities company, with an underlying stock, strike price and expiry date ([SSI warrant overview](https://www.ssi.com.vn/khach-hang-ca-nhan/tong-quan-ve-chung-quyen-co-dam-bao)) | `10 ₫` tick; high leverage; time value vanishes at expiry | **Blocked on new Paper buys** — new Paper buys support **shares and ETFs only** because expiry and warrant exercise mechanics are not simulated |
+
+At expiry, a call warrant can receive a cash settlement when the underlying settlement price exceeds its strike, adjusted for the conversion ratio; otherwise it can expire worthless. Its time value disappears, while any settlement value depends on the contract terms ([SSI explanation](https://www.ssi.com.vn/khach-hang-ca-nhan/tong-quan-ve-chung-quyen-co-dam-bao)).
+
 ---
 
 ## 3. How the trading day & auctions work (`ICT`, UTC+7)
@@ -76,17 +86,17 @@ During the 15-minute `ATO` (`09:00–09:15`) and `ATC` (`14:30–14:45`) windows
 | Candidate Price | Total Buy Shares Willing at This Price or Higher | Total Sell Shares Willing at This Price or Lower | Shares That Can Match (`min`) |
 |---|---|---|---|
 | `25.00` | `1,200,000` | `200,000` | `200,000` |
-| **`25.50`** | **`1,200,000`** | **`800,000`** | **`800,000` ← Chosen Opening Price** |
-| `26.00` | `800,000` | `1,050,000` | `800,000` *(larger imbalance)* |
-| `26.50` | `500,000` | `1,050,000` | `500,000` |
+| **`25.50`** | **`1,000,000`** | **`850,000`** | **`850,000` ← Chosen Opening Price** |
+| `26.00` | `700,000` | `1,050,000` | `700,000` |
+| `26.50` | `450,000` | `1,050,000` | `450,000` |
 
-Every matched buyer and seller in that auction receives **`25.50`**, and any unmatched `ATO`/`ATC` order cancels automatically when the auction ends.
+Here **`25.50`** matches more shares (`850,000`) than every other price, so every matched buyer and seller receives **`25.50`**, and any unmatched `ATO`/`ATC` order cancels automatically when the auction ends. *(If two candidate prices ever tie for the same maximum matched volume, the exchange selects one price using additional published tie-breaking rules — see [HOSE trading rules (PDF)](https://staticfile.hsx.vn/Uploads/News/437a3bc734a845fc853283b0c627a593/20250429_20250429%20-%20HOSE%20-%20Quy%20dinh%20giao%20dich%20dang%20website%20HOSE.pdf).)*
 
 ### Practical KRX trading rules in Vietnam (since May 2025)
 Vietnam's modern **KRX** exchange platform introduced three habits worth knowing:
 1. **`ATO` / `ATC` no longer jump ahead of Ceiling/Floor Limit orders:** Placing an early `Limit` order at ceiling (for buys) or floor (for sells) now competes on fair price-time priority rather than getting pushed behind `ATO`/`ATC` orders.
 2. **`MTL` (Market-to-Limit) replaced old `MP` market orders on HOSE:** If a market order sweeps the best opposite price and still has shares left over, the remainder converts into a limit order one tick further instead of canceling blindly.
-3. **Order amendments affect your place in line:** Reducing share quantity keeps your original time priority, whereas **changing your price or increasing quantity moves your order to the back of the queue** (and orders cannot be amended or canceled while `ATO` or `ATC` auctions are running).
+3. **Order amendments affect your place in line:** Under KRX, reducing share quantity keeps your original time priority, whereas changing price or adding shares restarts priority at the back of the queue (and orders cannot be amended or canceled while `ATO` or `ATC` auctions run). *In `vnt` Paper trading, amending an open order (`A`) supports reducing quantity or changing price; to buy or sell more shares, place a separate new order.*
 
 ---
 
@@ -108,12 +118,12 @@ At any moment during continuous trading, the **Order Book** (`Stock → Book`) s
 - **Spread (`0.10` = `100 ₫`):** The gap between Best Bid and Best Ask. Liquid `VN30` stocks have tight 1-tick spreads; thin small-cap stocks can have wide spreads that quietly eat `1%–3%` on entry and exit.
 - **Price-Time Priority (First-In, First-Out):** Higher buy bids (and lower sell asks) always match first. At the **exact same price**, whoever placed their order **earlier** fills first.
 
-### Legal lot size and tick steps
-- **Standard lot:** **`100` shares** (`100`, `200`, `300`, …).
-- **Minimum price step (`Tick size`):** Every order price must land on a valid tick step:
-  - Under `10.00` (`< 10,000 ₫`): **`0.01`** (`10 ₫`) — e.g. `9.63`, `9.64`
-  - `10.00` to `49.95` (`10,000–49,950 ₫`): **`0.05`** (`50 ₫`) — e.g. `27.35`, `27.40` *(typing `27.38` is invalid)*
-  - `50.00` and above (`≥ 50,000 ₫`): **`0.10`** (`100 ₫`) — e.g. `62.10`, `62.20`
+### Legal lot size (`100`-share board lot vs odd-lot) and tick steps
+- **Standard lot vs real-market odd-lots:** Vietnamese exchanges trade standard board lots of **`100` shares** (`100`, `200`, …) alongside a separate **odd-lot (`Lô lẻ`) board for `1–99` shares** with separate order-book liquidity ([SSI stock trading rules](https://www.ssi.com.vn/khach-hang-ca-nhan/quy-dinh-giao-dich/quy-dinh-giao-dich-co-phieu)). In `vnt`, sizing helpers (`SIZE IT FROM RISK`, `:plan`) and Paper order defaults round to standard `100`-share lots, while `vnt` does **not** simulate a separate exchange odd-lot matching board (any positive share count passes basic validation so corporate-action bonus shares or partial balances can still be exited cleanly).
+- **Minimum price step (`Tick size`):** Every order price must land on a valid exchange tick step:
+  - **HOSE stocks:** Under `10.00` (`< 10,000 ₫`): **`0.01`** (`10 ₫`, e.g. `9.63`); `10.00` to `49.95` (`10,000–49,950 ₫`): **`0.05`** (`50 ₫`, e.g. `27.35`, `27.40` — typing `27.38` is invalid); `50.00` and above (`≥ 50,000 ₫`): **`0.10`** (`100 ₫`, e.g. `62.10`, `62.20`).
+  - **HOSE ETFs:** Flat **`0.01`** (`10 ₫`) across all price tiers (e.g., `43.13` / `43,130 ₫` is valid for an ETF, rejected for a stock).
+  - **HNX & UPCoM:** Flat **`0.10`** (`100 ₫`) across all price tiers (e.g., `25.10`, `25.20`).
 
 ### Daily Ceiling (`Giá trần`) and Floor (`Giá sàn`) — and what "Locked" means
 Each morning, the exchange calculates the highest (**Ceiling**) and lowest (**Floor**) prices allowed that day from the **Reference price**:
@@ -156,9 +166,30 @@ Unlike crypto or US intraday accounts where you can buy at `10:00` and sell at `
 
 *(If a public holiday falls between `T` and `T+2`, settlement shifts forward by each holiday day.)*
 
-**What this means for every beginner:**
-- Until `T+2 13:00`, your shares appear as **`◐ pending`** (`Can sell = 0`). Neither you nor an automatic stop-loss can sell them early.
-- Because you are locked into every buy for at least two trading days, **never chase impulsive ceiling spikes (`+6.9%`) right into major resistance or earnings announcements** without sizing small!
+- **Real Vietnamese market settlement example ([VSDC settlement announcement](https://vsdc.vn/vi/ad/152750)):** Under VSDC's shortened `T+2` schedule starting late August 2022, shares bought on **Thursday 25 August 2022 (`T`)** waited through **Friday 26 August (`T+1`)** and the **Saturday–Sunday weekend (27–28 August)**, then completed securities/cash clearing by late morning on **Monday 29 August 2022 (`T+2`)**—allowing investors to sell those settled shares starting at the **`13:00 ICT`** afternoon session that same Monday.
+
+**Settlement rules and paper defaults (definitions first):**
+- A **receivable** is cash owed to your account from a completed stock sale that has not yet finished clearing.
+- One **basis point (`bps`)** equals **`0.01%`** (`0.0001`), so `15 bps = 0.15%` and `3.5 bps = 0.035%`.
+- **Unsettled bought shares vs. unsettled sale cash (`T+2 13:00`):**
+  - **What it means:** Newly bought shares (`Risk → Settling (T+2)`) show as **`◐ pending`** (`Can sell = 0`) and cannot be sold or stop-protected until `T+2 13:00`. Cash from a stock sale (`2 Orders → UNSETTLED T+2 SALE RECEIVABLES`) likewise waits until `T+2 13:00` before turning into free settled cash.
+  - **Why it matters:** Under `T+2 settled` mode, new buys wait for `T+2 13:00` cash settlement. Under `vnt`'s **`T+2 + advance (Ứng trước)`** mode, BUY shortfalls against unsettled sale receivables automatically incur a paper cash-advance charge using **`vnt`'s paper-simulation defaults of `3.5 bps/day` (`0.035%/day`) with a `10,000 ₫` minimum fee per order** (real broker advance rates and minimum-fee policies vary).
+  - **What to do:** Never chase `+6.9%` ceiling spikes before risky news, and inspect **Paper → Performance (`Unfilled-order advances`)** if a resting limit order backed by an advance was canceled or expired before filling—`vnt` discloses that simulation charge separately so every dong reconciles cleanly.
+
+### Passive order-book queues (`FIFO`) & amending live orders
+- **What it means:** Vietnamese continuous matching executes limit orders in **Price–Time Priority (`FIFO`)**: better prices match first, and at the same price level, earlier orders fill before later ones.
+- **Why it matters (illustrative example using synthetic data):** In a simulated **`BUY 400 VCB @ 61.80`** order placed when `185,000` shares are already queued ahead at `61.80` (`QUEUE · ~142,300 sh ahead (42,700 traded)`), your order fills only after enough volume trades past the queue ahead (remember public feeds do not show cancellations ahead between polls).
+- **What to do when amending (`A`) a resting order on HOSE/HNX:**
+  - **Reduce share quantity** (e.g., `400` → `200` shares at `61.80`): **keeps your queue spot**.
+  - **Change price** (e.g., `61.80` → `62.00`): **resets priority** to the back of the new price level.
+  - **Want more shares?** Quantity cannot be amended upward in `vnt`—leave your older order in place to protect its spot and submit a **separate new order** for the extra shares.
+
+### Real-world dated Vietnam trading sessions (distinct from synthetic `vnt` fixtures)
+Sourced market history shows why daily price bands, `T+2 13:00` settlement, and KRX rules matter far more than indicator theory alone:
+- **Floor-lock liquidity shock — Thursday 3 April 2025 (`VN-Index 1,229.84`):** Following U.S. tariff announcements, HOSE logged its sharpest single-day drop in history to that date: **`VN-Index` fell `-87.99 pts` (`-6.68%`) to `1,229.84`**, with **`> 1.76 billion` HOSE shares** traded and hundreds of stocks hitting their **`-7%` floor (`Trắng bên mua`)** ([The Investor report](https://theinvestor.vn/vietnams-benchmark-vn-index-records-sharpest-fall-in-history-following-president-trumps-tax-announcement-d15138.html)). Under `T+2 13:00` settlement ([VSDC announcement](https://vsdc.vn/vi/ad/152750)), shares bought on **1 April** reached settlement on **3 April afternoon (`13:00`)** — meaning whether a trader could sell on 3 April afternoon depended on whether that specific stock still had active buy bids (for instance, on an empty floor-locked bid queue, sell orders sit unfilled until buyers return) — whereas shares bought on **2 April** did not settle until **4 April (`13:00`)** and could not be sold at all during 3 April.
+- **KRX trading-platform go-live — Monday 5 May 2025 (`VN-Index 1,240.05`):** At `09:00 ICT`, HOSE, HNX, and VSDC officially switched onto the KRX platform, closing that session at **`1,240.05` (`+13.75 pts` / `+1.12%`)** under the updated `ATO`/`ATC` priority and `MTL` order rules ([SSC announcement](https://ssc.gov.vn/en/web/guest/introduction/-/view_content/detail/553315)).
+
+*(The app screenshots elsewhere in this guide use generated/synthetic test fixtures so numbers remain offline and reproducible; real sessions are always dated and cited separately.)*
 
 ---
 
@@ -176,9 +207,18 @@ Suppose you hold `1,000` shares of a stock that closes at **`30.00`** (`30,000 �
 - **On ex-date morning:** Because `1,500 ₫` per share has left the company's cash box to be paid to shareholders, the exchange **mechanically adjusts today's Reference price down to `28.50`** (`28,500 ₫`).
 - **Your total pre-tax value:** `28,500,000 ₫` in stock + `1,500,000 ₫` upcoming cash entitlement (`1,425,000 ₫` net after 5% dividend tax) ≈ **unchanged!**
 
+### Real-world dividend timeline vs `vnt` Paper simulation
+1. **Last cum-dividend trading day (before `Ex-date`):** You must hold shares through market close on this day to receive the dividend.
+2. **Ex-dividend date (`Ex-date`):** Shares trade **without** the upcoming dividend from market open; the exchange mechanically adjusts the Reference price downward (`30.00 → 28.50` above). Selling on or after `Ex-date` still keeps your entitlement.
+3. **Record date (`Ngày đăng ký cuối cùng`):** Official shareholder list snapshot (`T+1` / `T+2` clearing catches trades executed before `Ex-date`).
+4. **Payment date (when cash actually arrives at a real broker):** Typically **2 to 4 weeks later** at real brokerages before cash hits your real account (minus `5%` personal income tax). *In `vnt`'s Paper simulation, confirmed cash dividends credit automatically on `Ex-date` (`-5%` tax), whereas real broker arrival dates can lag!*
+
 **Two practical rules in `vnt`:**
 1. **Before ex-date (`Today → COMING UP` & `Records → Dividends`):** Check whether any open stop-loss sits above the adjusted reference price (`28.50`), or confirm the corporate event in **Records → Dividends** so `vnt` adjusts your paper account's protective stop and credits the dividend cleanly.
-2. **Adjusted historical charts vs raw fill prices:** Public daily-bar feeds (`Entrade`) retroactively adjust past historical candles downward after dividends/splits so moving averages (`MA20`, `MA50`) don't show fake crash gaps, whereas your actual Paper fill receipts keep the exact raw dong price you paid on trade day. Whenever `vnt` detects mixed or unverified adjustment bases (`Trade review`, `Chart study` on your own trades), it tells you plainly instead of drawing misleading lines!
+2. **Adjusted historical charts vs raw fill prices:** Public daily-bar feeds (`Entrade`) retroactively adjust past historical candles downward after dividends/splits so moving averages (`MA20`, `MA50`) don't show fake crash gaps, whereas your actual Paper and Real Holdings receipts keep the exact raw dong price you paid on trade day. Whenever `vnt` detects mixed or unverified adjustment bases (`Trade review`, `Chart study` on your own trades), it tells you plainly instead of drawing misleading lines!
+3. **Annual Fees & Tax ledger (`Records → Fees & tax` / `:fees`):** Real-broker and Paper costs are tracked year by year across buys/sells, commissions, `0.10%` sell tax, and `5%` dividend withholding—**always separated cleanly so simulated costs never mix with your real tax records**.
+
+*Reference:* [VSDC T+2 settlement announcement (`152750`)](https://vsdc.vn/vi/ad/152750) · See also [5 · Paper](paper.md) and [8 · Records](records.md).
 
 ---
 

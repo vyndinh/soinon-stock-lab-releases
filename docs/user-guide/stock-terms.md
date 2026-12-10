@@ -37,16 +37,16 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 
 ## Prices, ticks, lots, and price bands
 
-- **Prices in thousand dong (`kVND`):** Stock quotes omit three zeros: `43.00` means **43,000 ₫** per share. Cash, fees, and P&L display full dong with commas (`18,687,990 ₫`).
+- **Prices in thousand dong (`kVND`):** Stock quotes omit three zeros: `43.00` means **43,000 ₫** per share. Cash, fees, and P&L display full dong with commas (`21,532,250 ₫`).
 - **Reference price:** Normally yesterday's closing price (adjusted downward on **ex-dividend dates**). Daily percentage change is measured from this price.
-- **Ceiling and floor (Daily price band):** Maximum price rise or fall allowed in one day around reference:
+- **Ceiling and floor (Daily price band) vs. Chart resistance/support:** Maximum statutory price rise (**Ceiling**, `Trần`) or fall (**Floor**, `Sàn`) allowed *in one session* around today's Reference price:
   - **HOSE:** ±**7%** (ceiling purple, floor cyan in Vietnam-board colour scheme)
   - **HNX:** ±**10%**
   - **UPCoM:** ±**15%**
-  *(Newly listed or post-suspension stocks can have wider bands; `Chart` marks ceiling/floor closes with `▴` / `▾`.)*
-- **Tick size:** Minimum legal price increment on HOSE/HNX/UPCoM (`< 10,000 ₫`: **10 ₫**; `10,000–49,950 ₫`: **50 ₫**; `≥ 50,000 ₫`: **100 ₫**). `vnt` snaps order prices and saved chart levels to valid ticks automatically.
+  *(Newly listed or post-suspension stocks can have wider bands; `Chart` marks ceiling/floor closes with `▴` / `▾`. Do not confuse an exchange's statutory **daily ceiling** with **chart resistance** — resistance is a historical supply zone on the chart that price can pierce anytime up to the daily ceiling.)*
+- **Tick size:** Minimum legal price increment per venue: **HOSE stocks** use `< 10,000 ₫`: **10 ₫**, `10,000–49,950 ₫`: **50 ₫**, and `≥ 50,000 ₫`: **100 ₫**; **HOSE ETFs** use flat **10 ₫**; **HNX** and **UPCoM** use flat **100 ₫**. `vnt` snaps order prices and saved chart levels to valid ticks automatically.
 - **Lot size:** Standard trading unit of **100 shares** on HOSE/HNX.
-- **Bid and ask / Order book / Spread:** Best price buyers are currently bidding (**bid**) and sellers are offering (**ask**), plus queued share depth at each tier when supplied by the feed. The gap between best bid and best ask is the **spread**; orders at the same price match in **price-time priority** (first placed, first filled; changing price or raising quantity resets time priority under Vietnam's KRX rules).
+- **Bid and ask / Order book / Spread / Passive limit queue (`FIFO`):** Best price buyers are currently bidding (**bid**) and sellers are offering (**ask**), plus queued share depth at each tier when supplied by the feed. The gap between best bid and best ask is the **spread**; orders at the same price match in **price-time priority (`FIFO`)** (`QUEUE · ~N sh ahead`, estimated from top-of-book and matched trades — cancellations ahead between polls are unobservable). Reducing quantity retains your queue priority, changing price resets priority to the back of the queue, and adding shares is not supported as an amendment (place a separate order instead).
 - **Ceiling / Floor lock (`Trắng bên bán / bên mua`):** When price hits the daily ceiling (`▴`) or floor (`▾`) and one side of the order book empties out (`0` sellers at ceiling or `0` buyers at floor), new orders wait in a long queue and stops cannot fill until opposite liquidity returns.
 - **Last:** Most recent matched trade price.
 - **Volume:** Total shares traded (`4.6M` = 4.6 million shares).
@@ -56,14 +56,19 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 
 ## Buying, selling, settlement, and risk management
 
-- **Settlement (`T+2` at `13:00`):** Shares bought on day `T` settle and become sellable at **13:00 two trading sessions later** (`T+2`, so Monday's buy settles Wednesday `13:00`). Until then they show as *settling* (`◐ pending`) and **cannot be sold** — even if price drops below your stop.
+- **Basis point (`bps`):** One hundredth of one percent (`1 bps = 0.01%`), so `15 bps = 0.15%`, `10 bps = 0.10%`, and `3.5 bps = 0.035%`.
+- **Receivable:** Cash owed to your account from a completed stock sale that has not yet finished `T+2 13:00` clearing into free settled cash.
+- **Settlement (`T+2` at `13:00`):**
+  - *Bought shares (`Risk → Settling (T+2)`):* Shares bought on day `T` settle at **13:00 two trading sessions later** (`T+2`). Until then they show as *settling* (`◐ pending`) and **cannot be sold** or covered by an active stop — even if price drops below your stop.
+  - *Sale cash (`2 Orders → UNSETTLED T+2 SALE RECEIVABLES`):* Under `T+2 settled` or `T+2 + advance` sale-cash modes, proceeds from a completed sale wait separately as **receivables** until `T+2 13:00` before becoming settled free cash.
+- **Cash advance (`Ứng trước`):** Under `T+2 + advance` sale-cash mode, BUY shortfalls against unsettled `T+2` sale proceeds borrow automatically using **`vnt`'s paper-simulation defaults of `3.5 bps/day` (`0.035%/day`) with a `10,000 ₫` minimum fee per order** (real broker rates and charging policies vary). Advance fees are disclosed separately in **Paper → Performance**, including any fee charged on orders canceled or expired before filling (`Unfilled-order advances`). See the [worked `500 VNM` cash-advance walkthrough](paper.md#separate-walkthrough-b-cash-advance-order--cancellation-500-vnm-synthetic-data).
 - **Can sell:** Settled shares minus any shares already reserved by open sell orders.
 - **Limit order:** Buy at this price or lower, or sell at this price or higher.
 - **Market / ATO / ATC order:** Execute at best available live price (or at the opening/closing auction price).
 - **Immediate orders (`IOC` / `FOK`):** *Immediate-or-Cancel* (fills what it can immediately, cancels rest) or *Fill-or-Kill* (fills completely now or cancels). Requires fresh live checks at submission.
 - **Stop-loss & Stop order:** Your pre-committed exit price to cap losses (**invalidation**). A stop order waits until live price hits your trigger, then submits a sell (warning: overnight **gaps** or floor locks can cause fills worse than your stop price).
 - **Target:** Pre-planned price where you take profits (`SELL limit`).
-- **Bracket order:** Paired **stop** and **target** orders placed together once shares settle; when one fills, the other cancels automatically.
+- **Bracket & Split-target bracket:** Paired **stop** and **target** orders placed together once shares settle; when one fills, the other cancels automatically. On a BUY of at least `200` shares (`s` inside `1 Edit`), a **split-target bracket** pairs `Target 1` + `Runner Target 2` and **reduces the stop quantity automatically** to remaining runner shares when `Target 1` fills (without changing stop price).
 - **Protection states (Paper & Briefing):**
   - `● order active`: Live protective stop order is armed right now.
   - `◐ pending`: Buy hasn't settled yet; bracket stop will arm automatically at `T+2 13:00`.
@@ -73,9 +78,9 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 - **Fee and sell tax:** Each paper account applies broker commission on buys/sells (for example `0.15%`) plus Vietnam's `0.10%` sell tax on sales.
 - **Position, Cost, Unrealized P&L:** Shares held, weighted average price paid (**cost**), and open paper gain/loss (**unrealized** until sold).
 - **Equity & Weight:** Account cash + market value of all positions (**equity**); single stock or sector share of total equity (**weight**).
-- **Drawdown:** Percentage decline from an account's highest historical equity peak.
-- **Risk (`R` multiple) & Expectancy:** Planned entry-to-stop dong risk = `1R`. A trade netting `+2.0 R` earned twice your planned risk; `-1.0 R` lost roughly your planned risk. **Expectancy** is `(Win% × Avg Win R) − (Loss% × Avg Loss R)`. See [Risk management & position sizing](risk-management.md).
-- **Risk guards (Engine limits):** Deterministic rules checked locally in Go on every manual and agent order: daily loss limit, max open positions, stop-loss-on-every-buy guard, single-stock concentration cap, and pause-on-drawdown.
+- **Drawdown & Portfolio heat:** **Drawdown** is the percentage decline from peak equity (Paper separates a latched **Realized drawdown** pause requiring manual clear in Risk from **Marked drawdown**, recalculated dynamically from open saved closes). **Portfolio heat** totals (1) decline to active stops measured from each settled stock's **eligible saved close** (falling back to purchase cost only when unavailable) plus exit fees/tax, (2) unstopped or `T+2` settling shares (`shares × mark`), and (3) **open BUY commitments** (`entry cost + buy fee`); the Risk guard divides that total by **equity at cost**. See the [Portfolio Heat worked example](risk-management.md#how-vnt-calculates-portfolio-heat-what-it-means--worked-example).
+- **Risk (`R` multiple) & Expectancy:** For an isolated entry, planned entry-to-stop dong risk (`Shares × (Entry − Stop)` **before costs**, separate from your selected sizing budget) = `1R`. **Paper → Performance** groups additional buys and partial exits into one position cycle, from flat back to zero shares. The cycle uses its first available saved BUY plan's stop; planned risk is total BUY value minus that stop × all shares bought. Its **`R`** divides realized **net** P&L (after commissions, sell tax, and advance fees) by that positive pre-cost risk (`n/a` without it or when a dividend/bonus was credited during the cycle); by contrast, the **Paper order ticket**'s pre-trade reward/risk (`1.3× the risk`) divides estimated **net** target profit by estimated **net** stopped loss after fees and sell tax. **Expectancy** is `(Win% × Avg Win R) − (Loss% × Avg Loss R)`. Distinguish **price outcome** (raw close-to-close bar change shown after `+5`/`+10`/`+20` bars in Chart Study or Grade Check) from **realized trading profit** (actual net VND P&L after fees, `0.10%` sell tax, slippage, and `T+2` settlement, as in the [worked `HPG` closed-trade example](records.md#worked-real-holdings-examples-csv-import-fifo-lots-closed-accounting-hpg--real-reasons)). See [Risk management & position sizing](risk-management.md).
+- **Risk guards (Engine limits):** Deterministic rules checked locally in Go on every manual and agent order: daily loss limit, max open positions, plus **five guards**: stop-loss on every buy, cap per stock, pause on drawdown, cap per sector, and cap on portfolio heat.
 
 ---
 
@@ -94,7 +99,7 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 - **Stochastic:** Momentum gauge comparing today's close against the 14-session high–low range.
 - **Bollinger bands:** Upper and lower volatility bands placed 2 standard deviations around `MA20`.
 - **VWAP:** Volume-Weighted Average Price for the current trading day.
-- **ATR14 ("a usual day"):** Average True Range over 14 sessions — normal daily movement including overnight gaps, used to test whether a stop-loss is dangerously tight.
+- **ATR14 ("a usual day"):** Average True Range over 14 sessions — normal daily movement including overnight gaps, used by the Paper order ticket, `:plan` Trade Calculator, and `M` Pre-trade stress-test to check whether a stop-loss is dangerously tight.
 - **ADX14:** Trend strength meter (`0–100`). Under `20` = sideways chop; above `25` = strong trend.
 - **On-balance volume (`OBV`):** Cumulative running total adding volume on up days and subtracting on down days over 5 sessions.
 - **Relative strength (`vs VN-Index`):** Stock `%` return minus `VN-Index` `%` return over identical dates.
@@ -108,6 +113,7 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 *(See [Backtesting theory & how `vnt` tests rules](backtesting.md) for a full guide to evaluating strategy statistics.)*
 
 - **Ex-date (Ex-dividend date):** Shares bought *before* this date receive the dividend (cash minus 5% Vietnam dividend tax, or bonus shares). On ex-date morning, the exchange drops the reference price by roughly the payout — tight stops can trigger unexpectedly if unadjusted.
+- **Median & Excursion (`Idea Check`):** **Median** is the middle sorted value (half of outcomes sit above, half below, reducing skew from outliers). **Excursion** (`10D HI / LO`) measures the highest peak gain and deepest trough loss touched during the window regardless of where price closed at day 10 or 20.
 - **Backtest:** Simulating a fixed trading rule over saved daily bars (next-day open fills, exchange tick snapping, fees/tax/slippage, and `T+2` settlement; needs `>= 30` trades to judge reliably).
 - **Warm-up bars:** Leading historical days (`51` bars by default across Lab comparisons) excluded from trading so indicators like `MA50` stabilize before both rules and **Holding** start on equal footing.
 - **Against holding (`Alpha`, `pts`):** Strategy return minus buy-and-hold return over identical dates (`percentage points`).
@@ -118,10 +124,10 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 - **Replay:** Practising daily trading one open at a time with future highs/lows/closes hidden (optional blind mode hides stock name & dates).
 - **Chart study & Level touches (`±1%` zone):** Pure blind chart reading bar-by-bar with zero paper account — record `BUY`/`SELL`/`WAIT` calls, optional stops/targets, draw levels/trendlines/notes (`d`), and inspect **Level touches** (`Enter` on a drawn level or `l` in Review) to see every revealed `±1%` zone visit (`turned back`, `crossed`, `crossed on a gap`, or `still in the zone`).
 - **Guided practice:** Locking in your own call and primary reason at an agent's historical decision point before revealing what the agent did and what happened next.
-- **Grade check:** Local statistical audit checking whether higher TA grades (`A`) beat lower grades (`D`) over the next 5 and 20 sessions in your saved database.
+- **Grade check:** Local statistical audit checking whether higher TA grades (`A`) beat lower grades (`D`) over the next 5 and 20 sessions in your saved database (see [worked `Grade Check` intervals](lab.md#6-grade-check--idea-check-grades-g--ideas-i)).
 - **Adjusted bars vs Raw account fills:** Historical daily chart candles from public feeds adjust past prices after dividends/splits so moving averages stay smooth, while Paper fill receipts record the exact unadjusted dong price traded that day. `vnt` states when bases differ instead of mixing them on one chart.
 - **Source evidence (`FROM FIND`) & Saved research decision (`v1`, `v2`, …):** Immutable snapshot of why a stock matched in **Find**, carried into **Stock** even if Find reruns later. From `Source evidence`, you can save an account-free or account-scoped decision (`No change`, `Watch`, `Review plan`, `Plan to act` + note); editing creates a new numbered revision (`v2`) while preserving `v1`, and a specific revision can optionally attach to a **Paper** order (`Research` field) and carry into **Trade review** and HTML exports without setting order prices or placing orders.
-- **Find-to-Backtest handoff (`b backtest`):** Pressing `b` on an eligible single-signal `Pick signals` result (`Oversold` or `Golden cross`) opens **Lab → Backtest** prefilled with that stock, rule, and `FROM FIND` provenance without auto-running (`R` runs). Tests that one stock's saved bars — not the whole market scanned across history.
+- **Find-to-Backtest handoff (`b backtest`):** Pressing `b` on an eligible single-signal `Pick signals` or `Idea 4` result (`Oversold`, `Golden cross`, or `Breakout` in Pick v3 / Idea 4 v2 without a liquidity minimum) opens **Lab → Backtest** prefilled with that stock, rule, and `FROM FIND` provenance without auto-running (`R` runs). Tests that one stock's saved bars — not the whole market scanned across history.
 - **Page export (`HTML`) & Sharing copy (`s`):** Self-contained offline `.html` report (`Trade review`, `Backtest`, `Replay`, or `Your reasons`) with inline SVG charts and zero scripts/network links. Pressing `s` creates a `-sharing` copy hiding dong amounts, personal free-text words, and account name (stock symbols, public prices, and dates remain visible).
 - **Paper vs Real holdings:** **Paper** simulates orders with pretend cash; **Real holdings** under `Records` tracks your actual off-app broker shares read-only with zero order authority.
 

@@ -32,7 +32,8 @@ Instead of listing all 30 stocks in your watchlist, Today highlights only stocks
 
 ### 2. `YOUR BOOK` & `AGENT`
 - **`YOUR BOOK DEMO_01`:** Live equity (`498.1 M ₫`, `-0.3% today`), capital deployed (`5 positions · 71% invested`), resting orders vs armed protective stops, your **Closest stop** (`GEX · 0.6% away`), and how much of your hard **Daily loss** limit (`1,290,000 of 20,000,000 ₫`) is used.
-- **`AGENT`:** Shows your active Auto paper session (Day 10 of 20 on `VCB`), today's `09:30` decision, running return, next decision timestamp, and **`Needs you: 1 decision on FPT waits`**.
+- **`AGENT`:** Shows your active Auto paper session (Day 10 of 20 on `VCB`), today's `09:30` decision, running return, next decision timestamp, and **`Needs you: 1 decision on FPT waits`** (including queued MCP paper-order and research-decision requests). Outside `Agent home` and `Today`, pending items also surface in the top-bar `N needs you` badge and trigger optional `:notify` alerts without stealing focus. When reviewing a queued MCP order request, `Tab` + `Enter` places it after live checks, `N` declines it, and `e` declines the chat request and copies its terms into an editable local paper draft.
+- **`VN-Index` context:** When saved daily bars are present, Today also displays a compact `VN-Index` strip along the bottom (latest close, vs `MA20`, vs `MA50`, and `20`-day change) so you notice the broad market regime before acting.
 
 ### 3. `SINCE YOU LAST LOOKED` & `COMING UP`
 - **`SINCE YOU LAST LOOKED`:** Shows the exact time you last marked the [Daily briefing](market.md#3-daily-briefing) reviewed (`today 08:52`) so you know what your comparison baseline is.
@@ -40,6 +41,10 @@ Instead of listing all 30 stocks in your watchlist, Today highlights only stocks
 
 ### 4. `DO NEXT` — prioritized actions
 Instead of making you memorize what to check next, **`DO NEXT`** suggests up to four logical steps based on your actual state (inspect `GEX`, decide on `FPT`'s proposal, or open the live **Market** board).
+
+### After hours or missing history: what Today shows & what to do next
+- **Outside trading hours (`○ CLOSED`) or when `VN-Index` history has `< 50` saved sessions:** Today shows saved closing prices rather than live ticks and marks `VN-Index unavailable · needs 50 completed sessions`. Open **Daily briefing** (`v` → `f`) to fetch completed daily bars cleanly, or check saved holdings offline with zero network calls.
+- **When `NEEDS YOU` flags a holding lacking an armed stop (`plan only` or `no plan`):** Press `p` on the flagged row in Today (or in `Paper → Overview → a`) to inspect support/`ATR14` and review a protective stop order rather than assuming a planned number sells automatically.
 
 ---
 

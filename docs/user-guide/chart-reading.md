@@ -50,13 +50,13 @@ Low 1      --'                                '--    /        Low 2 (lower low)
 
 ![Stock Chart showing daily candlesticks, MA20 and MA50 lines, personal saved levels, and stop/target reference](images/stock-chart.png)
 
-In `vnt`'s chart above, you can visually inspect candlesticks against **`MA20`** / **`MA50`**, **`Your level`** (`75.85`), and your planned **Stop (`71.00`)** and **Target (`83.00`)** on one canvas — and toggle the **Measure** tool to check exact `%` and `vs VN-Index` gains between any two swings:
+In `vnt`'s **`GEX`** chart above, you can visually inspect candlesticks against current price (**`27.40 last`**), **`25.00 your cost`**, **`26.80 your stop`**, **`29.60 resistance`**, **`31.00 target`**, and **`MA20`** / **`MA50`** on one canvas — save personal levels (`Your level`), and toggle the **Measure** tool to check exact `%` and `vs VN-Index` gains between any two swings:
 
 ![Chart Measure tool comparing swing percentage return and VN-Index relative change between two bars](images/stock-chart-measure.png)
 
 Saving horizontal support/resistance notes directly on the chart keeps key zones memorable weeks later:
 
-![Stock Chart adding a personal saved horizontal price level with note](images/stock-chart-your-level.png)
+![Stock Chart adding personal saved horizontal price level 43.80 for FPT with verified ±1% touch counts](images/stock-chart-your-level.png)
 
 ### Support & Resistance are zones (`±1%`), not razor-thin lines
 One of the fastest ways beginners level up is treating support and resistance as **price zones** rather than exact down-to-the-tick lines. Different traders place orders slightly above or below a round level (`100.00`), so real market reactions happen across a cushion (`99.00–101.00`).
@@ -178,7 +178,12 @@ Compares where today's close sits inside the 14-day High–Low range (`0–100`)
 A **divergence** happens when price makes a fresh extreme that momentum refuses to match:
 - **Regular Bullish Divergence:** Price makes a **lower low**, while `RSI14` or `MACD` prints a **higher low** → downward selling force is fading (early reversal alert).
 - **Regular Bearish Divergence:** Price makes a **higher high**, while `RSI14`/`MACD` prints a **lower high** → upside rally is losing internal fuel.
-- **Hidden Bullish / Bearish Divergence:** Price holds a **higher low** during a healthy uptrend dip while `RSI14` pulls back lower (continuation clue).
+- **Hidden Bullish Divergence:** During an **uptrend**, price holds a **higher low** while `RSI14`/`MACD` dips to a **lower low** → momentum reset without breaking uptrend structure (bullish continuation clue).
+- **Hidden Bearish Divergence:** During a **downtrend**, price bounces only to a **lower high** while `RSI14`/`MACD` reaches a **higher high** → bounce used up overbought fuel beneath resistance (bearish continuation clue).
+
+### Paired examples: Confirmation vs Failure (Why waiting for volume/structure matters)
+- **Oversold bounce vs. falling-knife continued decline:** Two stocks both print `RSI14 = 27`. *Stock A* tests prior multi-week support with a `Hammer` candle on `1.6×` volume while `ADX14` is mild (`18`) → bounce holds. *Stock B* breaks straight through support in a steep `ADX14 = 38` downtrend (`Price < MA20 < MA50`) → `RSI14` drops further (`27 → 21 → 16`) as price "walks the lower Bollinger band" down. **Takeaway:** `RSI14 < 30` needs support + stabilizing price, never blind catching.
+- **Confirmed breakout vs. failed breakout (bull trap):** *Breakout A* clears its 20-day high on **`1.8×` average volume** and closes in the upper third of the day's bar, holding above that broken ceiling for 2 sessions. *Breakout B* pokes above the 20-day high intraday on thin **`0.7×` volume**, leaves a long upper wick (`Shooting Star`), and closes back inside the prior range → trapped breakout buyers fuel a fast drop back to range support.
 
 ---
 
@@ -240,10 +245,28 @@ Whenever you inspect a stock in **`3 · Stock`**, answer these five questions in
 4. **Is momentum healthy or stretched?** Avoid combining 3 oscillators that measure the exact same thing (`RSI` + `Stochastic` + `MACD` = **indicator redundancy**). Pick **one factor per category**: Trend + Level + Volume + Momentum.
 5. **Where am I wrong, and does math favor me?** Place your **Stop-loss** slightly *under* support and at least **`1.0×–1.5× ATR14`** away, verify reward is **`>= 1.5R–2R`**, size shares from **`0.5%–1%` account risk**, and remember **`T+2 13:00` settlement** locks new buys for two trading days!
 
+### Curing hindsight bias: Blind Chart Study, Regime Packs & Idea Check (`v0.2.0-rc.9`)
+Static charts fool every beginner because the right half of the chart already shows who won. In **`6 · Lab`**, you can train your eye without peeking:
+- **Regime Packs (`Lab → Chart study → Regime packs`):** Drills `5` blind windows (`Stock A–E`, 60 visible bars + 20 hidden bars) grouped strictly on pre-reveal bars `0..59` (**`Uptrend`**, **`Downtrend`**, or **`Sideways`**) across `VN30`, `VN100`, or your saved history—so you practice matching strategy to regime before seeing the ticker or date.
+
+![Chart Study Regime Pack selecting Uptrend blind drills across 5 hidden stocks](images/lab-study-regime-pack.png)
+
+- **Blind Canvas & Drawn Level Touches (`±1%`):**
+  - **What to do:** Reveal future candles step-by-step using **`n` to reveal 1 bar** or **`Space` to reveal 5 bars**, draw horizontal support/resistance lines (`d`), and press **`Enter` or `Tab`** to focus the `Call`/`Stop`/`Target`/`Reason` editor first (`Enter` inside the editor records your call).
+  - **What Review shows:** After finishing, **`[1 Calls]`** grades `+5`/`+10`/`+20`-bar outcomes, **`[2 Touches]`** plots every bar visit inside your drawn **`±1%` zone**, and **`[3 Trade]`** compares your study call directly against your saved **closed Paper trades** (`Study your trades`). Remember that a single `BUY` call can drop first (`-6.1%` at `+5 bars`) before rallying (`+9.8%` at `+20 bars`) — those are **descriptive close-to-close price observations**, not filled net P&L after fees, sell tax, or `T+2` locks.
+
+![Chart Study blind Stock A stepped to day 11 showing saved day-6 BUY call, stop/target lines, and 9 bars still hidden](images/lab-study-stepped.png)
+
+![Chart Study review Level Touches tab showing price touches inside a ±1% shaded support/resistance zone](images/lab-study-level-touches.png)
+
+- **Testing Ideas Across `VN30` / `VN100` (`Idea Check`):** Press `g` then `i` in Lab to compare `5D` / `20D` **median** returns (middle outcome across trades) and `10D` high/low **excursions** (peak upside and deepest dip during 10 days) split by **`VN-Index > MA50`** vs **`<= MA50`** (automatically suppressed below `30` trades per cohort so small samples never fool you).
+
+![Idea Check showing 5-day and 20-day outcomes and 10-day excursions split by VN-Index vs MA50](images/lab-idea-check.png)
+
 ### Treating grades as descriptions, never predictions
 `vnt`'s 7-factor Grade (`A+` to `D`) simply adds 7 transparent daily checks. Verify how grades performed on your own saved history using **Lab → Grade check** and practise reading charts blind in **Lab → Chart study** before risking real convictions.
 
-![Why this grade screen showing the 7 weighted factor scores, exact flip thresholds, and 20-session grade history](images/stock-why-grade.png)
+![Why this grade inside Stock Technicals showing the 7 weighted factor scores, exact flip thresholds, and 20-session grade history](images/stock-why-grade.png)
 
 ### How `vnt` computes the 7-Factor Grade (`A+` to `D`)
 

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1890" viewBox="0 0 1800 1890" role="img" aria-labelledby="title desc">
+<title id="title">One Agent decision: FPT, with your confirmation</title>
+<desc id="desc">A sequence diagram for built-in Agent Decisions. After the user authorizes a bounded model request, Go prepares completed-session facts and fixed BUY terms. The model selects a candidate and fact references. Go validates the response and presents a proposal expiring at 10:01. The user reviews and confirms before expiry. Go rechecks local limits and submits to the paper engine. Acceptance is distinct from a fill. Bought shares cannot have a sellable protective stop until T+2 13:00. Auto Paper instead uses session-level authorization.</desc>
+<rect width="1800" height="1890" fill="#ffffff"/>
+<text x="42.0" y="64.0" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#172640">One Agent decision: FPT, with your confirmation</text>
+<text x="44.0" y="110.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#526077">Illustrative paper example · Friday 13 November · read from top to bottom</text>
+<polyline points="155,238 155,1765" fill="none" stroke="#c0b9e9" stroke-width="2" stroke-dasharray="8 8"/>
+<polyline points="850,238 850,1765" fill="none" stroke="#c0b9e9" stroke-width="2" stroke-dasharray="8 8"/>
+<polyline points="1575,238 1575,1765" fill="none" stroke="#c0b9e9" stroke-width="2" stroke-dasharray="8 8"/>
+<rect x="30.0" y="155" width="250" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="129.0" y="189.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">You</text>
+<text x="58.0" y="219.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Review and consent</text>
+<rect x="615.0" y="155" width="470" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="772.0" y="189.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Soinon / Go</text>
+<text x="728.0" y="219.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Local app + paper engine</text>
+<rect x="1385.0" y="155" width="380" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="1516.5" y="189.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">AI model</text>
+<text x="1468.0" y="219.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Prepared choices only</text>
+<rect x="35" y="260" width="1730" height="48" rx="6" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="53.0" y="292.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#26374e">1 · YOU AUTHORIZE ONE MODEL REQUEST</text>
+<rect x="360.0" y="317" width="285.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="368.0" y="339.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#233954">Ask for an FPT decision</text>
+<rect x="231.5" y="363" width="542.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="239.5" y="382.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">Inspect the data and cost preview; confirm the request.</text>
+<polyline points="155,355 850,355" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="850,355 837,349 837,361" fill="#233954"/>
+<rect x="493" y="412" width="1015" height="116" rx="8" fill="#eef8f4" stroke="#bee1d3" stroke-width="2"/>
+<text x="515.0" y="452.1" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#087660">Go reads saved completed bars + a fresh quote.</text>
+<text x="515.0" y="493.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#26374e">It fixes 100 shares, limit 55,400 VND and stop 52,800 VND.</text>
+<rect x="35" y="558" width="1730" height="48" rx="6" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="53.0" y="590.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#26374e">2 · THE MODEL CHOOSES; GO CHECKS THE RESPONSE</text>
+<rect x="1035.0" y="616" width="355.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1043.0" y="638.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#233954">Frozen facts + fixed candidate</text>
+<rect x="944.0078125" y="662" width="536.984375" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="952.0" y="681.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">No permission to change quantity, price, stop or limits.</text>
+<polyline points="850,654 1575,654" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="1575,654 1562,648 1562,660" fill="#233954"/>
+<rect x="1022.0" y="712" width="381.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1030.0" y="734.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#087660">BUY candidate + fact references</text>
+<rect x="976.5" y="758" width="472.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="984.5" y="777.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">Go renders the explanation from the cited facts.</text>
+<polyline points="1575,750 850,750" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="850,750 863,744 863,756" fill="#087660"/>
+<rect x="490" y="810" width="1017" height="93" rx="8" fill="#eef8f4" stroke="#bee1d3" stroke-width="2"/>
+<text x="512.0" y="848.2" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#087660">Go checks the response, account and order eligibility.</text>
+<text x="512.0" y="885.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#26374e">A model choice cannot bypass a failed check.</text>
+<rect x="35" y="931" width="1730" height="48" rx="6" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="53.0" y="963.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#26374e">3 · THE PROPOSAL WAITS FOR YOUR DECISION</text>
+<rect x="302.0" y="992" width="401.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="310.0" y="1014.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#087660">Pending at 10:00; expires at 10:01</text>
+<rect x="367.0" y="1038" width="271.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="375.0" y="1057.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">No order has been placed.</text>
+<polyline points="850,1030 155,1030" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="155,1030 168,1024 168,1036" fill="#087660"/>
+<rect x="223.53125" y="1092" width="557.9375" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="231.5" y="1111.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#233954">A → Review → Tab → [ Approve paper action ] → Enter</text>
+<rect x="248.5078125" y="1138" width="507.984375" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="256.5" y="1157.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">Read all with PgDn/End first; confirm before expiry.</text>
+<polyline points="155,1130 850,1130" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="850,1130 837,1124 837,1136" fill="#233954"/>
+<rect x="45" y="1188" width="415" height="99" rx="8" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="62.0" y="1224.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#26374e">N opens decline confirmation.</text>
+<text x="62.0" y="1264.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#26374e">Tab → [ Decline ] → Enter</text>
+<rect x="487" y="1188" width="1020" height="99" rx="8" fill="#fff8eb" stroke="#e5c895" stroke-width="2"/>
+<text x="510.0" y="1226.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#8a4a08">Go rechecks authority, quote, settlement and risk limits.</text>
+<text x="510.0" y="1266.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#26374e">A stale proposal or failed check cannot execute.</text>
+<rect x="35" y="1315" width="1730" height="48" rx="6" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="53.0" y="1347.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#26374e">4 · AN ORDER RECEIPT AND A FILL ARE DIFFERENT EVENTS</text>
+<rect x="373.0" y="1374" width="259.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="381.0" y="1396.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#087660">Order receipt / refusal</text>
+<rect x="249.0" y="1420" width="507.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="257.0" y="1439.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">An accepted limit order may still wait or partially fill.</text>
+<polyline points="850,1412 155,1412" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="155,1412 168,1406 168,1418" fill="#087660"/>
+<rect x="487" y="1470" width="1020" height="122" rx="8" fill="#eef8f4" stroke="#bee1d3" stroke-width="2"/>
+<text x="510.0" y="1510.2" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#087660">The paper engine evaluates eligible incoming quotes.</text>
+<text x="510.0" y="1552.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#26374e">A Friday buy normally settles Tuesday at 13:00 (T+2).</text>
+<text x="510.0" y="1586.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#26374e">No sellable protective stop before settlement.</text>
+<rect x="244.0" y="1621" width="517.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="252.0" y="1642.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#233954">Read Orders, evidence, Lessons and Model log</text>
+<rect x="235.0" y="1667" width="535.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="243.0" y="1686.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">Opening saved records does not ask the model again.</text>
+<polyline points="155,1659 850,1659" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="850,1659 837,1653 837,1665" fill="#233954"/>
+<rect x="35" y="1740" width="1730" height="102" rx="8" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="55.0" y="1780.1" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#26374e">This diagram follows Decisions, with confirmation for this order.</text>
+<text x="55.0" y="1822.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#26374e">Auto Paper instead uses your authorization at Start; the same local execution checks still apply.</text>
+</svg>

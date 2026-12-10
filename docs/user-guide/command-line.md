@@ -19,11 +19,24 @@ vnt brief --refresh --account DEMO_01
 vnt quote FPT,VCB,GEX --json
 ```
 
-*(Append `--mark-reviewed` to `vnt brief` once you finish reviewing to save today's baseline for tomorrow.)*
+**Expected `vnt doctor` output (healthy vs feed/calendar failure):**
+```text
+🩺 VN Terminal Doctor
+
+  Go runtime:    OK
+  Calendar:      OK — exchange calendar ready
+  SQLite:        OK  (watchlist: 10 in default, 2 groups, 12 distinct, cached quotes: 12, symbol master: 12)
+  VPS quote:     OK — 42ms
+  Entrade bars:  OK — 65ms
+
+All checks passed.
+```
+If offline or a calendar year is missing, the failing check prints `ERROR — ...` and exits nonzero (`Some checks failed.`). *(Append `--mark-reviewed` to `vnt brief` once you finish reviewing to save today's baseline for tomorrow.)*
 
 ### Safe SQLite backup & non-destructive restore
 Verify integrity and restore into a **new** file cleanly so your original database stays untouched:
 
+**macOS / Linux (`bash` / `zsh`):**
 ```sh
 vnt backup create ~/vnt-backup-2026-11.db
 vnt backup verify ~/vnt-backup-2026-11.db
@@ -31,6 +44,25 @@ vnt backup verify ~/vnt-backup-2026-11.db
 vnt backup restore ~/vnt-backup-2026-11.db ~/vnt-restored.db
 vnt --db ~/vnt-restored.db doctor
 ```
+
+**Windows (`PowerShell`):**
+```powershell
+.\vnt.exe backup create "$HOME\vnt-backup-2026-11.db"
+.\vnt.exe backup verify "$HOME\vnt-backup-2026-11.db"
+.\vnt.exe backup restore "$HOME\vnt-backup-2026-11.db" "$HOME\vnt-restored.db"
+.\vnt.exe --db "$HOME\vnt-restored.db" doctor
+```
+
+**Expected `vnt backup create` / `verify` output:**
+```text
+backup created: /Users/you/vnt-backup-2026-11.db
+timestamp: 2026-11-16T08:30:00Z
+app: v0.2.0-rc.9
+schema: v79
+```
+If the destination file already exists (`backup destination already exists`) or the database is locked by a running `vnt tui` session, `vnt` stops cleanly without overwriting anything.
+
+**Shell environment syntax (`--debug`):** Use `VNT_DEBUG=1 vnt doctor` on macOS/Linux vs `$env:VNT_DEBUG="1"; .\vnt.exe doctor` in Windows PowerShell.
 
 ### Scanning & exporting backtest history
 Run rules or custom scans straight from shell pipelines:
@@ -78,7 +110,9 @@ vnt scan --help
 | `vnt scan` | Scan stock codes, files, or watchlist groups with filters and export |
 | `vnt brief` | Print daily briefing (`--refresh`, `--account`, `--json`, `--mark-reviewed`) |
 | `vnt brief --agent` | Show saved research brief (`--provider-consent` + typed confirmation for new model calls) |
-| `vnt mcp serve` | Launch local STDIO MCP server for [Codex or Claude Code](mcp.md) |
+| `vnt mcp setup [--account ACCOUNT]` | Check local readiness and print host-registration snippets; does not register the host or enable order requests |
+| `vnt mcp doctor [--account ACCOUNT]` | Check read-only DB compatibility, owner-only inbox permissions and account access; missing-inbox WARN / order-requests OFF can be normal |
+| `vnt mcp serve` | Launch local STDIO MCP server for [Codex, Claude Code, Desktop & Cursor](mcp.md) |
 | `vnt alert ls` | List alerts & trigger history (`ack`, `rearm`, `rm`, `export`) |
 
 ### Testing on past prices (`Lab`)
@@ -86,6 +120,7 @@ vnt scan --help
 | Command | Does |
 |---|---|
 | `vnt backtest FPT ma-cross` | Run & save one rule (`ma-cross`, `bb-reversion`, `breakout`, `rsi-reversal`; `--from`, `--to`) |
+| `vnt backtest portfolio [strategy]` | Shared-cash multi-stock pool backtest from saved bars (`--universe VN30\|watchlist`, `--cash`, `--slots`, `--from`, `--to`, `--no-t2-cash`, `--json`, `--csv`) |
 | `vnt backtest history` | List saved backtest runs |
 | `vnt replay …` | Manage daily replays (`step`, `action`, `run`, `report`, `list`, plus `replay practice`) |
 
@@ -129,6 +164,7 @@ It runs from dedicated ledger files (often under `~/vnt-ledgers/`):
 |---|---|---|
 | `--db PATH` | OS application-data folder | Target a specific SQLite file |
 | `--board` | off | Launch straight into **Market** board instead of **Today** |
+| `--notify` / `VNT_NOTIFY` | `off` | Local alerts (`off`, `bell`, `desktop`) when price alerts fire or MCP order requests arrive (max 1 per 30s) |
 | `--experiment` | off | Show experimental forward daily portfolios on **Agent Home** |
 | `VNT_POLL_INTERVAL` | `1s` | Live quote polling interval during open sessions |
 
