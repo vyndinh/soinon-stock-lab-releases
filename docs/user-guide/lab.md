@@ -25,7 +25,7 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 | **Manual Replay (`Replay`)** | One session open at a time | Fills at **today's revealed open** (`T+2`, fees/tax, optional copied Paper guards) | Today's `H`/`L`/`C` + all future days hidden until closed | Isolated `100M ₫` Replay ledger only |
 | **Chart Study (`Chart study`)** | Revealed daily closes (`-30…0`) | Directional call (`BUY`/`WAIT`/`SELL`) at current bar; **no real execution** | Future bars ahead (`20 bars hidden` by default) | **None** (`no orders`, `no cash`) |
 
-![Lab Home showing four testing workflows, Grade check, Recent work history, and summary verdict](images/lab-home.png)
+![Lab Home showing a saved four-trade FPT moving-average backtest, its return versus holding, and the small-sample warning](images/lab-home.png)
 
 ---
 
@@ -37,7 +37,11 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 
 ![Lab Backtest Run view comparing rule and holding sparklines, return metrics, exit reasons, and OTHER RULES including RSI under 30, exit over 70](images/lab-backtest.png)
 
-![Lab Backtest setup comparing 100-share account sizing and band-deferred exit handling](images/lab-backtest-sizing.png)
+![Lab Backtest completed 100-share account run showing editable settings beside returns, fees, ending cash and individual trades](images/lab-backtest-sizing.png)
+
+This completed example starts with **`100 M ₫`**, a **`100%`** position cap, **`2%`** risk setting and **`50,000 ₫`** minimum commission. The right side shows **`91.2 M ₫`** ending equity, **`-8.8%`** return versus holding's **`-7.0%`** (**`-1.8 pts`**), and `4` trades. `Fees paid` separates commission (`1,102,500 ₫`), sell tax (`364,000 ₫`) and slippage (`367,500 ₫`); `Skipped buys` explains whether lot/risk limits or unsettled cash prevented entries. **Four trades are too few to judge a rule.**
+
+The next image is a separate, smaller-position example: **`50 M ₫`**, **`25%`** position cap, **`1%`** risk and **`25,000 ₫`** minimum commission. Changing these assumptions changes both the quantities and the result:
 
 ![Lab Backtest Run view using 100-share account sizing showing ending cash, fees paid, and individual fills](images/lab-backtest-result-sizing.png)
 
@@ -126,9 +130,9 @@ Notice **`20 bars hidden`** hides the future completely. Chart study cleanly sep
 - **`Enter` or `Tab`** opens the **`Call`** / **`Stop`** / **`Target`** / **`Reason`** editor on the active chart (pressing **`Enter` inside the editor** records the call, preventing accidental one-key default `BUY` calls).
 - **`n`** reveals the **next 1 hidden bar**, and **`Space`** reveals **5 bars** (`Esc` pauses cleanly and asks `Record`, `Discard`, or `Keep editing` if a call draft is open).
 
-At day `6` (with `14 bars hidden` ahead and drawn level `L1 50.00` live on the right), read `MA20 52.64`, `close 54.00`, `RSI14 57`, `volume 0.9×`, and `ATR14 2.21`, then open the editor. This screenshot shows an unsaved `BUY` draft; enter `49.00` for Stop and `58.00` for Target, then press `Enter` inside the editor to record it:
+At day `6` (with `14 bars hidden` ahead and drawn level `L1 50.00` live on the right), read `MA20 52.64`, `close 54.00`, `RSI14 57`, `volume 0.9×`, and `ATR14 2.21`, then open the editor. This screenshot shows an unsaved `BUY` draft already filled with Stop `49.00`, Target `58.00`, and the reason “Support held; stop below the level.” Nothing is recorded yet: press `Enter` inside the editor to record it before revealing more bars:
 
-![Chart study blind Stock A canvas at day 6 with 14 bars hidden, drawn level L1 50.00 ±1% live touches, and BUY call draft](images/lab-study-call.png)
+![Chart study blind Stock A canvas at day 6 with 14 bars hidden, drawn level L1 50.00 ±1% live touches, and an unrecorded BUY draft with stop 49.00, target 58.00 and a reason](images/lab-study-call.png)
 
 ### Step 3: Step forward, draw levels (`d`), inspect `Level touches` & `Explain`
 After recording **`BUY at 54.00`** with `stop 49.00` and `target 58.00` on day `6`, press **`Space`** to reveal `5` more bars (`day 11 of 20 · 9 bars hidden`). The canvas now shows the green entry marker (`▲`), dashed **`T 58.00`** and **`S 49.00`** lines, updated `L1 50.00` touch outcomes (`1 return: 1 turned back · 1 gap`), and **`YOUR CALLS · 1`** above the day-11 call summary (`close 46.08`):

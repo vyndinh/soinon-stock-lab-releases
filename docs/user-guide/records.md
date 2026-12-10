@@ -16,7 +16,9 @@
 
 Records puts local health, Real vs Paper **Fees & tax**, backup reminders (`▲ No backup yet`), calendar warnings (`2027 calendar not loaded`), and uncategorized sector reminders in one clean index:
 
-![Records Home showing Real holdings, Dividends, Annual fees and tax, Backup status, Exports, Health, Sectors, Theme, and About](images/records-home.png)
+![Records Home showing two stocks valued at 42,150,000 dong, two dividends to review, a backup made today, saved exports and sample feed-health status](images/records-home.png)
+
+In this populated example, `300 FPT × 88,500 ₫` plus `500 SSI × 31,200 ₫` gives the **`42,150,000 ₫`** saved holdings value. **`2 to review`** means dividend entries still need checking, not that cash has been credited. **`Last backup today`** and the export count show work already saved on this computer. `Fees & tax: none recorded yet` means this example has no recorded charges to summarize; it does not imply that trading is free. The Backup walkthrough below starts from a separate first-use state before any backup exists.
 
 ---
 

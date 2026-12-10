@@ -18,11 +18,13 @@
 
 ## 1. Agent Home
 
-![Agent Home showing paused HPG and active VCB sessions at day 1 of 5, two Needs you items, and five start workflows](images/agent-home.png)
+![Agent Home showing an active VCB model session at day 9 of 20, saved checkpoint and P&L, one FPT proposal, and lessons from closed trades](images/agent-home.png)
 
-- **`RUNNING NOW`:** Shows each Auto paper session’s progress, next checkpoint and saved P&L. In this example, `HPG` is paused and `VCB` is active at day `1 of 5`; no checkpoint has been saved yet.
-- **`NEEDS YOU`:** Proposals awaiting your yes/no decision.
-- **`LEARN FROM IT`:** Appears when reviewed closed trades are available and tracks whether their reasons held (for example, `2 sound, and it paid · 1 sound, and it lost · 1 paid anyway · 0 broke, and it lost`); this new-session screenshot has no lessons yet.
+- **`RUNNING NOW`:** Shows each Auto paper session’s progress, next checkpoint and saved P&L. Here, the configured model is watching `VCB` at day `9 of 20`. Today's saved `HOLD` means no order was placed. Its `+184,000 ₫` result is compared with `+130,000 ₫` from holding the stock; only `2` closed trades means **Too early to tell**, not proof that the agent is better.
+- **`NEEDS YOU`:** Proposals awaiting your yes/no decision. Here, `BUY 100 FPT · limit 55.40` is a request to review a `55,400 ₫` limit, not a completed fill; `Enter` opens it for your decision.
+- **`LEARN FROM IT`:** Appears when reviewed closed trades are available and tracks whether their reasons held (for example, `2 sound, and it paid · 1 sound, and it lost · 1 paid anyway · 0 broke, and it lost`). The latest lesson shows `VCB +168,000 ₫` with `2 of 3` reasons still holding. A profitable outcome and sound reasoning are separate questions.
+- **`Model spend, 30 days`:** This illustrative model session shows `$0.1000 · 10 requests`; your cost depends on your provider and actual usage. The local Go rule does not spend model credits.
+- **`Chat order requests ... off`:** External AI clients cannot queue orders for this account while this is off. The app’s own Agent proposals still appear under `NEEDS YOU`.
 - **`START` (`1`–`5`):** Launch Auto paper, review pending proposals, ask about a stock, coach a closed trade, or test fast historical **Agent practice** in Lab. *(Launching with `vnt tui --experiment` adds option `6` for [experimental forward daily portfolios](command-line.md#3-experimental-daily-forward-portfolios-vnt-forward) comparing the model, Go rule, and Buy-and-Hold one session at a time.)*
 
 ### Go rule vs Model agent

@@ -4,7 +4,7 @@
 
 > **Research and practice software only.** Every order in Soinon Stock Lab is a local paper simulation. Nothing ever reaches a real broker, and the app never gives investment, financial, or tax advice.
 
-Examples use illustrative, offline data. Labels and keyboard hints can vary between application versions.
+Examples use illustrative, offline data. Most screenshots show populated inputs and results so you can learn what the screen contains; setup, consent and warning examples show those specific states. Different walkthroughs may use different accounts or periods. Labels and keyboard hints can vary between application versions.
 
 ---
 
