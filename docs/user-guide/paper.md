@@ -164,13 +164,12 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 
 ### Separate walkthrough B: Cash-advance order & cancellation (`500 VNM`, synthetic data)
 - **What it means:** In an account using `T+2 + advance (Ứng trước)`, `2 Review` lets a BUY draw against unsettled sale receivables using `vnt`'s paper-simulation defaults (`3.5 bps/day`, `10,000 ₫` minimum fee per order; actual broker policies vary).
-- **Worked cash-advance arithmetic (`500 VNM @ 42.30`):**
+- **Worked 2-calendar-day cash-advance & cancellation arithmetic (`500 VNM @ 42.30`, matching `paper-unfilled-advances.png`):**
   1. **Order reserve (`notional + 0.15% fee`):** `500 × 42,300 = 21,150,000 ₫` + `31,725 ₫` buy commission = **`21,181,725 ₫`**.
   2. **Settled cash shortfall:** Suppose free settled cash is `12,575 ₫` (`shortfall = 21,181,725 − 12,575 = 21,169,150 ₫`) while a `29,925,000 ₫` sale receivable settles `2` calendar days later at `T+2 13:00`.
   3. **Principal advanced & financing fee (`2` calendar days × `3.5 bps/day`):** Advancing **`21,183,979 ₫`** gross receivable incurs `max(10,000, ceil(21,183,979 × 2 × 3.5 / 10,000)) =` **`14,829 ₫`** fee (`21,183,979 − 14,829 = 21,169,150 ₫` net cash delivered).
-  4. **What `1 Edit` vs `2 Review` shows:** `1 Edit` itemizes the exact `Cash-advance fee` row whenever settled cash is short; on `2 Review` below (`16,551 ₫` settled-cash capture captured after hours), `Cash after` reads **`0 ₫ of 16,551 ₫`** (free cash drains first) and checks show `+ Session: Unknown` because market hours were closed (live quote/session checks run again on submission).
 - **What happens if canceled or expired unfilled:** Canceling returns the `21,181,725 ₫` order reserve, **but the `14,829 ₫` advance fee stays charged** — disclosed separately under **`Unfilled-order advances`** in **Performance Details (`i`)** (`paper-unfilled-advances.png` above, surviving account resets) so it never hides or distorts unrelated closed trades.
-- **What to check:** Verify the `Until Wed 18 Nov 13:00` settlement warning and **Checks** list (`Cash covers the reserve`, `Stop-loss set`) before confirming `Place`.
+- **Separate `2 Review` advance screenshot below (`16,551 ₫` cash, `Fri 13 Nov → Wed 18 Nov`):** Note that `paper-order-review-advance.png` comes from a different test fixture (`16,551 ₫` settled cash on `Fri 13 Nov 19:58`, settling `Wed 18 Nov 13:00` — **`5` calendar days** across the weekend rather than `2` days — so its free cash drains to **`0 ₫ of 16,551 ₫`** while `1 Edit` itemizes the exact 5-day fee). Notice `+ Session: Unknown` appears in that screenshot only because the synthetic fixture left live session metadata unset (live TUI sessions show `Continuous`, `Closed`, or `Post-close`, and `vnt` re-runs all checks before accepting `Place`). Verify **`Cash covers the reserve`**, **`Stop-loss set`**, and the `Until Wed 18 Nov 13:00` warning before confirming `Place`.
 
 ![Paper order Review screen for synthetic 500 VNM cash-advance order at 42.30](images/paper-order-review-advance.png)
 

@@ -85,15 +85,15 @@ The **Compare** tab benchmarks all four rules side-by-side from the exact same p
 ### Recommended setup: Blind `Surprise me`
 Leaving Stock and Period on **`< surprise me >`** picks a random watchlist symbol and random 45-day window from the past 3 years with **stock name & dates hidden**, testing your genuine skill rather than your memory (`100,000,000 ₫` isolated replay cash; new setups are **manual practice only** while legacy strategy-replay runs stay readable read-only, and you can optionally **copy one Paper account's guards** — stop-on-every-buy, per-stock cap, and drawdown pause):
 
-![Replay New setup configuring Surprise me blind stock, 45-day window, and copied DEMO_01 guards](images/lab-replay-setup.png)
+![Replay New setup configuring Surprise me blind stock, 45-day window, and copied DEMO_01 guards with cap 95% and MA cross 20/50 comparison](images/lab-replay-setup.png)
 
-During the session, you see today's opening price (for example **`39.80`** on blind **`Stock A`** below after buying `500` shares at `40.56` with armed stop `37.50`), decide (`Buy`, `Sell`, `Save stop`, or `Advance day`), and watch copied **Guards** (`DEMO_01 · stop on · cap 25% · drawdown 10%`) enforce limits deterministically whenever a rule triggers (for instance blocking a `BUY` whenever drawdown is exceeded):
+In the **separate saved Replay examples** below (`cap 25%` copied from a `DEMO_01` account using `20-day breakout` as the comparison rule), you see today's opening price (`39.80` on blind **`Stock A`** after buying `500` shares at `40.56` with armed stop `37.50`), decide (`Buy`, `Sell`, `Save stop`, or `Advance day`), and watch copied **Guards** (`DEMO_01 · stop on · cap 25% · drawdown 10%`) enforce limits deterministically whenever a rule triggers (for instance blocking a `BUY` whenever drawdown is exceeded):
 
-![Replay live session on blind Stock A showing varied candlesticks, armed stop 37.50, unrealized -380,000 ₫, and copied DEMO_01 guards](images/lab-replay-session.png)
+![Replay live session on blind Stock A showing varied candlesticks, armed stop 37.50, unrealized -380,000 ₫, and copied cap 25% DEMO_01 guards](images/lab-replay-session.png)
 
-When finished, Replay reveals the stock and dates and compares **You (`+0.8%` · `1 trade` · `Worst drop 4.0%`) vs The rule (`-6.4%` · `1 trade · 20-day breakout` · `Worst drop 11.5%`) vs Holding (`+3.7%` · `Worst drop 17.4%`)**, bar-by-bar decision timing (`YOUR DECISIONS BESIDE THE RULE`), copied **`Guards from DEMO_01`**, and **`YOUR REASONS`** side-by-side:
+Once that breakout-comparison run completes, Replay reveals `FPT` (`Mon 19 Jan to Fri 20 Mar`) and compares **You (`+0.8%` · `1 trade` · `Worst drop 4.0%`) vs The rule (`-6.4%` · `1 trade · 20-day breakout` · `Worst drop 11.5%`) vs Holding (`+3.7%` · `Worst drop 17.4%`)**, bar-by-bar decision timing (`YOUR DECISIONS BESIDE THE RULE`), copied **`Guards from DEMO_01`**, and **`YOUR REASONS`** side-by-side:
 
-![Replay finished result comparing You (+0.8%) against The rule (-6.4% breakout), Holding (+3.7%), bar-by-bar choices, and Worst drop](images/lab-replay-finished.png)
+![Replay finished result on FPT comparing You (+0.8%) against The rule (-6.4% breakout), Holding (+3.7%), bar-by-bar choices, and Worst drop](images/lab-replay-finished.png)
 
 ---
 
@@ -122,9 +122,9 @@ At day `6` (with `14 bars hidden` ahead and drawn level `L1 50.00` live on the r
 ![Chart study blind Stock A canvas at day 6 with 14 bars hidden, drawn level L1 50.00 ±1% live touches, and BUY call draft](images/lab-study-call.png)
 
 ### Step 3: Step forward, draw levels (`d`), inspect `Level touches` & `Explain`
-Reveal bars with `n` or `Space` and watch candles unfold against your entry marker (`▲`) and dashed stop/target lines:
+After recording **`BUY at 54.00`** with `stop 49.00` and `target 58.00` on day `6`, press **`Space`** to reveal `5` more bars (`day 11 of 20 · 9 bars hidden`). The canvas now shows the green entry marker (`▲`), dashed **`T 58.00`** and **`S 49.00`** lines, updated `L1 50.00` touch outcomes (`1 return: 1 turned back · 1 gap`), and **`YOUR CALLS · 1`** above the day-11 call editor (`close 46.08`):
 
-![Chart study stepped to day 6 showing earlier BUY call outcome and a new WAIT draft](images/lab-study-stepped.png)
+![Chart study blind Stock A stepped to day 11 with 9 bars hidden showing recorded day-6 BUY at 54.00, dashed stop/target lines, and gap crossing L1 50.00](images/lab-study-stepped.png)
 
 - **Draw mode (`d`) & `Level touches` (`±1%` zone):** Press **`d`** to enter drawing mode on revealed bars (`h` horizontal level, `t` trendline, `n` one-line note, `m` temporary swing measure, **`x` on a drawing followed by `y` confirms deletion** — up to 20 saved drawings per study). Pressing **`Enter` on a drawn horizontal level** (or **`l` in Review**) shades its **`±1%` zone** and lists every revealed visit (`turned back`, `crossed`, `crossed on a gap`, or `still in the zone`, marking visits that began *after* you drew the level with `•`):
 
@@ -135,12 +135,12 @@ Reveal bars with `n` or `Space` and watch candles unfold against your entry mark
 ![Chart study bar explanation showing plain-English readings from revealed bars only](images/lab-study-explain.png)
 
 ### Step 4: Unified 3-tab Review (`Calls`, `Touches`, `Trade`) & Your studies
-Once revealed, switch Review tabs with `1`–`3` or `Tab`:
-- **`[1 Calls]`:** Shows `+5 BARS`, `+10 BARS`, `+20 BARS`, `FIRST HIT`, `R`-multiple excursions, and ceiling/floor `T ↑` / `S ↓` limit counts (`l` jumps straight to drawn level touches; descriptive counts only, never a skill score):
+Once finished, switch Review tabs with `1`–`3` or `Tab`:
+- **`[1 Calls]` (separate completed `FPT` study example):** Shows `+5 BARS`, `+10 BARS`, `+20 BARS`, `FIRST HIT`, `R`-multiple excursions, and ceiling/floor `T ↑` / `S ↓` limit counts (`l` jumps straight to drawn level touches; descriptive counts only, never a skill score):
 
-![Chart study Review showing what followed each call in bars, high/low excursions, and R outcome](images/lab-study-review.png)
+![Chart study Review of a completed FPT study showing +5/+10/+20 bar outcomes, high/low excursions, and R outcome](images/lab-study-review.png)
 
-- **Why the same call shows `-6.1%` at 5 bars and `+9.8%` at 20 bars (`lab-study-review.png`):** After committing `BUY FPT @ 48.31`, price dipped first to `44.47` (`-8.0%`) on day `6` (`+5 BARS: -6.1%`, `+10 BARS: -4.3%`) before rallying to close at `53.02` (`+20 BARS: +9.8%`, `high 53.82` on day `20`). Neither `40.00` stop nor `99.00` target was hit (`FIRST HIT: neither hit`). Remember: `+5`/`+10`/`+20` figures in Chart Study are **raw close-to-close price observations**, not realized net trading profit after commissions, `0.10%` sell tax, slippage, or `T+2` locks.
+- **Why the same call shows `-6.1%` at 5 bars and `+9.8%` at 20 bars (`lab-study-review.png`):** In this separate completed `FPT` example, after committing `BUY FPT @ 48.31` on day `0`, price dipped first to `44.47` (`-8.0%`) on day `6` (`+5 BARS: -6.1%`, `+10 BARS: -4.3%`) before rallying to close at `53.02` (`+20 BARS: +9.8%`, `high 53.82` on day `20`). Neither `40.00` stop nor `99.00` target was hit (`FIRST HIT: neither hit`). Remember: `+5`/`+10`/`+20` figures in Chart Study are **raw close-to-close price observations**, not realized net trading profit after commissions, `0.10%` sell tax, slippage, or `T+2` locks.
 
 - **`[2 Touches]`:** Shows `LEVEL TOUCHES` across drawn `±1%` zones (`←`/`→` or `[`/`]` switches levels).
 - **`[3 Trade]`:** Compares **`YOUR CALL · PRICE OUTCOME`** beside **`ORIGINAL · FROZEN RECORD`** and your written **`REFLECTION`** (`n`) when studying your own **closed Paper trades** (`Study your trades`), noting adjusted study candles vs raw paper fill prices:

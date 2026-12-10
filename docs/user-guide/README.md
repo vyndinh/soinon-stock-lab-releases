@@ -11,7 +11,7 @@
 | Stage | Read first | Time | What you gain |
 |---|---|---|---|
 | **1 · First session** | [Stock market basics](vietnam-stock-basics.md) → [Getting started](getting-started.md) → [1 · Today](today.md) | ~15 min | Know `kVND` quotes, `100`-sh lots, `T+2 13:00`, `±7%/10%/15%` bands, and safely inspect boards with `$0` risk. |
-| **2 · First week** | [Chart reading](chart-reading.md) → [Risk management](risk-management.md) → [3 · Stock](stock.md) & [5 · Paper](paper.md) | 2–3 evenings | Place sized `0.5%–1R` simulated orders, protect settled shares with bracket stops, and avoid common `T+2`/gap traps. |
+| **2 · First week** | [Chart reading](chart-reading.md) → [Risk management](risk-management.md) → [3 · Stock](stock.md) & [5 · Paper](paper.md) | 2–3 evenings | Place sized `0.5%–1%` equity simulated orders, protect settled shares with bracket stops, and avoid common `T+2`/gap traps. |
 | **3 · Practice & advanced** | [Backtesting theory](backtesting.md) · [6 · Lab](lab.md) · [4 · Find](find.md) · [7 · Agent](agent.md) · [8 · Records](records.md) · [MCP](mcp.md) | Self-paced | Cure hindsight bias (`Chart Study`, `Replay`), audit Real holdings, and keep AI/CLI tools inside deterministic Go guards. |
 
 ---

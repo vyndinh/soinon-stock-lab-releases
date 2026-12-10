@@ -255,7 +255,7 @@ Static charts fool every beginner because the right half of the chart already sh
   - **What to do:** Reveal future candles step-by-step using **`n` to reveal 1 bar** or **`Space` to reveal 5 bars**, draw horizontal support/resistance lines (`d`), and commit a call (`Enter` saves a quick default `BUY`, or press `Tab` first to edit `Call`/`Stop`/`Target`/`Reason` and press `Enter` to record).
   - **What Review shows:** After finishing, **`[1 Calls]`** grades `+5`/`+10`/`+20`-bar outcomes, **`[2 Touches]`** plots every bar visit inside your drawn **`±1%` zone**, and **`[3 Trade]`** compares your study call directly against your saved **closed Paper trades** (`Study your trades`). Remember that a single `BUY` call can drop first (`-6.1%` at `+5 bars`) before rallying (`+9.8%` at `+20 bars`) — those are **descriptive close-to-close price observations**, not filled net P&L after fees, sell tax, or `T+2` locks.
 
-![Chart Study active blind canvas hiding ticker and dates](images/lab-study-stepped.png)
+![Chart Study blind Stock A stepped to day 11 showing saved day-6 BUY call, stop/target lines, and 9 bars still hidden](images/lab-study-stepped.png)
 
 ![Chart Study review Level Touches tab showing price touches inside a ±1% shaded support/resistance zone](images/lab-study-level-touches.png)
 
