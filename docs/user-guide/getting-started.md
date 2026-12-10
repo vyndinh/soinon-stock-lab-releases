@@ -71,7 +71,7 @@ Notice each row clearly states **what you get**, **what local data it reads**, *
 ### 3. Contextual reference (`Help`)
 **Purpose:** Instant built-in reference scoped automatically to whichever screen you currently have open, plus searchable **Tasks** and exact recovery commands for your open database. Both Help search (`/` inside `?`) and the `:` command bar accept Vietnamese trading terms — with or without accents (such as `cắt lỗ`, `chốt lời`, `khối ngoại`, `cổ tức`, `giá sàn`/`giá trần`, and `hỗ trợ`/`kháng cự`) — and map them to the matching English topics and commands while keeping the interface in English.
 
-![Help screen showing live search input, section tabs strip, Panels shortcuts including Market S to open Find, and footer navigation](images/help.png)
+![Help screen showing live search input, I WANT TO beginner tasks with direct keys, KEYS ON THE BOARD shortcuts, ONE RULE FOR EVERY KEY safety rule, and STUCK? recovery actions](images/help.png)
 
 ---
 

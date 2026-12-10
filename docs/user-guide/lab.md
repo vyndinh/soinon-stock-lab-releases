@@ -87,13 +87,13 @@ Leaving Stock and Period on **`< surprise me >`** picks a random watchlist symbo
 
 ![Replay New setup configuring Surprise me blind stock, 45-day window, and copied DEMO_01 guards](images/lab-replay-setup.png)
 
-During the session, you see today's opening price (for example **`34.75`** on blind **`Stock A`** below), make a decision (`Buy`, `Sell`, `Save stop`, or `Advance day`), and watch copied **Guards** (`DEMO_01 · marked drawdown 10% · BUY blocked`) enforce limits deterministically whenever a rule triggers:
+During the session, you see today's opening price (for example **`39.80`** on blind **`Stock A`** below after buying `500` shares at `40.56` with armed stop `37.50`), decide (`Buy`, `Sell`, `Save stop`, or `Advance day`), and watch copied **Guards** (`DEMO_01 · stop on · cap 25% · drawdown 10%`) enforce limits deterministically whenever a rule triggers (for instance blocking a `BUY` whenever drawdown is exceeded):
 
-![Replay live session on blind Stock A showing revealed bars, armed stop, and marked drawdown guard blocking BUY](images/lab-replay-session.png)
+![Replay live session on blind Stock A showing varied candlesticks, armed stop 37.50, unrealized -380,000 ₫, and copied DEMO_01 guards](images/lab-replay-session.png)
 
-When finished, Replay reveals the stock and dates and compares **You vs Simple Rule vs Holding** return, **`Worst drop`**, copied **`Guards from DEMO_01`**, and **`YOUR REASONS`** side-by-side:
+When finished, Replay reveals the stock and dates and compares **You (`+0.8%` · `1 trade` · `Worst drop 4.0%`) vs The rule (`-6.4%` · `1 trade · 20-day breakout` · `Worst drop 11.5%`) vs Holding (`+3.7%` · `Worst drop 17.4%`)**, bar-by-bar decision timing (`YOUR DECISIONS BESIDE THE RULE`), copied **`Guards from DEMO_01`**, and **`YOUR REASONS`** side-by-side:
 
-![Replay finished result comparing your return and Worst drop beside the rule, holding, and copied guards](images/lab-replay-finished.png)
+![Replay finished result comparing You (+0.8%) against The rule (-6.4% breakout), Holding (+3.7%), bar-by-bar choices, and Worst drop](images/lab-replay-finished.png)
 
 ---
 

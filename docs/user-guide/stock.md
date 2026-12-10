@@ -19,15 +19,15 @@
 
 **Purpose:** Put everything essential about one stock on one calm page — price, grade history change, 6-month closes, factor summary, levels & volatility (`ATR14`), foreign flow & strength vs `VN-Index`, upcoming events, agent activity, news, and your personal notes.
 
-![Stock Summary tab for FPT showing Open research & evidence, 6 months sparkline, 7-factor grade breakdown, levels with ATR14, 20d avg traded value, and Your Notes](images/stock-summary.png)
+![Stock Summary tab for FPT showing Open research & evidence, 6 months sparkline, 7-factor grade breakdown, levels with ATR14, 10-day foreign flow, upcoming ex-dividend, headlines, and Your Notes](images/stock-summary.png)
 
-### Example walkthrough: reading `FPT 43.00`
-- **Header & `CURRENT CONTEXT`:** Last price `43.00` (43,000 ₫), `0.00 (0.0%)`, grade **`B+`**, and **`you hold 100 · Cost 42.00 · your stop 41.00`** — plus the **`Open research & evidence`** bar at the top when Find research is linked.
-- **`6 MONTHS`:** Daily sparkline showing the 6-month high (`47.15` on `12 Nov`), low (`40.50` on `21 May`), and distance off peak (`8.8% below the high · Wed 13 May–Fri 13 Nov`).
-- **`WHY GRADE B+`:** All 7 daily checks (`+` for, `×` against, `·` neutral), summing to **`+3.0 of 7`** (following the exact 7-factor rules in [Reading charts](chart-reading.md#how-vnt-computes-the-7-factor-grade-a-to-d)), with **`g Lab → Grade check`** directly below.
-- **`LEVELS`:** Nearest ceilings (`46.00` at `+7.0%` through `47.00` at `+9.3%`) beside `43.00 now`, plus **`ATR14 0.62 (1.3%) · usual daily range`** — telling you any stop closer than `0.62` can easily be hit by normal daily noise.
-- **`FLOW AND STRENGTH`:** Ten-day foreign bars (`3 buying days`) beside 20-session performance **`Relative to VN-Index: -0.5%`** and **`20d avg traded value: 46.7 bn ₫`**.
-- **`COMING UP`, `NEWS`, `YOUR NOTES`:** Upcoming corporate events, cached 7-day headlines (`13 Nov · CafeF`), and grouped **`Plan to act` Find decisions** (`Enter research & evidence`) + dated **`Briefing` notes** *(note: uppercase `D` is retired on Stock Summary so `D` means Delete/Discard consistently)*.
+### Example walkthrough: reading `FPT 45.10`
+- **Header & `CURRENT CONTEXT`:** Last price `45.10` (45,100 ₫), `+0.55 (+1.2%) vs prev close`, grade **`B+`**, and **`you hold 100 · Cost 42.00 · your stop 41.00`** — plus the **`Open research & evidence`** bar at the top when Find research is linked.
+- **`6 MONTHS`:** Daily sparkline showing the 6-month high (`48.85` on `27 Jul`), low (`41.55` on `02 Nov`), and distance off peak (`7.7% below the high · Wed 13 May–Fri 13 Nov`).
+- **`WHY GRADE B+`:** All 7 daily checks (`+` for, `×` against, `·` neutral), summing to **`+3.5 of 7`** (following the exact 7-factor rules in [Reading charts](chart-reading.md#how-vnt-computes-the-7-factor-grade-a-to-d)), with **`g Lab → Grade check`** directly below.
+- **`LEVELS`:** Nearest ceilings (`45.85` `+1.7%` and `45.35` `+0.6%`) and supports (`45.10` and `45.00`) around `45.10 now`, plus **`ATR14 1.30 (2.9%) · usual daily range`** — telling you any stop closer than `1.30` can easily be hit by normal daily noise.
+- **`FLOW AND STRENGTH`:** Ten-day foreign bars (`Foreign, 10/10 sessions · +25.9 bn ₫`, `6 buying days`) beside 20-session performance **`Relative to VN-Index, 20 sessions: +1.1%`** and **`20d avg traded value: 185.3 bn ₫`**.
+- **`COMING UP`, `NEWS`, `YOUR NOTES`:** Upcoming cash dividend (`FPT · ex Wed 18 Nov · in 3 sessions · cash 1,000 ₫ a share`), cached 7-day headlines (`13 Nov · Vietstock` and `13 Nov · CafeF`), and grouped **`Plan to act` Find decisions** (`Enter research & evidence`) + dated **`Watch closely` Briefing notes** *(note: uppercase `D` is retired on Stock Summary so `D` means Delete/Discard consistently)*.
 
 ### Connected research: `FROM FIND`, Source evidence & Saved decisions
 When you open a stock from **Find** (`Enter` or `F2`), **Stock → Summary** preserves a dedicated **`FROM FIND`** strip above **`CURRENT CONTEXT`** (and displays a neutral **`RESEARCH`** header badge whenever paper trading is disabled):
@@ -111,10 +111,10 @@ Adjust your **stop** or **target** visually against candlesticks and support lin
 ![Stock Technicals tab for FPT showing 7-factor FOR AND AGAINST table, score bars, LEVELS, CONTEXT, and What Would Change It](images/stock-technicals.png)
 
 **What each section shows (illustrative `FPT` synthetic screen):**
-- **Header strip:** Headline letter grade (**`Grade B+ · score +3.0 of 7 factors · daily 13 Nov`**, explicitly noting *"A summary of the rows below, not a forecast"*).
-- **`FOR AND AGAINST · daily bars` (table):** Shows all 7 weighted factors (`Price vs MA20` `+1.0`, `Price vs MA50` `+1.0`, `MA20 vs MA50` `+1.0`, `RSI14 59.39` `+1.0`, `MACD histogram -0.0198` `-1.0`, `Volume` `0.0`, `Foreign flow` `0.0`), their exact `READING`, `SIDE`, and score bars.
-- **`LEVELS` (bottom-left) & `CONTEXT · not in the score` (bottom-right):** Resistance ladder above `43.00 now` (`46.00` through `47.00`) plus **`ATR14 0.62 (1.3%)`**, beside unscored background context (`Trend strength ADX14 39.2 strong trend`, `On-balance volume rising over 5 sessions`).
-- **`WHAT WOULD CHANGE IT` & `THE GRADE OVER 20 SESSIONS`:** Shows the exact closing price needed to flip the selected factor (`46.67 or lower` turns `Price vs MA20` to `0.0`, reducing total score from `+3.0` to **`+2.0`**).
+- **Header strip:** Headline letter grade (**`Grade B+ · score +3.5 of 7 factors · daily 13 Nov`**, explicitly noting *"A summary of the rows below, not a forecast"*).
+- **`FOR AND AGAINST · daily bars` (table):** Shows all 7 weighted factors (`Price vs MA20` `+1.0`, `Price vs MA50` `+1.0`, `MA20 vs MA50` `-1.0`, `RSI14 63.52` `+1.0`, `MACD histogram +0.4055` `+1.0`, `Volume 4.9M · 1.1×` `0.0`, `Foreign flow net buying · +760,000 shares` `+0.5`), their exact `READING`, `SIDE`, and score bars.
+- **`LEVELS` (bottom-left) & `CONTEXT · not in the score` (bottom-right):** Resistance (`45.85`, `45.35`) and support (`45.10`, `45.00`) ladder around `45.10 now` plus **`ATR14 1.30 (2.9%)`**, beside unscored background context (`Trend strength ADX14 36.5 strong trend`, `On-balance volume rising over 5 sessions`, `Quote vs prev close 44.55`).
+- **`WHAT WOULD CHANGE IT` & `THE GRADE OVER 20 SESSIONS`:** Shows the exact closing price needed to flip the selected factor (`43.16 or lower` turns `Price vs MA20` to `0.0`, reducing total score from `+3.5` to **`+2.5`**).
 
 ### Factor rules & flip thresholds (`e` from Summary)
 Press **`e`** on Summary (or `PgDn` in **Technicals**) to view **`WHAT WOULD CHANGE IT`** alongside chronological **`THE GRADE OVER 20 SESSIONS`** directly inside Technicals, and press **`Enter`** on any factor to expand its scoring rule in plain words (`Esc` collapses the guide first):

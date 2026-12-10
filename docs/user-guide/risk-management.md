@@ -22,15 +22,15 @@ $$\text{Max shares} = \frac{\text{Account equity} \times \text{Risk \%}}{\text{E
 
 *(Rounded down to Vietnam's **100-share lot**.)*
 
-### Worked example 1: From the Paper Order Ticket (`100 FPT`)
+### Worked example 1: From the Paper Order Ticket (`500 FPT`)
 
-![Paper order Edit screen buying 100 FPT with stop-loss, target, risk sizing, Research attachment, and Your Reason](images/paper-order-edit.png)
+![Paper order Edit screen buying 500 FPT with stop-loss, target, risk sizing, Research attachment, and Your Reason](images/paper-order-edit.png)
 
 Look at how `vnt` checks every number automatically before you submit:
-1. **Your account & risk budget:** Suppose total equity is `450,000,000 ₫` and your chosen risk limit is **`0.5%`** = **`2,250,000 ₫` (`1R`)**.
-2. **Your invalidation (`Stop-loss`):** At Market ask **`43.00`** (`43,000 ₫`), you set your stop safely underneath at **`41.00`** (`41,000 ₫`). Risk per share is `43.00 − 41.00 = 2.00 kVND` (`2,000 ₫`).
-3. **Result (`SIZE IT FROM RISK` vs `:plan`):** The Paper ticket's `SIZE IT FROM RISK` helper divides your `2,250,000 ₫` risk budget by **price distance alone** (`2,250,000 ÷ 2,000 = 1,125` → **`1,100` shares max**, `11` lots). At `1,100` shares, the raw price decline to `41.00` is `2,200,000 ₫`, **but** adding default `0.15%` buy commission (`70,950 ₫`), `0.15%` sell commission (`67,650 ₫`), and `0.10%` sell tax (`45,100 ₫`) raises total stopped-out loss to **`2,383,700 ₫`** (above your `2,250,000 ₫` budget). By contrast, **`:plan`** accounts for commissions and `0.10%` sell tax directly in sizing, and the Paper ticket's **`At the stop`** preview includes estimated fees and tax. Buying just `100` shares here (`-216,700 ₫`, `0.0%` of equity after fees/tax) keeps ample headroom below your risk budget.
-4. **Reward-to-risk ratio:** Target **`46.00`** offers `+3.00 kVND` upside against `2.00 kVND` risk (`1.3×` net after estimated fees/tax, `+282,050 ₫`).
+1. **Your account & risk budget:** Suppose equity at cost is `454,200,000 ₫` (`450,000,000 ₫` cash + `100 FPT` already held at `42,000 ₫`) and your chosen risk limit is **`0.5%`** = **`2,271,000 ₫` (`1R`)**.
+2. **Your invalidation (`Stop-loss`):** At Market ask **`43.00`** (`43,000 ₫`), you set your stop safely underneath at **`41.00`** (`41,000 ₫`, under support `41.20`). Risk per share is `43.00 − 41.00 = 2.00 kVND` (`2,000 ₫`).
+3. **Result (`SIZE IT FROM RISK` vs `:plan`):** The Paper ticket's `SIZE IT FROM RISK` helper divides your `2,271,000 ₫` risk budget by **price distance alone** (`2,271,000 ÷ 2,000 = 1,135` → **`1,100` shares max**, `11` lots). At `1,100` shares, the raw price decline to `41.00` is `2,200,000 ₫`, **but** adding default `0.15%` buy commission (`70,950 ₫`), `0.15%` sell commission (`67,650 ₫`), and `0.10%` sell tax (`45,100 ₫`) raises total stopped-out loss to **`2,383,700 ₫`** (above your `2,271,000 ₫` budget). By contrast, **`:plan`** accounts for commissions and `0.10%` sell tax directly in sizing, and the Paper ticket's **`At the stop`** preview includes estimated fees and tax. Buying `500` shares here (`-1,083,500 ₫`, `0.2%` of equity after fees/tax) keeps ample headroom below your risk budget.
+4. **Reward-to-risk ratio:** Target **`46.00`** offers `+3.00 kVND` upside against `2.00 kVND` risk (`1.3×` net after estimated fees/tax, `+1,410,250 ₫`).
 
 ### Worked example 2: Account-free Trade Calculator (`:plan FPT`)
 
