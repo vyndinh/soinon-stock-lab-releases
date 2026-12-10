@@ -7,7 +7,7 @@ Connect a local **Codex**, **Claude Code**, **Claude Desktop**, or **Cursor** ch
 
 New to MCP? Start with [Connect a chat host](#4-connect-codex-claude-code-claude-desktop-or-cursor), then try the read-only morning check before enabling order requests. Examples below are illustrative; a passing preview depends on your own account, session and current quote.
 
-Read [the tool guide](#2-built-in--prompts-quant-tools--inline-svg-charts) to choose a tool, or jump to the [paper-order walkthrough](#situation-5--follow-one-paper-order-from-chat-to-an-accepted-unfilled-order), [Watch-note walkthrough](#situation-6--save-a-watch-note-without-placing-any-order), [sizing example](#situation-7--calculate-a-size-then-check-whether-this-account-can-actually-buy-it), or [troubleshooting](#troubleshooting-by-symptom).
+Read [what the connection can do](#2-built-in--prompts-quant-tools--inline-svg-charts), or jump to the [paper-order walkthrough](#situation-5--follow-one-paper-order-from-chat-to-an-accepted-unfilled-order), [Watch-note walkthrough](#situation-6--save-a-watch-note-without-placing-any-order), [sizing example](#situation-7--calculate-a-size-then-check-whether-this-account-can-actually-buy-it), or [troubleshooting](#troubleshooting-by-symptom).
 
 ```text
 Your question in chat
@@ -23,6 +23,20 @@ Needs you in vnt -> you review and confirm -> Paper order or saved Research note
 **Three different things:** a *prompt* is a reusable set of instructions for the host model; a *tool* reads or calculates something (two tools can queue requests); a *resource* is supporting content such as a chart. Chat explanations are written by the host model. The server does not automatically apply the built-in Agent's numeric-citation or wording validators to that free-form chat answer. Check the tool's dated values; execution checks remain enforced locally.
 
 ---
+
+### Do I need to remember tool names?
+
+**No. Ask for the outcome in your own words.** The host model reads Soinon's tool descriptions and input requirements, then chooses the calls. You do not need to type names such as `get_stock_review` or fields such as `price_status`. Those names below help you inspect a tool result or troubleshoot a connection; they are optional technical detail. This is the [MCP model-controlled tool flow](https://modelcontextprotocol.io/specification/2025-06-18/server/tools).
+
+For example:
+
+> Use Soinon to check my watchlist and paper account DEMO_01. Are the saved prices up to date? Which holdings need attention? Explain any missing data and the latest available dates. Do not queue an order or note.
+
+Or ask in Vietnamese:
+
+> Dùng Soinon kiểm tra danh sách theo dõi và tài khoản mô phỏng DEMO_01. Giá lưu đã cập nhật chưa? Mã nào cần chú ý, mã nào thiếu dữ liệu và dữ liệu mới nhất là ngày nào? Chỉ đọc thông tin, không gửi yêu cầu đặt lệnh hay lưu ghi chú.
+
+The server must be connected and its tools enabled. Use your actual permitted account ID; the host should ask if the account is unclear. A built-in prompt is another optional starting point, not a keyword you must memorize. Tool choice and language understanding depend on the host/model, so look for a real, dated Soinon tool result. If the answer is vague, ask it to check the saved evidence and explain the limitation. An information request alone does not authorize an order request.
 
 ## 1. Why use Soinon with Codex or Claude Code? (Use cases & benefits)
 
@@ -48,7 +62,7 @@ Soinon exposes five MCP prompts:
 | `trade-postmortem` | You want to understand a closed Paper trade | Provide `account`; optional `symbol` |
 | `rule-comparison` | You want built-in rules compared on saved history | `symbol`; optional `days` (calendar days) |
 
-Host interfaces differ: MCP does not require a particular slash-command menu. In Claude Code, type `/` and select the connected server's prompt; `/mcp__soinon__morning-triage DEMO_01` is another supported form. In a host without a prompt picker, ask the same question in plain language and name the tools you want. [MCP prompt behavior](https://modelcontextprotocol.io/specification/2025-06-18/server/prompts), [Claude Code commands](https://code.claude.com/docs/en/mcp#use-mcp-prompts-as-commands).
+Host interfaces differ: MCP does not require a particular slash-command menu. In Claude Code, type `/` and select the connected server's prompt; `/mcp__soinon__morning-triage DEMO_01` is another supported form. In a host without a prompt picker, ask the same question in plain language. Naming a tool is optional. [MCP prompt behavior](https://modelcontextprotocol.io/specification/2025-06-18/server/prompts), [Claude Code commands](https://code.claude.com/docs/en/mcp#use-mcp-prompts-as-commands).
 
  Each prompt returns structured **guardrail instructions** asking the host model to follow integer `VND` sizing, `T+2` settlement, `< 30`-trade disclosures, and `quoted_*` text isolation — **while deterministic arithmetic, risk limits, and order checks are enforced by Soinon's Go tools and paper order engine**.
 
@@ -84,7 +98,7 @@ A timestamp ending in `Z` is UTC: **`03:00Z` = `10:00` ICT**. Some settlement ti
 |---|---|---|
 | `scan_stocks` | Which saved stocks match technical signals, a score, or a liquidity threshold | Saved bars only; no fetching or saved Find search is created. Up to 50 explicit symbols. It is not the six-Idea cohort backtest. |
 | `size_from_risk` | How many 100-share lots fit a chosen loss budget after modeled fees and sell tax | Calculator, not permission to buy. It does not enforce the account's sector/heat caps or verify current price bands, cash availability or a future fill. Preview the exact order next. |
-| `get_portfolio_risk` | Cash, marked holdings, decline to saved stops, no-stop symbols and settling lots | Current output is a **partial Risk snapshot**. It does not expose the full portfolio-heat calculation or sector/heat guard settings shown in Paper → Risk. Review those in the TUI; the order engine still enforces them. |
+| `get_portfolio_risk` | Cash, marked holdings, all five guard settings, sector exposure, portfolio heat, saved-stop decline and settling lots | Sector caps and heat use equity **at cost**, separate from marked sector values. Untagged stocks and heat prices that fall back to cost are disclosed. A snapshot does not authorize an order; see the [worked account-risk example](#situation-10--understand-sector-concentration-and-portfolio-heat). |
 | `get_level_touches` | What happened when price revisited levels you actually saved | Uses saved levels and completed bars with a ±1% zone. No saved level means no touch history; it does not invent support/resistance. |
 | `list_saved_decisions` | Your dated Briefing, Find, calculator and MCP notes in one list | Returns origin, note and available revision/archived metadata. For full original Research evidence or history, open the decision in the TUI. |
 | `get_trade_review` | Net outcome, plan, amendments, holding sessions and reasons for a closed Paper round-trip | Defaults to the latest closing time. A missing planned stop can make `R` unavailable. Real Holdings trades are excluded. |
@@ -96,7 +110,7 @@ A timestamp ending in `Z` is UTC: **`03:00Z` = `10:00` ICT**. Some settlement ti
 ### Script-free Inline SVG Charts (`soinon://chart/<id>.svg`)
 `get_stock` and `preview_backtest` also expose script-free `image/svg+xml` charts plotting **public daily candles or normalized rule curves only** — never embedding your private account balances or holdings amounts.
 
-Ask: *“Read FPT with `get_stock`, then open the returned `chart_resource`. If you cannot display it, summarize its dated numeric facts.”* `soinon://...` is an MCP resource URI, not a browser URL or a file to open in Finder. The host reads it through MCP `resources/read`; some hosts display SVGs, others show a resource attachment or text only. Missing inline rendering does not mean the underlying stock tool failed.
+Ask: *“Show me FPT’s dated daily-price chart from Soinon. If you cannot display it, summarize its dated numeric facts.”* `soinon://...` is an MCP resource URI, not a browser URL or a file to open in Finder. The host reads it through MCP `resources/read`; some hosts display SVGs, others show a resource attachment or text only. Missing inline rendering does not mean the underlying stock tool failed.
 
 Charts live only in that server connection's memory: at most `16`, expiring after `2 hours`, and lost on restart. Re-run the originating tool for a fresh resource. A stock chart can include more saved bars than the last 30 rows returned as text. A normalized backtest curve compares relative performance, not your private Paper account balance.
 
@@ -108,7 +122,7 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 **Context:** Before HOSE opens at `09:00 ICT`, you want a 30-second health summary of your watchlist and active paper book (`DEMO_01`), including spotting any stock missing the previous completed trading session (which is not always yesterday).
 
 - **Prompt to Codex / Claude Code:**
-  > *"Use `soinon` to brief me on my watchlist and paper account `DEMO_01`. List any holdings near a stop or big mover, and if any stock is missing the latest close, run `get_stock_review` to tell me its exact `price_status`, latest retained session, and limitation reason."*
+  > *"Use `soinon` to brief me on my watchlist and paper account `DEMO_01`. List holdings near a saved stop or with a big move. For any missing latest close, explain the latest retained session, the session expected and why the price is unavailable. Only read information; do not queue anything."*
 - **What happens:**
   1. Chat calls `get_briefing(account: "DEMO_01")`, receiving a frozen `report_id` and compact change list.
   2. For any stock marked behind expected session (say `VNM`), chat calls `get_stock_review(report_id, symbol: "VNM")` and reports whether the previous completed session wasn't fetched yet (`behind_expected_session`), plus exact `coverage` (`saved_closes` out of `60`).
@@ -136,7 +150,7 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 **Context:** `VCB` looks constructive near `62,000 VND` (`62.00` kVND). You want to buy `200` shares with a `59,500 VND` stop and `67,000 VND` target using bracket protection — and check whether trying `500` shares would trigger your account concentration guard.
 
 - **Prompt to Codex / Claude Code:**
-  > *"In paper account `DEMO_01`, preview buying `200 VCB` at a day limit of `62,000 VND` with `stop_loss_vnd: 59,500`, `target_vnd: 67,000`, and `place_protection: true`. Then also preview `500 VCB` at the same prices so I can compare fees, daily price bands, and whether any risk limit blocks the larger size. Do not queue an order request yet."*
+  > *"In paper account `DEMO_01`, preview buying `200 VCB` at a day limit of `62,000 VND` with a stop at `59,500 VND`, a target at `67,000 VND`, and attached bracket protection. Then also preview `500 VCB` at the same prices so I can compare fees, daily price bands, and whether any risk limit blocks the larger size. Do not queue an order request yet."*
 - **What happens:**
   1. Chat calls `preview_paper_order` twice (`quantity: 200`, then `quantity: 500`).
   2. Notice MCP requires **exact `VND` per share** (`62000`, not `62.00`).
@@ -237,7 +251,7 @@ To revise an existing Research decision, pass its string `decision_id` in a **ne
 
 ### Situation 7 · Calculate a size, then check whether this account can actually buy it
 
-> Use size_from_risk for FPT: capital 250000000 VND, risk_pct 0.80, entry_vnd 88500, stop_vnd 84900, target_vnd 96000. Show the integer-VND results. Do not queue anything. Then explain what a separate account-specific preview must check.
+> Use Soinon to calculate a board-lot size for FPT with 250 million VND capital and a 0.8% risk budget. Entry is 88,500 VND per share, stop 84,900 and target 96,000. Include fees and sell tax. Show the share count, cost and modeled loss at the stop. Do not queue anything. Then explain what an account-specific order preview still needs to check.
 
 With the default `15` bps buy/sell commission and `10` bps sell tax, the calculator returns **`500` shares (`5` board lots)**:
 
@@ -251,17 +265,17 @@ With the default `15` bps buy/sell commission and `10` bps sell tax, the calcula
 
 `600` shares would have a modeled stopped loss of `2,367,000 ₫`, above the chosen budget, so lot rounding stops at `500`. This is the same sizing math as [:plan](paper.md#4-account-free-trade-calculator-plan--p). `ATR14` and `stop_in_atr` depend on the saved bars, so different data can produce a different volatility yardstick.
 
-This calculation does **not** say the account has `44.3M` spendable cash, that its caps allow the position, or that the stop is a guaranteed maximum loss. New buys remain unsettled until T+2; gaps, fees and liquidity can make an actual loss larger. Name an allowed account and preview the exact terms before asking to queue. Read the full heat/sector limits in [Paper → Risk](paper.md).
+This calculation does **not** say the account has `44.3M` spendable cash, that its caps allow the position, or that the stop is a guaranteed maximum loss. New buys remain unsettled until T+2; gaps, fees and liquidity can make an actual loss larger. Name an allowed account and preview the exact terms before asking to queue. Ask for the account’s sector and portfolio-heat snapshot as in [Situation 10](#situation-10--understand-sector-concentration-and-portfolio-heat), or inspect [Paper → Risk](paper.md).
 
 ### Situation 8 · Learn from a closed trade and your saved reasons
 
-> Review my latest closed FPT trade in DEMO_01 with get_trade_review. Separate gross P&L, fees/tax, net P&L and planned-risk R. Quote the entry reason as saved. Use get_reason_ledger for buy reasons over 5 and 20 sessions; disclose missing outcomes and sample size. Do not grade my skill from one trade.
+> Use Soinon to review my latest closed FPT trade in DEMO_01. Separate gross profit or loss, fees/tax, net result and planned-risk R. Quote my original entry reason. Then summarize how my saved buy reasons worked out over 5 and 20 sessions, including missing outcomes and sample sizes. Do not grade my skill from one trade.
 
 `get_trade_review` defaults to the most recently **closed** round-trip, not the most recently opened position. `get_reason_ledger` groups reasons, so it answers a different question from a single trade review. A profitable trade does not prove its reasoning was sound; `R: null` or missing planned risk is **unavailable**, not zero risk. Real broker fills under Records are excluded from these Paper tools.
 
 ### Situation 9 · Compare rules without fetching history or saving a Run
 
-> Use preview_backtest to compare ma-cross and breakout for FPT over the same last 365 calendar days. Report actual retained dates, completed trades, net_return, buy_hold_return, alpha and max_drawdown_daily. Show lock deferrals and small_sample_warning. Do not fetch data or tune settings to pick the best-looking result.
+> Use Soinon’s saved history to compare the moving-average crossover and 20-day breakout rules for FPT over the same last 365 calendar days. Show actual dates, completed trades, net return, holding return, the difference in percentage points and daily drawdown. Explain band-lock delays and small-sample limits. Do not fetch data or tune settings to pick the best-looking result.
 
 For example, one call uses `{"symbol":"FPT","strategy":"ma-cross","days":365}`. The supported names are `ma-cross`, `breakout`, `rsi-reversal` and `bb-reversion`. `days` is a calendar-day lookback, not a promise of 365 saved sessions. Zero trades may mean the rule never triggered; too few bars can instead produce an explicit refusal. Fewer than `30` completed trades is flagged as a small sample.
 
@@ -269,6 +283,32 @@ Return fields are percentages; `alpha` is the difference from holding in **perce
 
 This preview creates no saved Backtest row. To use account cash, 100-share portfolio sizing or the shared-cash VN30/Watchlist pool, open Lab or [use the backtest CLI](command-line.md); those controls are not MCP tool arguments.
 
+
+### Situation 10 · Understand sector concentration and portfolio heat
+
+> Use Soinon to check paper account MAIN. How concentrated am I by sector, and what are my configured sector and portfolio-heat limits? Separate risk to active stops, unprotected or settling shares, and waiting buys. Flag untagged stocks and missing saved prices. Explain the amounts and their limits. Do not queue anything.
+
+Use your permitted account ID. The following numbers come from a **separate illustrative saved-data ledger**, not the order walkthrough above. They show how to read the calculation, not what your own account will return.
+
+| Account-risk result | Example | How to read it |
+|---|---|---|
+| Equity at cost | **99,999,985 ₫** | `74,965,985` free cash + `6,009,000` locked cash + `1,000,000` sale receivable + `18,025,000` held cost. This is the engine’s denominator for sector/heat caps. |
+| Sector cap | **10% = 9,999,998 ₫** per tagged sector | `max_sector_exposure_bps: 1000`; 100 basis points = 1%. |
+| Financials exposure at cost | **12,009,000 ₫**, about **12.01%** | `6,000,000` held SSI cost + `6,000,000` waiting VCB buy + `9,000` buy fee. Above the cap; this is a current exposure warning, not a sell instruction. |
+| Decline to active stops | **814,000 ₫** | For 200 settled SSI shares: `(32,000 saved mark − 28,000 active stop) × 200 + 14,000` modeled exit fees/tax. The stop is not a guaranteed fill price. |
+| Unprotected / settling notional | **12,200,000 ₫** | `10,200,000` of settling FPT + `2,000,000` for unprotected MWG whose missing saved mark falls back to cost. This is full notional, not the loss forecast. |
+| Waiting BUY outlay | **6,009,000 ₫** | Remaining VCB order value plus buy fee. A planned bracket does not reduce this heat before the newly bought shares settle. |
+| Total heat vs cap | **19,023,000 ₫** vs **18,999,997 ₫** | `814,000 + 12,200,000 + 6,009,000`; a 19% heat cap (rounded down to whole dong) is exceeded by **23,003 ₫**. The order engine checks the actual account again at preview/submit/fill. |
+
+**Two different sector views:** the existing `sectors` list describes marked holdings; `sector_exposure_at_cost` includes held cost **and** remaining BUY commitments with buy fees. Do not compare a marked sector percentage with an at-cost cap as if they shared a denominator. `equity_vnd` can be unavailable when a saved mark is missing, while `equity_at_cost_vnd` remains calculable.
+
+Sector exposure follows stored open BUY commitments until the engine records cancellation or expiry; this read does not release them or their reserved cash. The heat calculation separately excludes orders already due for expiry. If a stale order appears to consume capacity, check its state under Paper → Orders rather than treating the snapshot as permission to trade.
+
+**Do not hide gaps in the data:** `untagged_symbols` identifies holdings or waiting buys with no sector tag; those symbols bypass the sector cap, rather than forming one enforced “Unassigned” sector. Tag them under Paper → Risk → sectors. `portfolio_heat.at_cost_symbols` identifies holdings without an eligible saved mark, so heat used average cost instead. MWG is deliberately left without a sector tag or eligible saved close in this example to demonstrate both limitations. Neither fallback means a current market quote was found.
+
+`portfolio_heat` separates `active_stop_decline_vnd`, `unstopped_notional_vnd` and `open_buy_heat_vnd`; their sum is `total_heat_vnd`. `cap_enabled: false` with `cap_vnd: null` / `within_cap: null` means a guard is **off**, not a zero budget or a passed check. Percentages are null if equity is nonpositive. If an older binary omits these fields entirely, update Soinon and reconnect the host; do not interpret omissions as zero exposure.
+
+This tool reads a snapshot without fetching prices, changing settings or placing orders. Heat is a conservative guard measure, not a maximum possible loss or a diversification score. For a proposed trade, request a separate preview with the exact account, prices and quantity. See [portfolio heat and diversification](risk-management.md) and [Paper Risk](paper.md).
 
 | Action in chat / TUI | Where it writes | Does it place a Paper order? | Does it touch a real broker? |
 |---|---|---|---|
@@ -339,7 +379,7 @@ For Windows JSON, escape backslashes, for example `"C:\\Tools\\vnt.exe"`. In a P
 
 ### Verify the connection before trying a trade
 
-For Codex, `codex mcp list` confirms that the server is registered; it does not prove a tool call succeeds. In Claude Code, `/mcp` shows the connection. Ask chat: *“Use soinon get_briefing without an account. Report its collection time and any missing history. Do not queue anything.”* A dated tool result is the useful smoke test. Your own watchlist may be empty; that is a valid result, not a reason to invent matches.
+For Codex, `codex mcp list` confirms that the server is registered; it does not prove a tool call succeeds. In Claude Code, `/mcp` shows the connection. Ask chat: *“Use Soinon to summarize my saved watchlist without an account. Report when it was collected and any missing history. Do not queue anything.”* A dated tool result is the useful smoke test. Your own watchlist may be empty; that is a valid result, not a reason to invent matches.
 
 The host starts `vnt mcp serve` for you. Running it manually can appear to wait because it expects protocol messages on standard input, not conversational typing. It does not need the TUI open for read-only tools once the database exists; **the TUI must be running to review/confirm queued requests**.
 
