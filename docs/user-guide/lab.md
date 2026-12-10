@@ -126,18 +126,18 @@ Notice **`20 bars hidden`** hides the future completely. Chart study cleanly sep
 - **`Enter` or `Tab`** opens the **`Call`** / **`Stop`** / **`Target`** / **`Reason`** editor on the active chart (pressing **`Enter` inside the editor** records the call, preventing accidental one-key default `BUY` calls).
 - **`n`** reveals the **next 1 hidden bar**, and **`Space`** reveals **5 bars** (`Esc` pauses cleanly and asks `Record`, `Discard`, or `Keep editing` if a call draft is open).
 
-At day `6` (with `14 bars hidden` ahead and drawn level `L1 50.00` live on the right), read `MA20 52.64`, `close 54.00`, `RSI14 57`, `volume 0.9×`, and `ATR14 2.21`, then commit your call:
+At day `6` (with `14 bars hidden` ahead and drawn level `L1 50.00` live on the right), read `MA20 52.64`, `close 54.00`, `RSI14 57`, `volume 0.9×`, and `ATR14 2.21`, then open the editor. This screenshot shows an unsaved `BUY` draft; enter `49.00` for Stop and `58.00` for Target, then press `Enter` inside the editor to record it:
 
 ![Chart study blind Stock A canvas at day 6 with 14 bars hidden, drawn level L1 50.00 ±1% live touches, and BUY call draft](images/lab-study-call.png)
 
 ### Step 3: Step forward, draw levels (`d`), inspect `Level touches` & `Explain`
-After recording **`BUY at 54.00`** with `stop 49.00` and `target 58.00` on day `6`, press **`Space`** to reveal `5` more bars (`day 11 of 20 · 9 bars hidden`). The canvas now shows the green entry marker (`▲`), dashed **`T 58.00`** and **`S 49.00`** lines, updated `L1 50.00` touch outcomes (`1 return: 1 turned back · 1 gap`), and **`YOUR CALLS · 1`** above the day-11 call editor (`close 46.08`):
+After recording **`BUY at 54.00`** with `stop 49.00` and `target 58.00` on day `6`, press **`Space`** to reveal `5` more bars (`day 11 of 20 · 9 bars hidden`). The canvas now shows the green entry marker (`▲`), dashed **`T 58.00`** and **`S 49.00`** lines, updated `L1 50.00` touch outcomes (`1 return: 1 turned back · 1 gap`), and **`YOUR CALLS · 1`** above the day-11 call summary (`close 46.08`):
 
 ![Chart study blind Stock A stepped to day 11 with 9 bars hidden showing recorded day-6 BUY at 54.00, dashed stop/target lines, and gap crossing L1 50.00](images/lab-study-stepped.png)
 
 - **Draw mode (`d`) & `Level touches` (`±1%` zone):** Press **`d`** to enter drawing mode on revealed bars (`h` horizontal level, `t` trendline, `n` one-line note, `m` temporary swing measure, **`x` on a drawing followed by `y` confirms deletion** — up to 20 saved drawings per study). Pressing **`Enter` on a drawn horizontal level** (or **`l` in Review**) shades its **`±1%` zone** and lists every revealed visit (`turned back`, `crossed`, `crossed on a gap`, or `still in the zone`, marking visits that began *after* you drew the level with `•`):
 
-![Chart study Level Touches shading a ±1% zone around 100.00 and listing causal outcomes on revealed bars](images/lab-study-level-touches.png)
+![Chart study Review Touches tab shading 47.20–48.16 around the 47.68 level, with one crossed visit](images/lab-study-level-touches.png)
 
 - **`Explain this bar` (`e`):** Summarizes each factor from revealed bars only (`Enter` on any factor explains how it is measured and what it cannot tell you), and transparently marks whether Explain was opened before you recorded your call:
 

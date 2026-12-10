@@ -18,11 +18,11 @@
 
 ## 1. Agent Home
 
-![Agent Home showing active Auto paper session, Needs you proposal, recent closed-trade lesson, and 5 start workflows](images/agent-home.png)
+![Agent Home showing paused HPG and active VCB sessions at day 1 of 5, two Needs you items, and five start workflows](images/agent-home.png)
 
-- **`RUNNING NOW`:** Shows active Auto paper progress (`Day 9 of 20`), latest `09:30` reasoning, and live session P&L.
+- **`RUNNING NOW`:** Shows each Auto paper session’s progress, next checkpoint and saved P&L. In this example, `HPG` is paused and `VCB` is active at day `1 of 5`; no checkpoint has been saved yet.
 - **`NEEDS YOU`:** Proposals awaiting your yes/no decision.
-- **`LEARN FROM IT`:** Tracks how often the agent's closed trades had **sound reasons** (`2 sound, and it paid · 1 sound, and it lost · 1 paid anyway · 0 broke, and it lost`).
+- **`LEARN FROM IT`:** Appears when reviewed closed trades are available and tracks whether their reasons held (for example, `2 sound, and it paid · 1 sound, and it lost · 1 paid anyway · 0 broke, and it lost`); this new-session screenshot has no lessons yet.
 - **`START` (`1`–`5`):** Launch Auto paper, review pending proposals, ask about a stock, coach a closed trade, or test fast historical **Agent practice** in Lab. *(Launching with `vnt tui --experiment` adds option `6` for [experimental forward daily portfolios](command-line.md#3-experimental-daily-forward-portfolios-vnt-forward) comparing the model, Go rule, and Buy-and-Hold one session at a time.)*
 
 ### Go rule vs Model agent
