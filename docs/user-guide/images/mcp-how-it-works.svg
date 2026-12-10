@@ -1,84 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1610" viewBox="0 0 1600 1610" role="img" aria-labelledby="title desc">
-<title id="title">How your question reaches Soinon through MCP</title>
-<desc id="desc">After a one-time connection, the chat host discovers tool descriptions. Its AI interprets a natural-language question and selects tools. MCP carries requests to local Soinon, which checks access and returns dated data and Go calculations. The AI explains the results. Only an explicit order or note request enters Needs you for confirmation; a Paper order is never a real broker order.</desc>
-<rect width="1600" height="1610" fill="#f4f7fb"/>
-<text x="52" y="87.12" fill="#14243b" font-family="Arial, sans-serif" font-size="52" font-weight="700">Your words. Soinon’s tools.</text>
-<text x="54" y="133.68" fill="#475970" font-family="Arial, sans-serif" font-size="28" font-weight="400">How a normal question becomes a useful, dated answer</text>
-<rect x="52" y="176" width="1496" height="126" rx="22" fill="#eaf2ff" stroke="#c8dbf4" stroke-width="2"/>
-<text x="78" y="215.82" fill="#005faf" font-family="Arial, sans-serif" font-size="22" font-weight="700">CONNECT ONCE</text>
-<text x="78" y="255.87" fill="#14243b" font-family="Arial, sans-serif" font-size="27" font-weight="400">Register and enable Soinon in your chat app. It starts the local MCP server and learns its tool menu.</text>
-<text x="52" y="356.63" fill="#005faf" font-family="Arial, sans-serif" font-size="23" font-weight="700">YOUR CHAT APP + ITS AI</text>
-<text x="884" y="356.63" fill="#087660" font-family="Arial, sans-serif" font-size="23" font-weight="700">LOCAL SOINON STOCK LAB</text>
-<rect x="52" y="382" width="664" height="205" rx="22" fill="#ffffff" stroke="#d8e1ed" stroke-width="2"/>
-<circle cx="99" cy="426" r="21" fill="#005faf"/>
-<text x="91" y="434.06" fill="#ffffff" font-family="Arial, sans-serif" font-size="26" font-weight="700">1</text>
-<text x="136" y="435.92" fill="#14243b" font-family="Arial, sans-serif" font-size="32" font-weight="700">Ask in ordinary language</text>
-<text x="80" y="488.68" fill="#14243b" font-family="Arial, sans-serif" font-size="28" font-weight="400">“Check my watchlist and DEMO_01.</text>
-<text x="80" y="524.68" fill="#14243b" font-family="Arial, sans-serif" font-size="28" font-weight="400">Are prices current? Explain my sector</text>
-<text x="80" y="560.68" fill="#14243b" font-family="Arial, sans-serif" font-size="28" font-weight="400">exposure and portfolio heat. Read only.”</text>
-<rect x="884" y="382" width="664" height="205" rx="22" fill="#eff9f5" stroke="#c8e7db" stroke-width="2"/>
-<text x="910" y="435.3" fill="#087660" font-family="Arial, sans-serif" font-size="30" font-weight="700">Soinon describes its tools</text>
-<text x="910" y="485.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">What each tool does, required inputs,</text>
-<text x="910" y="521.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">units and access limits. This is the menu</text>
-<text x="910" y="557.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">the AI uses to choose its next action.</text>
-<polyline points="384,588 384,642" fill="none" stroke="#005faf" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="384.0,642.0 377.5,628.5 390.5,628.5" fill="#005faf"/>
-<polyline points="884,547 786,547 786,616 684,616 684,642" fill="none" stroke="#087660" stroke-width="4" stroke-linejoin="round" stroke-dasharray="8 7"/>
-<polygon points="684.0,642.0 677.5,628.5 690.5,628.5" fill="#087660"/>
-<rect x="52" y="646" width="664" height="253" rx="22" fill="#ffffff" stroke="#d8e1ed" stroke-width="2"/>
-<circle cx="99" cy="693" r="21" fill="#005faf"/>
-<text x="91" y="701.06" fill="#ffffff" font-family="Arial, sans-serif" font-size="26" font-weight="700">2</text>
-<text x="136" y="702.92" fill="#14243b" font-family="Arial, sans-serif" font-size="32" font-weight="700">The AI interprets your request</text>
-<text x="80" y="756.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">It identifies the task and account, then</text>
-<text x="80" y="793.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">selects the tools and fills their inputs.</text>
-<text x="80" y="830.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">Example: read watchlist facts + account risk.</text>
-<text x="80" y="867.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">If the account is unclear, it should ask.</text>
-<rect x="884" y="646" width="664" height="253" rx="22" fill="#ffffff" stroke="#d8e1ed" stroke-width="2"/>
-<circle cx="931" cy="693" r="21" fill="#087660"/>
-<text x="923" y="701.06" fill="#ffffff" font-family="Arial, sans-serif" font-size="26" font-weight="700">3</text>
-<text x="968" y="702.92" fill="#14243b" font-family="Arial, sans-serif" font-size="32" font-weight="700">Soinon runs the tools</text>
-<text x="912" y="756.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">Checks the permitted paper account.</text>
-<text x="912" y="793.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">Reads saved facts and runs Go calculations.</text>
-<text x="912" y="830.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">Returns dates, amounts and limitations.</text>
-<text x="912" y="867.87" fill="#475970" font-family="Arial, sans-serif" font-size="27" font-weight="400">This example makes no data fetch or write.</text>
-<polyline points="718,773 882,773" fill="none" stroke="#005faf" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="882.0,773.0 868.5,779.5 868.5,766.5" fill="#005faf"/>
-<text x="754" y="728.25" fill="#005faf" font-family="Arial, sans-serif" font-size="25" font-weight="700">MCP</text>
-<text x="736" y="825.82" fill="#005faf" font-family="Arial, sans-serif" font-size="22" font-weight="400">requests</text>
-<polyline points="1216,901 1216,968" fill="none" stroke="#087660" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="1216.0,968.0 1209.5,954.5 1222.5,954.5" fill="#087660"/>
-<rect x="884" y="972" width="664" height="203" rx="22" fill="#eff9f5" stroke="#c8e7db" stroke-width="2"/>
-<text x="910" y="1024.49" fill="#087660" font-family="Arial, sans-serif" font-size="29" font-weight="700">Dated facts, not a trading decision</text>
-<text x="912" y="1074.06" fill="#475970" font-family="Arial, sans-serif" font-size="26" font-weight="400">Latest saved sessions • missing prices</text>
-<text x="912" y="1110.06" fill="#475970" font-family="Arial, sans-serif" font-size="26" font-weight="400">Sector limits • heat breakdown • caveats</text>
-<text x="912" y="1146.06" fill="#475970" font-family="Arial, sans-serif" font-size="26" font-weight="400">A tool can return a refusal or a data gap.</text>
-<rect x="52" y="972" width="664" height="203" rx="22" fill="#ffffff" stroke="#d8e1ed" stroke-width="2"/>
-<circle cx="99" cy="1017" r="21" fill="#005faf"/>
-<text x="91" y="1025.06" fill="#ffffff" font-family="Arial, sans-serif" font-size="26" font-weight="700">4</text>
-<text x="136" y="1026.92" fill="#14243b" font-family="Arial, sans-serif" font-size="32" font-weight="700">The AI explains the results</text>
-<text x="80" y="1078.06" fill="#475970" font-family="Arial, sans-serif" font-size="26" font-weight="400">You receive a readable answer in chat.</text>
-<text x="80" y="1114.06" fill="#475970" font-family="Arial, sans-serif" font-size="26" font-weight="400">Check its dates and missing-data notices.</text>
-<text x="80" y="1150.06" fill="#475970" font-family="Arial, sans-serif" font-size="26" font-weight="400">The AI writes the prose; Soinon supplies facts.</text>
-<polyline points="882,1085 718,1085" fill="none" stroke="#087660" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="718.0,1085.0 731.5,1078.5 731.5,1091.5" fill="#087660"/>
-<text x="756" y="1043.25" fill="#087660" font-family="Arial, sans-serif" font-size="25" font-weight="700">MCP</text>
-<text x="745" y="1137.82" fill="#087660" font-family="Arial, sans-serif" font-size="22" font-weight="400">results</text>
-<text x="52" y="1234.25" fill="#14243b" font-family="Arial, sans-serif" font-size="25" font-weight="700">MCP carries messages. The host’s AI understands the language; Soinon enforces its local rules.</text>
-<rect x="52" y="1272" width="1496" height="246" rx="22" fill="#fff8eb" stroke="#e9cfa2" stroke-width="2"/>
-<text x="80" y="1315.63" fill="#8a4a08" font-family="Arial, sans-serif" font-size="23" font-weight="700">SEPARATE PATH · ONLY IF YOU ASK TO QUEUE AN ORDER OR NOTE</text>
-<rect x="80" y="1345" width="418" height="102" rx="14" fill="#ffffff" stroke="#e9cfa2" stroke-width="2"/>
-<rect x="592" y="1345" width="400" height="102" rx="14" fill="#ffffff" stroke="#e9cfa2" stroke-width="2"/>
-<rect x="1086" y="1345" width="432" height="102" rx="14" fill="#ffffff" stroke="#e9cfa2" stroke-width="2"/>
-<text x="102" y="1385.87" fill="#14243b" font-family="Arial, sans-serif" font-size="27" font-weight="700">Queue a request</text>
-<text x="102" y="1423.44" fill="#475970" font-family="Arial, sans-serif" font-size="24" font-weight="400">Host approval is not Place.</text>
-<text x="614" y="1385.87" fill="#14243b" font-family="Arial, sans-serif" font-size="27" font-weight="700">Needs you in Soinon</text>
-<text x="614" y="1423.44" fill="#475970" font-family="Arial, sans-serif" font-size="24" font-weight="400">You review and confirm.</text>
-<text x="1108" y="1385.87" fill="#14243b" font-family="Arial, sans-serif" font-size="27" font-weight="700">Local checks apply</text>
-<text x="1108" y="1423.44" fill="#475970" font-family="Arial, sans-serif" font-size="24" font-weight="400">Paper order or saved note.</text>
-<polyline points="500,1395 589,1395" fill="none" stroke="#8a4a08" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="589.0,1395.0 575.5,1401.5 575.5,1388.5" fill="#8a4a08"/>
-<polyline points="994,1395 1083,1395" fill="none" stroke="#8a4a08" stroke-width="4" stroke-linejoin="round"/>
-<polygon points="1083.0,1395.0 1069.5,1401.5 1069.5,1388.5" fill="#8a4a08"/>
-<text x="80" y="1492.06" fill="#8a4a08" font-family="Arial, sans-serif" font-size="26" font-weight="400">A Paper order still needs Place and Go checks. No real broker order is sent.</text>
-<text x="54" y="1569.44" fill="#475970" font-family="Arial, sans-serif" font-size="24" font-weight="400">Model replies can be wrong. Read the tool evidence; information requests do not authorize orders.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1430" viewBox="0 0 1600 1430" role="img" aria-labelledby="title desc">
+<title id="title">MCP sequence: ask a question, read the facts</title>
+<desc id="desc">Three participants: you, your chat app with its AI, and Soinon local MCP tools. The registered host initializes the local server and discovers tools. A natural-language request becomes a briefing tool call; the AI can inspect a missing-price stock in the same frozen report. Dated evidence returns to the host, which explains it. This read-only workflow creates no order or saved note.</desc>
+<rect width="1600" height="1430" fill="#ffffff"/>
+<text x="42.0" y="64.0" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#172640">MCP sequence: ask a question, read the facts</text>
+<text x="44.0" y="110.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#526077">Read from top to bottom. Solid arrows = requests; dashed arrows = replies.</text>
+<polyline points="155,238 155,1324" fill="none" stroke="#c0b9e9" stroke-width="2" stroke-dasharray="8 8"/>
+<polyline points="765,238 765,1324" fill="none" stroke="#c0b9e9" stroke-width="2" stroke-dasharray="8 8"/>
+<polyline points="1380,238 1380,1324" fill="none" stroke="#c0b9e9" stroke-width="2" stroke-dasharray="8 8"/>
+<rect x="40.0" y="155" width="230" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="129.0" y="189.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">You</text>
+<text x="73.0" y="219.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Normal language</text>
+<rect x="570.0" y="155" width="390" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="676.0" y="189.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Chat app + AI</text>
+<text x="650.0" y="219.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Codex / Claude / Cursor</text>
+<rect x="1200.0" y="155" width="360" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="1299.0" y="189.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Soinon MCP</text>
+<text x="1271.0" y="219.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Local reads + Go math</text>
+<rect x="35" y="259" width="1530" height="48" rx="6" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="53.0" y="291.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#26374e">CONNECT ONCE · register the binary, database and permitted accounts</text>
+<rect x="916.5" y="313" width="312.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="924.5" y="335.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#233954">Start local server; initialize</text>
+<rect x="902.5" y="359" width="340.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="910.5" y="378.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">The host launches vnt mcp serve.</text>
+<polyline points="765,351 1380,351" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="1380,351 1367,345 1367,357" fill="#233954"/>
+<rect x="894.0" y="382" width="357.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="902.0" y="404.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#087660">Capabilities + server guidance</text>
+<polyline points="1380,420 765,420" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="765,420 778,414 778,426" fill="#087660"/>
+<rect x="893.5" y="449" width="358.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="901.5" y="471.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#233954">Ready; discover the tool menu</text>
+<rect x="913.5" y="495" width="318.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="921.5" y="514.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">notifications/initialized; tools/list</text>
+<polyline points="765,487 1380,487" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="1380,487 1367,481 1367,493" fill="#233954"/>
+<rect x="896.5" y="517" width="352.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="904.5" y="539.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#087660">Descriptions + required inputs</text>
+<polyline points="1380,555 765,555" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="765,555 778,549 778,561" fill="#087660"/>
+<rect x="35" y="605" width="1530" height="48" rx="6" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="53.0" y="637.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#26374e">READ-ONLY EXAMPLE · the TUI does not need to be open</text>
+<rect x="253.0" y="666" width="414.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="261.0" y="688.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#233954">Check DEMO_01 and my watchlist.</text>
+<rect x="254.0078125" y="712" width="411.984375" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="262.0" y="731.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">Explain missing saved prices. Read only.</text>
+<polyline points="155,704 765,704" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="765,704 752,698 752,710" fill="#233954"/>
+<rect x="480" y="750" width="570" height="57" rx="8" fill="#eef3ff" stroke="#cad8f0" stroke-width="2"/>
+<text x="561.0" y="787.2" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#26374e">AI maps your words to tool inputs.</text>
+<rect x="931.0" y="826" width="283.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="939.0" y="848.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#233954">Read the saved briefing</text>
+<rect x="906.0" y="872" width="333.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="914.0" y="891.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">get_briefing(account: DEMO_01)</text>
+<polyline points="765,864 1380,864" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="1380,864 1367,858 1367,870" fill="#233954"/>
+<rect x="865.5" y="897" width="414.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="873.5" y="918.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#087660">Frozen report ID + dated facts + gaps</text>
+<polyline points="1380,935 765,935" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="765,935 778,929 778,941" fill="#087660"/>
+<rect x="718" y="974" width="836" height="196" rx="8" fill="#fafaff" stroke="#c4bceb" stroke-width="2"/>
+<text x="740.0" y="1005.6" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#554a97">OPTIONAL · inspect a stock flagged missing or stale</text>
+<rect x="871.5" y="1027" width="402.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="879.5" y="1048.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#233954">Inspect that stock in the same report</text>
+<rect x="890.5" y="1073" width="364.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="898.5" y="1092.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">get_stock_review(report_id, symbol)</text>
+<polyline points="765,1065 1380,1065" fill="none" stroke="#233954" stroke-width="3"/>
+<polygon points="1380,1065 1367,1059 1367,1071" fill="#233954"/>
+<rect x="873.0" y="1102" width="399.0" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="881.0" y="1123.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#087660">Saved / expected sessions + reason</text>
+<polyline points="1380,1140 765,1140" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="765,1140 778,1134 778,1146" fill="#087660"/>
+<rect x="241.5078125" y="1195" width="436.984375" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="249.5" y="1217.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#087660">The AI explains dates and limitations.</text>
+<rect x="194.515625" y="1241" width="530.96875" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="202.5" y="1260.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">Tool facts are evidence; the chat prose can be wrong.</text>
+<polyline points="765,1233 155,1233" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
+<polygon points="155,1233 168,1227 168,1239" fill="#087660"/>
+<rect x="40.0" y="1320" width="230" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="129.0" y="1354.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">You</text>
+<text x="65.0" y="1384.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Read the evidence</text>
+<rect x="570.0" y="1320" width="390" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="676.0" y="1354.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Chat app + AI</text>
+<text x="628.0" y="1384.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">Explains the returned results</text>
+<rect x="1200.0" y="1320" width="360" height="76" rx="8" fill="#f7f7ff" stroke="#b8b1ef" stroke-width="2"/>
+<text x="1299.0" y="1354.9" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#332a6b">Soinon MCP</text>
+<text x="1263.0" y="1384.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c5778">No order or note created</text>
 </svg>

@@ -1,11 +1,11 @@
 # Soinon in Codex, Claude Code, Desktop and Cursor (MCP)
 
-Connect a local **Codex**, **Claude Code**, **Claude Desktop**, or **Cursor** chat directly to Soinon Stock Lab (`vnt`) through the **Model Context Protocol (MCP)**. Use built-in `/` prompts, run saved-data quant and trade-review tools, view script-free inline SVG charts, troubleshoot missing quotes, queue research decisions (`Needs you`), and send time-limited paper-order drafts to `vnt`'s TUI for final human confirmation — all while your TUI remains open beside the chat.
+Connect a local **Codex**, **Claude Code**, **Claude Desktop**, or **Cursor** chat directly to Soinon Stock Lab (`vnt`) through the **Model Context Protocol (MCP)**. Use built-in `/` prompts, run saved-data quant and trade-review tools, view script-free inline SVG charts, troubleshoot missing quotes, queue research decisions (`Needs you`), and send time-limited paper-order requests to `vnt`'s TUI for final human confirmation — all while your TUI remains open beside the chat.
 
 **MCP is the connection, not another trading model.** Your chat host supplies the AI model through its own sign-in and usage plan (requiring **no OpenAI API key inside `vnt`**). MCP opens your SQLite database **read-only**, **never exposes credentials, real holdings, SQL, or file paths**, and **never places an order or writes a research note from chat** without you pressing **Place** or confirming inside `vnt`.
 
 
-New to MCP? Start with [Connect a chat host](#4-connect-codex-claude-code-claude-desktop-or-cursor), then try the read-only morning check before enabling order requests. Examples below are illustrative; a passing preview depends on your own account, session and current quote.
+New to MCP? Start with [Connect a chat host](#4-connect-codex-claude-code-claude-desktop-or-cursor), then try the read-only morning check before enabling order requests. For a first visit, follow the connection steps and Situation 1; the tool/field tables are optional reference. Examples below are illustrative; a passing preview depends on your own account, session and current quote.
 
 Read [what the connection can do](#2-built-in--prompts-quant-tools--inline-svg-charts), or jump to the [paper-order walkthrough](#situation-5--follow-one-paper-order-from-chat-to-an-accepted-unfilled-order), [Watch-note walkthrough](#situation-6--save-a-watch-note-without-placing-any-order), [sizing example](#situation-7--calculate-a-size-then-check-whether-this-account-can-actually-buy-it), or [troubleshooting](#troubleshooting-by-symptom).
 
@@ -13,19 +13,19 @@ Read [what the connection can do](#2-built-in--prompts-quant-tools--inline-svg-c
 
 First, [connect and enable Soinon in your chat app](#4-connect-codex-claude-code-claude-desktop-or-cursor). The app starts the local server and learns which tools it offers, what they do and which inputs they need. That tool menu lets the AI turn an ordinary request into specific calls.
 
-![MCP flow: connect once, ask in ordinary language, the host AI chooses tools, MCP carries requests to local Soinon, and dated results return for the AI to explain. An explicit order or note request follows a separate Needs you confirmation path.](images/mcp-how-it-works.png)
+![Read-only MCP sequence with three lifelines: you, the chat app and its AI, and local Soinon MCP. The host initializes Soinon and discovers tools. Your ordinary-language request becomes a saved briefing call, followed optionally by a stock review using the same report ID. Dated results return for the AI to explain.](images/mcp-how-it-works.png)
 
-[Open the scalable illustration](images/mcp-how-it-works.svg).
+[Open the scalable read-only sequence](images/mcp-how-it-works.svg). Read from top to bottom: each vertical line is a participant; solid arrows are requests and dashed arrows are replies. The chat app and its model are grouped into one column. This is a simplified typical flow; a host may ask permission before a tool call or choose a different sequence.
 
-**The AI understands your request; MCP carries the messages; Soinon reads data and runs its local checks.** For the example above, the AI can request a frozen watchlist briefing, inspect missing-price evidence and read the permitted account’s risk snapshot. This can take several tool calls. It then explains the returned dates, amounts and limitations in chat. The diagram shows a saved-data workflow; other tools can make bounded public-data fetches as described below.
+**The AI understands your request; MCP carries the messages; Soinon reads data and runs its local checks.** For the example above, the AI requests a frozen watchlist/account briefing and can inspect missing-price evidence from that same report. It can call a separate risk tool when you ask about the account’s cash or risk. This can take several tool calls. It then explains the returned dates, amounts and limitations in chat. The diagram shows a saved-data workflow; other tools can make bounded public-data fetches as described below.
 
 You can ask in your own words, including Vietnamese:
 
-> Dùng Soinon kiểm tra danh sách theo dõi và tài khoản mô phỏng DEMO_01. Giá lưu đã cập nhật chưa? Mã nào thiếu dữ liệu? Giải thích mức tập trung theo ngành và rủi ro danh mục. Chỉ đọc thông tin, không gửi yêu cầu đặt lệnh hay lưu ghi chú.
+> Dùng Soinon kiểm tra danh sách theo dõi và tài khoản mô phỏng DEMO_01. Giá lưu đã cập nhật chưa? Mã nào thiếu dữ liệu? Tóm tắt tiền và các vị thế mô phỏng, kèm ngày dữ liệu. Chỉ đọc thông tin, không gửi yêu cầu đặt lệnh hay lưu ghi chú.
 
 Use your actual permitted account ID. If it is unclear, the host should ask. Tool names and fields later in this chapter are optional technical detail for inspecting a result; you can keep using normal language. This is the [MCP tool-discovery flow](https://modelcontextprotocol.io/specification/2025-06-18/server/tools). Host/model behavior varies, so check that the answer uses a real, dated Soinon result. Requested facts can enter the host’s conversation and model provider; only share accounts you intend to expose.
 
-**Reading and acting are separate paths.** A question about risk does not authorize an order. If you explicitly ask to queue an order or note, it waits in **Needs you** in Soinon. Approving a host tool call is not pressing **Place**: you still review the exact terms in Soinon, where local checks apply. A Paper order is simulated and never reaches a real broker.
+**Reading and acting are separate paths.** A question about risk does not authorize an order. If you explicitly ask to queue an order or note and its admission checks pass, it waits in **Needs you** in Soinon. Approving a host tool call is not pressing **Place**: you still review the exact terms in Soinon, where local checks apply. A Paper order is simulated and never reaches a real broker.
 
 **Three different things:** a *prompt* is a reusable set of instructions for the host model; a *tool* reads or calculates something (two tools can queue requests); a *resource* is supporting content such as a chart. The host model writes chat explanations. The server does not automatically apply the built-in Agent's numeric-citation or wording validators to that free-form answer.
 
@@ -57,7 +57,7 @@ Soinon exposes five MCP prompts:
 
 Host interfaces differ: MCP does not require a particular slash-command menu. In Claude Code, type `/` and select the connected server's prompt; `/mcp__soinon__morning-triage DEMO_01` is another supported form. In a host without a prompt picker, ask the same question in plain language. Naming a tool is optional. [MCP prompt behavior](https://modelcontextprotocol.io/specification/2025-06-18/server/prompts), [Claude Code commands](https://code.claude.com/docs/en/mcp#use-mcp-prompts-as-commands).
 
- Each prompt returns structured **guardrail instructions** asking the host model to follow integer `VND` sizing, `T+2` settlement, `< 30`-trade disclosures, and `quoted_*` text isolation — **while deterministic arithmetic, risk limits, and order checks are enforced by Soinon's Go tools and paper order engine**.
+Each prompt returns structured **guardrail instructions** asking the host model to follow integer `VND` sizing, `T+2` settlement, `< 30`-trade disclosures, and `quoted_*` text isolation — **while deterministic arithmetic, risk limits, and order checks are enforced by Soinon's Go tools and paper order engine**.
 
 ### What the chat AI can see and do (Read-only, Quant/Review & Inbox tools)
 
@@ -91,7 +91,7 @@ A timestamp ending in `Z` is UTC: **`03:00Z` = `10:00` ICT**. Some settlement ti
 |---|---|---|
 | `scan_stocks` | Which saved stocks match technical signals, a score, or a liquidity threshold | Saved bars only; no fetching or saved Find search is created. Up to 50 explicit symbols. It is not the six-Idea cohort backtest. |
 | `size_from_risk` | How many 100-share lots fit a chosen loss budget after modeled fees and sell tax | Calculator, not permission to buy. It does not enforce the account's sector/heat caps or verify current price bands, cash availability or a future fill. Preview the exact order next. |
-| `get_portfolio_risk` | Cash, marked holdings, all five guard settings, sector exposure, portfolio heat, saved-stop decline and settling lots | Sector caps and heat use equity **at cost**, separate from marked sector values. Untagged stocks and heat prices that fall back to cost are disclosed. A snapshot does not authorize an order; see the [worked account-risk example](#situation-10--understand-sector-concentration-and-portfolio-heat). |
+| `get_portfolio_risk` | Cash, marked holdings, guards, saved-stop decline and settling lots; extended builds also report sector exposure and portfolio heat | Check [availability and the worked example](#situation-10--understand-sector-concentration-and-portfolio-heat). Sector caps and heat use equity **at cost**, separate from marked sector values. Untagged stocks and heat prices that fall back to cost are disclosed. A snapshot does not authorize an order; see the [worked account-risk example](#situation-10--understand-sector-concentration-and-portfolio-heat). |
 | `get_level_touches` | What happened when price revisited levels you actually saved | Uses saved levels and completed bars with a ±1% zone. No saved level means no touch history; it does not invent support/resistance. |
 | `list_saved_decisions` | Your dated Briefing, Find, calculator and MCP notes in one list | Returns origin, note and available revision/archived metadata. For full original Research evidence or history, open the decision in the TUI. |
 | `get_trade_review` | Net outcome, plan, amendments, holding sessions and reasons for a closed Paper round-trip | Defaults to the latest closing time. A missing planned stop can make `R` unavailable. Real Holdings trades are excluded. |
@@ -116,7 +116,7 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 
 - **Prompt to Codex / Claude Code:**
   > *"Use `soinon` to brief me on my watchlist and paper account `DEMO_01`. List holdings near a saved stop or with a big move. For any missing latest close, explain the latest retained session, the session expected and why the price is unavailable. Only read information; do not queue anything."*
-- **What happens:**
+- **Typical tool sequence:**
   1. Chat calls `get_briefing(account: "DEMO_01")`, receiving a frozen `report_id` and compact change list.
   2. For any stock marked behind expected session (say `VNM`), chat calls `get_stock_review(report_id, symbol: "VNM")` and reports whether the previous completed session wasn't fetched yet (`behind_expected_session`), plus exact `coverage` (`saved_closes` out of `60`).
   3. You see immediately in plain English whether `VNM` just needs a quick refresh (`f` inside TUI `:brief`) before the bell rings.
@@ -128,7 +128,7 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 
 - **Prompt to Codex / Claude Code:**
   > *"Look up `FPT` in `soinon`. Show the quote observation time, current price, last 5 daily bars vs volume, and the 7-factor grade breakdown. Also pull my recent saved decision notes for `FPT` in `DEMO_01` so I can compare today's market action against what I originally wrote."*
-- **What happens:**
+- **Typical tool sequence:**
   1. Chat calls `get_stock(symbol: "FPT")` for the dated quote, up to 30 daily rows, and the available score factors. A missing factor remains unavailable, not a zero contribution.
   2. Chat calls `list_saved_decisions(account: "DEMO_01", symbol: "FPT")` and quotes the decision origin, timestamp, available revision and verbatim note (for example: *"Entry above MA20; invalid if close drops below 53.90 (MA50)"*).
   3. You get a dated side-by-side comparison rather than a newly invented explanation of your old note — and since `soinon` passes units cleanly, remember **`100,000 VND` in MCP equals `100.00` on `vnt`'s `kVND` screen**.
@@ -137,6 +137,8 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 
 **“Observed now” is not “priced now.”** `observed_at` is when the server assembled the answer; `quote.received_at`, the quote's source time, `latest_retained_session`, and `bars_received_at` describe the underlying data. `get_stock` can retain an older saved quote even when it fetches missing bars. Ask the host to report these dates rather than call every returned price “live.” A chart or grade is not an executable quote.
 
+**A “current” saved close is not a live quote.** In a briefing review, `price_status: "current"` means the saved close belongs to the expected completed session. At 08:45 that is normally the previous trading session; it does not claim that today’s market is open or that a live bid is available.
+
 **Saved-level example:** If you saved a level at `50,000 VND` (`50.00` kVND), `get_level_touches` uses a ±1% zone: **`49,500–50,500 VND`**. A revisit can turn back, cross, gap across, or remain in the zone. These are observations of saved bars, not a promise of support on the next visit. An empty level list can simply mean you have not saved a level for that stock. See [Level touches](chart-reading.md).
 
 ### Situation 3 · Testing position size, price bands & stop math before placing (`13:45 ICT`)
@@ -144,7 +146,7 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 
 - **Prompt to Codex / Claude Code:**
   > *"In paper account `DEMO_01`, preview buying `200 VCB` at a day limit of `62,000 VND` with a stop at `59,500 VND`, a target at `67,000 VND`, and attached bracket protection. Then also preview `500 VCB` at the same prices so I can compare fees, daily price bands, and whether any risk limit blocks the larger size. Do not queue an order request yet."*
-- **What happens:**
+- **Typical tool sequence:**
   1. Chat calls `preview_paper_order` twice (`quantity: 200`, then `quantity: 500`).
   2. Notice MCP requires **exact `VND` per share** (`62000`, not `62.00`).
   3. If the `200 VCB` terms pass against your actual state, Soinon returns the supplied price bands, estimated commission/reserve and protection checks; otherwise read its refusals. No cash is reserved by a preview. For `500 VCB`, if your single-stock weight cap or cash balance would be exceeded, Soinon returns the exact TUI refusal message — costing you `0 ₫` and leaving zero unwanted drafts.
@@ -156,8 +158,8 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 
 - **Prompt to Codex / Claude Code:**
   > *"Preview selling `300 GEX` in `DEMO_01` at `26,400 VND` (`day` limit) and tell me right away if `T+2` settlement or today's price band stops the order."*
-- **What happens:**
-  1. `preview_paper_order(account: "DEMO_01", symbol: "GEX", side: "sell", quantity: 300, limit_price_vnd: 26400)` inspects real settled share counts in SQLite (`T+2 13:00` settlement clock) and today's `ceiling_vnd` / `floor_vnd`.
+- **Typical tool sequence:**
+  1. `preview_paper_order(account: "DEMO_01", symbol: "GEX", side: "sell", quantity: 300, limit_price_vnd: 26400)` inspects settled Paper share counts in SQLite (`T+2 13:00` settlement clock) and today's `ceiling_vnd` / `floor_vnd`.
   2. If shares bought on `T` settle today at **`13:00 ICT`**, Soinon immediately catches why selling `300` at `10:15 ICT` is blocked right now and prints the exact sellable share count (`0`) vs settling shares (`300`), preventing guesswork until `13:00 ICT`.
 
 ---
@@ -165,6 +167,11 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 ### Situation 5 · Follow one paper order from chat to an accepted, unfilled order
 
 This separate screenshot walkthrough uses **Wednesday 16 September, 10:00 ICT**, `DEMO_01`, and **`100 FPT` at a DAY limit of `42,900 VND`**, stop `41,000`, target `45,000`. The current ask is `43,050`, so a `42,900` buy limit waits rather than paying the higher ask. All figures are offline examples.
+
+![Paper-order MCP sequence with four lifelines: you, chat app and AI, local MCP server, and the Soinon TUI. Preview returns checks without writing. Only after you ask to queue does Soinon re-preview and leave a five-minute inbox request. You review and select Place in Soinon, where Go rechecks submission; chat can later read the receipt and filled quantity.](images/mcp-order-sequence.png)
+
+[Open the scalable order sequence](images/mcp-order-sequence.svg). The server leaves a file in the local inbox; the running TUI notices it under **Needs you**. This is not remote control of the screen. A failed re-preview queues nothing. A successful queue still needs your separate Place action, and a submitted limit order may remain unfilled. Unlike the read-only example, review and confirmation require Soinon’s TUI to be running.
+
 
 1. **Allow requests once:** In TUI Agent Home select the ordinary account, then `o` → `y`. This enables requests for that account lifetime; it does not place an order. The host registration must also include `--account DEMO_01`.
 2. **Preview, then ask to queue:**
@@ -205,14 +212,14 @@ In this example, a stop-price exit would net **`-206,685 ₫`**, while a target-
 |---|---|
 | `Esc` | Keeps the request waiting until its original expiry |
 | `N` | Declines the request; creates no order |
-| `e` | Records the chat request as **declined**, then copies its terms to an editable **local** draft; saving/placing that draft is a separate action |
+| `e` (while pending and unexpired) | Records the chat request as **declined**, then copies its terms to an editable **local** draft; saving/placing that draft is a separate action |
 | `Tab` then `Enter` on Place | Submits the exact reviewed terms after fresh checks; acceptance still does not guarantee a fill |
 
 5. **Read the Result and receipt:** This order is **WAITING**, with **zero shares filled**, because its buy limit is below the ask. Cash is reserved only after submission, not while it is merely queued. The bracket exits arm when filled shares settle; in this example that is **Friday 18 September at 13:00**. Until then there is no active stop protection on those unsettled shares.
 
 ![MCP order Result showing WAITING, not filled yet, 4,296,435 dong reserved and the next available actions](images/mcp-order-result.png)
 
-6. **Ask chat for status:** *“Check this request_id in DEMO_01. Separate request status from order status and filled quantity.”* `get_request_status` may return request `status: "submitted"` alongside `order.status: "pending"`, `quantity: 100` and `filled_quantity: 0`. **Submitted means accepted into Paper, not bought.** Keep `vnt` running for matching; manage a submitted order under Paper → Orders. Declining the old chat request cannot cancel an already submitted order.
+6. **Ask chat for status:** *“Check the FPT order request you just queued in DEMO_01. Has it been accepted, and how many shares have actually filled?”* The host uses the returned request ID to read its receipt; if the chat no longer has that ID, identify the intended request before checking. `get_request_status` may return request `status: "submitted"` alongside `order.status: "pending"`, `quantity: 100` and `filled_quantity: 0`. **Submitted means accepted into Paper, not bought.** Keep `vnt` running for matching; manage a submitted order under Paper → Orders. Declining the old chat request cannot cancel an already submitted order.
 
 ### Situation 6 · Save a Watch note without placing any order
 
@@ -281,6 +288,8 @@ This preview creates no saved Backtest row. To use account cash, 100-share portf
 
 > Use Soinon to check paper account MAIN. How concentrated am I by sector, and what are my configured sector and portfolio-heat limits? Separate risk to active stops, unprotected or settling shares, and waiting buys. Flag untagged stocks and missing saved prices. Explain the amounts and their limits. Do not queue anything.
 
+**Availability:** this example requires a connected build that returns `sector_exposure_at_cost` and `portfolio_heat`. If those fields are absent, the core cash/holdings tool can still work; inspect sector/heat limits under Paper → Risk. Reconnecting the same binary does not add missing features. Use a build containing the extension before relying on this example.
+
 Use your permitted account ID. The following numbers come from a **separate illustrative saved-data ledger**, not the order walkthrough above. They show how to read the calculation, not what your own account will return.
 
 | Account-risk result | Example | How to read it |
@@ -299,13 +308,13 @@ Sector exposure follows stored open BUY commitments until the engine records can
 
 **Do not hide gaps in the data:** `untagged_symbols` identifies holdings or waiting buys with no sector tag; those symbols bypass the sector cap, rather than forming one enforced “Unassigned” sector. Tag them under Paper → Risk → sectors. `portfolio_heat.at_cost_symbols` identifies holdings without an eligible saved mark, so heat used average cost instead. MWG is deliberately left without a sector tag or eligible saved close in this example to demonstrate both limitations. Neither fallback means a current market quote was found.
 
-`portfolio_heat` separates `active_stop_decline_vnd`, `unstopped_notional_vnd` and `open_buy_heat_vnd`; their sum is `total_heat_vnd`. `cap_enabled: false` with `cap_vnd: null` / `within_cap: null` means a guard is **off**, not a zero budget or a passed check. Percentages are null if equity is nonpositive. If an older binary omits these fields entirely, update Soinon and reconnect the host; do not interpret omissions as zero exposure.
+`portfolio_heat` separates `active_stop_decline_vnd`, `unstopped_notional_vnd` and `open_buy_heat_vnd`; their sum is `total_heat_vnd`. `cap_enabled: false` with `cap_vnd: null` / `within_cap: null` means a guard is **off**, not a zero budget or a passed check. Percentages are null if equity is nonpositive. An omitted field means that the connected build does not provide that measurement; it is not zero exposure or an off guard.
 
 This tool reads a snapshot without fetching prices, changing settings or placing orders. Heat is a conservative guard measure, not a maximum possible loss or a diversification score. For a proposed trade, request a separate preview with the exact account, prices and quantity. See [portfolio heat and diversification](risk-management.md) and [Paper Risk](paper.md).
 
 | Action in chat / TUI | Where it writes | Does it place a Paper order? | Does it touch a real broker? |
 |---|---|---|---|
-| **Approving a host MCP tool call** | Allows that tool to read/calculate, make a bounded public fetch where supported, or queue an inbox request | **No** (`pending_review`) | Never |
+| **Approving a host MCP tool call** | Allows that tool to read/calculate, make a bounded public fetch where supported, or queue an inbox request | **No**; only a successful queue returns `pending_review` | Never |
 | **Confirming a queued Research decision (`Needs you`)** | Saves a dated `v1` note in `Research Decisions` | **No** (note/plan only) | Never |
 | **Pressing `Enter` on `Place` in Paper Review** | Submits the simulated order under Go engine checks | **Yes** (`Paper` ledger only) | Never |
 
@@ -406,6 +415,7 @@ Only `get_stock`, `preview_paper_order` and the preview inside a new order reque
 
 | Status | Meaning | Next step |
 |---|---|---|
+| `refused_at_preview` | An order-request call failed its fresh preview; `queued: false`, with no pending request to confirm | Read `preview.refusals`, correct/re-preview the terms, then ask to queue a new request; do not poll it as if it were pending |
 | `pending_review` | An inbox request exists; no order or note is committed yet | Open Needs you before the displayed expiry, or decline/let it expire |
 | `submitted` | An order was admitted into Paper | Inspect its separate order status and filled quantity; manage it in Paper → Orders |
 | `confirmed` | A Research decision/revision was saved | Find it with `list_saved_decisions`; this creates no order |
