@@ -37,7 +37,7 @@ All times are Vietnam time (**ICT**, UTC+7). On a normal weekday on **HOSE**:
 
 ## Prices, ticks, lots, and price bands
 
-- **Prices in thousand dong (`kVND`):** Stock quotes omit three zeros: `43.00` means **43,000 ₫** per share. Cash, fees, and P&L display full dong with commas (`18,687,990 ₫`).
+- **Prices in thousand dong (`kVND`):** Stock quotes omit three zeros: `43.00` means **43,000 ₫** per share. Cash, fees, and P&L display full dong with commas (`4,306,450 ₫`).
 - **Reference price:** Normally yesterday's closing price (adjusted downward on **ex-dividend dates**). Daily percentage change is measured from this price.
 - **Ceiling and floor (Daily price band) vs. Chart resistance/support:** Maximum statutory price rise (**Ceiling**, `Trần`) or fall (**Floor**, `Sàn`) allowed *in one session* around today's Reference price:
   - **HOSE:** ±**7%** (ceiling purple, floor cyan in Vietnam-board colour scheme)

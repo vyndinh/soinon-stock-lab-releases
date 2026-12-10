@@ -29,22 +29,22 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
 ### `0 Overview` — Portfolio health & `NEEDS YOU`
 **Purpose:** Check total equity, available cash, urgent stop/settlement warnings, all positions, and hard engine caps on one screen.
 
-![Paper Overview showing equity curve, Needs you alerts, open positions table, Risk bars, and open orders](images/paper-overview.png)
+![Paper Overview showing equity, Needs you closed-below-stop alert, open positions with Protection status, Risk Decline to Saved Stops, and open orders](images/paper-overview.png)
 
 **What each block shows (illustrative `DEMO_01` synthetic screen):**
-- **Top summary strip:** Total `EQUITY` (`499,409,575 ₫` + mini curve), `TODAY` change (`-0.6%` vs `VN-Index -0.8%`), `SINCE START` (`-0.1%` vs `VN-Index -1.9%`), and `CASH YOU CAN USE` (`144,879,575 ₫` free vs `5,007,500 ₫` reserved by open buy orders).
-- **`NEEDS YOU`:** Flags urgent actions up front (`VIX and TCX have no stop`, `GEX is 2.2% above its stop`, `TCX settles Mon 16 Nov 13:00`). Pressing `p` adds a plan on the selected holding.
-- **`POSITIONS` table:** Lists `QTY`, `COST`, `LAST`, `VALUE ₫`, `WEIGHT`, `P&L`, active `STOP`, `TO STOP` distance, and `HELD` days (`Enter` opens full holding details).
-- **`RISK` & `OPEN ORDERS` (bottom):** Left side shows live bars for hard `Daily loss` and `Positions` (`5 of 10`), `To stops` (`-21,000,000 ₫` across `3` armed stops), and `Largest` stock/sector (`GEX 30.7% · Banks 37.2%`); right side lists open limits, armed bracket stops, and **`LAST CLOSED`** (`HPG +165,575 ₫ · +0.4 R`).
+- **Top summary strip:** Total `EQUITY` (`508,553,000 ₫`), `TODAY` change (`not shown · needs saved endpoints`), `SINCE START` (`▲ +8,553,000 ₫ / +1.7%`), and `CASH YOU CAN USE` (`154,623,000 ₫ · 30.4%` free vs `5,000,000 ₫` reserved by open buy orders).
+- **`NEEDS YOU · 4`:** Flags urgent actions up front (`ACB` plan without stop order, `VIX` without plan or stop, `TCX` stop `25.00` starts `Tue 17 Nov 13:00`, and **`GEX · saved close at or below a stop`** noting `GEX closed Fri 13 Nov at 26.40, below active stop 26.80 · the stop order stays armed for the next open`). Pressing `p` adds a plan on the selected holding.
+- **`POSITIONS · 5` table:** Lists `QTY`, `COST`, `LAST`, `VALUE ₫`, `WEIGHT`, `P&L`, `STOP`, `TO STOP` distance, **`PROTECTION`** (`● order active`, `○ plan only`, `▲ no plan`, `◐ starts Tue 17 Nov`), and `HELD` days (`Enter` opens full holding details).
+- **`RISK` & `OPEN ORDERS` (bottom):** Left side shows live bars for hard `Daily loss` and `Positions` (`5 of 10`) plus **`DECLINE TO SAVED STOPS`** (`-17,940,000 ₫ · 3.5% of equity` itemized across `● order active` `-5,600,000 ₫`, `◐ pending` `-300,000 ₫`, `○ plan only` `-12,040,000 ₫` where no order would sell, and `▲ no plan`); right side lists resting limits and armed/pending stops (`BUY 100 VCB`, `SELL stop 26.80 GEX · 25.30 HDB`, `SELL stop 25.00 TCX`).
 
 ### `1 Positions` — Detailed holdings & `Can sell`
-**Purpose:** Check **Can sell**, individual FIFO lots, armed bracket orders, and briefing notes per holding.
+**Purpose:** Check **Can sell**, individual FIFO lots, saved-close stop warnings, armed bracket orders, and briefing notes per holding.
 
-![Paper Positions tab showing holdings table and selected position lot breakdown, orders, and notes](images/paper-positions.png)
+![Paper Positions tab showing holdings table, GEX saved-close-below-stop notice, lot breakdown, orders, and notes](images/paper-positions.png)
 
 **What each block shows (illustrative `DEMO_01` synthetic screen):**
-- **Why `CAN SELL` can read `0`:** `CAN SELL` equals *settled shares minus shares already reserved by open SELL orders*. On `GEX` above, all `5,600` shares are settled, **yet `CAN SELL` shows `0`** because resting bracket orders (`SELL stop 26.80` + `SELL limit 31.00`) reserve all `5,600` shares (`IF YOU SELL NOW` explains why!). On `TCX`, `CAN SELL` is `0` because its `200` shares have not yet reached `T+2 13:00` settlement.
-- **`YOUR PLAN` & `LOTS` (bottom):** Shows entry cost vs last price (`+9.6%`), visual `stop ──●─────── target` gauge, dong loss at stop (`-3,360,000 ₫`), individual buy lots (`16 Oct 3,000 settled`, `23 Oct 2,600 settled` — or `◐ pending` until `T+2 13:00`), `ORDERS ON IT`, and your latest **`FROM THE BRIEFING`** note.
+- **Why `CAN SELL` can read `0`:** `CAN SELL` equals *settled shares minus shares already reserved by open SELL orders*. On `GEX` above (`5,600` settled shares, `+7,840,000 ₫` unrealized P&L at `26.40` vs `25.00` cost), **`CAN SELL` shows `0`** because resting `SELL 5,600 GEX · stop 26.80` reserves all `5,600` shares (`IF YOU SELL NOW` explains why, and the banner notes `GEX closed Fri 13 Nov at 26.40, below active stop 26.80 · the stop order stays armed for the next open`). On `TCX`, `CAN SELL` is `0` because its `200` shares have not yet reached `T+2 13:00` settlement.
+- **`YOUR PLAN` & `LOTS` (bottom):** Shows entry cost vs last price (`5.6% above`), visual `stop ├●──────┤ target` gauge (`Saved close reached or passed a stop` when closed below active stop), individual buy lots (`26 Oct · 5,600 at 25.00 · settled` — or `◐ pending` until `T+2 13:00`), `ORDERS ON IT`, and **`FROM THE BRIEFING`** context.
 
 ### `2 Orders`, Passive Limit Queues, Split Targets & Unsettled Sale Cash (`Receivables`)
 **Purpose:** Follow every resting, queued, filled, cancelled, or rejected order with plain-English triggers (**`IT FILLS WHEN`** and **`GOOD UNTIL`**) and saved **Drafts**.
@@ -72,11 +72,11 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
 ### `3 Journal` — Immutable facts + your notes
 **Purpose:** Pair permanent account execution receipts (`Orders` and `Fills`) with your editable trading thoughts, tags, and revision history.
 
-![Paper Journal tab pairing trade entries, reasons, and manual notes](images/paper-journal.png)
+![Paper Journal tab pairing #0001 BUY 100 FPT entry facts, written Why/Which fact/Wrong if reasons, and settlement milestone](images/paper-journal.png)
 
 **What each section shows (illustrative `DEMO_01` synthetic screen):**
-- **Top table (`BY TRADE` or `v by event`):** Lists `STOCK`, `OPENED -> CLOSED` window, `RESULT %`, your written **`WHY YOU BOUGHT`** (`no note` highlighted when blank), and **`PLAN`** (`stop 60.30 · target 66.00`, `stop kept`, `stop moved once`, or `no stop`).
-- **Bottom detail timeline:** Shows exact immutable fill timestamps and cost (`Fri 13 Nov 10:42 · BUY 300 at 62.20 · order #0012 · cost 18,687,990 ₫`) beside your editable **`Your note`** (`n` adds a note; `/ filter` searches; `r` shows edit history) and upcoming `planned shares settle` milestone.
+- **Top table (`BY TRADE` or `v by event`):** Lists `STOCK`, `OPENED -> CLOSED` window, `RESULT`, your written **`WHY YOU BOUGHT`** (`"Breakout above 42.50 on volume"` — `no note` highlighted when blank), and **`PLAN`** (`stop 41.00 · target 46.00`).
+- **Bottom detail timeline:** Pairs the permanent fill receipt (`16 Nov 10:42 · BUY 100 at 43.00 · order #0001 · cost 4,306,450 ₫ · fee 6,450 ₫`) with the frozen ticket rationale (`WHY YOU BOUGHT ... from the ticket`, `WHICH FACT Price above MA20 · +0.5% · for`, `WRONG IF a close below 41.00`) and upcoming `Wed 18 Nov 13:00 planned · next shares settle · bracket legs can be placed` milestone (`n` adds a note; `/ filter` searches; `r` shows edit history).
 
 ### `4 Performance` & `Trade review`
 **Purpose:** Judge closed trades after fees, sell tax, and any cash-advance financing — tracking equity against `VN-Index`, win/loss averages, stop discipline (*With a stop* vs *Stop kept*), and **`R` multiples**.
@@ -139,22 +139,21 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 - **Quote freshness & bands:** Immediate fills require a live quote received within **`60 seconds`**, and limit/stop prices must sit within the daily **Floor–Ceiling** (`±7%` HOSE / `±10%` HNX / `±15%` UPCoM).
 - **Top-of-book & depth matching:** **Limit buys** fill only when `BestAskPrice ≤ limit` (at the ask, capped by `BestAskVolume` — producing realistic partial fills on thin books); **Limit sells** fill when `BestBidPrice ≥ limit` (at the bid, capped by `BestBidVolume`). **Market** orders execute immediately at `BestAskPrice` / `BestBidPrice` (rejected if depth is zero).
 
-### Worked beginner example: buying `300 VCB` with a full risk plan
+### Worked beginner example: buying `100 FPT` with a full risk plan
 
-![Paper order Edit screen buying 300 VCB with stop-loss, target, ATR usual-day comparison, risk sizing, and dated timeline](images/paper-order-edit.png)
+![Paper order Edit screen buying 100 FPT with stop-loss, target, risk sizing, Research attachment, and Your Reason](images/paper-order-edit.png)
 
-1. **`THE ORDER`:** Choose `Limit 62.20` for `300` shares (`lot 100` enforced, costing `~18,687,990 ₫` with fees).
-2. **`PROTECT IT`:** Set Stop-loss **`60.30`** (`-3.1%`, just under `support 61.20`) and Target **`66.00`** (`+6.1%`). Keep *After it settles* active so your protective bracket arms automatically on **`Tue 17 Nov 13:00`** when shares settle.
-3. **`STOP AGAINST A USUAL DAY`:** `vnt` checks `ATR14` (`1.8%` / `1.12`) and confirms your stop sits **`1.6 usual days`** away (hit on only `4 of 60` past days) — and warns clearly that unsettled shares are unprotected until `Tue 13:00`.
-4. **`SIZE IT FROM RISK` vs after-cost sizing:** Using `0.5%` equity risk (`2,497,000 ₫`) divided by price distance (`1,900 ₫/sh`), the ticket shows `1,300` shares max **before fees and tax** (`1,300 × 1,900 = 2,470,000 ₫` price loss, or **`2,787,265 ₫`** once `0.15%` buy/sell commissions and `0.10%` sell tax are included). Buying **`300` shares** (`-643,000 ₫`, `~0.1%` of equity after fees/tax as previewed under `At the stop`) keeps true loss well below budget with `1.7×` reward-to-risk; use **`:plan`** when you want lot-rounded size computed directly **after** fees and sell tax.
-5. **`RESEARCH` & `YOUR REASON` *(optional accountability links, skipped in this basic `VCB` walkthrough)*:** Move to **`RESEARCH`** (`c` choose, `r` remove, `Enter` inspect) to link a saved [Research decision](stock.md#connected-research-from-find-source-evidence--saved-decisions) (`Watch · v1`), or record **`Which fact`**, **`Wrong if`**, and **`Why`** (see [Separate walkthrough C](#separate-walkthrough-c-attaching-a-saved-research-revision-100-mbb-synthetic-data)).
-6. **`2 Review` (`300 VCB`) & Pre-trade `STRESS-TEST` (`M`):** Confirm all engine checks (`all pass`) and the dated settlement timeline (`Tue 17 Nov 13:00`, or press **`M`** for `$0` Go yardsticks vs `ATR14`, ceiling room, `T+2` lock, and sector `%` — read-only, never blocking `Place`):
+1. **`THE ORDER`:** Choose **`Market`** (`ask 43.00`, or press `t` for `Limit`) for `100` shares (`lot 100` enforced, costing **`about 4,306,450 ₫ with fees`**).
+2. **`PROTECT IT`:** Set Stop-loss **`41.00`** (`-4.7%`) and Target **`46.00`** (`+7.0%`). Keep *After it settles* active (`Place the stop and target for me`) so your protective bracket arms automatically on **`Wed 18 Nov 13:00`** when shares settle (meanwhile `WHAT HAPPENS` warns `▲ Until Wed 13:00 nothing protects these shares`).
+3. **`SIZE IT FROM RISK` vs after-cost sizing:** Using `0.5%` of `450,000,000 ₫` equity (`2,250,000 ₫` **before fees and tax**) divided by price distance (`43,000 − 41,000 = 2,000 ₫/sh`), the ticket allows up to **`1,100` shares** (`1,100 × 2,000 = 2,200,000 ₫` raw price loss, or **`2,383,700 ₫`** once default `0.15%` buy commission `70,950 ₫`, `0.15%` sell commission `67,650 ₫`, and `0.10%` sell tax `45,100 ₫` are included). Buying **`100` shares** (`-216,700 ₫`, `0.0%` of equity after fees/tax as previewed under `At the stop`) keeps true loss well below budget with **`1.3×`** net reward-to-risk (`+282,050 ₫` at target); use **`:plan`** when you want lot-rounded size computed directly **after** fees and sell tax. *(Whenever `ATR14` context is present for an entry, `STOP AGAINST A USUAL DAY` also compares stop distance against usual daily range.)*
+4. **`RESEARCH` & `YOUR REASON` *(attached on `1 Edit` before reviewing)*:** Move to **`RESEARCH`** (`c` choose, `r` remove) to link a saved [Research decision](stock.md#connected-research-from-find-source-evidence--saved-decisions) (`Watch · v1`), and record **`Which fact`** (`Price above MA20 · +0.5% · for`, browsed under `FACTS FOR A BUY`), **`Wrong if`** (`a close below 41`), and **`Why`** (`Breakout above 42.50 on volume`). *(See [Separate walkthrough C](#separate-walkthrough-c-attaching-a-saved-research-revision-100-mbb-synthetic-data) for a Limit-order variant on another account `VY`.)*
+5. **`2 Review` (`100 FPT`) & Pre-trade `STRESS-TEST` (`M`):** Confirm all engine checks (`all pass`), the attached `Research` / `Reason` summary, `MONEY` (`Cost about 4,306,450 ₫`, `Cash after 445,693,550 ₫ of 450,000,000 ₫`), `WORTH KNOWING` (settlement protection warning + market-order note), and the `Wed 18 Nov 13:00` settlement timeline — or press **`M`** for `$0` Go yardsticks vs `ATR14`, ceiling room, `T+2` lock, and sector `%` (read-only, never blocking `Place`):
 
-![Paper order Review screen confirming all checks pass for BUY 300 VCB at 62.20 before submission](images/paper-order-review.png)
+![Paper order Review screen confirming all checks pass for BUY 100 FPT with Research and Reason before submission](images/paper-order-review.png)
 
-7. **`3 Result` (`300 VCB`, empty-reason variant):** Once filled, see order confirmation (`#0012 · 300 VCB at 62.20`), remaining settled cash (`126,191,585 ₫`), and settlement timing (`Tue 17 Nov 13:00`). Because this walkthrough left `Research`, `Which fact`, `Wrong if`, and `Why` blank on `1 Edit`, `3 Result` shows the **`WHY YOU BOUGHT`** optional `200`-character box (`Save and open Positions` on `Enter`); if any of those fields was populated on `1 Edit`, `3 Result` displays a read-only **`YOUR REASON`** summary instead and carries `Why` straight into **Journal** without prompting again:
+6. **`3 Result` (`100 FPT`, populated-reason variant):** Once filled, see order confirmation (**`#0001 · 100 FPT at 43.00`**), remaining settled cash (`445,693,550 ₫`), and settlement timing (`Wed 18 Nov 13:00`). Because this walkthrough populated `Research` and `YOUR REASON` on `1 Edit`, `3 Result` displays the read-only **`YOUR REASON · saved with the order on 1 Edit`** summary and carries those fields straight into **Journal** (`paper-journal.png` above); if all reason fields are left blank on `1 Edit`, `3 Result` shows an optional `200`-character `WHY YOU BOUGHT` text box instead:
 
-![Paper order Filled result confirming order #0012 for 300 VCB, settlement date, and optional WHY YOU BOUGHT box](images/paper-order-result.png)
+![Paper order Filled result confirming order #0001 for 100 FPT, settlement date, and read-only YOUR REASON summary](images/paper-order-result.png)
 
 ### Separate walkthrough A: Split-target BUY bracket (`600 FPT`, synthetic data)
 - **What it means:** On any BUY order of `200` shares or more, pressing **`s`** inside `1 Edit` splits exit profit-taking into **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`) while leaving one protective **`STOP`** (`600 @ 84.80`).

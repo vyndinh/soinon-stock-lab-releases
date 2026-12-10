@@ -56,7 +56,7 @@ In `vnt`'s **`GEX`** chart above, you can visually inspect candlesticks against 
 
 Saving horizontal support/resistance notes directly on the chart keeps key zones memorable weeks later:
 
-![Stock Chart adding a personal saved horizontal price level with note](images/stock-chart-your-level.png)
+![Stock Chart adding personal saved horizontal price level 43.80 for FPT with verified ±1% touch counts](images/stock-chart-your-level.png)
 
 ### Support & Resistance are zones (`±1%`), not razor-thin lines
 One of the fastest ways beginners level up is treating support and resistance as **price zones** rather than exact down-to-the-tick lines. Different traders place orders slightly above or below a round level (`100.00`), so real market reactions happen across a cushion (`99.00–101.00`).
@@ -266,7 +266,7 @@ Static charts fool every beginner because the right half of the chart already sh
 ### Treating grades as descriptions, never predictions
 `vnt`'s 7-factor Grade (`A+` to `D`) simply adds 7 transparent daily checks. Verify how grades performed on your own saved history using **Lab → Grade check** and practise reading charts blind in **Lab → Chart study** before risking real convictions.
 
-![Why this grade screen showing the 7 weighted factor scores, exact flip thresholds, and 20-session grade history](images/stock-why-grade.png)
+![Why this grade inside Stock Technicals showing the 7 weighted factor scores, exact flip thresholds, and 20-session grade history](images/stock-why-grade.png)
 
 ### How `vnt` computes the 7-Factor Grade (`A+` to `D`)
 

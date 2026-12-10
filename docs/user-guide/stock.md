@@ -19,15 +19,15 @@
 
 **Purpose:** Put everything essential about one stock on one calm page — price, grade history change, 6-month closes, factor summary, levels & volatility (`ATR14`), foreign flow & strength vs `VN-Index`, upcoming events, agent activity, news, and your personal notes.
 
-![Stock Summary tab for VCB showing 6 months sparkline, 7-factor grade breakdown, levels with ATR14, foreign flow, agent status, and news](images/stock-summary.png)
+![Stock Summary tab for FPT showing Open research & evidence, 6 months sparkline, 7-factor grade breakdown, levels with ATR14, 20d avg traded value, and Your Notes](images/stock-summary.png)
 
-### Example walkthrough: reading `VCB 62.10`
-- **Header:** Last price `62.10` (62,100 ₫), down `-0.5%`, grade `C-` *(note: amber text warns `was B at your review`)*, plus your last closed trade result (`+168,000 ₫`).
-- **`6 MONTHS`:** Daily sparkline showing the 6-month high (`64.10 on Wed 11 Nov`), low (`54.30 on Mon 08 Jun`), and distance off peak (`3.1% below`).
-- **`WHY GRADE`:** All 7 daily checks (`+` for, `×` against), summing to `-0.5 of 7` *(note: this older `VCB` sample screenshot shows earlier RSI/Volume factor labels; current builds follow the 7-factor rules in [Reading charts](chart-reading.md#how-vnt-computes-the-7-factor-grade-a-to-d), where `RSI14 30–50` and `Volume ≤ 1.5×` score `0` neutral)*.
-- **`LEVELS`:** Nearest ceilings (`63.00` at `+1.4%`, `64.10` at `+3.2%`), floors (`61.20` at `-1.4%`, `MA50 59.80` at `-3.7%`), plus **`ATR14 0.92 (1.5%) · a usual day moves about 0.90`** — telling you any stop closer than `0.90` can easily be hit by normal daily noise.
-- **`FLOW AND STRENGTH`:** Ten-day foreign bars (`-86.3 bn` net, `4 buying days`) beside 20-session performance **`Against VN-Index: +1.8 pts`** (stronger than the market).
-- **`COMING UP`, `AGENT`, `NEWS`, `YOUR NOTES`:** Scheduled Auto paper checks or dividends, your agent's latest `VCB` lesson, cached 7-day headlines, and grouped Briefing decisions + saved Find research decisions *(uppercase `D` is retired on Stock Summary so `D` means Delete/Discard consistently)*.
+### Example walkthrough: reading `FPT 43.00`
+- **Header & `CURRENT CONTEXT`:** Last price `43.00` (43,000 ₫), `0.00 (0.0%)`, grade **`B+`**, and **`you hold 100 · Cost 42.00 · your stop 41.00`** — plus the **`Open research & evidence`** bar at the top when Find research is linked.
+- **`6 MONTHS`:** Daily sparkline showing the 6-month high (`47.15` on `12 Nov`), low (`40.50` on `21 May`), and distance off peak (`8.8% below the high · Wed 13 May–Fri 13 Nov`).
+- **`WHY GRADE B+`:** All 7 daily checks (`+` for, `×` against, `·` neutral), summing to **`+3.0 of 7`** (following the exact 7-factor rules in [Reading charts](chart-reading.md#how-vnt-computes-the-7-factor-grade-a-to-d)), with **`g Lab → Grade check`** directly below.
+- **`LEVELS`:** Nearest ceilings (`46.00` at `+7.0%` through `47.00` at `+9.3%`) beside `43.00 now`, plus **`ATR14 0.62 (1.3%) · usual daily range`** — telling you any stop closer than `0.62` can easily be hit by normal daily noise.
+- **`FLOW AND STRENGTH`:** Ten-day foreign bars (`3 buying days`) beside 20-session performance **`Relative to VN-Index: -0.5%`** and **`20d avg traded value: 46.7 bn ₫`**.
+- **`COMING UP`, `NEWS`, `YOUR NOTES`:** Upcoming corporate events, cached 7-day headlines (`13 Nov · CafeF`), and grouped **`Plan to act` Find decisions** (`Enter research & evidence`) + dated **`Briefing` notes** *(note: uppercase `D` is retired on Stock Summary so `D` means Delete/Discard consistently)*.
 
 ### Connected research: `FROM FIND`, Source evidence & Saved decisions
 When you open a stock from **Find** (`Enter` or `F2`), **Stock → Summary** preserves a dedicated **`FROM FIND`** strip above **`CURRENT CONTEXT`** (and displays a neutral **`RESEARCH`** header badge whenever paper trading is disabled):
@@ -37,11 +37,11 @@ When you open a stock from **Find** (`Enter` or `F2`), **Stock → Summary** pre
 - **Why `FROM FIND` stays separate:** Even if new bars arrive tomorrow or you re-run Find with different filters later, the exact scan timestamp and matched signals that brought you to this stock stay frozen.
 - **Saving a Research decision without trading:** Press `Enter` on **`Open research & evidence`** at the top of Summary to open the unified **Research & Evidence** screen (`Tab` moves between evidence, decision choice, and note; `Enter` in the note box saves):
 
-![Source Evidence screen showing frozen Find match facts and Save decision action](images/research-source-evidence.png)
+![Research & Evidence screen for MBB pairing frozen Find match facts with decision selector and note editor](images/research-source-evidence.png)
 
 You can record **`No change`**, **`Watch`**, **`Review plan`**, or **`Plan to act`** plus an optional 200-character note — either **account-free** (no paper account required) or linked to a specific paper account:
 
-![Saved Research Decision v1 screen showing Watch status, preserved Find source evidence link, and non-destructive v2 revision note](images/research-saved-decision.png)
+![Saved Research Decision v1 screen for MBB showing Watch status, preserved Find source evidence link, and non-destructive v2 revision note](images/research-saved-decision.png)
 
 - **Immutable revisions (`v1`, `v2`, …):** Editing a decision later (`e`) writes **`v2`** while keeping **`v1`** intact (`h` opens full revision history). If a save outcome is ever interrupted, `Enter` checks the receipt; if a linked paper account was later reset or ended, your written note remains safe to read and copy. **Saving a decision never places an order** — if you later decide to trade in **Paper**, you can optionally attach that exact saved revision on the order ticket (`Research` field, `c` choose).
 
@@ -76,7 +76,7 @@ Anchor one date and move across any swing to read **sessions elapsed**, **% retu
 ### Personal price levels (`Your levels`)
 Mark up to **8 personal lines per stock** (snapped to valid exchange ticks) with short notes like `"gap from 04 Nov"` or `"top of the range"`. Saved levels persist on both daily and intraday charts, show up in Summary, can prefill price alerts directly, and act as quick snap points when moving stops. On daily charts (`YOUR LEVELS`), newly saved levels also derive **`±1%` zone level touches** checked against their stored original close (showing `saved close unverified` on older levels without a stored close, or `price basis changed` if later bar rewrites changed that close):
 
-![Stock Chart Your level editor saving a custom line at 28.00 with note](images/stock-chart-your-level.png)
+![Stock Chart Your level editor saving personal level 43.80 for FPT beside verified ±1% level-touch counts](images/stock-chart-your-level.png)
 
 ### Indicator lower panes & Event marks
 Rotate the bottom panel through **Volume**, **RSI14**, **MACD histogram**, and **Relative strength (`vs VN-Index`)**, while **`EVENTS`** below explains `E` ex-dividends and `▲`/`▾` ceiling/floor closes:
@@ -108,18 +108,18 @@ Adjust your **stop** or **target** visually against candlesticks and support lin
 
 **Purpose:** Show every scoring factor (`FOR AND AGAINST`), exact reading, score bar, **`WHAT WOULD CHANGE IT`** (the exact closing price needed to flip a factor), chronological **`THE GRADE OVER 20 SESSIONS`** history, multi-timeframe trend (`5m`, `15m`, `1D`, `1W`), levels ladder, and non-scored **`CONTEXT`**.
 
-![Stock Technicals tab showing 7-factor FOR AND AGAINST table, score bars, LEVELS, and CONTEXT block](images/stock-technicals.png)
+![Stock Technicals tab for FPT showing 7-factor FOR AND AGAINST table, score bars, LEVELS, CONTEXT, and What Would Change It](images/stock-technicals.png)
 
 **What each section shows (illustrative `FPT` synthetic screen):**
-- **Header strip:** Headline letter grade (`D · score -5.5 of 7 factors · was D+ at your review`, explicitly noting *"A summary of the rows below, not a forecast"*) plus multi-timeframe direction (`5m down`, `15m down`, `1D down`, `1W down`, with intraday age).
-- **`FOR AND AGAINST` (table):** Shows all 7 weighted factors (`Price vs MA20`, `Price vs MA50`, `MA20 vs MA50`, `RSI14`, `MACD histogram`, `Volume`, and half-weight `Foreign flow`), their exact `READING`, `SIDE` (`against`/`neutral`/`for`), and numeric `SCORE`.
-- **`LEVELS` (bottom-left):** Vertical ladder around `now` (`52.70`) showing % distance up to `resistance` (`54.00`, `54.80`) / `VWAP` and down to `support` (`52.50`, `52.40`).
-- **`CONTEXT · not in the score` (bottom-right):** Unscored background signals — **`ADX14`** trend strength (`48.1 · strong trend`), 5-day **`OBV`**, **`ATR14`** (`1.49` = `2.8%`), and 7-day news sentiment counts.
+- **Header strip:** Headline letter grade (**`Grade B+ · score +3.0 of 7 factors · daily 13 Nov`**, explicitly noting *"A summary of the rows below, not a forecast"*).
+- **`FOR AND AGAINST · daily bars` (table):** Shows all 7 weighted factors (`Price vs MA20` `+1.0`, `Price vs MA50` `+1.0`, `MA20 vs MA50` `+1.0`, `RSI14 59.39` `+1.0`, `MACD histogram -0.0198` `-1.0`, `Volume` `0.0`, `Foreign flow` `0.0`), their exact `READING`, `SIDE`, and score bars.
+- **`LEVELS` (bottom-left) & `CONTEXT · not in the score` (bottom-right):** Resistance ladder above `43.00 now` (`46.00` through `47.00`) plus **`ATR14 0.62 (1.3%)`**, beside unscored background context (`Trend strength ADX14 39.2 strong trend`, `On-balance volume rising over 5 sessions`).
+- **`WHAT WOULD CHANGE IT` & `THE GRADE OVER 20 SESSIONS`:** Shows the exact closing price needed to flip the selected factor (`46.67 or lower` turns `Price vs MA20` to `0.0`, reducing total score from `+3.0` to **`+2.0`**).
 
 ### Factor rules & flip thresholds (`e` from Summary)
-Press **`e`** on Summary or Technicals to focus **`WHAT WOULD CHANGE IT`** (exact closing prices needed to flip a factor) and **`THE GRADE OVER 20 SESSIONS`** directly inside **Technicals**, and press **`Enter`** on any factor to expand its scoring rule in plain words (`Esc` collapses the guide first):
+Press **`e`** on Summary (or `PgDn` in **Technicals**) to view **`WHAT WOULD CHANGE IT`** alongside chronological **`THE GRADE OVER 20 SESSIONS`** directly inside Technicals, and press **`Enter`** on any factor to expand its scoring rule in plain words (`Esc` collapses the guide first):
 
-![Why this grade screen showing factor contributions, What Would Change It close threshold, and 20-session grade history](images/stock-why-grade.png)
+![Why this grade inside Stock Technicals showing What Would Change It close threshold and 20-session grade history](images/stock-why-grade.png)
 
 ### Optional Model explanation (`Ask the model`, paid per request)
 With an API key configured and explicit cost confirmation, asks a language model to explain the 7 numbers in plain words — separating verified numeric **Facts (`●`)** from **Interpretation** and storing answers offline for later free reading:

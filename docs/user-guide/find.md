@@ -16,7 +16,7 @@
 
 ## 1. Ready-made Ideas (Best place for beginners, 100% free)
 
-![Find Ideas tab showing 6 ready-made ideas, universe picker, natural-language box, and matched results](images/find-ideas.png)
+![Find Ideas tab showing 6 ready-made ideas, universe picker, Decisions tab, natural-language box, and Backtest eligibility note](images/find-ideas.png)
 
 ### The 6 built-in ideas
 
@@ -29,8 +29,8 @@
 | **5 · Strong trend, pulling back** | `ADX14 > 25` and close within `2%` of `MA20` | Healthy pullbacks inside established trends |
 | **6 · My stocks with a warning** | Held or watched stocks showing a bearish signal today | Quick risk check across your own symbols |
 
-### Example: finding `VN100` bounce setups
-In the screenshot above, searching **`VN100`** with **`Oversold near support`** returns 4 matches (`FPT`, `VHM`, `KDH`, `VIX`), showing each stock's **Grade**, **Close**, **5-day foreign flow**, **why it matched in plain words** (`RSI14 19.0 · 0.4% above support 52.50`), and whether you already watch or hold it (`held 500`).
+### Example: running an Idea across `Watchlist` or `VN100`
+Press **`1`–`6`** (or `Enter` / `R`) on any ready-made Idea to switch to **Results** — showing each matching stock's **Grade**, **Close**, **`20D VAL`** traded value, **why it matched in plain words**, and whether you already watch or hold it *(the `BACKTEST` banner at the bottom also reminds you which single-signal Pick scans hand off to Backtest via `b`)*.
 
 ---
 
@@ -55,7 +55,7 @@ Once approved, the model proposes rules — and **`CHECK THE FILTER`** displays 
 
 Tick any combination of **Lean up** (bullish) and **Lean down** (bearish) signals, choose whether stocks must satisfy **any ticked** or **all ticked** rules, and optionally save frequent setups as reusable custom Ideas:
 
-![Find Pick signals tab showing two-column bullish and bearish checkboxes](images/find-pick-signals.png)
+![Find Pick signals tab showing two-column bullish/bearish checkboxes including Divergence, Min value ≥ 10 bn ₫ filter, and Decisions tab](images/find-pick-signals.png)
 
 | Lean up signals | Lean down signals |
 |---|---|
@@ -74,12 +74,12 @@ Set **`Match`** (*any* / *all* ticked), lookback window (`m`, default `90` days)
 
 **Results** summarizes how many stocks were checked and groups matches cleanly above a selected-stock breakdown:
 
-![Find Results tab showing stocks checked, directional lean counts, matched signal explanations, and support/resistance gauge](images/find-results.png)
+![Find Results tab showing 20D VAL column, liquidity filter exclusions, directional lean counts, matched signal explanations, and support/resistance gauge](images/find-results.png)
 
-**What each section shows (illustrative Watchlist synthetic screen):**
-- **Header & summary count:** Timestamp and total stocks checked (`10 of 10 checked · 3 lean up · 4 lean down · 3 mixed`; `f` filters, `s` sorts, `x` exports, `S` saves an unsaved search + frozen results as a custom idea). Near-support/resistance notes sit in Context and never create matches on their own.
-- **Results table columns:** `STOCK`, `GRADE`, `CLOSE`, `CHG%`, **`LEANS`** (`▲ up 2`, `· mixed`, `▼ down 1`), and **`SIGNALS, IN WORDS`** translating indicator rules into plain English.
-- **Bottom detail panel & price gauge:** Expands *why* the highlighted ticker matched (`VHM`: RSI & MACD bullish divergence on `Thu 12 Nov`), `1.1% above support 62.80 · 3.9% below resistance 66.00`, foreign flow, and a visual **`support ├──────●──┤ resistance`** slider (`Enter` opens **Stock**, `e` opens frozen Evidence).
+**What each section shows (illustrative Watchlist synthetic screen with `Min value ≥ 10 bn ₫`):**
+- **Header & summary count:** Timestamp and total stocks checked (`4 of 4 checked · 1 lean up · 0 lean down · 0 mixed`, beside `Filter: ≥ 10 bn ₫ · 1 of 4 match · 3 skipped under 10 bn ₫`; `f` filters, `s` sorts, `x` exports, `S` saves an unsaved search + frozen results as a custom idea). Near-support/resistance notes sit in Context and never create matches on their own.
+- **Results table columns:** `STOCK`, `GRADE`, `CLOSE`, `CHG%`, **`20D VAL`** (`18.7 bn` matching on `ABC`, while `BEAR`, `NONE`, and `THIN` at `0.2–0.3 bn` read `Below minimum traded value`), **`LEANS`** (`▲ up 2`), and **`SIGNALS, IN WORDS`** translating indicator rules into plain English.
+- **Bottom detail panel & price gauge:** Expands *why* the highlighted ticker matched (`ABC`: RSI & MACD bullish divergence on `Tue 10 Nov`), flags **`Backtest unavailable: the preset cannot apply this liquidity minimum`** because a `Min value` filter is active, lists `2.0% above support 20.14 · 0.5% below resistance 20.64 · flow 5d -48 bn ₫`, and plots a visual **`support ├──────●──┤ resistance`** slider (`Enter` opens **Stock**, `e` opens frozen Evidence).
 
 **Interpreting non-matching stocks (`not matched` vs `not evaluable`):**
 - **Passed technical signal, failed `Min value` (`not matched`):** Suppose `ABC` triggers `Oversold` (`RSI14 = 24.5`), **but** its 20-day average traded value is `4.2 bn ₫` while you set `Min value ≥ 10 bn ₫`. `vnt` evaluated `ABC` cleanly and excluded it because liquidity failed your threshold (`not matched`).
@@ -92,12 +92,12 @@ If you change the universe or settings after a scan finishes, Find clearly flags
 ### Inspecting `Why it matched` (`e`), saving Research decisions & testing in Backtest (`b`)
 Pressing **`e`** on any matched stock opens its frozen **Evidence** screen (`WHY IT MATCHED`), keeping the exact checks from that scan separate from later reruns:
 
-![Find Evidence screen for an eligible single-signal Oversold match showing b backtest handoff and Enter stock page](images/find-backtest-evidence.png)
+![Find Evidence screen for an eligible single-signal Breakout match on ABC showing b backtest handoff and Enter stock page](images/find-backtest-evidence.png)
 
 From a match in **Find**, you have three safe research paths — **none of which place an order**:
 1. **Open the stock with `FROM FIND` preserved (`Enter` or `F2`):** Jumps to **Stock** while keeping an immutable `FROM FIND` banner and **`Open research & evidence`** action at the top, so you can compare the scan's original numbers against live quotes and charts (see [3 · Stock — Connected research](stock.md#connected-research-from-find-source-evidence--saved-decisions)).
 2. **Save and review dated Research decisions:** Press `Enter` on `Open research & evidence` to record `No change`, `Watch`, `Review plan`, or `Plan to act` (with an optional 200-character note), either **account-free** or scoped to a paper account. Browse saved Find and Briefing decisions together in the read-only **`Decisions`** tab (also `:decisions` or Briefing `D`), showing each row's `ORIGIN` (`Find` vs `Briefing`).
-3. **Hand off single-signal scans to Backtest (`b`):** When a **Pick signals** search uses a supported single-signal entry rule without a liquidity minimum (**`Oversold`** → `RSI <30, exit >70`; **`Golden cross`** → `MA cross 20/50`; or **`Breakout`** in Pick v3 / Idea 4 v2 → `20-day breakout`), pressing **`b`** opens **Lab → Backtest** prefilled with that stock, rule, 2-year window, and active paper cost profile — **waiting for `R` before running** (`Esc` returns straight back to Evidence).
+3. **Hand off single-signal scans to Backtest (`b`):** When a **Pick signals** search uses a supported single-signal entry rule without a liquidity minimum (**`Oversold`** → `RSI under 30, exit over 70`; **`Golden cross`** → `MA cross 20/50`; or **`Breakout`** in Pick v3 / Idea 4 v2 → `20-day breakout`, as shown on **`ABC`** above), pressing **`b`** opens **Lab → Backtest** prefilled with that stock, rule, 2-year window, and active paper cost profile — **waiting for `R` before running** (`Esc` returns straight back to Evidence).
    - *Why multi-signal scans, liquidity minimums, and legacy Breakout don't map to `b`:* Searches with an extra signal, a `Min value` threshold, legacy v1 Breakout, or most ready-made Ideas add rules the single Backtest preset cannot reproduce. Instead of silently dropping part of your filter, `vnt` explains inline why `b` refuses that search.
 
 ---

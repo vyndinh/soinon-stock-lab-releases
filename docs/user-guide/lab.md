@@ -26,7 +26,7 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 
 *(New to backtesting? Read [Backtesting theory & how `vnt` tests rules](backtesting.md) for look-ahead bias, `T+2`, shared-pool contention, `Band-deferred` waits, Profit Factor, and Idea Check.)*
 
-![Lab Backtest run view showing equity curve against buy-and-hold, key stats, and rule warnings](images/lab-backtest.png)
+![Lab Backtest Run view comparing rule and holding sparklines, return metrics, exit reasons, and OTHER RULES including RSI under 30, exit over 70](images/lab-backtest.png)
 
 ![Lab Backtest setup comparing 100-share account sizing and band-deferred exit handling](images/lab-backtest-sizing.png)
 
@@ -85,15 +85,15 @@ The **Compare** tab benchmarks all four rules side-by-side from the exact same p
 ### Recommended setup: Blind `Surprise me`
 Leaving Stock and Period on **`< surprise me >`** picks a random watchlist symbol and random 45-day window from the past 3 years with **stock name & dates hidden**, testing your genuine skill rather than your memory (`100,000,000 ₫` isolated replay cash; new setups are **manual practice only** while legacy strategy-replay runs stay readable read-only, and you can optionally **copy one Paper account's guards** — stop-on-every-buy, per-stock cap, and drawdown pause):
 
-![Replay New setup configuring Surprise me blind stock and 45-day window](images/lab-replay-setup.png)
+![Replay New setup configuring Surprise me blind stock, 45-day window, and copied DEMO_01 guards](images/lab-replay-setup.png)
 
-During the session, you see today's opening price (`43.10`), make a decision (`Buy`, `Sell`, `Save stop`, or `Advance day`), and watch indicators recalculate strictly from revealed bars:
+During the session, you see today's opening price (for example **`34.75`** on blind **`Stock A`** below), make a decision (`Buy`, `Sell`, `Save stop`, or `Advance day`), and watch copied **Guards** (`DEMO_01 · marked drawdown 10% · BUY blocked`) enforce limits deterministically whenever a rule triggers:
 
-![Replay live session showing chart revealed up to today's open, current cash/position, and buy/sell/advance actions](images/lab-replay-session.png)
+![Replay live session on blind Stock A showing revealed bars, armed stop, and marked drawdown guard blocking BUY](images/lab-replay-session.png)
 
-When finished, Replay reveals the stock and dates and compares **You vs Simple Rule vs Holding** return and worst drawdown side-by-side:
+When finished, Replay reveals the stock and dates and compares **You vs Simple Rule vs Holding** return, **`Worst drop`**, copied **`Guards from DEMO_01`**, and **`YOUR REASONS`** side-by-side:
 
-![Replay finished result comparing your return and drawdown beside the rule and holding](images/lab-replay-finished.png)
+![Replay finished result comparing your return and Worst drop beside the rule, holding, and copied guards](images/lab-replay-finished.png)
 
 ---
 
@@ -117,9 +117,9 @@ Notice **`20 bars hidden`** hides the future completely. Chart study cleanly sep
 - **`Enter`** immediately saves the default **`BUY`** call on the active chart; press **`Tab`** first to edit **`Call`**, **`Stop`**, **`Target`**, and **`Reason`**, then **`Enter`** to record the edited call.
 - **`n`** reveals the **next 1 hidden bar**, and **`Space`** reveals **5 bars** (`Esc` pauses cleanly and asks `Record`, `Discard`, or `Keep editing` if a call draft is open).
 
-At day `0`, read `MA20 53.05`, `close 48.31`, `RSI14 30`, `volume 1.0×`, and `ATR14 1.65`, then commit your call:
+At day `6` (with `14 bars hidden` ahead and drawn level `L1 50.00` live on the right), read `MA20 52.64`, `close 54.00`, `RSI14 57`, `volume 0.9×`, and `ATR14 2.21`, then commit your call:
 
-![Chart study active screen at day 0 with 20 bars hidden, MA20 and RSI14, and BUY call draft](images/lab-study-call.png)
+![Chart study blind Stock A canvas at day 6 with 14 bars hidden, drawn level L1 50.00 ±1% live touches, and BUY call draft](images/lab-study-call.png)
 
 ### Step 3: Step forward, draw levels (`d`), inspect `Level touches` & `Explain`
 Reveal bars with `n` or `Space` and watch candles unfold against your entry marker (`▲`) and dashed stop/target lines:

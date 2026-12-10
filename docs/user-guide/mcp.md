@@ -103,7 +103,7 @@ Behind the scenes, your chat host talks to `vnt mcp serve` through tightly scope
 
 ![Agent Home Needs you queue where incoming MCP order and decision requests wait safely](images/agent-home.png)
 
-![Paper order Review screen where only you can confirm Place with Enter](images/paper-order-review.png)
+![Paper order Review screen (illustrative 100 FPT ticket) where only you can confirm Place with Enter](images/paper-order-review.png)
 4. **Follow up from chat:**
    > *"Check the status of `VCB` request `mcp_...` in `MAIN`."*
    - Chat calls `get_request_status`, reporting `pending_review`, `declined`, `expired`, `refused`, `submitted` (orders), or `confirmed` (research decisions) — plus the created paper order ID and live fill state (`waiting`, `partly filled`, or `filled`).

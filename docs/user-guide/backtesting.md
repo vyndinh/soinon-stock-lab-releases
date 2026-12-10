@@ -70,12 +70,12 @@ No single indicator works in every market condition. Knowing **when each rule th
 
 ## 5. How to read every backtest metric (with examples)
 
-![Lab Backtest run view showing equity curve against buy-and-hold, key stats, and rule warnings](images/lab-backtest.png)
+![Lab Backtest Run view comparing rule and holding sparklines, return metrics, exit reasons, and OTHER RULES including RSI under 30, exit over 70](images/lab-backtest.png)
 
 ### Core summary table metrics
 - **Return (`Total return MTM` vs `Realized Net`):** Net `%` profit/loss after fees, sell tax, and slippage. **MTM** marks any open position at the final bar's close; **Realized** counts only closed trades.
 - **Holding (`Buy & hold`) & Difference (`Alpha`):** Holding measures the return of buying once at the first tradable post-warmup open and holding until the end; **Difference (`Alpha`)** equals **`strategy return − holding return`**, measured in **percentage points (`pts`)** (`+` means the strategy beat holding; `−` means it trailed).
-  - *Example from the `FPT` Run screenshot above:* `MA cross 20/50` lost **`-9.2%`** while Holding `FPT` lost **`-7.0%`**, giving **`-2.2 pts`** (`-9.2 - (-7.0) = -2.2 pts`). Even though its worst drop was larger (`-12.1%` vs `-9.1%`), it spent `45.8%` of days in the market across `4` losing trades (`0` above zero).
+  - *Example from the `FPT` Run screenshot above:* `MA cross 20/50` lost **`-9.2%`** while Holding `FPT` lost **`-7.0%`**, giving **`-2.2 pts`** (`-9.2 - (-7.0) = -2.2 pts`). Even though its worst drop was larger (`-12.1%` vs `-9.1%`), it spent `46%` of days in the market across `4` losing trades (`0` above zero; `costs 2.0% of capital`).
   - *Example from the `Compare` (`100-sh account`) screenshot below:* Over that same period using `100 M ₫` 100-share sizing, `MA cross 20/50` lost **`-8.8%`** (**`-1.8 pts`** vs `-7.0%` holding) and `RSI under 30, exit over 70` lost **`-12.6%`** (**`-5.5 pts`**), while `20-day breakout` and `Bollinger reversion` did not trigger any trades. Contrast that with [Stock → Backtest](stock.md#6-backtest-preview), where over May–October `MA cross 20/50` lost `-2.4%` vs Holding `-2.7%` (**`+0.4 pts`** — still `0` winning trades, just sitting in cash safely!).
 
 ![Lab Backtest compare tab contrasting all 4 rules against Holding with 30-trade significance flag](images/lab-backtest-compare.png)
