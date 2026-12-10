@@ -44,10 +44,10 @@
 <text x="310" y="523.2" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#005faf">chat</text>
 <polyline points="465,455 465,313" fill="none" stroke="#6151a1" stroke-width="4"/>
 <polygon points="465.0,313.0 471.1,325.6 458.9,325.6" fill="#6151a1"/>
-<text x="366" y="353.2" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#6151a1">context</text>
+<text x="366" y="335.2" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#6151a1">context</text>
 <polyline points="610,313 610,455" fill="none" stroke="#6151a1" stroke-width="4"/>
 <polygon points="610.0,455.0 603.9,442.4 616.1,442.4" fill="#6151a1"/>
-<text x="622" y="353.2" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#6151a1">tool choice / reply</text>
+<text x="622" y="335.2" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#6151a1">tool choice / reply</text>
 <polyline points="702,525 843,525" fill="none" stroke="#005faf" stroke-width="4"/>
 <polygon points="843.0,525.0 830.4,531.1 830.4,518.9" fill="#005faf"/>
 <text x="730" y="503.2" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#005faf">MCP calls</text>
