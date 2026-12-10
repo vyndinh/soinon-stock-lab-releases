@@ -123,7 +123,7 @@ Once that breakout-comparison run completes, Replay reveals `FPT` (`Mon 19 Jan t
 ### Step 2: Inspect revealed bars (`←` `→`), record a call (`Tab` / `Enter`), then reveal (`n` / `Space`)
 Notice **`20 bars hidden`** hides the future completely. Chart study cleanly separates **inspecting past bars** from **revealing future bars**:
 - **`←` `→`** moves an inspection marker across already-revealed bars (`End` returns to the latest revealed bar) without truncating the chart.
-- **`Enter`** immediately saves the default **`BUY`** call on the active chart; press **`Tab`** first to edit **`Call`**, **`Stop`**, **`Target`**, and **`Reason`**, then **`Enter`** to record the edited call.
+- **`Enter` or `Tab`** opens the **`Call`** / **`Stop`** / **`Target`** / **`Reason`** editor on the active chart (pressing **`Enter` inside the editor** records the call, preventing accidental one-key default `BUY` calls).
 - **`n`** reveals the **next 1 hidden bar**, and **`Space`** reveals **5 bars** (`Esc` pauses cleanly and asks `Record`, `Discard`, or `Keep editing` if a call draft is open).
 
 At day `6` (with `14 bars hidden` ahead and drawn level `L1 50.00` live on the right), read `MA20 52.64`, `close 54.00`, `RSI14 57`, `volume 0.9×`, and `ATR14 2.21`, then commit your call:
@@ -197,7 +197,7 @@ In **Your studies** (`S` on Lab Home), `vnt` aggregates across reviewed studies 
 - **`COHORT` & `SIGS` / `20D`:** Setup row (`All VN30 signals`, `VN-Index > MA50`, `VN-Index <= MA50`), deduplicated signal count, and completed `20`-day trades.
 - **`5D MED` / `5D EXC` and `20D MED` / `20D EXC`:** Median `%` return over `5` and `20` sessions plus percentage-point excess (`EXC`) vs `VN-Index`.
 - **`10D HI / LO`:** Median best peak and deepest adverse dip (`excursion`) touched within `10` days of the signal.
-- **`REGIME AT SIGNAL` & `Exclusions`:** Splits `VN-Index > MA50` vs `<= MA50` only when **both cohorts reach at least `30` completed `20D` trades**; otherwise displays `Regime split suppressed: needs >= 30 trades per cohort` (`> MA50: 12, <= MA50: 7`) and lists `Exclusions` (`de-clustered <=5d`, `gaps`, `rewrites`). Press `t` on any setup to launch a blind **Chart Study** drill directly.
+- **`REGIME AT SIGNAL` & `Exclusions`:** Splits `VN-Index > MA50` vs `<= MA50` only when **both cohorts reach at least `30` completed `20D` trades**; otherwise displays `Regime split suppressed: needs >= 30 trades per cohort` (`> MA50: 12, <= MA50: 7`), lists `Exclusions` (`de-clustered <=5d`, `gaps`, `rewrites`), and prints a compact **`Key:`** legend at the bottom summarizing `SIGS`, `20D`, `MED`, `EXC`, and `10D HI/LO`. Press `t` on any setup to launch a blind **Chart Study** drill directly.
 
 ---
 
@@ -206,7 +206,7 @@ In **Your studies** (`S` on Lab Home), `vnt` aggregates across reviewed studies 
 Open **Lab** via `F3` → `6` or `:lab` (`C` opens **Chart study hub** from Market/Stock/Lab; `:replay` lists saved replays; `vnt backtest portfolio` runs pool mode from CLI).
 
 - **Lab Home:** `1`–`4` start workflow · `g` Grade check / Idea Check · `C` / `S` Chart Study hub / Your studies · `Enter` open work · `p` replay same period · `v` compare · `x` export.
-- **Backtest:** `R` run test · `↑` `↓` select rule/field · `s` toggle `unit` vs `100-sh account` sizing · `P` **`Shared-pool`** (`←`/`→` rule, `u` universe `VN30`/`WATCHLIST`, `c` cash, `m` max slots, `Enter` fills) · `d` **`RUN DETAILS`** · `w` run across watchlist (`Ctrl+X` cancels) · `v` compare · `p` replay period · `x` export (CSV/JSON/HTML page).
+- **Backtest:** `R` run test · `↑` `↓` field/rule · `←`/`→` edit · `s` toggle `unit` vs `100-sh account` sizing · `P` **`Shared-pool`** (`←`/`→` rule, `u` universe `VN30`/`WATCHLIST`, `c` cash, `m` max slots, `Enter` fills) · `p` replay period · `v` compare · `d` **`RUN DETAILS`** · `w` run across watchlist (`Ctrl+X` cancels) · `x` export (CSV/JSON/HTML page).
 - **Replay session:** `→` close day & advance 1 bar · `B` buy · `X` sell (`X` again = Close all) · `p` save stop · `f` fast-forward · `q` end now · `R` restart · `x` export.
-- **Chart study:** `←` `→` inspect revealed bars (`End` latest) · `n` reveal 1 bar · `Space` reveal 5 bars · `Enter` save default BUY (`Tab` edit `Call`/`Stop`/`Target`/`Reason` first, then `Enter`) · `d` draw mode (`h` level, `t` trendline, `n` note, `m` measure, `x` then `y` delete, `Enter` on level = **Level touches**) · `l` **Level touches** / `1`–`3` / `Tab` switch Review tabs · `e` explain bar · `r` reveal all · `Ctrl+L` history library · `Esc` pause & save.
+- **Chart study:** `←` `→` inspect revealed bars (`End` latest) · `n` reveal 1 bar · `Space` reveal 5 bars · `Enter` / `Tab` open call editor (`Call`/`Stop`/`Target`/`Reason`; `Enter` inside editor records it) · `d` draw mode (`h` level, `t` trendline, `n` note, `m` measure, `x` then `y` delete, `Enter` on level = **Level touches**) · `l` **Level touches** / `1`–`3` / `Tab` switch Review tabs · `e` explain bar · `r` reveal all · `Ctrl+L` history library · `Esc` pause & save.
 - **Guided practice, Grade check & Idea Check:** `Enter` lock & reveal answer · `Ctrl+P` view Go rule · `g` / `i` / `Tab` switch **Grade check** / **Idea Check** (`↑`/`↓` setup, `←`/`→` `VN30`/`VN100`, `t` launch blind drill) · `r` rerun · `x` export.

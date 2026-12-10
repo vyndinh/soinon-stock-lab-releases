@@ -122,7 +122,7 @@ Passing `Enough? yes` (`>= 30` trades) or seeing a positive confidence interval 
 
 ![Shared-cash VN30 20-day breakout pool backtest showing capital contention, T+2 settlement, and per-stock contributors](images/lab-pool-summary.png)
 
-- **What the picture shows (illustrative example using synthetic test bars):** Running **`20-day breakout`** across synthetic `VN30` bars (`29 Sep 2026 – 13 Nov 2026`, `500,000,000 ₫` pool, `Max 5 slots` = `20%` per slot, `100-sh` round lots, `T+2` cash lock, `20d RS vs VNI` ranking):
+- **What the picture shows (illustrative example using synthetic test bars):** Running **`20-day breakout`** across synthetic `VN30` bars (`29 Sep 2026 – 13 Nov 2026`, `500,000,000 ₫` pool, `Max 5 slots` = `20%` per slot, `100-sh` round lots, `T+2` cash lock, `20d RS vs VNI` ranking; Pool summary spells out **`Max drawdown`** and **`Profit factor`** alongside singular `"1 trade"` / plural trade counts):
   - **`6/30 eligible` meaning:** Only **`6` out of the `30` `VN30` constituents** had sufficient saved daily bars in this test database (`24` were skipped due to missing history) — **never mistake `6/30 eligible` for a complete historical test across all 30 index members!**
   - Across those `6` eligible names, `15` signals fired, **only `5` executed (`33.3%` capture)**, and **`10` signals were skipped** because all `5` slots were filled (`Skipped (slots/cash)`).
   - Pool equity finished at **`511,837,330 ₫` (`+2.4%` net)** vs `466,830,395 ₫` (`-6.6%`) Equal-Wt `VN30`, led by synthetic contributors `MWG (+12.75M ₫)`, `VCB (+8.34M ₫)`, `FPT (+3.73M ₫)` offsetting `SSI (-4.11M ₫)` and `HPG (-8.87M ₫)`.

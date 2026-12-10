@@ -131,7 +131,7 @@ Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons*
 
 Open **Records** via `F3` → `8` or `:records` (`↑` `↓` and `Enter` open rows; `b` backs up immediately).
 
-- **Real holdings (`:portfolio real`):** `←` `→` switch tabs (`Holdings & Plans`, `Closed Trips`, `Real Reasons`) · `Enter` open stock (or expand reason) · `i` CSV import (`Tab`/`↑`/`↓` presets, `e` fix invalid row, `A` confirm save) · `f` log manual BUY/SELL fill · `s` edit planned stop & target · `e` edit · `D` remove · `p` refresh prices · `n` new alert · `b` include in Daily briefing · `r` offline reason re-reads · `h` restore snapshot · `x` export holdings, `Closed Trips`, receipt, or snapshot.
+- **Real holdings (`:portfolio real`):** `←` `→` switch tabs (`Holdings & Plans`, `Closed Trips`, `Real Reasons`) · `Enter` open stock (or expand reason) · `i` CSV import (remains visible in wide `120×32` footers even once rows exist; `Tab`/`↑`/`↓` presets, `e` fix invalid row, `A` confirm save) · `f` log manual BUY/SELL fill · `s` edit planned stop & target · `e` edit · `D` remove · `p` refresh prices · `n` new alert · `b` include in Daily briefing · `r` offline reason re-reads · `h` restore snapshot · `x` export holdings, `Closed Trips`, receipt, or snapshot.
 - **Dividends & Fees & tax (`:fees` / `:tax`):** `n` add dividend · `e` edit · `f` fetch VSDC notices · `r` received this year / refresh · `←` `→` switch year on Fees & tax · `x` export.
 - **Backup & Restore:** `Enter` back up now · `p` pick folder · `←` `→` reminder schedule · `v` verify backup file. To restore, close `vnt` and run in a terminal:
   ```text
