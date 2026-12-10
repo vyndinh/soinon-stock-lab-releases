@@ -2,6 +2,8 @@
 
 Most "AI trading" apps either send vague chat prompts over stale news or hand unsupervised buy/sell power to an opaque black box. Soinon Stock Lab (`vnt`) takes the opposite engineering approach: **an AI model may read frozen facts, reason transparently, coach your trades, and draft proposals — while deterministic Go code handles all math, citations, budgets, limits, stops, and paper execution.**
 
+**Scope:** The validation pipeline below describes Soinon’s built-in model features. An external MCP chat uses the host’s own model and does not automatically pass its prose through Soinon’s citation/wording checks. The local order engine still enforces trading limits. See the [MCP walkthrough](mcp.md).
+
 This guide explains **what LLM features `vnt` supports**, **the theory behind safe AI trading agents**, **how `vnt` prevents hallucinations, prompt injection, and runaway risk**, and **how every AI output is audited afterward**.
 
 *(To open and operate the Agent workspace inside the app, see [7 · Agent](agent.md), [4 · Find](find.md), [2 · Market](market.md), [3 · Stock](stock.md), and [Soinon in Codex and Claude Code](mcp.md).)*
@@ -156,11 +158,15 @@ Two review helpers give deterministic **`$0` Go yardsticks first** before any pa
 
 ![Agent Model log listing saved AI requests, timestamps, costs, and status](images/agent-model-log.png)
 
-Every call made anywhere in `vnt` writes an entry to **Agent → Model log** showing **feature**, **symbol**, **exact micro-USD cost**, **status**, **evidence SHA-256 hash**, **prompt identifier**, and latency — plus a **30-day spend summary**. Answers stay readable for 7 days and cost records stay saved for 30 days.
+Every built-in model call made in `vnt` writes an entry to **Agent → Model log** showing **feature**, **symbol**, **exact micro-USD cost**, **status**, **evidence SHA-256 hash**, **prompt identifier**, and latency — plus a **30-day spend summary**. Answers stay readable for 7 days and cost records stay saved for 30 days.
 
 ### External AI via MCP (`vnt mcp setup | doctor | serve`)
 
-Prefer talking to **Codex**, **Claude Code**, **Claude Desktop**, or **Cursor**? Run `vnt mcp setup --account ACCOUNT` and `vnt mcp doctor --account ACCOUNT` to verify read-only DB compatibility and owner-only (`0700`) `.mcp-inbox` permissions, then connect `vnt mcp serve`. Alongside built-in `/` prompts (which pass **instructions** asking the host model to keep VND math integer-accurate and respect `< 30`-trade and `T+2` disclosures, while Go tools and the order engine enforce every check deterministically), your host gets 8 read-only quant/review tools (`scan_stocks`, `size_from_risk`, `get_portfolio_risk`, `get_level_touches`, `list_saved_decisions`, `get_trade_review`, `get_reason_ledger`, `preview_backtest`), script-free inline SVG charts (`soinon://chart/<id>.svg`, public price/rule curves only with zero private cash), and safe queues (`queue_research_decision`, `request_paper_order`) surfacing under `Needs you`—where `e` copies a queued chat order into an editable local draft before any `Place` confirmation. See [Soinon in Codex, Claude Code, Desktop and Cursor](mcp.md).
+MCP connects your own **Codex**, **Claude Code**, **Claude Desktop** or **Cursor** chat to local Soinon tools. Start with `vnt mcp setup --account DEMO_01` and `vnt mcp doctor --account DEMO_01`; setup prints registration snippets, while doctor checks local readiness. Neither enables chat orders automatically.
+
+The host can use five reusable prompts, read saved stock/decision/trade facts, calculate a size, preview an order, and read public SVG chart resources. A queued order needs **Review → Tab → Enter on Place**; a queued Research note needs **Tab → Enter on Confirm** and creates no order. Pressing `e` on a pending order first declines that immutable request, then opens a separate editable local draft.
+
+**External chat is a different validation and billing path:** MCP prompts supply instructions, not a guarantee that the host’s free-form answer has passed `CheckNumerals` or the built-in Agent’s wording checks. Compare its answer with returned dated tool values. Host model charges belong to the host/provider and do not appear in Soinon’s Agent → Model log. Go sizing and execution checks remain local. See the [complete MCP examples and connection guide](mcp.md).
 
 ---
 

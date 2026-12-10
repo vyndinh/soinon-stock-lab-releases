@@ -72,7 +72,9 @@ cost nothing**. These optional features call a language model and are
 Before a request, the app shows what will be sent and its estimated cost,
 and waits for you to confirm. Some requests need the typed word `send`.
 News and notes included in a request are sent as quoted data. Agent → Model
-log lists every request with its cost.
+log lists these built-in model requests with their costs. External MCP chat
+usage is billed and recorded by its host/provider instead; see the
+[MCP permissions and data guide](mcp.md).
 
 To turn model features on, set `OPENAI_API_KEY` in your shell or in a `.env`
 file in the folder you start `vnt` from. Never put the key in a command argument

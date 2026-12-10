@@ -70,7 +70,7 @@ Examples use illustrative, offline data. Most screenshots show populated inputs 
    - [1 · Today](today.md) · [2 · Market](market.md) · [3 · Stock](stock.md) · [4 · Find](find.md) · [5 · Paper](paper.md) · [6 · Lab](lab.md) · [7 · Agent](agent.md) · [8 · Records](records.md).
    *(Every chapter explains **purpose → benefits/stories → screen images & examples first**, and puts **navigation & keyboard controls cleanly at the bottom** once you know what each screen is for.)*
 3. **Optional integrations & safety reference**:
-   - [Soinon in Codex, Claude Code, Desktop and Cursor](mcp.md) — Connect local AI chats (`vnt mcp setup | doctor | serve`) with built-in `/` prompts, 8 quant/review tools, inline SVG charts, queued Research decisions, and TUI-confirmed order requests.
+   - [Soinon in Codex, Claude Code, Desktop and Cursor](mcp.md) — Set up a local chat, choose among the prompts and tools, and follow illustrated Paper-order and Watch-note workflows, worked sizing math, data-freshness checks and recovery examples.
    - [Command line](command-line.md) — `vnt` CLI commands for scripting, diagnostics, and database recovery.
    - [Safety and your data](safety-and-data.md) — Paper-only guarantees, local SQLite storage, model costs, and hard limits.
 

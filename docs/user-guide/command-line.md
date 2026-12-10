@@ -110,8 +110,8 @@ vnt scan --help
 | `vnt scan` | Scan stock codes, files, or watchlist groups with filters and export |
 | `vnt brief` | Print daily briefing (`--refresh`, `--account`, `--json`, `--mark-reviewed`) |
 | `vnt brief --agent` | Show saved research brief (`--provider-consent` + typed confirmation for new model calls) |
-| `vnt mcp setup [--account ACCOUNT]` | Check DB & `.mcp-inbox` readiness and print snippets for Codex, Claude Code, Claude Desktop & Cursor |
-| `vnt mcp doctor [--account ACCOUNT]` | Verify read-only DB compatibility, `.mcp-inbox` `0700` permissions, and `--account` access without starting the server |
+| `vnt mcp setup [--account ACCOUNT]` | Check local readiness and print host-registration snippets; does not register the host or enable order requests |
+| `vnt mcp doctor [--account ACCOUNT]` | Check read-only DB compatibility, owner-only inbox permissions and account access; missing-inbox WARN / order-requests OFF can be normal |
 | `vnt mcp serve` | Launch local STDIO MCP server for [Codex, Claude Code, Desktop & Cursor](mcp.md) |
 | `vnt alert ls` | List alerts & trigger history (`ack`, `rearm`, `rm`, `export`) |
 

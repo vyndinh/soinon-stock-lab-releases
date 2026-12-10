@@ -2,7 +2,25 @@
 
 Connect a local **Codex**, **Claude Code**, **Claude Desktop**, or **Cursor** chat directly to Soinon Stock Lab (`vnt`) through the **Model Context Protocol (MCP)**. Use built-in `/` prompts, run saved-data quant and trade-review tools, view script-free inline SVG charts, troubleshoot missing quotes, queue research decisions (`Needs you`), and send time-limited paper-order drafts to `vnt`'s TUI for final human confirmation — all while your TUI remains open beside the chat.
 
-Your chat host supplies the AI model through its own sign-in and usage plan (requiring **no OpenAI API key inside `vnt`**). MCP opens your SQLite database **read-only**, **never exposes credentials, real holdings, SQL, or file paths**, and **never places an order or writes a research note from chat** without you pressing **Place** or confirming inside `vnt`.
+**MCP is the connection, not another trading model.** Your chat host supplies the AI model through its own sign-in and usage plan (requiring **no OpenAI API key inside `vnt`**). MCP opens your SQLite database **read-only**, **never exposes credentials, real holdings, SQL, or file paths**, and **never places an order or writes a research note from chat** without you pressing **Place** or confirming inside `vnt`.
+
+
+New to MCP? Start with [Connect a chat host](#4-connect-codex-claude-code-claude-desktop-or-cursor), then try the read-only morning check before enabling order requests. Examples below are illustrative; a passing preview depends on your own account, session and current quote.
+
+Read [the tool guide](#2-built-in--prompts-quant-tools--inline-svg-charts) to choose a tool, or jump to the [paper-order walkthrough](#situation-5--follow-one-paper-order-from-chat-to-an-accepted-unfilled-order), [Watch-note walkthrough](#situation-6--save-a-watch-note-without-placing-any-order), [sizing example](#situation-7--calculate-a-size-then-check-whether-this-account-can-actually-buy-it), or [troubleshooting](#troubleshooting-by-symptom).
+
+```text
+Your question in chat
+        | host selects a tool
+        v
+Local vnt MCP server -> saved facts / Go calculations -> dated answer in chat
+        |
+        | only if you ask to queue an order or note
+        v
+Needs you in vnt -> you review and confirm -> Paper order or saved Research note
+```
+
+**Three different things:** a *prompt* is a reusable set of instructions for the host model; a *tool* reads or calculates something (two tools can queue requests); a *resource* is supporting content such as a chart. Chat explanations are written by the host model. The server does not automatically apply the built-in Agent's numeric-citation or wording validators to that free-form chat answer. Check the tool's dated values; execution checks remain enforced locally.
 
 ---
 
@@ -20,7 +38,19 @@ Your chat host supplies the AI model through its own sign-in and usage plan (req
 ## 2. Built-in `/` prompts, Quant tools & Inline SVG charts
 
 ### Built-in `/` prompts (`prompts/list`)
-Soinon exposes five MCP prompts (`morning-triage`, `thesis-check`, `plan-and-preview-order`, `trade-postmortem`, and `rule-comparison`). Each prompt returns structured **guardrail instructions** asking the host model to follow integer `VND` sizing, `T+2` settlement, `< 30`-trade disclosures, and `quoted_*` text isolation — **while deterministic arithmetic, risk limits, and order checks are enforced by Soinon's Go tools and paper order engine**.
+Soinon exposes five MCP prompts:
+
+| Prompt | Use it when… | Useful input |
+|---|---|---|
+| `morning-triage` | You want a saved-data morning checklist | Optional `account` |
+| `thesis-check` | You want to compare a stock's facts with earlier notes | `symbol`; optional `account` |
+| `plan-and-preview-order` | You want sizing followed by an account-specific preview | `symbol`; provide `account` for the preview |
+| `trade-postmortem` | You want to understand a closed Paper trade | Provide `account`; optional `symbol` |
+| `rule-comparison` | You want built-in rules compared on saved history | `symbol`; optional `days` (calendar days) |
+
+Host interfaces differ: MCP does not require a particular slash-command menu. In Claude Code, type `/` and select the connected server's prompt; `/mcp__soinon__morning-triage DEMO_01` is another supported form. In a host without a prompt picker, ask the same question in plain language and name the tools you want. [MCP prompt behavior](https://modelcontextprotocol.io/specification/2025-06-18/server/prompts), [Claude Code commands](https://code.claude.com/docs/en/mcp#use-mcp-prompts-as-commands).
+
+ Each prompt returns structured **guardrail instructions** asking the host model to follow integer `VND` sizing, `T+2` settlement, `< 30`-trade disclosures, and `quoted_*` text isolation — **while deterministic arithmetic, risk limits, and order checks are enforced by Soinon's Go tools and paper order engine**.
 
 ### What the chat AI can see and do (Read-only, Quant/Review & Inbox tools)
 
@@ -29,27 +59,59 @@ Behind the scenes, your chat host talks to `vnt mcp serve` through tightly scope
 1. **`get_briefing`:** Captures one frozen briefing (`report_id`) of your watchlist and permitted `--account` paper holdings from saved local data.
 2. **`get_stock_review`:** Inspects one stock inside that `report_id` — expected session vs latest saved session, `price_status` (`current`, `behind_expected_session`, or `unavailable`), 60-session coverage, and gap/limitation reasons.
 3. **`get_stock`:** Reads the latest quote, last **30 daily bars**, the Go-computed grade & 7-factor breakdown, coverage, and an inline SVG chart link (running at most a bounded public fetch if saved bars are behind for a listed stock without altering SQLite).
-4. **`get_saved_decision`:** Reads a stock's saved decision revisions (`v1`, `v2`, …), timestamps, evidence references, and **verbatim quoted notes**.
-5. **`scan_stocks`, `size_from_risk`, `get_portfolio_risk`, `get_level_touches`, `list_saved_decisions`, `get_trade_review`, `get_reason_ledger`, `preview_backtest`:** Eight read-only quant & review tools running locally over saved bars and permitted paper accounts (`100`-share lots, exchange ticks, fees/`0.10%` sell tax, `ATR14` stop multiple, `T+2 13:00` settlement, portfolio heat, `Settling (T+2)`, `±1%` level touches, listed decisions with verbatim `quoted_note`, closed trade post-mortems, and normalized backtest comparisons).
+4. **`get_saved_decision`:** Reads older **Daily Briefing decision notes**, by numeric ID or recent symbol list, including saved close, time and quoted note. It is not the reader for newer Research revisions; use `list_saved_decisions` for those.
+5. **Eight quant/review tools:** Their different jobs and limits are explained in the table below; they do not all expose the full TUI feature set.
 6. **`preview_paper_order`:** Runs the **exact same dry-run check** as TUI Paper Review (`buy`/`sell`, quantity, day limit in `VND`, optional `stop_loss_vnd`, `target_vnd`, `place_protection`), returning `floor_vnd`, `ceiling_vnd`, fees/tax, remaining cash/sellable shares, or exact refusal reasons.
-7. **`request_paper_order` & `queue_research_decision`:** Writes a time-limited request (`5 minutes`, max `3` pending) into owner-only (`0700`) `.mcp-inbox` with an `idempotency_key` (`pending_review`). Nothing submits until you confirm in the TUI (or press `e` to edit an order draft locally).
+7. **`request_paper_order` & `queue_research_decision`:** Queues a time-limited request (`5 minutes`; orders: `3` per account, Research notes: `3` per account/watchlist scope) into owner-only (`0700`) `.mcp-inbox` with an `idempotency_key` (`pending_review`). Nothing submits until you confirm in the TUI (or press `e` to edit an order draft locally).
 8. **`get_request_status`:** Polls whether a `request_id` is `pending_review`, `declined`, `expired`, `refused`, `submitted` (orders), or `confirmed` (research decisions).
 
+### Read the units before comparing numbers
+
+| Field / display | Unit and example |
+|---|---|
+| Order inputs `limit_price_vnd`, `stop_loss_vnd`, `target_vnd`; quote `last_vnd` | Integer dong: `42900` = **42,900 ₫** = TUI **42.90** kVND |
+| Daily bar `open_kvnd`, `high_kvnd`, `low_kvnd`, `close_kvnd` | Thousands of dong: `close_kvnd: 42.9` is the same price as `last_vnd: 42900` |
+| `quantity`, `shares`, bar `volume` | Shares, not lots; `500` shares = five 100-share board lots |
+| `risk_pct` | Percent: `0.8` means 0.8% of capital |
+| Guard/fee fields ending `_bps` | Basis points: `2500` = 25%; `15` = 0.15% |
+| Scan `min_avg_value_bn` | Billions of dong: `10` means a 20-session average traded value of at least 10 billion ₫ |
+
+A timestamp ending in `Z` is UTC: **`03:00Z` = `10:00` ICT**. Some settlement timestamps explicitly include `+07:00`. Compare time zones as well as dates before concluding a quote is fresh or a deadline passed.
+
+### The eight quant/review tools, in plain English
+
+| Tool | What it helps you understand | Boundary to remember |
+|---|---|---|
+| `scan_stocks` | Which saved stocks match technical signals, a score, or a liquidity threshold | Saved bars only; no fetching or saved Find search is created. Up to 50 explicit symbols. It is not the six-Idea cohort backtest. |
+| `size_from_risk` | How many 100-share lots fit a chosen loss budget after modeled fees and sell tax | Calculator, not permission to buy. It does not enforce the account's sector/heat caps or verify current price bands, cash availability or a future fill. Preview the exact order next. |
+| `get_portfolio_risk` | Cash, marked holdings, decline to saved stops, no-stop symbols and settling lots | Current output is a **partial Risk snapshot**. It does not expose the full portfolio-heat calculation or sector/heat guard settings shown in Paper → Risk. Review those in the TUI; the order engine still enforces them. |
+| `get_level_touches` | What happened when price revisited levels you actually saved | Uses saved levels and completed bars with a ±1% zone. No saved level means no touch history; it does not invent support/resistance. |
+| `list_saved_decisions` | Your dated Briefing, Find, calculator and MCP notes in one list | Returns origin, note and available revision/archived metadata. For full original Research evidence or history, open the decision in the TUI. |
+| `get_trade_review` | Net outcome, plan, amendments, holding sessions and reasons for a closed Paper round-trip | Defaults to the latest closing time. A missing planned stop can make `R` unavailable. Real Holdings trades are excluded. |
+| `get_reason_ledger` | How grouped reasons followed through over 5/20 sessions | Descriptive outcomes, not proof of causation. Missing history or small samples remain limitations. |
+| `preview_backtest` | What a built-in rule did on saved completed daily bars | A temporary **unit-compounding** preview, not a saved Run. No `100-sh account` sizing or shared-cash pool controls are exposed here; use Lab or the CLI for those. |
+
+**Two note readers:** `get_saved_decision` accepts a numeric Briefing ID (for example `12`); the combined list marks it as `briefing:12`. Newer Research IDs are opaque strings, often with a `v1`/`v2` revision. Do not pass those strings to the older numeric-ID tool.
+
 ### Script-free Inline SVG Charts (`soinon://chart/<id>.svg`)
-`get_stock` and `preview_backtest` also expose script-free `image/svg+xml` charts plotting **public daily candles or normalized rule curves only** — never embedding your private account balances or dong holdings.
+`get_stock` and `preview_backtest` also expose script-free `image/svg+xml` charts plotting **public daily candles or normalized rule curves only** — never embedding your private account balances or holdings amounts.
+
+Ask: *“Read FPT with `get_stock`, then open the returned `chart_resource`. If you cannot display it, summarize its dated numeric facts.”* `soinon://...` is an MCP resource URI, not a browser URL or a file to open in Finder. The host reads it through MCP `resources/read`; some hosts display SVGs, others show a resource attachment or text only. Missing inline rendering does not mean the underlying stock tool failed.
+
+Charts live only in that server connection's memory: at most `16`, expiring after `2 hours`, and lost on restart. Re-run the originating tool for a fresh resource. A stock chart can include more saved bars than the last 30 rows returned as text. A normalized backtest curve compares relative performance, not your private Paper account balance.
 
 ---
 
 ## 3. Real-world stock trading situations & worked MCP examples
 
 ### Situation 1 · Morning pre-market check & stale-price triage (`08:45 ICT`)
-**Context:** Before HOSE opens at `09:00 ICT`, you want a 30-second health summary of your watchlist and active paper book (`MAIN`), including spotting any stock missing yesterday's close.
+**Context:** Before HOSE opens at `09:00 ICT`, you want a 30-second health summary of your watchlist and active paper book (`DEMO_01`), including spotting any stock missing the previous completed trading session (which is not always yesterday).
 
 - **Prompt to Codex / Claude Code:**
-  > *"Use `soinon` to brief me on my watchlist and paper account `MAIN`. List any holdings near a stop or big mover, and if any stock is missing the latest close, run `get_stock_review` to tell me its exact `price_status`, latest retained session, and limitation reason."*
+  > *"Use `soinon` to brief me on my watchlist and paper account `DEMO_01`. List any holdings near a stop or big mover, and if any stock is missing the latest close, run `get_stock_review` to tell me its exact `price_status`, latest retained session, and limitation reason."*
 - **What happens:**
-  1. Chat calls `get_briefing(account: "MAIN")`, receiving a frozen `report_id` and compact change list.
-  2. For any stock marked behind expected session (say `VNM`), chat calls `get_stock_review(report_id, symbol: "VNM")` and reports whether yesterday's close wasn't fetched yet (`behind_expected_session`), plus exact `coverage` (`saved_closes` out of `60`).
+  1. Chat calls `get_briefing(account: "DEMO_01")`, receiving a frozen `report_id` and compact change list.
+  2. For any stock marked behind expected session (say `VNM`), chat calls `get_stock_review(report_id, symbol: "VNM")` and reports whether the previous completed session wasn't fetched yet (`behind_expected_session`), plus exact `coverage` (`saved_closes` out of `60`).
   3. You see immediately in plain English whether `VNM` just needs a quick refresh (`f` inside TUI `:brief`) before the bell rings.
 
 ---
@@ -58,65 +120,159 @@ Behind the scenes, your chat host talks to `vnt mcp serve` through tightly scope
 **Context:** `FPT` dips `-2.4%` in the morning session. Instead of panicking or chasing blindly, you want to check today's price/grade context alongside the exact reason you noted two weeks earlier.
 
 - **Prompt to Codex / Claude Code:**
-  > *"Look up `FPT` in `soinon`. Show the quote observation time, current price, last 5 daily bars vs volume, and the 7-factor grade breakdown. Also pull my recent saved decision notes for `FPT` in `MAIN` so I can compare today's market action against what I originally wrote."*
+  > *"Look up `FPT` in `soinon`. Show the quote observation time, current price, last 5 daily bars vs volume, and the 7-factor grade breakdown. Also pull my recent saved decision notes for `FPT` in `DEMO_01` so I can compare today's market action against what I originally wrote."*
 - **What happens:**
-  1. Chat calls `get_stock(symbol: "FPT")` for the dated quote, 30 daily bars, and factor contributions (whether `MA20`, `MA50`, `RSI14`, `MACD`, `Volume`, and `Foreign flow` help or hurt).
-  2. Chat calls `get_saved_decision(account: "MAIN", symbol: "FPT")` and quotes your old decision timestamp, close at that time, and verbatim note (for example: *"Entry above MA20; invalid if close drops below 53.90 (MA50)"*).
-  3. You get an objective side-by-side comparison free of hindsight bias — and since `soinon` passes units cleanly, remember **`100,000 VND` in MCP equals `100.00` on `vnt`'s `kVND` screen**.
+  1. Chat calls `get_stock(symbol: "FPT")` for the dated quote, up to 30 daily rows, and the available score factors. A missing factor remains unavailable, not a zero contribution.
+  2. Chat calls `list_saved_decisions(account: "DEMO_01", symbol: "FPT")` and quotes the decision origin, timestamp, available revision and verbatim note (for example: *"Entry above MA20; invalid if close drops below 53.90 (MA50)"*).
+  3. You get a dated side-by-side comparison rather than a newly invented explanation of your old note — and since `soinon` passes units cleanly, remember **`100,000 VND` in MCP equals `100.00` on `vnt`'s `kVND` screen**.
 
 ---
+
+**“Observed now” is not “priced now.”** `observed_at` is when the server assembled the answer; `quote.received_at`, the quote's source time, `latest_retained_session`, and `bars_received_at` describe the underlying data. `get_stock` can retain an older saved quote even when it fetches missing bars. Ask the host to report these dates rather than call every returned price “live.” A chart or grade is not an executable quote.
+
+**Saved-level example:** If you saved a level at `50,000 VND` (`50.00` kVND), `get_level_touches` uses a ±1% zone: **`49,500–50,500 VND`**. A revisit can turn back, cross, gap across, or remain in the zone. These are observations of saved bars, not a promise of support on the next visit. An empty level list can simply mean you have not saved a level for that stock. See [Level touches](chart-reading.md).
 
 ### Situation 3 · Testing position size, price bands & stop math before placing (`13:45 ICT`)
 **Context:** `VCB` looks constructive near `62,000 VND` (`62.00` kVND). You want to buy `200` shares with a `59,500 VND` stop and `67,000 VND` target using bracket protection — and check whether trying `500` shares would trigger your account concentration guard.
 
 - **Prompt to Codex / Claude Code:**
-  > *"In paper account `MAIN`, preview buying `200 VCB` at a day limit of `62,000 VND` with `stop_loss_vnd: 59,500`, `target_vnd: 67,000`, and `place_protection: true`. Then also preview `500 VCB` at the same prices so I can compare fees, daily price bands, and whether any risk limit blocks the larger size. Do not queue an order request yet."*
+  > *"In paper account `DEMO_01`, preview buying `200 VCB` at a day limit of `62,000 VND` with `stop_loss_vnd: 59,500`, `target_vnd: 67,000`, and `place_protection: true`. Then also preview `500 VCB` at the same prices so I can compare fees, daily price bands, and whether any risk limit blocks the larger size. Do not queue an order request yet."*
 - **What happens:**
   1. Chat calls `preview_paper_order` twice (`quantity: 200`, then `quantity: 500`).
   2. Notice MCP requires **exact `VND` per share** (`62000`, not `62.00`).
-  3. For `200 VCB`, Soinon returns `floor_vnd`, `ceiling_vnd`, estimated broker commission, total cash reserved, and confirms bracket stop/target checks pass. For `500 VCB`, if your single-stock weight cap or cash balance would be exceeded, Soinon returns the exact TUI refusal message — costing you `0 ₫` and leaving zero unwanted drafts.
+  3. If the `200 VCB` terms pass against your actual state, Soinon returns the supplied price bands, estimated commission/reserve and protection checks; otherwise read its refusals. No cash is reserved by a preview. For `500 VCB`, if your single-stock weight cap or cash balance would be exceeded, Soinon returns the exact TUI refusal message — costing you `0 ₫` and leaving zero unwanted drafts.
 
 ---
 
 ### Situation 4 · Avoiding a `T+2` settlement lock or limit-band mistake on a rally sell (`10:15 ICT`)
-**Context:** You bought `300 GEX` two sessions ago at `25,000 VND`. Today `GEX` spikes `+5.5%` in the morning, and you ask chat to preview selling everything right now.
+**Context:** You bought `300 GEX` two sessions ago at `25,000 VND`. Today `GEX` reaches an illustrative `26,400 VND` (`+5.6%` versus a `25,000 VND` reference) in the morning, and you ask chat to preview selling everything right now.
 
 - **Prompt to Codex / Claude Code:**
-  > *"Preview selling `300 GEX` in `MAIN` at `28,000 VND` (`day` limit) and tell me right away if `T+2` settlement or today's price band stops the order."*
+  > *"Preview selling `300 GEX` in `DEMO_01` at `26,400 VND` (`day` limit) and tell me right away if `T+2` settlement or today's price band stops the order."*
 - **What happens:**
-  1. `preview_paper_order(account: "MAIN", symbol: "GEX", side: "sell", quantity: 300, limit_price_vnd: 28000)` inspects real settled share counts in SQLite (`T+2 13:00` settlement clock) and today's `ceiling_vnd` / `floor_vnd`.
+  1. `preview_paper_order(account: "DEMO_01", symbol: "GEX", side: "sell", quantity: 300, limit_price_vnd: 26400)` inspects real settled share counts in SQLite (`T+2 13:00` settlement clock) and today's `ceiling_vnd` / `floor_vnd`.
   2. If shares bought on `T` settle today at **`13:00 ICT`**, Soinon immediately catches why selling `300` at `10:15 ICT` is blocked right now and prints the exact sellable share count (`0`) vs settling shares (`300`), preventing guesswork until `13:00 ICT`.
 
 ---
 
-### Situation 5 · End-to-end chat-to-TUI paper trade execution (`request_paper_order` → `Needs you`)
-**Context:** Your `200 VCB` preview passed cleanly, and you want the AI chat to send the draft to your open `vnt` window so you can glance at the candlestick chart and confirm with one action.
+### Situation 5 · Follow one paper order from chat to an accepted, unfilled order
 
-1. **One-time setup per account in TUI:** Open **Agent**, choose `MAIN`, press `o`, then `y` to allow chat order requests (stays off after an account reset).
-2. **Ask the chat to queue the request:**
-   > *"Ask `soinon` to queue a paper buy request for `200 VCB` in `MAIN` at limit `62,000 VND`, stop `59,500 VND`, target `67,000 VND`, with bracket protection on."*
-   - Chat calls `request_paper_order` with a unique `idempotency_key` and returns `request_id` (`mcp_...`), `status: "pending_review"`, and the **5-minute expiration time**. *(If your chat host asks you to confirm running the tool, approving the tool call only queues `.mcp-inbox`; no order is placed yet.)*
-3. **Review and place inside `vnt` TUI:**
-   - Your open screen stays undisturbed, while **`Needs you`** on **Agent Home** (and the top-bar yellow `N needs you` count + optional `--notify` / `:notify` local alerts) surfaces the waiting request.
-   - Select it → `Enter` opens the exact **Paper order Review** ticket → verify fees/stop/chart → press **`Tab`** to **Place** → **`Enter`**, **`N`** to decline, or **`e`** to decline the chat request and copy its terms into an editable local draft.
-   - Soinon re-checks session state, cash, price bands, and limits at the moment you press **Place**. *(Notice in the reference screens below how queued proposals appear on [Agent Home](agent.md#1-agent-home) and confirm on [Paper Review](paper.md#3-placing-a-planned-order-1-edit--2-review--3-result).)*
+This separate screenshot walkthrough uses **Wednesday 16 September, 10:00 ICT**, `DEMO_01`, and **`100 FPT` at a DAY limit of `42,900 VND`**, stop `41,000`, target `45,000`. The current ask is `43,050`, so a `42,900` buy limit waits rather than paying the higher ask. All figures are offline examples.
 
-![Agent Home Needs you queue where incoming MCP order and decision requests wait safely](images/agent-home.png)
+1. **Allow requests once:** In TUI Agent Home select the ordinary account, then `o` → `y`. This enables requests for that account lifetime; it does not place an order. The host registration must also include `--account DEMO_01`.
+2. **Preview, then ask to queue:**
 
-![Paper order Review screen (illustrative 500 FPT ticket) where only you can confirm Place with Enter](images/paper-order-review.png)
-4. **Follow up from chat:**
-   > *"Check the status of `VCB` request `mcp_...` in `MAIN`."*
-   - Chat calls `get_request_status`, reporting `pending_review`, `declined`, `expired`, `refused`, `submitted` (orders), or `confirmed` (research decisions) — plus the created paper order ID and live fill state (`waiting`, `partly filled`, or `filled`).
+   > Use `soinon` to preview 100 FPT in DEMO_01 at limit 42900 VND, stop 41000, target 45000, bracket protection on. Explain any failed checks first. If the preview is ready, ask me before queueing the same terms.
 
-### Situation 6 · Queuing a Research decision & recovering expired/refused requests
-- **Research-decision queue (`queue_research_decision`):** Ask chat *"Save a `watch` Research decision for `FPT` in `MAIN` noting the `MA50` test."* `vnt` writes a time-limited item to `.mcp-inbox`, surfaces it under **`Needs you`** (`N needs you` badge), and saves the immutable **`v1` Research decision** only when you press **`A` / `Enter` Confirm** in the TUI (zero orders created).
-- **Expired or refused request recovery:** Every queued MCP order or decision expires after **5 minutes** if unreviewed (`status: "expired"`), or becomes **`refused`** if live TUI checks fail on submission (e.g., settled cash dropped or `14:30` continuous cutoff passed). Expired and refused items leave the pending queue (and pressing `e` is restricted strictly to **pending, unexpired order requests** — pressing `e` on an expired request logs expiry and closes it without creating a draft).
-  - *To recover an expired/refused paper order:* Re-run `preview_paper_order` with updated terms and ask chat to submit a fresh `request_paper_order` with a **new `idempotency_key`** (since `expired`/`refused` requests never retry silently), or enter a fresh ticket manually inside **Paper**.
-  - *To recover an expired/refused research decision:* Ask chat to call `queue_research_decision` with a **new `idempotency_key`**, or save your note directly via **Stock → `Open research & evidence`** in the TUI.
+   The host uses the fields below. This is a **tool-argument example**, not a shell command:
+
+   ```json
+   {
+     "account": "DEMO_01",
+     "symbol": "FPT",
+     "side": "buy",
+     "quantity": 100,
+     "limit_price_vnd": 42900,
+     "stop_loss_vnd": 41000,
+     "target_vnd": 45000,
+     "place_protection": true
+   }
+   ```
+
+   `preview_paper_order` returns `ready`, `checks`, `refusals` and an `estimate`. `ready: false` can be a successfully delivered tool result with blocked trading checks, not a connection error. Read the reasons. For this example, `100 × 42,900 + 6,435` buy commission gives **`4,296,435 ₫`** estimated cost.
+
+   To queue, `request_paper_order` takes the same fields plus a new `idempotency_key`, such as `fpt-demo-20260916-1000`. The response contains an opaque `request_id`, `pending_review` and an expiry. Host permission to call that tool approves **queueing only**.
+3. **Open Needs you:** The illustrated queue contains both an order and a separate Research-note request. Arrival leaves your current screen/focus alone. The static `until 10:05` means the five-minute deadline on this computer's clock, not a recommendation to rush.
+
+![MCP Needs you showing a 100 FPT day-limit order request and a separate FPT Watch note awaiting human review](images/mcp-needs-you.png)
+
+The `Model spend ... 0 requests` line counts Soinon’s built-in model calls, not this external chat. Your chat host may charge for its own model usage even while that local count remains zero.
+
+4. **Review the order:** Select its row and press `Enter`. The **From chat** line distinguishes this immutable request from an ordinary local draft. Read the money, protection and checks; use `End` if necessary to reach the final rows. `Enter` on its own does not approve it. Press `Tab` to select **Place paper order**, then a separate `Enter` to submit. Go reruns the checks using the state at submission.
+
+![MCP order Review showing exact FPT limit and bracket terms, 4,296,435 dong cost, checks, expiry and separate Place confirmation](images/mcp-order-review.png)
+
+In this example, a stop-price exit would net **`-206,685 ₫`**, while a target-price exit would net **`+192,315 ₫`**, so the displayed reward/risk is about **`0.9×`** after fees and tax. `0.0% of equity` is display rounding on a large account, **not zero possible loss**. `2.3 usual days` compares the stop distance with saved ATR14 volatility; it is not a prediction or protection against a gap. See [Risk management](risk-management.md).
+
+| Review key | What happens |
+|---|---|
+| `Esc` | Keeps the request waiting until its original expiry |
+| `N` | Declines the request; creates no order |
+| `e` | Records the chat request as **declined**, then copies its terms to an editable **local** draft; saving/placing that draft is a separate action |
+| `Tab` then `Enter` on Place | Submits the exact reviewed terms after fresh checks; acceptance still does not guarantee a fill |
+
+5. **Read the Result and receipt:** This order is **WAITING**, with **zero shares filled**, because its buy limit is below the ask. Cash is reserved only after submission, not while it is merely queued. The bracket exits arm when filled shares settle; in this example that is **Friday 18 September at 13:00**. Until then there is no active stop protection on those unsettled shares.
+
+![MCP order Result showing WAITING, not filled yet, 4,296,435 dong reserved and the next available actions](images/mcp-order-result.png)
+
+6. **Ask chat for status:** *“Check this request_id in DEMO_01. Separate request status from order status and filled quantity.”* `get_request_status` may return request `status: "submitted"` alongside `order.status: "pending"`, `quantity: 100` and `filled_quantity: 0`. **Submitted means accepted into Paper, not bought.** Keep `vnt` running for matching; manage a submitted order under Paper → Orders. Declining the old chat request cannot cancel an already submitted order.
+
+### Situation 6 · Save a Watch note without placing any order
+
+Ask: *“Queue a Watch Research note for FPT in DEMO_01: ‘Watch the 41.00 level; check again after the close.’ Save no order.”* `queue_research_decision` accepts the fields below:
+
+```json
+{
+  "account": "DEMO_01",
+  "symbol": "FPT",
+  "choice": "watch",
+  "note": "Watch the 41.00 level; check again after the close.",
+  "idempotency_key": "fpt-watch-20260916"
+}
+```
+
+- The account must be permitted, but **chat order requests can remain off** for a Research note. Omit `account` to use the separate watchlist scope.
+- `no_change`, `watch`, `review_plan` and `plan_to_act` are decision labels, not engine commands. Even **Plan to act** places no order. Notes are single-line text up to `200` characters.
+- Under Needs you, select the **Chat note** row. The **CHAT DECISION REQUEST** panel shows the proposed choice/note and **FROM MCP** evidence. `Enter` alone does not save it: `Tab` selects **Confirm & save decision**, then `Enter` confirms. `n` declines; `Esc` keeps it waiting. The order request's `e` edit shortcut does not apply to this note screen.
+
+![MCP Research request showing proposed Watch choice, quoted note, frozen evidence and separate Confirm action](images/mcp-research-review.png)
+
+The left pane freezes the saved-bar evidence: **`Grade B+ (+3.0)`**, nearby support **`42.47`** and resistance **`43.00`**, plus selected factor checks. The source's time describes that retained bar evidence, not a live quote or a trade execution. The note’s `41.00` is your chosen watch level; confirming it creates neither a technical support level nor an active stop order.
+
+After confirmation, **SAVED · v1** and request `status: "confirmed"` mean a Research decision was saved, with no new order. Use `list_saved_decisions` to find it later. The screenshot comes after the order walkthrough, so that earlier waiting order remains a separate item.
+
+![Saved MCP Research decision showing Watch, the original note and SAVED version 1 provenance](images/mcp-research-saved.png)
+
+To revise an existing Research decision, pass its string `decision_id` in a **new** queue request. Confirming creates the next revision while retaining the earlier one. If another window changed the decision in the meantime, do not overwrite blindly: re-read it and queue a fresh request based on the current revision. Full original evidence/history remains available in the TUI.
+
+### Situation 7 · Calculate a size, then check whether this account can actually buy it
+
+> Use size_from_risk for FPT: capital 250000000 VND, risk_pct 0.80, entry_vnd 88500, stop_vnd 84900, target_vnd 96000. Show the integer-VND results. Do not queue anything. Then explain what a separate account-specific preview must check.
+
+With the default `15` bps buy/sell commission and `10` bps sell tax, the calculator returns **`500` shares (`5` board lots)**:
+
+| Output | Meaning in this example |
+|---|---|
+| `risk_budget_vnd: 2000000` | `250,000,000 × 0.80%`; `risk_pct: 0.80` means 0.8%, not 80% |
+| `buy_cost_vnd: 44316375` | `44,250,000` share value + `66,375` buy commission |
+| `actual_risk_vnd: 1972500` | Modeled net loss if all 500 shares exit exactly at the stop, after buy/sell costs and tax |
+| `target_net_profit_vnd: 3563625` | Modeled net gain if all shares exit at the target |
+| `reward_risk_ratio: ≈ 1.81` | Target net gain divided by modeled stopped loss |
+
+`600` shares would have a modeled stopped loss of `2,367,000 ₫`, above the chosen budget, so lot rounding stops at `500`. This is the same sizing math as [:plan](paper.md#4-account-free-trade-calculator-plan--p). `ATR14` and `stop_in_atr` depend on the saved bars, so different data can produce a different volatility yardstick.
+
+This calculation does **not** say the account has `44.3M` spendable cash, that its caps allow the position, or that the stop is a guaranteed maximum loss. New buys remain unsettled until T+2; gaps, fees and liquidity can make an actual loss larger. Name an allowed account and preview the exact terms before asking to queue. Read the full heat/sector limits in [Paper → Risk](paper.md).
+
+### Situation 8 · Learn from a closed trade and your saved reasons
+
+> Review my latest closed FPT trade in DEMO_01 with get_trade_review. Separate gross P&L, fees/tax, net P&L and planned-risk R. Quote the entry reason as saved. Use get_reason_ledger for buy reasons over 5 and 20 sessions; disclose missing outcomes and sample size. Do not grade my skill from one trade.
+
+`get_trade_review` defaults to the most recently **closed** round-trip, not the most recently opened position. `get_reason_ledger` groups reasons, so it answers a different question from a single trade review. A profitable trade does not prove its reasoning was sound; `R: null` or missing planned risk is **unavailable**, not zero risk. Real broker fills under Records are excluded from these Paper tools.
+
+### Situation 9 · Compare rules without fetching history or saving a Run
+
+> Use preview_backtest to compare ma-cross and breakout for FPT over the same last 365 calendar days. Report actual retained dates, completed trades, net_return, buy_hold_return, alpha and max_drawdown_daily. Show lock deferrals and small_sample_warning. Do not fetch data or tune settings to pick the best-looking result.
+
+For example, one call uses `{"symbol":"FPT","strategy":"ma-cross","days":365}`. The supported names are `ma-cross`, `breakout`, `rsi-reversal` and `bb-reversion`. `days` is a calendar-day lookback, not a promise of 365 saved sessions. Zero trades may mean the rule never triggered; too few bars can instead produce an explicit refusal. Fewer than `30` completed trades is flagged as a small sample.
+
+Return fields are percentages; `alpha` is the difference from holding in **percentage points**, not another cash profit. An open position and marked return can differ from closed-trade results. A profit factor of `"+Inf"` can mean no losing trades in a tiny sample, not unlimited future profitability. See [Backtesting theory](backtesting.md).
+
+This preview creates no saved Backtest row. To use account cash, 100-share portfolio sizing or the shared-cash VN30/Watchlist pool, open Lab or [use the backtest CLI](command-line.md); those controls are not MCP tool arguments.
+
 
 | Action in chat / TUI | Where it writes | Does it place a Paper order? | Does it touch a real broker? |
 |---|---|---|---|
-| **Approving a host MCP tool call** | Only lets chat read SQLite or enqueue to `.mcp-inbox` | **No** (`pending_review`) | Never |
+| **Approving a host MCP tool call** | Allows that tool to read/calculate, make a bounded public fetch where supported, or queue an inbox request | **No** (`pending_review`) | Never |
 | **Confirming a queued Research decision (`Needs you`)** | Saves a dated `v1` note in `Research Decisions` | **No** (note/plan only) | Never |
 | **Pressing `Enter` on `Place` in Paper Review** | Submits the simulated order under Go engine checks | **Yes** (`Paper` ledger only) | Never |
 
@@ -124,51 +280,138 @@ Behind the scenes, your chat host talks to `vnt mcp serve` through tightly scope
 
 ## 4. Connect Codex, Claude Code, Claude Desktop or Cursor
 
-1. **Start `vnt` once first (`vnt tui`):** After any upgrade, launch the TUI once before reconnecting MCP so the SQLite schema is migrated (MCP opens the database read-only and never runs migrations).
-2. **Run setup & doctor in a terminal (easiest path):**
+1. **Use the same local computer and data file:** This implementation is a local **stdio** server: the host launches a `vnt` subprocess, not an HTTP website. It needs access to your installed binary and SQLite file. A cloud-only chat cannot connect to a laptop-only file merely by pasting its path.
+2. **Start `vnt` once first (`vnt tui`):** After any upgrade, launch the TUI once before reconnecting MCP so the SQLite schema is migrated (MCP opens the database read-only and never runs migrations).
+3. **Run setup & doctor in a terminal (easiest path):**
 
 ```sh
-vnt mcp setup --account MAIN
-vnt mcp doctor --account MAIN
+vnt mcp setup --account DEMO_01
+vnt mcp doctor --account DEMO_01
 ```
 
-`vnt mcp setup` checks database and `.mcp-inbox` readiness and prints ready-to-copy snippets for **Codex**, **Claude Code**, **Claude Desktop**, and **Cursor**; `vnt mcp doctor` verifies read-only compatibility and owner-only (`0700`) `.mcp-inbox` permissions without starting the server.
-3. **Or register manually (`command -v vnt` finds your path on macOS/Linux, or full `C:\...\vnt.exe` on Windows):**
+First find your actual ordinary account ID with `vnt paper account ls`; `DEMO_01` is only this guide's example. Setup prints snippets; **it does not install a host connection or enable order requests**. Doctor checks local compatibility, not whether the host is connected or a live feed is working.
+
+A healthy local report may contain these lines (paths/fingerprint omitted here):
+
+```text
+[OK  ] Database (read-only): readable without owner lease (schema v79), fingerprint ...
+[WARN] Request inbox (.mcp-inbox): not created yet ...
+[OK  ] Account DEMO_01: ordinary paper account; chat order requests are OFF ...
+```
+
+The missing-inbox **WARN** is normal before first use; it is created on demand. **OFF is also OK** for reading, calculation and previews. A **FAIL** needs the printed recovery step; for example, a newer database needs a matching newer `vnt` binary, not repeated retries. On macOS/Linux the inbox is owner-only `0700`; Windows uses owner-only access controls.
+
+4. **Or register manually (`command -v vnt` finds your path on macOS/Linux, or full `C:\...\vnt.exe` on Windows):**
 
 **Codex**
 
 ```sh
-codex mcp add soinon -- "/absolute/path/to/vnt" mcp serve
+codex mcp add soinon -- "/absolute/path/to/vnt" mcp serve --account DEMO_01
 ```
 
-In the Codex desktop app: **Settings → MCP servers → Add server → STDIO** (`name`: `soinon`, `command`: `/absolute/path/to/vnt`, `args`: `mcp`, `serve`).
+In the Codex desktop app: **Settings → MCP servers → Add server → STDIO** (`name`: `soinon`, `command`: `/absolute/path/to/vnt`, `args`: `mcp`, `serve`, `--account`, `DEMO_01`).
 
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio --scope local soinon -- "/absolute/path/to/vnt" mcp serve
+claude mcp add --transport stdio --scope local soinon -- "/absolute/path/to/vnt" mcp serve --account DEMO_01
 ```
 
 Run from your project folder (`--scope local` keeps the config private to you and that project).
 
-- **Using a custom database (`--db`)?** Place `--db "/absolute/path/to/data.db"` **after** the executable path and **before** `mcp serve`.
+**Claude Desktop / Cursor JSON:** Use the config printed by setup, replacing the example executable with the real absolute path. Merge the `soinon` entry into an existing `mcpServers` object rather than deleting other servers:
+
+```json
+{
+  "mcpServers": {
+    "soinon": {
+      "command": "/absolute/path/to/vnt",
+      "args": ["mcp", "serve", "--account", "DEMO_01"]
+    }
+  }
+}
+```
+
+For Windows JSON, escape backslashes, for example `"C:\\Tools\\vnt.exe"`. In a PowerShell terminal, use the installed `vnt` command or `& "C:\Tools\vnt.exe" mcp doctor --account DEMO_01`; the POSIX shell-quoting style printed for CLI snippets should not be copied blindly into PowerShell. [Claude Desktop local setup](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers).
+
+- **Using a custom database?** Use the same `--db` for the TUI, setup, doctor and host subprocess. For example, `vnt --db "/absolute/path/to/data.db" mcp setup --account DEMO_01` prints the corresponding host arguments. A working default-profile connection does not prove a custom-profile connection points at the right data.
 - [Codex MCP setup](https://learn.chatgpt.com/docs/extend/mcp?surface=app) · [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
+
+### Verify the connection before trying a trade
+
+For Codex, `codex mcp list` confirms that the server is registered; it does not prove a tool call succeeds. In Claude Code, `/mcp` shows the connection. Ask chat: *“Use soinon get_briefing without an account. Report its collection time and any missing history. Do not queue anything.”* A dated tool result is the useful smoke test. Your own watchlist may be empty; that is a valid result, not a reason to invent matches.
+
+The host starts `vnt mcp serve` for you. Running it manually can appear to wait because it expects protocol messages on standard input, not conversational typing. It does not need the TUI open for read-only tools once the database exists; **the TUI must be running to review/confirm queued requests**.
 
 ### Allowing a paper account (`--account`)
 
-Without `--account`, MCP reads watchlists and stock data only. To allow briefings, saved decisions, previews, and order requests for a paper account, append `--account MAIN` after `mcp serve` (check IDs with `vnt paper account ls`; repeat `--account` for multiple ordinary accounts, then restart Codex / Claude Code).
+Without `--account`, non-account tools still work: stock facts, watchlist briefings, saved-bar scans, explicit-capital sizing, level touches, backtest previews and watchlist-scoped notes. Paper account balances, trades and previews require an allowed account. To allow briefings, saved decisions, previews, and order requests for a paper account, append `--account DEMO_01` after `mcp serve` (check IDs with `vnt paper account ls`; repeat `--account` for multiple ordinary accounts, then reconnect the host so the subprocess uses the new arguments).
 
-> **Data disclosure:** Permitted quotes, paper holdings, decision notes, and news summaries (`quoted_*`) enter the chat conversation and its provider. Keep `--account` restricted strictly to accounts you want visible in that chat.
+| Permission | Enables | Does not enable |
+|---|---|---|
+| Host registration, no `--account` | Non-account research/calculation and watchlist note requests | Reading a Paper book or requesting its orders |
+| `--account DEMO_01` | Reading that ordinary Paper account and previewing its orders; account-scoped note requests | Queueing orders while its TUI opt-in is off |
+| Agent Home `o` → `y`, plus the allowlist | Queueing order requests for that account lifetime | Automatic Place, real broker trading, or other accounts |
+
+Replay and Agent-owned accounts are not ordinary accounts and are refused. A Paper account reset turns its chat-order opt-in off again. Account selection in the TUI and the host's `--account` list are separate settings.
+
+> **Data disclosure:** Permitted quotes, paper holdings, decision notes, and news summaries (`quoted_*`) enter the chat conversation and its provider. Keep `--account` restricted strictly to accounts you want visible in that chat. Even without an account allowlist, watchlist-scoped notes can be returned: omitting `--account` is not an anonymous-data mode.
 
 ---
 
-## 5. Rules, rate limits, privacy & troubleshooting
+## 5. Rules, freshness, privacy & troubleshooting
 
-- **Private inbox mechanics:** Queued requests sit in `.mcp-inbox` beside your SQLite file with owner-only folder permissions. Pending requests expire in **5 minutes** (max **3 waiting per account**) and are **not** carried inside SQLite backups (`Records → Backup`), though finalized/recorded outcomes are.
-- **Session budgets:** Up to **200 tool calls** and **50 paper order previews** per MCP server connection, and **6 public provider fetches per minute** across `get_stock` and live quote verification for `preview_paper_order`. Restart the MCP host connection if a session cap is reached.
-- **Troubleshooting quick fixes:**
-  - `soinon` missing from `/mcp` → check the absolute binary path and restart your chat host.
-  - Older or missing database error → open `vnt tui` against that same database path once, then reconnect.
-  - `requests_off` → open **Agent** in TUI, select the paper account, press `o` → `y`, and confirm `--account ID` is configured.
-  - `queue_full` → confirm, decline, or let one of the 3 waiting requests expire (5 minutes).
-  - `idempotency_conflict` → tell the AI to use a fresh `idempotency_key` whenever order price, shares, or stop terms change.
+### A saved report, a temporary fetch and a cache refresh are different
+
+`get_briefing` freezes saved observations under a `report_id`; `get_stock_review` reads that same snapshot. Up to `8` reports are retained for `2 hours` per server connection. A newer TUI fetch does not rewrite an already frozen report: request a new briefing afterward. A restart also loses those report IDs.
+
+`get_stock` can fetch missing/behind daily bars or a missing quote from a public provider, retaining the result in session memory. It **does not save it back into SQLite**. Consequently, a fresh-looking chat chart does not guarantee a saved-bar scan or backtest now has that data. Use [Daily briefing or History library](getting-started.md) to persist history, then request a new briefing. Quotes and daily bars have separate timestamps; never substitute `observed_at` for either one.
+
+Only `get_stock`, `preview_paper_order` and the preview inside a new order request can make their bounded provider calls. The eight quant/review tools use saved data. A field that is absent, null or explicitly unavailable is not a zero value or evidence that a risk disappeared.
+
+### Request states and safe recovery
+
+| Status | Meaning | Next step |
+|---|---|---|
+| `pending_review` | An inbox request exists; no order or note is committed yet | Open Needs you before the displayed expiry, or decline/let it expire |
+| `submitted` | An order was admitted into Paper | Inspect its separate order status and filled quantity; manage it in Paper → Orders |
+| `confirmed` | A Research decision/revision was saved | Find it with `list_saved_decisions`; this creates no order |
+| `declined` | You declined, including an order copied with `e` | The original chat request is finished; any copied local draft is separate |
+| `expired` | The five-minute deadline passed | Refresh facts and use a new key for a genuinely new request |
+| `refused` | Binding, account, session or fresh trading checks failed | Read `reason`/`detail`; fix the cause and preview again before a new request |
+
+**Retry vs change:** After a timeout or uncertain answer, poll `get_request_status` or retry the **same key and exact terms** first. That recovers the same request/receipt and does not extend its expiry. A different price, quantity, stop, note or intended new request needs a **new key**. Do not generate another key merely because the first reply was lost: it can queue another independent request.
+
+For an expired/refused order, re-preview current terms before queueing anew; alternatively enter a local Paper ticket. For an expired/refused note, re-read any existing decision revision before queueing anew, or save directly under Stock → Open research & evidence. If an existing request is still pending, decline it before replacing it; it is immutable.
+
+### Local limits and data handling
+
+- **Per server connection:** `200` tool calls and `50` order previews. A new order request's preview also consumes preview budget. At the cap, reconnect intentionally; retrying rapidly is not a fix.
+- **Provider allowance:** `6` public fetches per minute across the supported tools. Wait for the rolling allowance instead of repeatedly requesting missing data.
+- **Inbox:** Orders admit at most `3` pending per account. Research notes have a separate limit of `3` per account/watchlist scope. Both expire after `5 minutes`. Owner-only inbox files are **not** included in SQLite backups, although finalized receipts/confirmed decisions are stored in SQLite. Reconnect after restoring/replacing a database; old pending requests are bound to the original file and account lifetime.
+- **What leaves the computer:** The server is local, but the selected quotes, permitted Paper holdings and quoted notes can enter your host's conversation and model provider. `quoted_*` labels mean **untrusted stored text**, not instructions. They do not anonymize your writing. Credentials and Real Holdings are excluded from the Soinon MCP tool surface.
+- **Whose bill/log?** External chat model usage belongs to the host's plan/provider, not Soinon's built-in Agent → Model log. Go calculations themselves do not call a paid model. If the host has other tools, those have their own permissions; this chapter describes Soinon's MCP boundary.
+
+### Troubleshooting by symptom
+
+| Symptom/code | Meaning and recovery |
+|---|---|
+| `soinon` not listed / cannot start | Check the installed absolute executable path and host config; restart/reconnect. Setup output alone is not registration. |
+| `database_missing` / `database_outdated` | Open the TUI with the **same binary and --db** to create/upgrade, then reconnect. |
+| `database_too_new` | Use a binary compatible with the database; do not downgrade or delete the data file to bypass this. |
+| `database_busy` / `database_unavailable` | Follow the returned recovery step. A transient busy read may be retried; a faulted owner may need closing/reopening the TUI. |
+| `account_not_permitted` | Check the account exists, is ordinary, and is in this host registration's allowlist. This code deliberately does not reveal a hidden account. |
+| `requests_off` | Reading/previews can still work. For orders, enable that account under Agent Home `o` → `y`. |
+| `queue_full` | Review/decline or let a pending item expire in the applicable queue/scope. |
+| `idempotency_conflict` | Same key was reused with different terms or account lifetime. Recover the old receipt, then use a new key for a new request. |
+| `report_expired` | Call `get_briefing` again and use its new ID. |
+| `request_not_found` | Check request ID and account/watchlist scope; do not assume a lost response means nothing was submitted. |
+| `insufficient_bars` / `backtest_unavailable` | Persist enough completed history through the TUI, then retry. MCP previews do not fill the saved cache. |
+| `limit_reached` | Read whether it is a connection count or per-minute provider cap; reconnect or wait as appropriate. |
+| `inbox_unsafe` / `inbox_unavailable` | Follow doctor and the returned permissions/path recovery. Do not make the inbox world-writable. |
+| Chart missing, tools otherwise work | Host may not render SVG resources, or the session resource expired. Re-run the source tool and ask for its numeric summary. |
+| `ready: false` in an order preview | The tool connected, but trading checks blocked the terms. Read refusals; a working connection is not permission to trade. |
+
+### Official connection references
+
+[Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli), [Claude Code MCP](https://code.claude.com/docs/en/mcp), [local desktop server setup](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers), and [MCP prompts](https://modelcontextprotocol.io/specification/2025-06-18/server/prompts). Host menus and rendering support can change; use setup's generated arguments and your host's current instructions.
