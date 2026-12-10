@@ -116,7 +116,9 @@ Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board (CLI equival
 | `s` (on Pick signals) | Save checked signals as a custom Idea |
 | `S` (on Results) | Save an unsaved search and its frozen results as a custom idea. |
 | `m` (on Pick signals) | Configure lookback window (default `90` days) & time limit (`30s`) |
-| `Enter` / `F2` (on Results / Decisions) | Open that stock's full **Stock** page carrying `FROM FIND` when opened from Results |
+| `Enter` / `F2` (on Results) | Open that stock's full **Stock** page carrying `FROM FIND` |
+| `Enter` (on saved Research rows in Decisions) | Open the saved Research decision and its original evidence |
+| `F2` (on Decisions) | Open the full **Stock** page with current context |
 | `e` (on Results) | Open **Evidence** (`Why it matched`), save a Research decision, or hand off eligible rules with `b` |
 | `b` (on eligible single-signal match) | Open **Lab → Backtest** prefilled with this stock and rule (waits for `R` to run) |
 | `a` / `n` | Add match to watchlist / set price alert |
