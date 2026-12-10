@@ -57,7 +57,7 @@ vnt --db ~/vnt-restored.db doctor
 ```text
 backup created: /Users/you/vnt-backup-2026-11.db
 timestamp: 2026-11-16T08:30:00Z
-app: v0.2.0-rc.8
+app: v0.2.0-rc.9
 schema: v79
 ```
 If the destination file already exists (`backup destination already exists`) or the database is locked by a running `vnt tui` session, `vnt` stops cleanly without overwriting anything.

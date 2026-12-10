@@ -245,7 +245,7 @@ Whenever you inspect a stock in **`3 · Stock`**, answer these five questions in
 4. **Is momentum healthy or stretched?** Avoid combining 3 oscillators that measure the exact same thing (`RSI` + `Stochastic` + `MACD` = **indicator redundancy**). Pick **one factor per category**: Trend + Level + Volume + Momentum.
 5. **Where am I wrong, and does math favor me?** Place your **Stop-loss** slightly *under* support and at least **`1.0×–1.5× ATR14`** away, verify reward is **`>= 1.5R–2R`**, size shares from **`0.5%–1%` account risk**, and remember **`T+2 13:00` settlement** locks new buys for two trading days!
 
-### Curing hindsight bias: Blind Chart Study, Regime Packs & Idea Check (`v0.2.0-rc.8`)
+### Curing hindsight bias: Blind Chart Study, Regime Packs & Idea Check (`v0.2.0-rc.9`)
 Static charts fool every beginner because the right half of the chart already shows who won. In **`6 · Lab`**, you can train your eye without peeking:
 - **Regime Packs (`Lab → Chart study → Regime packs`):** Drills `5` blind windows (`Stock A–E`, 60 visible bars + 20 hidden bars) grouped strictly on pre-reveal bars `0..59` (**`Uptrend`**, **`Downtrend`**, or **`Sideways`**) across `VN30`, `VN100`, or your saved history—so you practice matching strategy to regime before seeing the ticker or date.
 

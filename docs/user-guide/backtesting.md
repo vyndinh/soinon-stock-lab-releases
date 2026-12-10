@@ -105,7 +105,7 @@ Passing `Enough? yes` (`>= 30` trades) or seeing a positive confidence interval 
 
 ---
 
-## 6. Shared-Cash Portfolio Pool Backtests & Idea Check (`v0.2.0-rc.8`)
+## 6. Shared-Cash Portfolio Pool Backtests & Idea Check (`v0.2.0-rc.9`)
 
 - **What it means:** Testing one ticker at a time hides **capital contention**: signals cluster together in rallies, competing for the same cash and position slots while **`T+2 13:00` settlement** holds sale proceeds (`receivables`) between exits and re-entries.
 - **Why it matters:** A strategy that looked great across 30 separate single-stock backtests behaves very differently when all 30 stocks share one finite pool of cash.
