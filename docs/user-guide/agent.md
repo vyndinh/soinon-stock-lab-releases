@@ -87,7 +87,7 @@ This is the **same `100 FPT · limit 55.40` pending proposal shown on Agent Home
 1. **Prepare the facts.** Go reads completed daily bars and a fresh quote, calculates the technical factors and builds the permitted order terms. A `55.40` quote means **`55,400 ₫` per share**. The displayed **Score without flow** sums six price/volume factors; it is different from Stock’s seven-factor Grade because current Agent decisions exclude foreign flow.
 2. **Ask for a choice.** The model receives prepared candidates and facts. In this example it selects the **BUY 100 FPT** candidate and cites supporting facts plus a caution. Go writes the displayed rationale from those references; the model does not type a new price, stop or share count.
 3. **Read the proposal.** Check its `10:01` expiry, reasons for/against, Go-built protective stop, estimated costs, cash impact and limit checks. A `Wrong if` statement describes invalidation; the attached protective stop is the order mechanism. Read both rather than assuming every thesis statement itself triggers an exit.
-4. **Review before placing.** `A` opens the paper order Review. Read through the terms, move focus with `Tab` to Place, and press `Enter` to confirm. Go rechecks the exact proposal at execution. `N` declines; `Esc` leaves it waiting only until expiry.
+4. **Review before approving.** `A` opens `PAPER ORDER · REVIEW`. Read through the terms; if the summary overflows, use `PgDn` or `End` to reach its end before approval is allowed. Move focus with `Tab` from `[ Back ]` to **`[ Approve paper action ]`**, then press `Enter` to confirm before expiry. Go rechecks the exact proposal at execution. `N` opens a decline confirmation: `Tab` to `[ Decline ]`, then `Enter` confirms. `Esc` backs out without approving or declining; the proposal can remain waiting only until expiry.
 5. **Check the outcome.** An accepted order is not necessarily a fill. A limit order can wait or partially fill; inspect Orders and fill receipts. Stops arm only when bought shares settle at **`T+2 13:00`**. A Friday 13 November buy would normally become sellable Tuesday 17 November at `13:00`, assuming no intervening exchange holiday.
 6. **Review afterward.** Read the saved decision/evidence, then Track Record and Lessons when outcomes are available. Model log accounts for built-in requests. Profit in one example does not establish an advantage over Go rule.
 
@@ -103,6 +103,8 @@ This is the **same `100 FPT · limit 55.40` pending proposal shown on Agent Home
 The stop result is a costed scenario, not a guaranteed fill: settlement, gaps and available liquidity still matter.
 
 ![Sequence diagram of one FPT Agent decision: Go prepares facts and fixed terms, the model returns a choice, you confirm after local checks, and the paper engine records orders and fills](images/agent-decision-sequence.png)
+
+[Open the full-size sequence diagram](images/agent-decision-sequence.svg).
 
 Read the diagram from top to bottom. It follows **Decisions**, which needs confirmation for this order. **Auto paper** uses the same local checks but relies on the session authorization you gave at Start; it does not ask you to approve every checkpoint. The model never submits an order directly in either path.
 
@@ -185,5 +187,5 @@ Open **Agent** via `F3` → `7`, `:agent`, or `A` from Today. Navigate tabs with
 
 - **Agent Home:** `1`–`5` start/open workflow · `Enter` open selected running/waiting item · `l` open Lesson · `h` Model log · `o` allow/block MCP chat order requests.
 - **Auto paper:** `L` configure hard limits · `P` pause · `E` end (keeps protective exits) · `T` take over (cancels Agent exits and can leave shares unprotected) · `e` view decision evidence.
-- **Decisions:** `A` approve into Paper order Review (re-runs all checks) · `N` decline · `e` view evidence (or decline queued MCP order & copy to local draft) · `l` lesson · `f` filter history · `Esc` decide later.
+- **Decisions:** `A` open Review, then `Tab` → `[ Approve paper action ]` → `Enter` after reading to the end · `N` open decline confirmation (`Tab` → `[ Decline ]` → `Enter`) · `e` view evidence (or decline queued MCP order & copy to local draft) · `l` lesson · `f` filter history · `Esc` decide later.
 - **Track record, Stress-test (`M`), Habit coach (`H`) & Model log:** `Enter` open decisions/answer · `l` lessons · `PgUp`/`PgDn` scroll · `d` inputs · `u` rate · `t` launch drill · `/` search · `c` 30-day model cost · `x` export.

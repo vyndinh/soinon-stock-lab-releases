@@ -52,12 +52,15 @@
 <text x="375.0" y="1057.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">No order has been placed.</text>
 <polyline points="850,1030 155,1030" fill="none" stroke="#087660" stroke-width="3" stroke-dasharray="8 8"/>
 <polygon points="155,1030 168,1024 168,1036" fill="#087660"/>
-<rect x="268.53125" y="1092" width="467.9375" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
-<text x="276.5" y="1113.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#233954">A → read Review → Tab to Place → Enter</text>
-<rect x="226.5" y="1138" width="552.0" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
-<text x="234.5" y="1157.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">Confirm before expiry; N declines, Esc leaves it waiting.</text>
+<rect x="223.53125" y="1092" width="557.9375" height="32" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="231.5" y="1111.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#233954">A → Review → Tab → [ Approve paper action ] → Enter</text>
+<rect x="248.5078125" y="1138" width="507.984375" height="30" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="256.5" y="1157.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#526077">Read all with PgDn/End first; confirm before expiry.</text>
 <polyline points="155,1130 850,1130" fill="none" stroke="#233954" stroke-width="3"/>
 <polygon points="850,1130 837,1124 837,1136" fill="#233954"/>
+<rect x="45" y="1188" width="415" height="99" rx="8" fill="#f4f6fb" stroke="#dce1ec" stroke-width="2"/>
+<text x="62.0" y="1224.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#26374e">N opens decline confirmation.</text>
+<text x="62.0" y="1264.8" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#26374e">Tab → [ Decline ] → Enter</text>
 <rect x="487" y="1188" width="1020" height="99" rx="8" fill="#fff8eb" stroke="#e5c895" stroke-width="2"/>
 <text x="510.0" y="1226.4" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#8a4a08">Go rechecks authority, quote, settlement and risk limits.</text>
 <text x="510.0" y="1266.4" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#26374e">A stale proposal or failed check cannot execute.</text>
