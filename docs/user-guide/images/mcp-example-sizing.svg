@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-labelledby="title desc">
+<title id="title">Sizing example: calculate a size, then check the account</title>
+<desc id="desc">A sizing example with 250 million VND capital and a 0.8 percent budget gives a 2 million VND budget. Go sizes 500 FPT shares including fees and sell tax. A separate account-specific preview still checks executable terms; nothing is placed.</desc>
+<rect width="1500" height="760" fill="#f6f8fc"/>
+<text x="40" y="63.6" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#182b45">Sizing example: calculate a size, then check the account</text>
+<text x="42" y="110.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">Sizing math is different from permission to buy.</text>
+<rect x="40" y="145" width="1420" height="105" rx="18" fill="#eaf2ff" stroke="#c9d9f0" stroke-width="2"/>
+<text x="62" y="177.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#005faf">YOU ASK</text>
+<text x="62" y="214.1" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#182b45">Use Soinon: 250 million VND capital, risk 0.8%, FPT entry 88,500, stop 84,900, target 96,000.</text>
+<rect x="40" y="293" width="430" height="280" rx="18" fill="#ffffff" stroke="#d4deeb" stroke-width="2"/>
+<text x="62" y="339.3" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#005faf">1 · Set a budget</text>
+<text x="62" y="391.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">250,000,000 × 0.8%</text>
+<text x="62" y="429.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">= 2,000,000 VND</text>
+<text x="62" y="467.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">This is your chosen modeled</text>
+<text x="62" y="505.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">loss budget for the calculation.</text>
+<polyline points="472,432 533,432" fill="none" stroke="#005faf" stroke-width="4"/>
+<polygon points="533.0,432.0 520.4,438.1 520.4,425.9" fill="#005faf"/>
+<rect x="535" y="293" width="430" height="280" rx="18" fill="#ffffff" stroke="#d4deeb" stroke-width="2"/>
+<text x="557" y="339.3" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#087660">2 · Soinon calculates</text>
+<text x="557" y="391.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">500 shares = five board lots</text>
+<text x="557" y="429.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">Cost: 44,316,375 VND</text>
+<text x="557" y="467.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">Modeled stop loss: 1,972,500</text>
+<text x="557" y="505.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">Includes default fees / sell tax.</text>
+<polyline points="967,432 1028,432" fill="none" stroke="#005faf" stroke-width="4"/>
+<polygon points="1028.0,432.0 1015.4,438.1 1015.4,425.9" fill="#005faf"/>
+<rect x="1030" y="293" width="430" height="280" rx="18" fill="#ffffff" stroke="#d4deeb" stroke-width="2"/>
+<text x="1052" y="339.3" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#8a4a08">3 · Preview separately</text>
+<text x="1052" y="391.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">Choose a permitted account.</text>
+<text x="1052" y="429.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">Check cash, price bands,</text>
+<text x="1052" y="467.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">risk limits and exact order terms.</text>
+<text x="1052" y="505.2" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#4a5f75">The calculator placed no order.</text>
+<rect x="40" y="610" width="1420" height="98" rx="18" fill="#eef8f3" stroke="#c4e3d5" stroke-width="2"/>
+<text x="62" y="652.1" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#087660">600 shares would model a 2,367,000 VND stopped loss, above the chosen budget.</text>
+<text x="62" y="686.1" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#087660">A stop is not a guaranteed fill price. Gaps and liquidity can make an actual loss larger.</text>
+</svg>

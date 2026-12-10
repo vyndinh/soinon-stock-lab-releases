@@ -11,13 +11,35 @@ Read [what the connection can do](#2-built-in--prompts-quant-tools--inline-svg-c
 
 ## How chat uses Soinon
 
-First, [connect and enable Soinon in your chat app](#4-connect-codex-claude-code-claude-desktop-or-cursor). The app starts the local server and learns which tools it offers, what they do and which inputs they need. That tool menu lets the AI turn an ordinary request into specific calls.
+### Start with the parts, not the protocol
 
-![Read-only MCP sequence with three lifelines: you, the chat app and its AI, and local Soinon MCP. The host initializes Soinon and discovers tools. Your ordinary-language request becomes a saved briefing call, followed optionally by a stock review using the same report ID. Dated results return for the AI to explain.](images/mcp-how-it-works.png)
+Think of the **chat app** as your conversation window, the **AI model** as the interpreter, and **Soinon** as the reader/calculator that checks your local data. **MCP is the connection between the chat app and Soinon.** It does not understand language or make trading decisions by itself.
 
-[Open the scalable read-only sequence](images/mcp-how-it-works.svg). Read from top to bottom: each vertical line is a participant; solid arrows are requests and dashed arrows are replies. The chat app and its model are grouped into one column. This is a simplified typical flow; a host may ask permission before a tool call or choose a different sequence.
+![MCP component map: you use a chat app, which talks to its AI model/provider and connects through its MCP client to local Soinon tools. Soinon reads permitted saved data and can make bounded public-feed lookups. Explicit requests go to a separate local inbox; you review them in the Soinon app before confirmed changes are saved.](images/mcp-system-components.png)
 
-**The AI understands your request; MCP carries the messages; Soinon reads data and runs its local checks.** For the example above, the AI requests a frozen watchlist/account briefing and can inspect missing-price evidence from that same report. It can call a separate risk tool when you ask about the account’s cash or risk. This can take several tool calls. It then explains the returned dates, amounts and limitations in chat. The diagram shows a saved-data workflow; other tools can make bounded public-data fetches as described below.
+[Open the scalable component map](images/mcp-system-components.svg). Follow the center row for questions and returned facts. The lower **Request inbox → Soinon app** path is used only for requests you ask to queue; it waits for your review.
+
+| Part | Its job in everyday language |
+|---|---|
+| **Chat app + MCP client** | Shows your conversation and tool permissions. The client is the connector inside Codex, Claude or Cursor; it starts the local Soinon server after you register it. |
+| **AI model / provider** | Interprets your words, chooses from Soinon’s tool menu and explains returned facts. Requested data can enter that provider’s context. |
+| **Soinon MCP server** | Checks account access, reads saved facts and runs calculations or previews. It opens SQLite read-only; selected tools can fetch bounded public market data. |
+| **Request inbox + Soinon app** | A separate path for an order/note you ask to queue. The running Soinon app checks the inbox for waiting items. You review and confirm there; its local Go checks still apply. |
+
+Both Soinon boxes use the same installed `vnt` program: the host starts `vnt mcp serve` for tools, while you open `vnt tui` for the terminal screen. Point them at the same data file. Read-only tools can work while the terminal screen is closed; reviewing requests needs it open.
+
+**Connect once, then ask normally.** [Register and enable Soinon](#4-connect-codex-claude-code-claude-desktop-or-cursor), using the same database and only the paper accounts you want to share. The host reads the available tools and their input requirements. A normal question can then lead to several tool calls; you do not need to type those names yourself.
+
+The map shows components, not a timeline. Start with the short examples below for what happens in order: [an old saved price](#situation-1--morning-pre-market-check--stale-price-triage-0845-ict), [a sizing calculation](#situation-7--calculate-a-size-then-check-whether-this-account-can-actually-buy-it), [a Paper order](#situation-5--follow-one-paper-order-from-chat-to-an-accepted-unfilled-order), or [a Watch note](#situation-6--save-a-watch-note-without-placing-any-order). These are illustrative workflows and offline figures, not live prices or recorded host conversations.
+
+<details>
+<summary>Optional: detailed sequence for reading saved facts</summary>
+
+![Read-only MCP sequence with three lifelines: you, the chat app and its AI, and local Soinon MCP. The host initializes Soinon and discovers tools. Your request becomes a saved briefing call, followed optionally by a stock review using the same report ID. Dated results return for the AI to explain.](images/mcp-how-it-works.png)
+
+[Open the scalable read-only sequence](images/mcp-how-it-works.svg). Read from top to bottom: vertical lines are participants, solid arrows are requests and dashed arrows are replies. The chat app and its model share one column. This saved-data path makes no public-data fetch or SQLite write; other tools have different capabilities. A host may ask permission or choose a different sequence.
+
+</details>
 
 You can ask in your own words, including Vietnamese:
 
@@ -114,6 +136,11 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 ### Situation 1 · Morning pre-market check & stale-price triage (`08:45 ICT`)
 **Context:** Before HOSE opens at `09:00 ICT`, you want a 30-second health summary of your watchlist and active paper book (`DEMO_01`), including spotting any stock missing the previous completed trading session (which is not always yesterday).
 
+![Price example in three steps: collect a saved briefing, inspect VNM’s expected 27 October 2026 session versus its latest saved 9 October session, and explain that the close is behind rather than inventing a current price.](images/mcp-example-freshness.png)
+
+[Open the scalable price example](images/mcp-example-freshness.svg). The dates are one illustrative saved-data case. Reading the report explains the gap; it does not refresh your database. Use Daily briefing → `f` when you want to save refreshed history.
+
+
 - **Prompt to Codex / Claude Code:**
   > *"Use `soinon` to brief me on my watchlist and paper account `DEMO_01`. List holdings near a saved stop or with a big move. For any missing latest close, explain the latest retained session, the session expected and why the price is unavailable. Only read information; do not queue anything."*
 - **Typical tool sequence:**
@@ -168,10 +195,18 @@ Charts live only in that server connection's memory: at most `16`, expiring afte
 
 This separate screenshot walkthrough uses **Wednesday 16 September, 10:00 ICT**, `DEMO_01`, and **`100 FPT` at a DAY limit of `42,900 VND`**, stop `41,000`, target `45,000`. The current ask is `43,050`, so a `42,900` buy limit waits rather than paying the higher ask. All figures are offline examples.
 
-![Paper-order MCP sequence with four lifelines: you, chat app and AI, local MCP server, and the Soinon TUI. Preview returns checks without writing. Only after you ask to queue does Soinon re-preview and leave a five-minute inbox request. You review and select Place in Soinon, where Go rechecks submission; chat can later read the receipt and filled quantity.](images/mcp-order-sequence.png)
+![Paper-order example in four stages: preview estimates 4,296,435 VND without reserving cash; an explicitly queued request waits five minutes; you select Place in Soinon and Go reruns checks; if accepted, the illustrated order is waiting with zero of 100 shares filled because its limit is below the ask.](images/mcp-example-order.png)
 
-[Open the scalable order sequence](images/mcp-order-sequence.svg). The server leaves a file in the local inbox; the running TUI notices it under **Needs you**. This is not remote control of the screen. A failed re-preview queues nothing. A successful queue still needs your separate Place action, and a submitted limit order may remain unfilled. Unlike the read-only example, review and confirmation require Soinon’s TUI to be running.
+[Open the scalable order example](images/mcp-example-order.svg). The important pauses are **before queueing** and **before Place in Soinon**. Reading a preview or approving a host tool call does not buy the shares. Keep the TUI running to review requests and match submitted orders.
 
+<details>
+<summary>Optional: detailed preview, inbox, confirmation and status sequence</summary>
+
+![Detailed order sequence: you, chat app and AI, local MCP server, and Soinon TUI. The server re-previews and leaves a five-minute inbox request only after you ask to queue. You review and select Place; Go rechecks submission, and chat can later read the receipt and filled quantity.](images/mcp-order-sequence.png)
+
+[Open the scalable order sequence](images/mcp-order-sequence.svg). The server leaves a file in the local inbox; the running TUI notices it under **Needs you**. It does not remotely click the screen. A failed re-preview queues nothing. A successful queue needs your separate Place action; a submitted limit order may remain unfilled.
+
+</details>
 
 1. **Allow requests once:** In TUI Agent Home select the ordinary account, then `o` → `y`. This enables requests for that account lifetime; it does not place an order. The host registration must also include `--account DEMO_01`.
 2. **Preview, then ask to queue:**
@@ -223,6 +258,10 @@ In this example, a stop-price exit would net **`-206,685 ₫`**, while a target-
 
 ### Situation 6 · Save a Watch note without placing any order
 
+![Watch-note example: ask to queue a Watch decision, review its proposed note and frozen evidence in Needs you, then select Confirm with Tab and Enter in Soinon. The saved v1 note creates no order, alert, level or stop.](images/mcp-example-note.png)
+
+[Open the scalable note example](images/mcp-example-note.svg). This is a new-note example; revising an existing decision retains its earlier revisions. Compare it with the order example: the final action is **Confirm & save decision**, not **Place paper order**.
+
 Ask: *“Queue a Watch Research note for FPT in DEMO_01: ‘Watch the 41.00 level; check again after the close.’ Save no order.”* `queue_research_decision` accepts the fields below:
 
 ```json
@@ -252,6 +291,10 @@ To revise an existing Research decision, pass its string `decision_id` in a **ne
 ### Situation 7 · Calculate a size, then check whether this account can actually buy it
 
 > Use Soinon to calculate a board-lot size for FPT with 250 million VND capital and a 0.8% risk budget. Entry is 88,500 VND per share, stop 84,900 and target 96,000. Include fees and sell tax. Show the share count, cost and modeled loss at the stop. Do not queue anything. Then explain what an account-specific order preview still needs to check.
+
+![Sizing example: a 0.8 percent budget on 250 million VND is 2 million VND. Go calculates 500 FPT shares with a 44,316,375 VND cost and 1,972,500 VND modeled stopped loss. A separate account-specific preview still checks cash, bands and limits; no order is placed.](images/mcp-example-sizing.png)
+
+[Open the scalable sizing example](images/mcp-example-sizing.svg). All prices are **VND per share**. The size result is arithmetic under the chosen assumptions, not a promise of available cash, a future fill or a maximum possible loss.
 
 With the default `15` bps buy/sell commission and `10` bps sell tax, the calculator returns **`500` shares (`5` board lots)**:
 
