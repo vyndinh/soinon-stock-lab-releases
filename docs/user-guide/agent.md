@@ -4,7 +4,7 @@
 
 > **Deterministic safety:** Whether powered by the **free local Go rule** or an optional **paid AI model**, agents can never place real orders and **cannot** relax or bypass Go-enforced limits (`Daily loss limit`, `Max buy size`, `Max positions`, `Stop-loss requirements`).
 >
-> *(Want to understand how `vnt` prevents AI hallucinations, checks citations with exact rational math, handles `ABSTAIN` vs `HOLD`, and audits AI decisions? Read [How `vnt`'s LLM AI Agent works](ai-agents.md).)*
+> *(For the two AI validation paths, data-sharing boundaries and deeper theory, read [How `vnt`'s LLM AI Agent works](ai-agents.md).)*
 
 ---
 
@@ -28,8 +28,11 @@
 - **`START` (`1`–`5`):** Launch Auto paper, review pending proposals, ask about a stock, coach a closed trade, or test fast historical **Agent practice** in Lab. *(Launching with `vnt tui --experiment` adds option `6` for [experimental forward daily portfolios](command-line.md#3-experimental-daily-forward-portfolios-vnt-forward) comparing the model, Go rule, and Buy-and-Hold one session at a time.)*
 
 ### Go rule vs Model agent
+
+**You are the learner.** Reviewing Lessons does not retrain the model, change its weights or give it hidden memory. The app saves evidence and outcomes so you can compare decisions. The built-in Agent uses forms and prepared actions; for a free-form conversation with your own AI client, use [MCP](mcp.md).
+
 - **Go rule (`free`):** Fixed, deterministic rule built into `vnt`. Uses the 6 non-flow technical factors (`sum >= +3` to propose 1 lot BUY, `sum < 0` to SELL settled lots) with zero external API spend.
-- **Model (`paid per request`):** Reads the same frozen Go-built candidates and numbered fact catalog using your configured OpenAI model key (`OPENAI_API_KEY`), weighing borderline edge cases and always showing estimated dollar cost before confirming.
+- **Model (`paid per request`):** Reads the same frozen Go-built candidates and numbered facts using your configured OpenAI key (`OPENAI_API_KEY`). It chooses an action or waits; it cannot change the share count, price, stop or account limits. Review the cost preview before consenting. An API key alone is not sufficient: the exact model/settings must be supported for Agent decisions; an unsupported configuration is refused rather than silently substituted.
 
 *(See [How `vnt`'s LLM AI Agent works](ai-agents.md#3-what-factors-control-prices-and-buy-and-sell-choices-without-ai-vs-with-ai) for every price-evaluation and BUY/SELL rule compared side-by-side.)*
 
@@ -41,9 +44,13 @@
 
 ![Agent Auto paper setup screen selecting stocks, Go rule vs model, horizon, and hard risk limits](images/agent-auto-setup.png)
 
+Use a dedicated ordinary paper account, enroll it with `:agent enroll ACCOUNT`, and save enough completed daily history for its stocks. Start with **Go rule** to check the workflow without model charges. For **Model**, configure your key privately and inspect the model/data/cost preview before confirming.
+
 Before starting, setup shows exact hard checks (`WHAT WILL HAPPEN` — `09:30` daily cadence, bracket stops arming on `T+2 13:00`, worst-case model `$` cost) beside **`YOUR LIMITS`** (`One buy <= 50 M ₫`, per-stock, account, `5` stocks, daily/open loss caps enforced in Go) and warns that manual buys/approvals on `AGENT_ACC` turn off while the session runs (`closing vnt pauses cleanly`).
 
-While running, you can inspect four live sections and decide anytime to **Pause (`P`)**, **End keeping exits (`E`)**, or **Take over manually (`T`)**:
+The schedule has one checkpoint **per stock per trading day**, attempted between **09:30 and 09:40 ICT**. Keep the app open: this is not a background service, and a missed checkpoint is not replayed later as a catch-up trade. After reopening, inspect the saved state and explicitly Resume if appropriate.
+
+While running, you can inspect the saved reasoning and results:
 
 ![Agent Auto paper active screen showing today's reasoning for/against, invalidation criterion, and decision timeline](images/agent-auto-active.png)
 
@@ -51,19 +58,73 @@ While running, you can inspect four live sections and decide anytime to **Pause 
 - **`POSITION` & `SO FAR`:** Open or last closed trade (`reasons held 2 of 3`) beside session equity vs buy-and-hold (`Difference`, `Too early to tell` when under threshold, `t track record`).
 - **`LAST DECISIONS` & `LIMITS`:** Chronological daily log plus `%` used today of your Go-enforced risk caps.
 
+### Pause, End and Takeover have different consequences
+
+| Control | New decisions | Existing Agent protection |
+|---|---|---|
+| **Pause (`P`)** | Pauses the decision schedule; Resume is explicit | Saved exits remain configured |
+| **End (`E`)** | Ends the schedule and cleans up entry remainders | Keeps protective exits; ending is not a sell-all command |
+| **Takeover (`T`)** | Ends Agent ownership | Cancels Agent protective exits, including brackets still waiting to arm, and remaining Agent SELL orders |
+
+Review and confirm the selected control, then inspect its receipt; a refused control has not completed. Pause does not cancel an already submitted order, so inspect outstanding orders separately.
+
+**Takeover can leave open shares unprotected until you place your own stop.** It does not sell those shares. Any replacement exit must still satisfy settlement and order checks. Saved protection is not a background broker service: the app must be running with eligible market data to evaluate and fill paper orders, and new shares have no sellable stop before `T+2 13:00`.
+
 ---
 
 ## 3. Decisions (`Needs you`)
 
-**Purpose:** Co-pilot approval workflow where every agent proposal expires automatically (**60 seconds** after publication, with frozen evidence expiring permanently after **5 minutes** or after `14:30 ICT`) and **nothing is placed until you confirm** in the Paper order Review step. Queued **MCP paper-order** and **research-decision** requests from Codex / Claude / Cursor also appear under **`Needs you`** (press `A` to open Paper Review, `N` to decline, or **`e` to decline the chat request and copy its terms into an editable local paper draft**; confirm queued research notes into saved Research & Evidence notes). Validated agent runs can explicitly output **`HOLD`** (complete evidence favors waiting) or **`ABSTAIN`** (insufficient/conflicting evidence — never guessing), and expired proposals within the 5-minute window can be **Revalidated** locally in Go with zero extra AI spend.
+**Purpose:** Review each built-in Agent proposal before allowing a paper order. This differs from **Auto paper**, where starting the session authorizes later eligible actions within its scope.
 
-![Agent Decisions tab showing pending BUY 100 FPT proposal, reasons for/against, after-trade cash impact, and Approve/Decline buttons](images/agent-decisions.png)
+A manual Agent proposal expires **60 seconds after publication**, or earlier when its frozen evidence reaches **five minutes old** or the **14:30 ICT BUY/SELL cutoff** is reached. `c` checks an eligible expired/stale proposal again locally, without another model request; it cannot extend the original evidence window. After that window or the cutoff, obtain a new decision in an eligible session.
 
-Look at the `BUY 100 FPT · limit 55.40` example:
-- **`WHY IT PROPOSES THIS`:** Balanced list (`Close above MA20`, `RSI14 56.2`, `Volume 1.3×` vs `Foreign net sold`) + explicit invalidation **`Wrong if: a close below 53.90 (MA50)`**.
-- **`IF YOU APPROVE` & `CHECKS`:** Total cost (`~5,548,000 ₫`), stop distance (`53.90`, `-2.7%` at settlement), exact stop risk (`-158,000 ₫`), remaining cash (`139,331,265 ₫`), and full engine limit check before opening Review.
+### One complete FPT example: facts → choice → your confirmation
 
-*(Enroll a dedicated paper account with `:agent enroll ACCOUNT`; toggle MCP chat order requests cleanly on Agent home.)*
+![Agent Decisions showing an in-session BUY 100 FPT limit 55.40 proposal with a one-minute expiry, Go-rendered reasons and local checks](images/agent-decisions.png)
+
+This is the **same `100 FPT · limit 55.40` pending proposal shown on Agent Home**, captured at `10:00 ICT` on Friday 13 November 2026. The VCB session runs on the separate `AUTO_01` account; FPT awaits review on `DEMO_01`. Historical results on Home are separate saved context; these are illustrative paper records, not a claim about actual FPT market history or model performance.
+
+1. **Prepare the facts.** Go reads completed daily bars and a fresh quote, calculates the technical factors and builds the permitted order terms. A `55.40` quote means **`55,400 ₫` per share**. The displayed **Score without flow** sums six price/volume factors; it is different from Stock’s seven-factor Grade because current Agent decisions exclude foreign flow.
+2. **Ask for a choice.** The model receives prepared candidates and facts. In this example it selects the **BUY 100 FPT** candidate and cites supporting facts plus a caution. Go writes the displayed rationale from those references; the model does not type a new price, stop or share count.
+3. **Read the proposal.** Check its `10:01` expiry, reasons for/against, Go-built protective stop, estimated costs, cash impact and limit checks. A `Wrong if` statement describes invalidation; the attached protective stop is the order mechanism. Read both rather than assuming every thesis statement itself triggers an exit.
+4. **Review before placing.** `A` opens the paper order Review. Read through the terms, move focus with `Tab` to Place, and press `Enter` to confirm. Go rechecks the exact proposal at execution. `N` declines; `Esc` leaves it waiting only until expiry.
+5. **Check the outcome.** An accepted order is not necessarily a fill. A limit order can wait or partially fill; inspect Orders and fill receipts. Stops arm only when bought shares settle at **`T+2 13:00`**. A Friday 13 November buy would normally become sellable Tuesday 17 November at `13:00`, assuming no intervening exchange holiday.
+6. **Review afterward.** Read the saved decision/evidence, then Track Record and Lessons when outcomes are available. Model log accounts for built-in requests. Profit in one example does not establish an advantage over Go rule.
+
+**Read the example’s amounts:** This account uses `15 bps` (`0.15%`) buy/sell commissions and `0.10%` sell tax; your configured costs can differ.
+
+| Item | Calculation / meaning |
+|---|---|
+| Go-built stop | `ATR14 1.30 × 2 = 2.60`; `55.40 − 2.60 = 52.80` |
+| Entry cost | `100 × 55,400 = 5,540,000 ₫`, plus `8,310 ₫` buy fee = **`5,548,310 ₫`** |
+| Cash after | `100,000,000 − 5,548,310 = 94,451,690 ₫` |
+| At stop | `260,000 ₫` price loss + `8,310 ₫` buy fee + `7,920 ₫` sell fee + `5,280 ₫` sell tax = **`281,510 ₫` loss**, about `0.3%` of equity at cost |
+
+The stop result is a costed scenario, not a guaranteed fill: settlement, gaps and available liquidity still matter.
+
+![Sequence diagram of one FPT Agent decision: Go prepares facts and fixed terms, the model returns a choice, you confirm after local checks, and the paper engine records orders and fills](images/agent-decision-sequence.png)
+
+Read the diagram from top to bottom. It follows **Decisions**, which needs confirmation for this order. **Auto paper** uses the same local checks but relies on the session authorization you gave at Start; it does not ask you to approve every checkpoint. The model never submits an order directly in either path.
+
+Queued external **MCP orders and Research notes** also appear under `Needs you`, but have different request lifetimes and controls. For a built-in Agent decision, `e` opens evidence. For a pending, unexpired MCP **order**, `e` first declines that request and copies it into a separate local draft; it does not edit a queued Research note. Follow the separate [MCP review walkthrough](mcp.md#situation-5--follow-one-paper-order-from-chat-to-an-accepted-unfilled-order).
+
+### Six short examples to interpret what happens
+
+- **“The rule says BUY; why did the model wait?”** At factor sum `+3`, Go rule reaches its BUY threshold. The model can instead choose **HOLD**, citing the supplied warning that one point lower would remove that signal. Waiting can avoid a loss or miss a gain; Track Record later compares the alternatives.
+- **“Did it ask the model with missing data?”** If no execution quote from the last minute is available, Go can save **ABSTAIN** locally without a model request. Check the saved reason, refresh the missing data and request a new eligible decision; do not interpret missing data as a neutral score.
+- **“What if the answer arrives too late?”** A model choice does not override an expired window, changed account or failed risk check. The proposal may be blocked/refused instead of executed. A timeout or invalid answer is a failure, not a considered HOLD. Read the saved outcome before trying again; rechecking is not a new model opinion.
+- **“How much could a watch cost?”** Three stocks over twenty trading days allow **at most `3 × 20 = 60` model calls**, one per checkpoint with no automatic retry. Skipped checkpoints or locally handled outcomes can use fewer. Multiply the displayed per-call ceiling by sixty for the displayed list-price ceiling, not a promise of the eventual bill. Go rule uses zero model calls.
+- **“Does a winning record prove good discipline?”** The Habit Coach example below has `12` closed trips, `11` wins and no saved stops. That is a reason to practise stop discipline, not evidence that stops are unnecessary. At `4` trips and no studies, paid coaching stays locked while free facts and drills remain available.
+- **“What does the Stress-Test add?”** In the separate VCB draft below, a `4.00` stop distance is `2 × ATR14 2.00`. Resistance at `65.00` is only `0.75R` above the `62.00` entry, while the `70.00` target is `2R`. The helper asks whether that target fits the nearer obstacle; it neither predicts a breakout nor changes the draft. Treat its settlement interval as part of that separate draft example.
+
+| Saved outcome | Meaning | What to check next |
+|---|---|---|
+| **HOLD** | A valid choice to keep the current position/cash unchanged | Read the cited reason; no order is implied |
+| **ABSTAIN** | No action chosen, including locally detected missing/stale data | Read the limitation; inspect whether any model request was sent |
+| **Blocked / refused** | A proposed action did not pass local eligibility checks | Read the named check; approval cannot bypass it |
+| **Expired** | Authority or evidence is too old | Use a permitted local recheck or obtain a new decision |
+| **Missed checkpoint** | The scheduled opportunity was not run in its window | Inspect app/session/data state; there is no catch-up order |
+| **Failed / model unavailable** | Provider, configuration or response validation failed | Check the saved reason and Model log; do not assume a successful request or fill |
 
 ---
 
@@ -110,9 +171,11 @@ Two deterministic coaching tools compute **`$0` free Go yardsticks and behaviora
 
 ## 6. Model log
 
-**Purpose:** Audit every single AI model call made anywhere in `vnt` with top tabs (`all features`, `explanations`, `scan explanations`, `trade coach`, `decisions`, `find`), table columns (`WHEN`, `FEATURE`, `SYMBOL`, `COST`, `OUTCOME`, `MODEL`), and **`SELECTED`** details (`Request` ID, `evidence sha256`, prompt identifier, and latency, plus 7-day answer / 30-day cost retention):
+**Purpose:** Audit built-in model requests made by `vnt` with top tabs (`all features`, `explanations`, `scan explanations`, `trade coach`, `decisions`, `find`), table columns (`WHEN`, `FEATURE`, `SYMBOL`, `COST`, `OUTCOME`, `MODEL`), and **`SELECTED`** details (`Request` ID, `evidence sha256`, prompt identifier, and latency, plus 7-day answer / 30-day cost retention):
 
 ![Agent Model log listing saved AI requests, timestamps, costs, and status](images/agent-model-log.png)
+
+A known cost and an answered request do not prove an order filled or that the answer was useful. Inspect the outcome and order receipts separately. A failed/canceled request can still have provider usage; do not assume it was free. External MCP host-model conversations are billed/logged by the host/provider rather than this log.
 
 ---
 
@@ -121,6 +184,6 @@ Two deterministic coaching tools compute **`$0` free Go yardsticks and behaviora
 Open **Agent** via `F3` → `7`, `:agent`, or `A` from Today. Navigate tabs with `Tab` / `Shift+Tab`.
 
 - **Agent Home:** `1`–`5` start/open workflow · `Enter` open selected running/waiting item · `l` open Lesson · `h` Model log · `o` allow/block MCP chat order requests.
-- **Auto paper:** `L` configure hard limits · `P` pause · `E` end (keeps armed exits) · `T` take over (cancels agent exits) · `e` view decision evidence.
+- **Auto paper:** `L` configure hard limits · `P` pause · `E` end (keeps protective exits) · `T` take over (cancels Agent exits and can leave shares unprotected) · `e` view decision evidence.
 - **Decisions:** `A` approve into Paper order Review (re-runs all checks) · `N` decline · `e` view evidence (or decline queued MCP order & copy to local draft) · `l` lesson · `f` filter history · `Esc` decide later.
 - **Track record, Stress-test (`M`), Habit coach (`H`) & Model log:** `Enter` open decisions/answer · `l` lessons · `PgUp`/`PgDn` scroll · `d` inputs · `u` rate · `t` launch drill · `/` search · `c` 30-day model cost · `x` export.

@@ -63,7 +63,7 @@ Examples use illustrative, offline data. Most screenshots show populated inputs 
    - **[Reading charts & technical analysis](chart-reading.md)** — How candlesticks, trends, `±1%` support/resistance zones (`Level touches`), volume, indicators, divergences, market regimes, `ATR14` stops, and the 7-factor Grade work.
    - **[Risk management & position sizing](risk-management.md)** — `1R` lot sizing, losing-streak survival math, expectancy, `ATR14` stops, Vietnam `T+2`/floor-gap/ex-date hazards, and engine risk guards.
    - **[Backtesting theory & how `vnt` tests rules](backtesting.md)** — Look-ahead bias, Vietnam `T+2`/limit-band execution, realistic costs, sample size (`>= 30`), Find-to-Backtest scope, drawdowns, and interpreting metrics honestly.
-   - **[How `vnt`'s LLM AI Agent works](ai-agents.md)** — Frozen evidence grounding (`CheckNumerals`), `HOLD`/`ABSTAIN`/`FAILED`, hard Go safety brakes, prompt-injection defense, `Lessons` evaluation, and cost auditing.
+   - **[How `vnt`'s LLM AI Agent works](ai-agents.md)** — Prepared Agent choices versus validated coaching prose, `HOLD`/`ABSTAIN`/`FAILED`, local execution limits, evidence/privacy boundaries, `Lessons` evaluation and cost auditing. Start with the [illustrated FPT decision](agent.md#one-complete-fpt-example-facts--choice--your-confirmation).
    - **[Stock terms (Glossary)](stock-terms.md)** — Fast A-to-Z plain-English lookup for every market, chart, research, and `vnt` term.
 2. **Understand how screens work, what they show, and real examples**:
    - [Getting started](getting-started.md) — Screen layout, the 8 workspaces, themes, and safe onboarding.
