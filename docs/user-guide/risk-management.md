@@ -27,10 +27,20 @@ $$\text{Max shares} = \frac{\text{Account equity} \times \text{Risk \%}}{\text{E
 ![Paper order Edit screen buying 500 FPT with stop-loss, target, risk sizing, Research attachment, and Your Reason](images/paper-order-edit.png)
 
 Look at how `vnt` checks every number automatically before you submit:
-1. **Your account & risk budget:** Suppose equity at cost is `454,200,000 ₫` (`450,000,000 ₫` cash + `100 FPT` already held at `42,000 ₫`) and your chosen risk limit is **`0.5%`** = **`2,271,000 ₫` (`1R`)**.
+1. **Your account risk budget:** Equity at cost is `454,200,000 ₫` (`450,000,000 ₫` cash + `100 FPT` already held at `42,000 ₫`), and your chosen risk limit is **`0.5%`** = **`2,271,000 ₫` maximum budget** *(do not confuse this account limit with your chosen trade's `1R`!)*.
 2. **Your invalidation (`Stop-loss`):** At Market ask **`43.00`** (`43,000 ₫`), you set your stop safely underneath at **`41.00`** (`41,000 ₫`, under support `41.20`). Risk per share is `43.00 − 41.00 = 2.00 kVND` (`2,000 ₫`).
-3. **Result (`SIZE IT FROM RISK` vs `:plan`):** The Paper ticket's `SIZE IT FROM RISK` helper divides your `2,271,000 ₫` risk budget by **price distance alone** (`2,271,000 ÷ 2,000 = 1,135` → **`1,100` shares max**, `11` lots). At `1,100` shares, the raw price decline to `41.00` is `2,200,000 ₫`, **but** adding default `0.15%` buy commission (`70,950 ₫`), `0.15%` sell commission (`67,650 ₫`), and `0.10%` sell tax (`45,100 ₫`) raises total stopped-out loss to **`2,383,700 ₫`** (above your `2,271,000 ₫` budget). By contrast, **`:plan`** accounts for commissions and `0.10%` sell tax directly in sizing, and the Paper ticket's **`At the stop`** preview includes estimated fees and tax. Buying `500` shares here (`-1,083,500 ₫`, `0.2%` of equity after fees/tax) keeps ample headroom below your risk budget.
+3. **Result (`SIZE IT FROM RISK` vs `:plan`):** The Paper ticket's `SIZE IT FROM RISK` helper divides your `2,271,000 ₫` risk budget by **price distance alone** (`2,271,000 ÷ 2,000 = 1,135` → **`1,100` shares max**, `11` lots). At `1,100` shares, the raw price decline to `41.00` is `2,200,000 ₫`, **but** adding default `0.15%` buy commission (`70,950 ₫`), `0.15%` sell commission (`67,650 ₫`), and `0.10%` sell tax (`45,100 ₫`) raises total stopped-out loss to **`2,383,700 ₫`** (above your `2,271,000 ₫` budget). By contrast, **`:plan`** accounts for commissions and `0.10%` sell tax directly in sizing, and the Paper ticket's **`At the stop`** preview includes estimated fees and tax. Buying `500` shares here (`-1,083,500 ₫`, `0.2%` of equity after fees/tax) keeps ample headroom below your account budget.
 4. **Reward-to-risk ratio:** Target **`46.00`** offers `+3.00 kVND` upside against `2.00 kVND` risk (`1.3×` net after estimated fees/tax, `+1,410,250 ₫`).
+
+#### Distinguishing Risk Budget, Planned Trade Risk (`1R`), Ticket `1.3×`, and Closed-Trade `R`
+Beginners often assume the `2,271,000 ₫` account cap equals `1R` for every order. In `vnt`, four distinct figures do four different jobs on this **`500 FPT @ 43.00`** trade:
+
+| Measure | `500 FPT` value | What it measures and why it differs |
+|---|---|---|
+| **Account risk budget** | **`2,271,000 ₫`** | Ceiling set by your account (`0.5% × 454,200,000 ₫` equity at cost) — caps how large a new trade may be sized (`1,100 sh` max). |
+| **Planned trade risk (`1R` denominator)** | **`1,000,000 ₫`** | Your actual chosen quantity × entry-to-stop price distance **before costs**: `500 × (43,000 − 41,000)`. Determines `1R` for that trade (`0` / `n/a` without a stop below entry). |
+| **Ticket reward / risk (`At the target`)** | **`1.3×`** | Pre-trade estimate comparing **net** outcomes after fees and `0.10%` sell tax (`+1,410,250 ₫ ÷ 1,083,500 ₫ = 1.30×`). |
+| **Closed-trade `R` (`Performance`)** | **`Net P&L ÷ 1,000,000 ₫`** | After closing, **Performance** divides realized **net** P&L (after commissions, sell tax, and advance fees) by your saved **planned price risk before costs** (`n/a` if a dividend or split hit during the hold). |
 
 ### Worked example 2: Account-free Trade Calculator (`:plan FPT`)
 
@@ -125,6 +135,11 @@ Inside **Paper → More → Risk**, every manual trade **and every AI agent trad
   - `100` newly bought `FPT` shares still settling (`T+2`) at `80,000 ₫` close → **`8,000,000 ₫`**.
   - `1` resting open BUY (`100 HPG @ 28,000 ₫` + `4,200 ₫` buy fee) → **`2,804,200 ₫`**.
   - **Total portfolio heat:** `3,142,500 + 8,000,000 + 2,804,200` = **`13,946,700 ₫`** (**`13.95%`** of `100,000,000 ₫` equity at cost).
+
+### Sector Caps, Diversification & Portfolio Heat Measure Different Risks
+- **Sector cap:** Checks only how much **cost basis** sits inside one assigned sector tag (`Technology`, `Banking`). It does not catch untagged stocks or linked exposure across different tags (e.g., property developers and banks reacting to interest rates together).
+- **Diversification:** Owning **five different bank stocks** satisfies `Cap per stock` and spreads company-specific news, **yet** all five still drop together during banking stress; true diversification spreads across unrelated business drivers—and still **cannot eliminate market-wide drops** ([Investor.gov diversification guide](https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/diversify-your-investments)).
+- **Portfolio heat:** Estimates combined open downside to stops (plus full notional on unstopped/settling/open buys) divided by equity at cost—it is a deterministic cash/stop exposure check, **not** a statistical correlation model or a guarantee that gap-down opens cannot lose more.
 
 ### Separating unsettled shares (`Risk`) from unsettled sale cash (`Orders`)
 - **Unsettled bought shares (`Paper → More → Risk → Settling (T+2)`):** Summarizes bought shares awaiting settlement (`200 sh · 5,300,000 ₫` in the screenshot above). **Consequence:** those shares cannot be sold and cannot arm a protective stop until `T+2 13:00`.

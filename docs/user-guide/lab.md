@@ -14,7 +14,16 @@
 
 ## 1. Lab Home
 
-Lab welcomes you with four plain-English testing questions, **Grade check**, a **Recent work** log, and an honest summary of whether your tested rules actually beat buy-and-hold (highlighting samples with too few trades):
+Lab welcomes you with four plain-English testing questions, **Grade check**, a **Recent work** log, and an honest summary of whether your tested rules actually beat buy-and-hold (highlighting samples with too few trades).
+
+### Comparing `vnt` decision & execution clocks
+
+| Workflow | Signal / Decision clock | Execution & fill price | Which prices stay hidden? | Orders / Cash changed? |
+|---|---|---|---|---|
+| **Live Paper (`5`)** | Live session quotes & saved stops | Executable quote (`≤ 60s` fresh), queue depth, real `T+2 13:00` | Future bars don't exist yet (live market) | Paper cash, positions, and open orders |
+| **Backtest (`Backtest`)** | Completed daily close (`T`) | Queued for **next eligible open (`T+1`)**, defers limit-locked bars, enforces `T+2` | Historical window already visible (beware hindsight / over-tuning) | Simulated test ledger only (zero Paper changes) |
+| **Manual Replay (`Replay`)** | One session open at a time | Fills at **today's revealed open** (`T+2`, fees/tax, optional copied Paper guards) | Today's `H`/`L`/`C` + all future days hidden until closed | Isolated `100M ₫` Replay ledger only |
+| **Chart Study (`Chart study`)** | Revealed daily closes (`-30…0`) | Directional call (`BUY`/`WAIT`/`SELL`) at current bar; **no real execution** | Future bars ahead (`20 bars hidden` by default) | **None** (`no orders`, `no cash`) |
 
 ![Lab Home showing four testing workflows, Grade check, Recent work history, and summary verdict](images/lab-home.png)
 
@@ -178,7 +187,7 @@ In **Your studies** (`S` on Lab Home), `vnt` aggregates across reviewed studies 
 
 - **How to read the actual Grade Check intervals above (`A − D` row):**
   - **`next 5` (`+0.33%`, 90% interval `-0.02% … +0.69%`, `spans zero`):** Even though `A`-graded sessions beat `D`-graded sessions on average over `5` days in this saved `38`-stock sample, the confidence interval crosses `0%` (`-0.02%` on the low end) — too noisy over `5` sessions to treat as a reliable separation.
-  - **`next 20` (`+1.02%`, 90% interval `+0.21% … +1.85%`, `above zero`):** Across `20` sessions, the `90%` interval sits cleanly above zero (`+0.21%` to `+1.85%`), showing consistent historical separation on **your saved database**. **What it does not prove:** future profitability, fill feasibility, or survivability after commissions, sell tax, daily limit locks, or delisted/unsaved stocks.
+  - **`next 20` (`+1.02%`, 90% interval `+0.21% … +1.85%`, `above zero`):** Across `20` sessions, the `90%` interval sits cleanly above zero (`+0.21%` to `+1.85%`), showing consistent historical separation on **your saved database**. **What it does not prove:** Overlapping 20-session forward windows share many of the same market days (inflating apparent precision), so a positive interval never guarantees future edge, fill feasibility, or survival across changing regimes and trading costs (see [statistical limits in Backtesting](backtesting.md#why-passing-30-trades-does-not-prove-an-enduring-edge)).
 
 ![Lab Idea Check showing 5-day and 20-day outcomes and 10-day high/low excursions split by VN-Index vs MA50](images/lab-idea-check.png)
 

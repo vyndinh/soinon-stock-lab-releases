@@ -32,7 +32,11 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
 ![Paper Overview showing equity, Needs you closed-below-stop alert, open positions with Protection status, Risk Decline to Saved Stops, and open orders](images/paper-overview.png)
 
 **What each block shows (illustrative `DEMO_01` synthetic screen):**
-- **Top summary strip:** Total `EQUITY` (`508,732,525 ₫`), `TODAY` (`▼ -2,867,000 ₫ -0.6%` vs `VN-Index -0.8%`), `SINCE START Fri 23 Oct` (`▲ +8,732,525 ₫ +1.7%` vs `VN-Index -1.9% same days`), and `CASH YOU CAN USE` (`154,802,525 ₫ · 30.4%` free vs `5,000,000 ₫` reserved by open buy orders).
+- **Top summary strip & Money map (`DEMO_01`):**
+  - Total **`EQUITY`** (`508,732,525 ₫`), **`TODAY`** (`▼ -2,867,000 ₫ -0.6%` vs `VN-Index -0.8%`), **`SINCE START Fri 23 Oct`** (`▲ +8,732,525 ₫ +1.7%` vs `VN-Index -1.9% same days`), and **`CASH YOU CAN USE`** (`154,802,525 ₫ · 30.4%` free vs `5,000,000 ₫` reserved by open buy orders).
+  - **How cash and equity fit together (Marked equity vs Equity at cost):**
+    - *Overview's marked equity (`508,732,525 ₫`):* `154,802,525 ₫` free cash + `5,000,000 ₫` reserved cash + `348,930,000 ₫` holdings valued at latest/saved prices (+ any unsettled `T+2` sale receivables, `0 ₫` here) = **`508,732,525 ₫`**. Unsettled sale proceeds from completed sells wait under **`2 Orders → UNSETTLED T+2 SALE RECEIVABLES`** until `T+2 13:00`.
+    - *Ticket/Risk's equity at cost (`454,200,000 ₫` on `paper-order-edit.png`):* Adds free/reserved cash + unsettled sale receivables + holdings valued at **purchase cost** rather than live quotes, so intraday price flickers cannot constantly shift your stock/sector/risk limits.
 - **`NEEDS YOU · 4`:** Flags urgent actions up front (`ACB` plan without stop order, `VIX` without plan or stop, `TCX` stop `25.00` starts `Tue 17 Nov 13:00`, and **`GEX · saved close at or below a stop`** noting `GEX closed Fri 13 Nov at 26.40, below active stop 26.80 · the stop order stays armed for the next open`). Pressing `p` adds a plan on the selected holding.
 - **`POSITIONS · 5` table:** Lists `QTY`, `COST`, `LAST`, `VALUE ₫`, `WEIGHT`, `P&L`, `STOP`, `TO STOP` distance, **`PROTECTION`** (`● order active`, `○ plan only`, `▲ no plan`, `◐ starts Tue 17 Nov`), and `HELD` days (`Enter` opens full holding details).
 - **`RISK` & `OPEN ORDERS` (bottom):** Left side shows live bars for hard `Daily loss` and `Positions` (`5 of 10`) plus **`DECLINE TO SAVED STOPS`** (`-17,940,000 ₫ · 3.5% of equity` itemized across `● order active` `-5,600,000 ₫`, `◐ pending` `-300,000 ₫`, `○ plan only` `-12,040,000 ₫` where no order would sell, and `▲ no plan`); right side lists resting limits and armed/pending stops (`BUY 100 VCB`, `SELL stop 26.80 GEX · 25.30 HDB`, `SELL stop 25.00 TCX`).
@@ -55,6 +59,13 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
 - **Passive limit queue (`PASSIVE LIMIT QUEUE`):**
   - *What it means:* Vietnamese exchanges fill same-price limit orders in **first-in, first-out (`FIFO`)** order. Open limit buys estimate shares ahead from public top-of-book depth and matched trades (for example `BUY 400 VCB @ 61.80` showing `QUEUE · ~142,300 sh ahead (42,700 traded) of 185,000 initial`; cancellations ahead between polls are not observable).
   - *What to do when amending (`A`):* **Reducing shares** keeps your place in line; **changing price** moves your order to the back of the new tier; **increasing shares is refused**, so place a separate new order for extra shares instead of disturbing your older spot.
+- **Partial fills & canceling the remainder (worked `BUY 400 VCB @ 61.80` example, `0.15%` buy commission):**
+  - *What it means:* If top-of-book depth is thinner than your order (`100` shares available instead of `400`), `vnt` fills the available `100` shares immediately (`PARTIAL · 100/400`), keeps the remaining `300` shares waiting in line, and lets you cancel (`c`) that unfilled remainder anytime.
+  - *Worked money trail:*
+    1. **Submitted (`400` shares):** Reserves `400 × 61,800 = 24,720,000 ₫` + `37,080 ₫` fee = **`24,757,080 ₫`** out of free cash.
+    2. **`100`-share partial fill:** Debits **`6,189,270 ₫`** (`6,180,000 ₫` notional + `9,270 ₫` buy fee) and delivers **`100 VCB`** settling at `T+2 13:00` (`Can sell = 0` until then); **`18,567,810 ₫`** remains reserved for the open `300` shares.
+    3. **Cancel remaining `300` shares (`c`):** Unlocks **`18,567,810 ₫`** (`18,540,000 ₫` + `27,810 ₫` fee) back to free settled cash (`6,189,270 + 18,567,810 = 24,757,080 ₫`).
+  - *What it does NOT do:* Canceling the unfilled `300`-share remainder **never reverses or cancels the already-filled `100` shares**—you still hold `100 VCB` settling at `T+2 13:00` (check **Positions** and set a protective stop once settled).
 - **Split-target brackets (`FPT` example):**
   - *What it means:* On a BUY of `200+` shares (`s` inside `1 Edit`), you can split profit exits across **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`). When `Target 1` fills, `vnt` **reduces the stop quantity automatically** (`600 -> 300` runner shares) without moving your stop price.
 - **Unsettled sale cash (`UNSETTLED T+2 SALE RECEIVABLES`):**

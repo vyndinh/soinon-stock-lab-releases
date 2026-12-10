@@ -51,6 +51,14 @@ Vietnam trades public equities across three venues, all supported in `vnt`:
 - **`VN-Index` (`VNI`):** Tracks all stocks listed on `HOSE` weighted by market capitalization — the main barometer of the Vietnamese market.
 - **`VN30` & `VN100`:** The 30 and 100 largest, most liquid stocks on `HOSE`. If you are a beginner, scanning `VN30` or `VN100` in **Find** avoids tiny, illiquid stocks where you might struggle to buy or sell cleanly.
 
+### Instrument types & what `vnt` supports (`Stock`, `ETF`, `Covered Warrant`)
+
+| Instrument | What it represents | Tick / Band on HOSE | Supported in `vnt`? |
+|---|---|---|---|
+| **Ordinary share** *(e.g. `FPT`, `VCB`)* | Direct equity ownership in one listed company | `10`/`50`/`100 ₫` tiers; `±7%` (`±10%` HNX, `±15%` UPCoM) | **Yes** — full market charts, Research, Backtest, Replay, and Paper orders |
+| **ETF** *(e.g. `E1VFVN30`, `FUEVFVND`)* | Basket tracking an index/sector traded like a share ([Investor.gov ETF basics](https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-2)) | **Flat `10 ₫` tick** (`0.01 kVND`); `±7%` band | **Yes** — Paper buys/sells supported using ETF `10 ₫` tick rules |
+| **Covered Warrant (`CW`)** *(e.g. `CFPT…`)* | Bank-issued leveraged derivative with a strike price and expiry date ([SSI warrant overview](https://www.ssi.com.vn/khach-hang-ca-nhan/tong-quan-ve-chung-quyen-co-dam-bao)) | `10 ₫` tick; large leveraged swings & time decay to zero | **Blocked on new Paper buys** — new Paper buys support **shares and ETFs only** because expiry and warrant exercise mechanics are not simulated |
+
 ---
 
 ## 3. How the trading day & auctions work (`ICT`, UTC+7)
@@ -108,8 +116,8 @@ At any moment during continuous trading, the **Order Book** (`Stock → Book`) s
 - **Spread (`0.10` = `100 ₫`):** The gap between Best Bid and Best Ask. Liquid `VN30` stocks have tight 1-tick spreads; thin small-cap stocks can have wide spreads that quietly eat `1%–3%` on entry and exit.
 - **Price-Time Priority (First-In, First-Out):** Higher buy bids (and lower sell asks) always match first. At the **exact same price**, whoever placed their order **earlier** fills first.
 
-### Legal lot size and tick steps
-- **Standard lot:** **`100` shares** (`100`, `200`, `300`, …).
+### Legal lot size (`100`-share board lot vs odd-lot) and tick steps
+- **Standard lot vs real-market odd-lots:** Vietnamese exchanges trade standard board lots of **`100` shares** (`100`, `200`, …) alongside a separate **odd-lot (`Lô lẻ`) board for `1–99` shares** with separate order-book liquidity ([SSI stock trading rules](https://www.ssi.com.vn/khach-hang-ca-nhan/quy-dinh-giao-dich/quy-dinh-giao-dich-co-phieu)). In `vnt`, sizing helpers (`SIZE IT FROM RISK`, `:plan`) and Paper order defaults round to standard `100`-share lots, while `vnt` does **not** simulate a separate exchange odd-lot matching board (any positive share count passes basic validation so corporate-action bonus shares or partial balances can still be exited cleanly).
 - **Minimum price step (`Tick size`):** Every order price must land on a valid exchange tick step:
   - **HOSE stocks:** Under `10.00` (`< 10,000 ₫`): **`0.01`** (`10 ₫`, e.g. `9.63`); `10.00` to `49.95` (`10,000–49,950 ₫`): **`0.05`** (`50 ₫`, e.g. `27.35`, `27.40` — typing `27.38` is invalid); `50.00` and above (`≥ 50,000 ₫`): **`0.10`** (`100 ₫`, e.g. `62.10`, `62.20`).
   - **HOSE ETFs:** Flat **`0.01`** (`10 ₫`) across all price tiers (e.g., `43.13` / `43,130 ₫` is valid for an ETF, rejected for a stock).

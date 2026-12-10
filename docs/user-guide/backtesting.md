@@ -87,6 +87,13 @@ No single indicator works in every market condition. Knowing **when each rule th
 - **In the market (`% of days`):** Share of tradable days holding shares vs sitting safely in cash. Lower time in market reduces exposure to market-wide crashes.
 - **Trades & `Enough?`:** Total completed trades, how many ended above zero (`wins`), and whether `>= 30` trades occurred (`no` means treat all metrics as anecdotal).
 
+### Why passing 30 trades does not prove an enduring edge
+Passing `Enough? yes` (`>= 30` trades) or seeing a positive confidence interval in **Grade Check** is **an application minimum sanity check, never statistical certification**:
+1. **Overlapping observations:** A `20`-session **Grade Check** window overlaps heavily with the next day's `20`-session window — one broad rally or selloff creates many nearly identical "wins" or "losses" that aren't independent coin flips.
+2. **Repeated testing (selection bias):** Trying dozens of tickers, lookback dates, or rules until one shows `+15%` or `+1.0% above zero` makes random noise look like skill.
+3. **Unfamiliar test periods & regime changes:** A trend-following breakout tested during a quiet uptrend can suffer repeated `-5%` whipsaws when market conditions flip sideways or panic-driven.
+4. **Hypothetical only:** All backtests and historical studies reflect past saved bars under simplified assumptions and never guarantee future returns ([Investor.gov investing bulletin](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-47)). Check robustness across **different market periods (`1y`/`2y`/`5y`)**, **multiple stocks (`Shared pool P`)**, and **blind day-by-day execution (`Replay`)** before trusting any rule.
+
 ### Detailed statistical & robustness diagnostics (Full report / CLI / HTML export)
 - **Profit factor:** `Sum of winning returns ÷ |Sum of losing returns|`.
   - `< 1.0` = loses money overall; `1.0` = breakeven; `1.5–2.0+` = healthy profit cushion relative to losses. *(Needs high trade count to trust!)*

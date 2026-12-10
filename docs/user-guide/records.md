@@ -103,6 +103,16 @@ Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons*
 
 ![Records Health diagnostics showing local data checks, public feed response times, and terminal status](images/records-health.png)
 
+### Warning & status recovery (`Message → Meaning → Limitation → Next step`)
+
+| Message / Warning | Meaning | What it cannot prove / Limitation | Next step (what resolves it) |
+|---|---|---|---|
+| **`saved close unverified`** *(Stock → Your levels)* | An older personal level was saved without storing the close from that date. | Causal `±1%` level-touch counts cannot be verified against pre-edit vs post-edit bars. | Delete and re-save the level on a chart backed by complete daily bars *(refreshing bars alone won't backfill a missing level baseline)*. |
+| **`price basis changed`** / **unresolved price rewrite** *(Stock / Studies / Levels)* | A later history fetch returned different historical closes (e.g., corporate adjustment) than earlier rows or notes stored. | Stops comparisons silently so unadjusted and adjusted prices never mix accidentally. | Inspect corporate events (`Records → Dividends` / `Coming up`), then use **History library (`Ctrl+L` → `f` → `y`)** or **Daily briefing (`:brief` → `f`)** to refresh the **full** date window cleanly. |
+| **`unavailable` history** / **`20d traded value unavailable`** *(Find / Summary / Pool)* | Too few completed daily bars or missing session receipts in SQLite. | Cannot honestly evaluate indicators, liquidity filters, or backtests on missing days. | Run **Daily briefing (`:brief` → `f`)** for `400` calendar days of stocks + `VN-Index`, or **History library (`Ctrl+L`)** for multi-year windows. |
+| **Stale quote (`> 60s`)** *(Paper `2 Review`)* | Live feed quote age exceeded `60 seconds` (or network dropped). | Immediate Market / IOC / FOK / limit fills refuse rather than matching stale prices. | Wait for live poll or check `Records → Health` (`PUBLIC FEEDS`) and internet connection before pressing `r` refresh checks. |
+| **Provisional exchange calendar year** *(Health / Settlement)* | Future exchange holidays for that year are estimated because official holiday schedules aren't published yet. | `T+2 13:00` settlement dates in that future year could shift if new public holidays are announced. | Safe for current trading; update `vnt` once official future exchange holiday calendars ship. |
+
 - **Sectors:** Shows tagged stock counts (`vnt sectors import` loads bundled tags or your CSV) driving **Market → Sector heat map** and **Paper** sector caps:
 
 ![Records Sectors page showing tagged stock count and missing sector alerts](images/records-sectors.png)
