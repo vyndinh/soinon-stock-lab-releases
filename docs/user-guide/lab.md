@@ -33,7 +33,7 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 ![Lab Backtest Run view using 100-share account sizing showing ending cash, fees paid, and individual fills](images/lab-backtest-result-sizing.png)
 
 **What the `100-sh account` Run screen shows (`s` toggles between `unit` and `100-sh account`):**
-- **`WHAT TO TEST` (left):** Select `Stock`, `Rule`, `Period` (`1y` / `2y` / `5y` / custom), `Costs`, **`Sizing`** (`unit` compounding vs `100-sh account`), **`Cash`** (`50 M ₫`), **`Max pos`** (`25%`), **`Risk`** (`1%`), **`Min fee`** (`25,000 ₫`), and **`T+2`** (`T+2 settled` vs `T+2 + advance` / `Instant`).
+- **`WHAT TO TEST` (left):** Select `Stock`, `Rule`, `Period` (`1y` / `2y` / `5y` / custom), `Costs`, **`Sizing`** (`unit` compounding vs `100-sh account`), **`Cash`** (`50 M ₫`), **`Max pos`** (`25%`), **`Risk`** (`1%`), **`Min fee`** (`25,000 ₫`), and **`T+2`** (`T+2 settled` vs `immediate`, where `immediate` reuses sale proceeds right away as a simplified backtest assumption without simulating Paper's `T+2 + advance` policy or financing fees).
 - **`RESULT` & `TRADES` (right):** Compares `Return`, `Worst drop`, `In the market`, and `Trades` beside `HOLDING` and `DIFFERENCE`, then shows exact cash & settlement state (`Account: 50 M ₫ -> 48.9 M ₫ equity`, `T+2 pending`), exact `Fees paid` (`comm`, `sell tax`, `slip`), `Skipped buys` (`lot/risk`, `T+2 cash`), and trade exit notes (`sold: averages crossed back`).
 
 ### The four built-in strategies

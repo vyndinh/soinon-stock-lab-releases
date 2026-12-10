@@ -147,18 +147,14 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 2. **`PROTECT IT`:** Set Stop-loss **`60.30`** (`-3.1%`, just under `support 61.20`) and Target **`66.00`** (`+6.1%`). Keep *After it settles* active so your protective bracket arms automatically on **`Tue 17 Nov 13:00`** when shares settle.
 3. **`STOP AGAINST A USUAL DAY`:** `vnt` checks `ATR14` (`1.8%` / `1.12`) and confirms your stop sits **`1.6 usual days`** away (hit on only `4 of 60` past days) — and warns clearly that unsettled shares are unprotected until `Tue 13:00`.
 4. **`SIZE IT FROM RISK`:** Risking `0.5%` of equity (`2,497,000 ₫`) allows up to `1,300` shares, so buying `300` shares (`-643,000 ₫`, `0.1%` risk) stays well within budget with `1.7×` reward-to-risk.
-5. **`RESEARCH` & `YOUR REASON` *(optional accountability links)*:**
-   - Move to the **`RESEARCH`** block (`c` choose, `r` remove, `Enter` inspect) to attach a saved [Research decision](stock.md#connected-research-from-find-source-evidence--saved-decisions) revision (`Watch · v1`) and record **`Which fact`**, **`Wrong if`**, and **`Why`**:
-
-![Paper order Edit ticket showing optional attached Research revision v1 above Your Reason](images/paper-order-research-attached.png)
-
+5. **`RESEARCH` & `YOUR REASON` *(optional accountability links, skipped in this basic `VCB` walkthrough)*:** Move to **`RESEARCH`** (`c` choose, `r` remove, `Enter` inspect) to link a saved [Research decision](stock.md#connected-research-from-find-source-evidence--saved-decisions) (`Watch · v1`), or record **`Which fact`**, **`Wrong if`**, and **`Why`** (see [Separate walkthrough C](#separate-walkthrough-c-attaching-a-saved-research-revision-100-mbb-synthetic-data)).
 6. **`2 Review` (`300 VCB`) & Pre-trade `STRESS-TEST` (`M`):** Confirm all engine checks (`all pass`) and the dated settlement timeline (`Tue 17 Nov 13:00`, or press **`M`** for `$0` Go yardsticks vs `ATR14`, ceiling room, `T+2` lock, and sector `%` — read-only, never blocking `Place`):
 
 ![Paper order Review screen confirming all checks pass for BUY 300 VCB at 62.20 before submission](images/paper-order-review.png)
 
-7. **`3 Result` (`300 VCB`):** Once filled, see order confirmation (`#0012`), remaining cash, settlement timing, and your read-only **`YOUR REASON`** summary (`Enter` opens **Positions** cleanly; any populated `Research`, `Which fact`, `Wrong if`, or `Why` on Edit suppresses duplicate post-fill prompts and carries `Why` straight into **Journal**, while an empty ticket keeps the optional post-fill note box):
+7. **`3 Result` (`300 VCB`, empty-reason variant):** Once filled, see order confirmation (`#0012 · 300 VCB at 62.20`), remaining settled cash (`126,191,585 ₫`), and settlement timing (`Tue 17 Nov 13:00`). Because this walkthrough left `Research`, `Which fact`, `Wrong if`, and `Why` blank on `1 Edit`, `3 Result` shows the **`WHY YOU BOUGHT`** optional `200`-character box (`Save and open Positions` on `Enter`); if any of those fields was populated on `1 Edit`, `3 Result` displays a read-only **`YOUR REASON`** summary instead and carries `Why` straight into **Journal** without prompting again:
 
-![Paper order Filled result confirming order #0012 for 300 VCB, settlement date, and optional journal note box](images/paper-order-result.png)
+![Paper order Filled result confirming order #0012 for 300 VCB, settlement date, and optional WHY YOU BOUGHT box](images/paper-order-result.png)
 
 ### Separate walkthrough A: Split-target BUY bracket (`600 FPT`, synthetic data)
 - **What it means:** On any BUY order of `200` shares or more, pressing **`s`** inside `1 Edit` splits exit profit-taking into **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`) while leaving one protective **`STOP`** (`600 @ 84.80`).
@@ -172,6 +168,12 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 - **What to check:** Verify the exact `Until Wed 18 Nov 13:00` settlement warning and **Checks** list (`Cash covers the reserve`, `Stop-loss set`) before pressing `Enter` on `Place`.
 
 ![Paper order Review screen for synthetic 500 VNM cash-advance order at 42.30](images/paper-order-review-advance.png)
+
+### Separate walkthrough C: Attaching a saved Research revision (`100 MBB`, synthetic data)
+- **What it means:** Inside `1 Edit`, pressing `c` on **`RESEARCH`** lets you attach a saved revision such as **`Watch · v1`** (`optional · sets no price, size, stop or reason`) alongside **`Which fact`**, **`Wrong if`**, and **`Why`**.
+- **What the picture shows:** In this separate synthetic ticket on account **`VY`** (`100 MBB @ 40.00`, stop **`38.00`** `-5.0%`, target **`46.00`** `+15.0%`), `Watch · v1` links the original analysis into the order record so it stays frozen in **Trade review** and HTML exports, and populating any field here switches `3 Result` to its read-only `YOUR REASON` summary view instead of prompting again after fill.
+
+![Paper order Edit ticket for synthetic 100 MBB in account VY showing attached Research revision Watch v1 above Your Reason](images/paper-order-research-attached.png)
 
 ### What happens when an order violates a rule (`Not accepted`)
 If you attempt something disallowed — such as selling shares bought yesterday before `T+2 13:00` settlement — `vnt` refuses cleanly, illustrates the timeline, and offers immediate next actions (set a reminder when settled, schedule a post-settlement stop, or edit the order):
