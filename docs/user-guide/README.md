@@ -6,6 +6,8 @@
 
 Examples use illustrative, offline data. Most screenshots show populated inputs and results so you can learn what the screen contains; setup, consent and warning examples show those specific states. Different walkthroughs may use different accounts or periods. Labels and keyboard hints can vary between application versions.
 
+Read colors together with their labels and signs: green marks positive financial results or rising prices; red marks negative results, falling prices, or an adverse risk amount. A breached risk limit can be red even without a minus sign. Gray values may be unavailable or reference-only. In Chart Study, a price fall stays red after a SELL call because the figure describes the price move. Color alone is never a trading instruction.
+
 ---
 
 ## Quick reading route (Start here)

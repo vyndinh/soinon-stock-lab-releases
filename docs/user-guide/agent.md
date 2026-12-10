@@ -140,6 +140,8 @@ Queued external **MCP orders and Research notes** also appear under `Needs you`,
 
 ![Agent Track record comparing Model vs Go Rule cohorts, differing veto choices, and outcomes](images/agent-track-record.png)
 
+Green and red on the account totals describe gains and losses. In `avoided loss/stop (−4.6% avg)`, the red percentage describes the hypothetical price decline after the vetoed BUY; the neutral label says that decline was avoided. It is not money earned or lost by the account.
+
 - **Reading the Track Record denominators above:**
   - **Paired checkpoints (`18` total):** Across `18` paired `09:30` checkpoints in the `14`-session `VCB, FPT` watch, Model and Go rule agreed **`6` times** and disagreed **`12` times**: `9` **`Model HOLD/ABSTAIN on Go BUY`**, `2` **`Model SELL when Go HOLD`**, and `1` **`Model HOLD/ABSTAIN on Go SELL`**.
   - **BUY-veto funnel (`9` → `2` unfilled → `7` filled candidates):** Out of those `9` Go BUY proposals vetoed by Model, **`2` (`UNFILLED`)** would never have filled at the limit price anyway, leaving **`7` filled candidate trades** audited post-`T+2`:
