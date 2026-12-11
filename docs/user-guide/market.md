@@ -15,31 +15,33 @@
 
 ## 1. The Market board
 
-The Market board arranges six coordinated panels around your Watchlist. Highlighting any stock updates its **Stock card**, **Candle chart**, and **Why grade** panels simultaneously.
+Select a symbol in **Watchlist** to update its quote, chart and grade. Press `Enter` there to open **Stock**. The footer changes with the focused panel.
 
-![Market board showing Watchlist, Stock card, Intraday Candle chart, Why grade, News, and Foreign flow](images/market-board.png)
+![Market board with DIG selected, grade C down from B, a saved stop at 9.00 and the Enter stock shortcut](images/market-board.png)
 
 ### What each panel means (worked example: `DIG`)
-- **`WATCHLIST` (top-left):** Lists your stocks with daily TA **GRADE** (`↑`/`↓` marks recent grade moves), **LAST**, **CHANGE**, **CHG%**, **VOLUME**, and a **TODAY** intraday sparkline. A gold dot (`●`) flags stocks that changed meaningfully since your last reviewed briefing, and the footer timestamps the exact feed (`vps · observed 14:18:28`).
-- **`STOCK` (top-right):** Snapshot for the selected stock (`DIG 9.63 -1.5%`, `grade C (was C+)`), your paper holdings (`1,500 · cost 9.79`), stop status (`none saved`), nearest `support 9.50` / `resist. 9.76`, today's foreign net flow (`-124.7K`) and remaining foreign room (`39.1M`), plus your latest briefing note.
-- **`CANDLE` (middle-left):** Intraday candlestick chart (`1m`, `5m`, `15m`, or daily) with `VWAP`, `MA20`, `MA50`, and yesterday's High/Low/Close reference lines.
-- **`WHY GRADE` (middle-right):** Shows a multi-timeframe direction strip (`5m ▼ · 15m ▼ · 1D ▲ · 1W ▼`) above the 7 factors (`+` for, `×` against).
-- **`NEWS` (bottom-left) & `FOREIGN FLOW` (bottom-right):** Matched CafeF headlines ranked by relevance/age, beside today's foreign investor net share flow (`DIG -124.7K net sold`, `VND +418.2K net bought`).
 
-> **After hours, compact screens & current `Enter` behavior:** Outside trading hours (`○ CLOSED`), the board displays saved closing quotes with clear timestamps rather than stale blanks. On compact **80×24** terminals, decorative borders and `TODAY` sparklines drop automatically so more stocks fit cleanly. In current builds, pressing `Enter` on the Watchlist opens the selected stock's **Stock** page *(the older sample screenshot footer above shows `Enter briefing`)*.
+- **Watchlist** shows DIG at `9.63`, down `0.15` (`1.5%`) for the day. The dot marks a change since your last review. `C↓` means the grade fell. The feed was observed at `10:42:06`, with no exchange timestamp supplied.
+- **Stock** shows the previous grade `B` and a paper holding of `1,000` shares at `9.20`. The holding is up `4.7%` on cost even though the daily change is negative. The saved stop is `9.00`, below support at `9.50`. When fresh market depth is available, **Order book** can appear here instead.
+- **Candle** shows 30 one-minute bars from `10:12` through `10:41`, with `VWAP 9.71`, `MA20 9.65` and `MA50 9.70`.
+- **Why grade** breaks down the daily grade into seven factors. The three positive contributions total `+3`, the negative ones total `−2.5` and volume is neutral. The separate timeframe strip shows `N/A` here.
+- **News** lists matched headlines. The first story concerns PNJ even though DIG is selected above.
+- **Foreign flow** shows net shares traded today. Foreign investors sold a net `124.7K` DIG shares and bought a net `4.3K` HPG shares.
+
+On compact **80×24** terminals the board omits borders and `TODAY` sparklines. After hours, check the time shown with the saved quotes.
 
 ### Sector Heat Map (`H`) & Group Scanning (`S` → Find)
-- **Sector heat map (`H`):** Summarizes equal-weighted average daily percentage return and stock count per tagged industry (**Records → Sectors**). *(Pressing **`S`** from the Market board opens **Find** directly pre-scoped to the active watchlist group to scan for technical signals across its symbols.)*
+- **Sector heat map (`H`):** Replaces **Foreign flow** with the equal-weighted average daily change and stock count for each tagged industry. In this example, Banking is up `1.2%` on one stock, while Real Estate is down `1.0%` across two. *(Pressing **`S`** from the Market board opens **Find** directly pre-scoped to the active watchlist group to scan for technical signals across its symbols.)*
 - **Interpretation cautions (`Market` panels):**
   - **Sector averages & missing sector tags:** Any stock without an assigned sector tag is **excluded** from sector averages, and a tiny ticker can swing an equal-weighted small sector average just as much as a mega-cap leader. Tag your stocks under **Records → Sectors** (`vnt sectors import`) first.
   - **Partial news & foreign-flow coverage:** `NEWS` shows recent matched headlines only (not full company disclosures), and `FOREIGN FLOW` reflects the public intraday window available — compare across multi-day windows (`Stock → Summary`) before reacting to one headline or one hour of flow.
 
-![Market board displaying Sector heat map across industry groups](images/market-sector-heatmap.png)
+![Sectors replaces Foreign flow, with Banking first and Real Estate last](images/market-sector-heatmap.png)
 
 ### Focused News reader
-Focusing News lets you inspect the full selected headline, publisher source, and exact article age, open stories in your browser, filter strictly to watchlist tickers, or adjust the 1/3/7/30-day window:
+Press `N` to focus **News**. The marker moves to the PNJ story and the line below the panels shows the headline, CafeF and `15m ago`. Use `↑` or `↓` to select a story, then `Enter` or `o` to open its link. On a grouped row, `Enter` narrows the list. Use `W` to filter to your watchlist and `D` to change the time window.
 
-![Market board with News panel focused showing selected headline source and age](images/market-news-focused.png)
+![News focused on the PNJ gold price story from CafeF, with Enter/o open in the footer](images/market-news-focused.png)
 
 ---
 
@@ -107,10 +109,10 @@ Open **Market** via `F3` → `2`, `:market`, or `2`/`Esc` from Today. Open **Ale
 | Key | Action |
 |---|---|
 | `↑` `↓` | Select a stock in the Watchlist |
-| `Tab` | Cycle focus across panels (focused panel shows orange border) |
-| `Enter` | Open the selected stock's full **Stock** page (or article link in News) |
-| `1` `5` `F` `4` | Switch Candle chart between `1m`, `5m`, `15m`, and daily (`4`) |
-| `'` | Cycle Candle lower pane (`Volume`, `RSI14`, `MACD`, `Stochastic`) |
+| `Tab` | Cycle panel focus and check the footer for available actions |
+| `Enter` | Open **Stock** from Watchlist or the selected story from News |
+| `1` `5` `F` `4` `W` | With Candle focused, switch to `1m`, `5m`, `15m`, daily or weekly |
+| `'` | With Candle focused, cycle the lower pane (`Volume`, `RSI14`, `MACD`, `Stochastic`) |
 | `L` / `V` / `M` | Toggle prev-day H/L/C lines, VWAP, and pivots/Fibonacci on the board chart |
 | `a` / `D` | Add / remove a stock in the active watchlist group |
 | `K` / `J` | Reorder stocks manually up / down |
@@ -122,7 +124,7 @@ Open **Market** via `F3` → `2`, `:market`, or `2`/`Esc` from Today. Open **Ale
 | `n` / `A` | New alert on selected stock / open **Alert inbox** |
 | `C` | Start a blind **Chart study** on this stock |
 | `B` / `X` | Open Paper BUY / SELL order ticket |
-| `P` / `1` | Open Paper portfolio / jump back to Today |
+| `P` / `1` | Open Paper portfolio / open Today from Watchlist |
 
 ### Alert inbox & Daily briefing keys
 

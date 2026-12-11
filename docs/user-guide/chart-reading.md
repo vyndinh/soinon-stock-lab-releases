@@ -54,9 +54,9 @@ In `vnt`'s **`GEX`** chart above, you can visually inspect candlesticks against 
 
 ![Chart Measure tool comparing swing percentage return and VN-Index relative change between two bars](images/stock-chart-measure.png)
 
-Saving horizontal support/resistance notes directly on the chart keeps key zones memorable weeks later:
+The chart shows a new FPT level at `43.80` awaiting `Enter`. Read the counts beside each saved line. The four visits belong to `43.20`, including one crossing.
 
-![Stock Chart adding personal saved horizontal price level 43.80 for FPT with verified ±1% touch counts](images/stock-chart-your-level.png)
+![FPT chart with a new 43.80 level and four returns to the saved 43.20 zone](images/stock-chart-your-level.png)
 
 ### Support & Resistance are zones (`±1%`), not razor-thin lines
 One of the fastest ways beginners level up is treating support and resistance as **price zones** rather than exact down-to-the-tick lines. Different traders place orders slightly above or below a round level (`100.00`), so real market reactions happen across a cushion (`99.00–101.00`).
@@ -69,7 +69,7 @@ When price returns to a drawn horizontal level, one of four factual outcomes occ
 
 In **Lab → Chart study**, drawing a horizontal level (`d` → `h`) and opening **Level touches** (`Enter` on the level, or `l` in Review) shades that `±1%` zone and counts every revealed visit (`1`, `2`, `3`) causally — marking visits that happened *after* you drew the line (`•`) so you can test your eye without hindsight bias:
 
-![Chart study Level Touches shading a ±1% zone and listing turned-back vs crossed returns on revealed bars](images/lab-study-level-touches.png)
+![Chart study Level Touches with one visit that crossed the ±1% zone from below on day 12](images/lab-study-level-touches.png)
 
 ---
 
@@ -253,11 +253,13 @@ Static charts fool every beginner because the right half of the chart already sh
 
 - **Blind Canvas & Drawn Level Touches (`±1%`):**
   - **What to do:** Reveal future candles step-by-step using **`n` to reveal 1 bar** or **`Space` to reveal 5 bars**, draw horizontal support/resistance lines (`d`), and press **`Enter` or `Tab`** to focus the `Call`/`Stop`/`Target`/`Reason` editor first (`Enter` inside the editor records your call).
-  - **What Review shows:** After finishing, **`[1 Calls]`** grades `+5`/`+10`/`+20`-bar outcomes, **`[2 Touches]`** plots every bar visit inside your drawn **`±1%` zone**, and **`[3 Trade]`** compares your study call directly against your saved **closed Paper trades** (`Study your trades`). Remember that a single `BUY` call can drop first (`-6.1%` at `+5 bars`) before rallying (`+9.8%` at `+20 bars`) — those are **descriptive close-to-close price observations**, not filled net P&L after fees, sell tax, or `T+2` locks.
+  - **What Review shows:** After finishing, **`[1 Calls]`** shows `+5`/`+10`/`+20`-bar outcomes, **`[2 Touches]`** shows visits to the **`±1%` zone** around your drawn level, and **`[3 Trade]`** compares your study call directly against your saved **closed Paper trades** (`Study your trades`). Remember that a single `BUY` call can drop first (`-6.1%` at `+5 bars`) before rallying (`+9.8%` at `+20 bars`) — those are **descriptive close-to-close price observations**, not filled net P&L after fees, sell tax, or `T+2` locks.
 
 ![Chart Study blind Stock A stepped to day 11 showing saved day-6 BUY call, stop/target lines, and 9 bars still hidden](images/lab-study-stepped.png)
 
-![Chart Study review Level Touches tab showing price touches inside a ±1% shaded support/resistance zone](images/lab-study-level-touches.png)
+In a separate completed study, the marked return began on day 12 and its result became known on day 15.
+
+![Chart Study review showing one crossing from below through the 47.20–48.16 zone](images/lab-study-level-touches.png)
 
 - **Testing Ideas Across `VN30` / `VN100` (`Idea Check`):** Press `g` then `i` in Lab to compare `5D` / `20D` **median** returns (middle outcome across trades) and `10D` high/low **excursions** (peak upside and deepest dip during 10 days) split by **`VN-Index > MA50`** vs **`<= MA50`** (automatically suppressed below `30` trades per cohort so small samples never fool you).
 

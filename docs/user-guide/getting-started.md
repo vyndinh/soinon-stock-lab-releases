@@ -65,7 +65,7 @@ Notice each row clearly states **what you get**, **what local data it reads**, *
 - **What partial completion means:** If you stop with `Ctrl+X` or one ticker fails to respond, bars already downloaded remain saved in SQLite — your work is never lost, and pressing `f` later picks up only missing tickers.
 - **Why `60` sessions is only a beginning (and what Starter history does not fetch):** `60` saved daily sessions on watched stocks provides the indicator context for **Stock**'s 7-factor **Grade**, **but** Starter history (`f`) fetches watched stocks only (it does **not** fetch `VN-Index`), **Chart Study** additionally needs hidden bars (at least **`70` saved bars** overall for the shortest study, or **`80` bars** for the default 20-bar study), and `60` sessions is far too short for a serious Backtest (since `MA50` needs `51` warm-up bars before trading even starts, leaving barely any room to reach `>= 30` completed trades).
 - **How to fetch and save longer stock + `VN-Index` history into SQLite:** Use **Daily briefing (`:brief` → `f`)** to download and save **`400` calendar days** of daily bars for your watched stocks **and `VN-Index`** (plus foreign flow), or open the **History library** (`Ctrl+L` in Chart Study setup / `h` in Replay setup → `f` preview → `y` confirm) to fetch and store multi-year custom date ranges into SQLite. *(Note: the CLI command `vnt history CODE --days N` fetches `N` **calendar** days and prints them to your terminal without saving to SQLite.)*
-- **Where to go right after `Get started`:** Open **`Today`** (`F3` → `1`) for your daily triage, **`Market`** (`2`) to inspect live quotes and news, or **`Stock`** (`Enter` on any ticker) to read trends and `ATR14`.
+- **Where to go right after `Get started`:** Open **`Today`** (`F3` → `1`) for your daily triage, **`Market`** (`2`) to inspect live quotes and news, or **`Stock`** (`Enter` on a Watchlist row) to read trends and `ATR14`.
 
 ---
 
@@ -127,10 +127,12 @@ Once you are ready to run `vnt`, download the archive for your OS from the [down
 ```text
 ./vnt version     prints the installed version
 ./vnt doctor      checks your local database and public market feeds
-./vnt             opens the app on Today (or Get started on first run)
+./vnt             opens the terminal
 ```
 
 *(On Windows use `.\vnt.exe`. Pass `--db PATH` to open a separate database for experiments.)*
+
+On a first run, **Get started** opens over the Market board. Later launches open [Today](today.md) when you have a saved briefing review or an open Auto paper session. Otherwise you start on the board. Use `./vnt --board` to go straight to the board.
 
 ### Essential navigation controls
 

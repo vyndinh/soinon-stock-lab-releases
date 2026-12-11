@@ -71,17 +71,17 @@ This separate example shows three older saved summaries. The selected `SSI` row 
 ### Arriving from Find (`FROM FIND`) & reading `RUN DETAILS` (`d`)
 When you press **`b`** on an eligible single-signal match in **Find** (`Oversold`, `Golden cross`, or `Breakout` in Pick v3 / Idea 4 v2 without a liquidity minimum), Backtest opens with that stock, rule, 2-year window, and paper cost profile prefilled — **waiting cleanly until you press `R` to run** (if you already had an edited or unrun setup open, Backtest asks whether to **Keep** or **Replace** it first):
 
-![Lab Backtest setup opened from Find showing FROM FIND provenance and What R Will Test scope](images/lab-backtest-from-find.png)
+![VHM Oversold setup from Find with R to run, s for sizing and P for the shared pool](images/lab-backtest-from-find.png)
 
-Notice **`WHAT R WILL TEST`** states **`Scope: One stock (VHM), not the Find search run across history`** — reminding beginners that testing one ticker you just spotted today is a single-stock history check, not a market-wide historical scan.
+This VHM example starts from **Oversold**, a separate search from the HPG Breakout example in [Find](find.md). **WHAT R WILL TEST** covers one stock over its saved history. Check the period and costs before running. Use `s` to change sizing or `P` to open the separate shared-pool test.
 
 Pressing **`d`** after running opens the unified **`RUN DETAILS`** page, grouping four audit sections together:
 - **`FROM FIND`:** Provenance banner when handed off from Find (`Scope: One stock`, not a market-wide historical scan).
 - **`DATA USED`:** `Asked for` dates vs actual `Saved bars`, `51 warm-up bars`, `Left out` unfinished session bars, and any price gaps.
-- **`RESULT IN NUMBERS`:** Full metrics (`Profit factor`, `Return ex-best`, `MaxDD intrabar / trade-seq`, `Sharpe ratio`, and `Degraded fills`).
-- **`FILLS`:** Paired signal-date close beside next-eligible open fill date and price (including any `Band-deferred` waits).
+- **`RESULT IN NUMBERS`** separates the return including the open position (`−6.7%`) from closed trades after costs (`−5.7%`). Only three trades closed, so the screen warns that it is too early to judge the rule.
+- **`FILLS`** shows whether price limits delayed any entries or exits. Here none waited. The first buy signal came on Mon 24 Mar 2025 and filled at the next eligible open on Tue 25 Mar at `52.80`. Use `PgDn` to see the remaining data notes.
 
-![Lab Backtest Run Details screen showing FROM FIND provenance, Data Used, Result in Numbers, and paired signal-to-open Fills](images/lab-backtest-run-details.png)
+![VHM Run Details with three closed trades, zero locked-session delays and the first buy and last sell dates](images/lab-backtest-run-details.png)
 
 The **Compare** tab benchmarks all four rules side-by-side from the exact same post-warmup bar (`bar 52`) against **Holding**, highlighting **Worst drop (max drawdown)**, **In market %**, **`BAND-DEFERRED`** lock waits (`+blk` when an exit stayed blocked at window close), the `Sizing:` summary line, and **Enough?** (`>= 30` trades required before drawing conclusions — 2 lucky trades prove nothing!). You can also test across every stock in your **Watchlist** (`w`), switch to **Shared-pool (`P`)**, or jump into **Replay** (`p`):
 
@@ -157,13 +157,13 @@ After recording **`BUY at 54.00`** with `stop 49.00` and `target 58.00` on day `
 
 ### Step 4: Unified 3-tab Review (`Calls`, `Touches`, `Trade`) & Your studies
 Once finished, switch Review tabs with `1`–`3` or `Tab`:
-- **`[1 Calls]` (separate completed `FPT` study example):** Shows `+5 BARS`, `+10 BARS`, `+20 BARS`, `FIRST HIT`, `R`-multiple excursions, and ceiling/floor `T ↑` / `S ↓` limit counts (`l` jumps straight to drawn level touches; descriptive counts only, never a skill score):
+- **`[1 Calls]` (separate completed `FPT` study example):** Shows `+5 BARS`, `+10 BARS`, `+20 BARS`, `FIRST HIT`, `R`-multiple excursions, and the horizontal target (`T ↑ 99.0`) and stop (`S ↓ 40.0`) lines (`l` jumps straight to drawn level touches; descriptive counts only, never a skill score):
 
 ![Chart study Review of a completed FPT study showing +5/+10/+20 bar outcomes, high/low excursions, and R outcome](images/lab-study-review.png)
 
 - **Why the same call shows `-6.1%` at 5 bars and `+9.8%` at 20 bars (`lab-study-review.png`):** In this separate completed `FPT` example, after committing `BUY FPT @ 48.31` on day `0`, price dipped first to `44.47` (`-8.0%`) on day `6` (`+5 BARS: -6.1%`, `+10 BARS: -4.3%`) before rallying to close at `53.02` (`+20 BARS: +9.8%`, `high 53.82` on day `20`). Neither `40.00` stop nor `99.00` target was hit (`FIRST HIT: neither hit`). Remember: `+5`/`+10`/`+20` figures in Chart Study are **raw close-to-close price observations**, not realized net trading profit after commissions, `0.10%` sell tax, slippage, or `T+2` locks.
 
-- **`[2 Touches]`:** Shows `LEVEL TOUCHES` across drawn `±1%` zones (`←`/`→` or `[`/`]` switches levels).
+- **`[2 Touches]`:** The Calls example above has zero touches. The [separate level example](chart-reading.md#support--resistance-are-zones-1-not-razor-thin-lines) shows one return through a drawn `±1%` zone (`←`/`→` or `[`/`]` switches levels).
 - **`[3 Trade]`:** Compares **`YOUR CALL · PRICE OUTCOME`** beside **`ORIGINAL · FROZEN RECORD`** and your written **`REFLECTION`** (`n`) when studying your own **closed Paper trades** (`Study your trades`), noting adjusted study candles vs raw paper fill prices:
 
 ![Chart study review of an own closed paper trade showing frozen trade record, reflection, and price-basis note](images/lab-study-own-trade.png)

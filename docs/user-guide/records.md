@@ -88,7 +88,9 @@ In this populated example, `300 FPT × 88,500 ₫` plus `500 SSI × 31,200 ₫` 
 ### Saving a `Page (HTML)` report & creating a redacted `Sharing copy` (`s`)
 Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons** ledger as **`Page (HTML)`** writes one self-contained static `.html` file (`~40 KB`, inline SVG chart, comfortable on desktop, narrow phone screens, and print, with **zero JavaScript and zero internet requests**):
 
-![Save export screen writing a standalone static HTML Trade review page](images/records-export-html.png)
+![Trade review HTML export before the sharing preset, with amounts and words visible and the account name hidden](images/records-export-html.png)
+
+The example still includes amounts and your own words. For a sharing copy, press `s` **before** saving, check that all three choices say hidden, then press `Enter`. The full report below illustrates what a private copy can contain.
 
 - **Frozen Research & exact trade notation:** On **Trade review** HTML exports, any order with attached Research embeds the exact decision revision saved with that order (`Order #0005 · Review plan · v1` — later edits to `v2` never rewrite the trade report), keeping `#0005` order numbers and Vietnam-time fill timestamps down to the second:
 

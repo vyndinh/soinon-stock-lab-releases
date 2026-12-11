@@ -165,6 +165,8 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 
 ![Paper order Review screen confirming all checks pass for BUY 500 FPT with Research and Reason before submission](images/paper-order-review.png)
 
+   Read the full review, scrolling to the end if needed. The screenshot already has **Place paper order** selected. If it is not selected, use `Tab` and check the action shown. Press `Enter` on **Place paper order** only when ready to submit. A refresh or resize can clear the selection. `Esc` returns to Edit.
+
 6. **`3 Result` (`500 FPT`, populated-reason variant):** Once filled, see order confirmation (**`#0001 · 500 FPT at 43.00 · 10:00:00`**), remaining settled cash (`428,467,750 ₫`), and settlement timing (`Fri 18 Sep 13:00`). Because this walkthrough populated `Research` and `YOUR REASON` on `1 Edit`, `3 Result` displays the read-only **`YOUR REASON · saved with the order on 1 Edit`** summary and carries those fields straight into **Journal** (`paper-journal.png` above); if all reason fields are left blank on `1 Edit`, `3 Result` shows an optional `200`-character `WHY YOU BOUGHT` text box instead:
 
 ![Paper order Filled result confirming order #0001 for 500 FPT, settlement date, and read-only YOUR REASON summary](images/paper-order-result.png)
@@ -221,7 +223,7 @@ Open **`:plan [SYMBOL]`** from anywhere — or press **`p`** on a flat Stock pag
 Open **Paper** via `F3` → `5`, `:portfolio`, or `P` on the Market board (`:plan [SYMBOL]` opens the calculator). Switch tabs with `←` `→` or `0`–`5`, and open **Accounts / Risk** with `m` (`Esc`/`q` closes Paper).
 
 ### Quick reference keys
-- **Order ticket (`B` buy / `X` sell anywhere):** `↑` `↓` field · `←` `→` choice · `t` order type · `r` size from risk (or remove attached research when on `Research`) · `s` Split Targets (`>= 200` BUY shares) · `M` (`2 Review`) Pre-trade `STRESS-TEST` · `c` choose research (on `Research` field) or list checks · `Enter` Review → submit (`r` refreshes stale quotes) · `Esc` discard.
+- **Order ticket (`B` buy / `X` sell anywhere):** `↑` `↓` field · `←` `→` choice · `t` order type · `r` size from risk (or remove attached research when on `Research`) · `s` Split Targets (`>= 200` BUY shares) · `M` (`2 Review`) Pre-trade `STRESS-TEST` · `c` choose research (on `Research` field) or list checks · `Enter` to review · `r` to refresh checks · `Tab` to select **Place paper order** · `Enter` on that action to submit · `Esc` from Review to edit.
 - **Positions:** `B` / `X` buy/sell · `p` edit stop/target plan · `n` note · `F2` open Stock page.
 - **Orders:** `Enter` details (`e` inspect attached Research) · `A` amend (reduces qty keeping FIFO priority, changes price moving to back; extra shares need a new order) · `C` cancel (asks first) · `f` filter · `d` drafts & queued orders.
 - **Journal:** `n` new note · `A`/`Enter` edit/annotate · `D` delete (asks first) · `v` by trade/event · `/` filter · `r` note history · `x` export CSV.
