@@ -22,6 +22,32 @@ Read colors together with their labels and signs: green marks positive financial
 
 ---
 
+## One complete learning loop
+
+Use this route when you want to follow one idea from discovery through review. The examples in the later chapters use different synthetic accounts and dates, so keep your own symbol, account and data timestamp visible at each step.
+
+1. **Check the context.** Open [Today](today.md) and [Market](market.md). Confirm the quote age, exchange, session and saved-bar date before interpreting a move.
+2. **Find a candidate.** Run a ready-made [Find](find.md) Idea or a single-signal Pick search. Open **Evidence** with `e` to preserve the checks that produced the match.
+3. **Write the research decision.** Open Stock with `Enter` or `F2`, compare the frozen **FROM FIND** values with the current view, then save **Watch**, **Review plan** or **Plan to act**. This writes a Research decision and places no order.
+4. **Test the rule.** From eligible single-signal Evidence, press `b` to prepare [Lab](lab.md) Backtest. Review the rule, period, costs and source before pressing `R`. A saved backtest changes the Lab record and never changes Paper cash or positions.
+5. **Practise without execution.** Use blind Replay or Chart Study to commit a call while future bars are hidden. These studies record hypothetical choices and outcomes. They do not create Paper orders.
+6. **Plan a simulated trade.** Use `:plan SYMBOL` for account-free sizing, or open a Paper ticket. Review lot size, fees, tax, stop distance, settlement and account guards. Attaching Research preserves the selected revision with the order.
+7. **Make the explicit execution decision.** A draft or chat request is not an order. In Paper Review, press `Tab` to select **Place**, then press `Enter`. The order may still remain waiting or fill partially. The app must be running with usable quotes for matching and protection.
+8. **Review and share carefully.** After the round trip closes, open Trade Review and compare the frozen Research revision with fills, reasons and costs. Save a sharing HTML page from [Records](records.md#5-exports--standalone-html-pages) only after checking the file. Public symbols, prices, order numbers and dates remain visible.
+
+### What changes at each step
+
+| Action | What it changes | What it does not do |
+|---|---|---|
+| Find scan | Stores or displays scan results and source evidence | Places no order |
+| Research decision | Saves a dated local decision revision | Reserves cash or shares |
+| Backtest, Replay or Chart Study | Saves historical or hypothetical analysis | Changes a Paper account |
+| Paper Review → Place | Submits a simulated order to the selected Paper account | Sends anything to a broker |
+| Trade Review | Reconstructs a completed simulated round trip | Rewrites the attached Research revision |
+| Sharing HTML export | Writes a static local file | Hides public market identity fields |
+
+---
+
 ## 1. What features Soinon Stock Lab supports & how they benefit you
 
 | Capability | What it includes | How it benefits a beginner or trader |
