@@ -94,7 +94,7 @@ Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons*
 
 ![Standalone exported Trade review HTML page rendered in a browser showing frozen Research v1, Your Plan, What Happened, and inline SVG price chart](images/records-export-trade-review-page.png)
 
-- **One-key Sharing preset (`s` for sharing):** Pressing **`s`** before saving switches all three privacy choices at once — hiding **`Amounts in ₫`** (leaving `%` and `R` only), hiding **`Your own words`** (redacting free-text "why", notes, and written Research words), and hiding **`Account name`** (`"paper account"`). Suggested filenames append **`-sharing`**, existing files are **never overwritten** (numbered `-2`, `-3` automatically), and **Records → Exports** labels the saved file as a sharing copy.
+- **One-key Sharing preset (`s` for sharing):** Pressing **`s`** before saving switches all three privacy choices at once — hiding **`Amounts in ₫`** (leaving percentage and `R` fields where the report has them), hiding **`Your own words`** (redacting free-text "why", notes, and written Research words), and hiding **`Account name`** (`"paper account"`). Public stock symbols, prices, order numbers and dates remain visible. Suggested filenames append **`-sharing`**, existing files are **never overwritten** (numbered `-2`, `-3` automatically), and **Records → Exports** labels the saved file as a sharing copy.
   - *Privacy reminder:* Exported HTML is a static snapshot that does not auto-update, and **stock symbols, public prices, and dates remain visible** even in a sharing copy — always glance over the file before sending it to someone else.
 
 ---

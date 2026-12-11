@@ -47,7 +47,7 @@ When you run a rule on a stock's saved daily bars, `vnt` executes this determini
 4. **Deduct Vietnam fees, taxes, and slippage on both trades and Hold:**
    - **Buy side:** `0.15%` commission (min `50,000 ₫`) + `0.05%` (`5 bps`) slippage.
    - **Sell side:** `0.15%` commission (min `50,000 ₫`) + `0.10%` Vietnam sell tax + `0.05%` slippage.
-   *(Or load your own paper account's exact fee profile, or test cost sensitivity via CLI profiles.)*
+   *(Or load your own paper account's exact fee profile in the account-aware Lab flow. The standalone `vnt backtest` command uses the saved default cost profile. Replay has its own `--cost-profile` option.)*
 5. **Mark-to-market daily & track 3 drawdowns:** Even while holding a position (including any trade still open on the final day), `vnt` marks equity daily after estimated exit costs so equity curves and drawdowns reflect what holding felt like every day.
 6. **Audit fill quality & outliers:** Checks every fill for limit-band proximity and liquidity participation, computes `Return without best trade`, and records a complete reproducibility snapshot (tick rules, next-day open policy, settlement calendar, and bar hash) alongside saved runs.
 

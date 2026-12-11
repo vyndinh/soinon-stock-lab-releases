@@ -154,7 +154,7 @@ When overwhelming news hits, a stock can get **"locked" at Ceiling or Floor**:
 
 ## 6. Vietnam's `T+2 at 13:00 ICT` settlement clock
 
-Unlike crypto or US intraday accounts where you can buy at `10:00` and sell at `10:05`, Vietnam equities settle on **`T+2` at `13:00 ICT`** (two business trading sessions after the buy day, skipping weekends and exchange holidays):
+Unlike crypto or US intraday accounts where you can buy at `10:00` and sell at `10:05`, the simulator makes ordinary bought shares sellable at **`T+2` at `13:00 ICT`** (two business trading sessions after the buy day, skipping weekends and exchange holidays). Real clearing and client allocation can complete earlier that day, while the afternoon session is the guide's sellability boundary:
 
 | Day you BUY (`T`) | Day `T+1` *(still locked)* | When shares unlock & become sellable (`T+2`) |
 |---|---|---|

@@ -129,11 +129,11 @@ vnt scan --help
 | Command | Does |
 |---|---|
 | `vnt paper account …` | Create, list (`ls`), inspect, or reset paper accounts |
-| `vnt paper buy` / `sell` | Submit simulated day-limit orders (enforces the same Go checks & guards as the TUI) |
+| `vnt paper buy SYMBOL QTY` / `sell SYMBOL QTY` | Submit simulated orders. The default is `MKT` at the latest cached quote; use `--type LMT --price VND` for a limit order. Add `--account ACCOUNT` when working outside the documented default. The same Go checks and guards apply as in the TUI. |
 | `vnt paper cancel` | Cancel a waiting paper order |
 | `vnt paper orders` / `positions` / `cash` | Inspect open orders, settled vs settling shares, and cash |
 | `vnt paper trades` / `review` / `performance` | Inspect closed round-trips and portfolio performance |
-| `vnt paper valuation` | Save a current equity snapshot |
+| `vnt paper valuation capture ACCOUNT` | Save a current equity snapshot and recent cached marks. This does not create a historical series by itself. |
 | `vnt journal …` | Add and list journal notes |
 | `vnt portfolio real …` | Manage read-only real holdings records |
 | `vnt dividends …` | Read corporate-action notices |
@@ -148,8 +148,10 @@ In addition to **Auto paper**, `vnt` includes an experimental **`forward`** ledg
 3. **Equal-weight Buy-and-Hold**
 
 It runs from dedicated ledger files (often under `~/vnt-ledgers/`):
-- `vnt forward init --ledger FILE` creates an isolated forward portfolio ledger.
-- `vnt forward run --ledger FILE` commits finished sessions and records the next session's decisions.
+- `vnt forward init --ledger FILE --name NAME --first-session YYYY-MM-DD` creates an isolated forward portfolio ledger. `--name` and `--first-session` are required. Comparison arms such as `--experiment v2` also require `--run RUN_ID`.
+- `vnt forward run --ledger FILE --no-model` commits finished sessions using the Go-rule benchmark and records the model book as missed.
+- `vnt forward run --ledger FILE --model openai --provider-consent` enables one paid model request per eligible session within the experiment and spend caps. Without either model flag, the model book remains pending until the 08:45 ICT deadline.
+- `vnt forward recover --ledger FILE --spend SPEND_FILE` reuses an interrupted frozen request without another provider call or a new session commit. A recovered answer after 08:45 is retained without creating orders.
 - `vnt forward status`, `vnt forward report`, and `vnt forward dashboard` inspect comparisons and claims.
 - `vnt forward schedule` prints an OS scheduler helper for morning runs.
 - Pass **`vnt tui --experiment`** to unlock option **`6`** on **Agent Home** and view those daily forward books inside the terminal UI.

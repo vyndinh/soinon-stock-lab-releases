@@ -1,8 +1,10 @@
 # Soinon Stock Lab user guide
 
-**Soinon Stock Lab (`vnt`)** is a local-first desktop terminal workbench for following Vietnamese stocks on **HOSE**, **HNX**, and **UPCoM**, learning how to read charts honestly, practising trades with simulated paper money, and testing rules on historical data. Everything runs privately on your computer in a single local SQLite file and requires **no brokerage account or API key** for market data.
+**Soinon Stock Lab (`vnt`)** is a local-first desktop terminal workbench for following Vietnamese stocks on **HOSE**, **HNX**, and **UPCoM**, learning how to read charts honestly, practising trades with simulated paper money, and testing rules on historical data. The main records stay in a local SQLite file. Public market feeds use the network, and optional model calls or external MCP hosts can send the data needed for those requests outside the app. Market data needs **no brokerage account or API key**.
 
 > **Research and practice software only.** Every order in Soinon Stock Lab is a local paper simulation. Nothing ever reaches a real broker, and the app never gives investment, financial, or tax advice.
+
+> **Release scope.** This guide covers the RC9 and RC10 user-facing workflows. RC10 adds the `:` command bar across Paper Portfolio tabs and cancels the initial news prefetch when the TUI exits.
 
 Examples use illustrative, offline data. Most screenshots show populated inputs and results so you can learn what the screen contains; setup, consent and warning examples show those specific states. Different walkthroughs may use different accounts or periods. Labels and keyboard hints can vary between application versions.
 
@@ -46,7 +48,7 @@ Read colors together with their labels and signs: green marks positive financial
 
 ### Story 3 · The trader trying to stop getting shaken out by noise
 > *"My stop-losses keep getting hit on ordinary red mornings, only for the stock to bounce back the next afternoon."*
-- **How you use `vnt`:** Before entering a trade in **Paper order**, look at **Stop against a usual day (`ATR14`)** to make sure your stop sits comfortably beyond normal daily swings (for example `1.5× ATR14` and tucked beneath clear **Support**). Then let **Size it from risk** calculate a safe share count based on risking only `0.5%` of account equity.
+- **How you use `vnt`:** Before entering a trade in **Paper order**, look at **Stop against a usual day (`ATR14`)** to make sure your stop sits comfortably beyond normal daily swings (for example `1.5× ATR14` and tucked beneath clear **Support**). Then let **Size it from risk** calculate a starting estimate based on risking only `0.5%` of account equity. The ticket helper uses price distance first, so review its fee-and-tax preview or use `:plan` before treating the quantity as a budget-compliant size.
 
 ### Story 4 · The chart learner fighting hindsight bias
 > *"Everything looks obvious in hindsight on a static chart, so I want an honest test of whether my setups actually work before breaking out."*
