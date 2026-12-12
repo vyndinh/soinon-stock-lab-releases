@@ -98,7 +98,7 @@ For **current-market Agent Decisions and Auto paper**, the LLM chooses from Go-b
 
 ## 4. How `vnt`'s LLM request pipeline works step by step
 
-The application prepares bounded inputs, checks configuration and previews data/cost before authorization. **Auto paper** asks for session-level consent at Start; it does not pop up a new consent dialog at every scheduled checkpoint. Built-in requests use strict schemas and bounded calls. Agent decisions require a model/settings combination supported by that feature; changing `VNT_OPENAI_MODEL` alone does not qualify an arbitrary model.
+The app checks configuration and limits what a model receives. **Auto paper** asks for session permission at Start. **Stock and scan explanations** and **manual Agent decisions** can start a paid call directly from the keyboard. Check [which keys send a request](safety-and-data.md#model-features) before trying them. Agent decisions require a supported model and settings. Changing `VNT_OPENAI_MODEL` alone cannot qualify another model.
 
 ### Path A: current-market Agent decisions choose prepared actions
 
@@ -122,13 +122,15 @@ For example, in *“VCB closed at `62.10`, `+3.85%` above `MA50 59.80`,”* the 
 | Feature | Mode & Key needed | What goes to a model | What you get back |
 |---|---|---|---|
 | **Market data, Charts, `Find` Ideas & Pick, `Backtest`, `Replay`, `Chart study`, `Paper`, `Go rule` agent, `$0` Pre-trade yardsticks & Habit drills** | **100% Free** (no key) | **No data is sent to a language model**; public quote/history requests still contact data feeds | All quotes, indicators, backtests, simulations, `$0` Go stress yardsticks/drills, and the `Go rule` baseline |
-| **Ask the model (`Stock → Technicals / Summary`)** | Paid per call (`OPENAI_API_KEY`) | Frozen 7-factor score, bars, levels & quoted notes | Plain-English explanation of what helps/hurts the score and exact levels where factors flip |
+| **Stock score (`M` on Summary or Technicals)** | Paid request can start immediately | Frozen technical readings, quote context and up to three stored news items | Explanation of the grade, contributing factors and limitations |
+| **Scan match (`e` in `:scan` results)** | Paid request can start immediately | Selected symbol and signals, report counts, filters and scope. A group name can be included. A file path stays local. | Local explanation plus a model answer when available |
 | **Research brief (`Market → Daily briefing → a`)** | Paid per call (`OPENAI_API_KEY`) | Focused watchlist movers, book weights, events & quoted news | Cross-stock priority (`look_first`), `tension` alerts, and follow-up questions *(zero trade advice)* |
 | **Find in words (`Find → Describe`)** | Paid per call (`OPENAI_API_KEY`) | Your search sentence + available factor vocabulary | Deterministic filter preview run locally across saved stocks |
 | **Pre-trade stress-test (`M` on Paper Review)** | `$0` Go first; model tensions opt-in (`y`/`n`) | Frozen draft terms, `$0` yardsticks & quoted notes | `$0` ATR/ceiling/`T+2`/sector checks at once; optional model tensions (never edits or blocks Place) |
 | **Habit coach (`H` on Portfolio → `5 Review`)** | `$0` Go first; model locked until `>= 10` trips or `>= 15` studies | Up to 30 closed trips + 40 study calls & drills | Behavioral pattern facts + blind drill links (`t`) without coaching predictions |
-| **Trade coach (`Paper → Review` → select a closed trade → `M`)** | Paid per call (`OPENAI_API_KEY`) | Frozen entry and exit facts, your reason and trade outcome | Review of timing, stop discipline and reasoning |
-| **Model decisions (`Agent → Decisions / Auto paper`, `Lab → Agent practice`)** | Paid per call (`OPENAI_API_KEY`) | Frozen action window, account limits & risk budget | Structured `BUY`/`SELL`/`CANCEL`/`HOLD`/`ABSTAIN` with factor citations + `Wrong if` |
+| **Trade coach (`M` on a closed trade)** | Review the estimate, then press `y` to send | Trade facts, available plan details and cached bars. Your notes stay local. | Review of entry, exit and stop discipline |
+| **Model decisions (Agent → Decisions or Auto paper)** | Paid per model call | Prepared choices, position, quote and technical facts | A candidate, HOLD or ABSTAIN with cited facts. The app handles cancellation of earlier orders locally. |
+| **Agent practice (Lab)** | Go rule free, model paid | Historical evidence and eligible actions at the replay date | A practice decision in the replay account |
 | **External Chat (`vnt mcp serve`)** | Your **Codex / Claude / Cursor** plan | Quotes/holdings/notes you ask your chat host about | Built-in `/` prompts, 8 quant/review tools, inline SVG charts & queued orders/decisions |
 
 ---

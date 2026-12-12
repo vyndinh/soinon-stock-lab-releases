@@ -104,7 +104,7 @@ From a match in **Find**, you have three safe research paths — **none of which
 
 ## How to open and run Find (Controls)
 
-Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board (CLI equivalent: `vnt scan`; `:decisions` opens the read-only `Decisions` inbox).
+Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board. Use `:decisions` to open the read-only Decisions inbox. For a separate scan of a group, typed codes or a file, see [Scan and explain a match](#scan-and-explain-a-match).
 
 | Key | Action |
 |---|---|
@@ -125,3 +125,21 @@ Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board (CLI equival
 | `f` / `s` (on Results) | Filter / sort results |
 | `x` | Export results to `~/vnt-exports` |
 | `y` / `:find off` | Confirm first-request Describe consent / withdraw consent |
+
+---
+
+## Scan and explain a match
+
+**Check the screen before pressing `e`.** In Find → Results, `e` opens free local Evidence. On a matched row in `:scan`, the same key opens a local explanation and can immediately start a paid request when a model is configured.
+
+1. Type `:scan` in the app. Choose a watchlist group, typed symbols or a file. For a shell command, use [`vnt scan`](command-line.md).
+2. Open **Signals** with `Enter`. Toggle names with `Space` and apply with `Enter`. To allow every signal type, press `a` in the picker and then `Enter`. **Direction** still applies. **All** allows mixed directions. **Bearish or neutral** includes Doji.
+3. Press `R` to fetch quotes and daily history from public feeds. The scan itself uses no model. `Ctrl+X` stops the scan and keeps completed results.
+4. Read the selected row. For example, if you selected **Breakout** and **Oversold**, either can qualify a stock. If only Oversold fired, both names belong under **Filter**, but only Oversold explains the match. The daily grade gives context.
+5. To look up a saved explanation for free, press `h` on the scan page or enter `:agent history scans FPT` for one stock. `Esc` closes an open explanation. A request already sent can still incur a charge.
+
+**Partial results.** In RC9 and RC10 the local explanation can count the whole group as checked even when a request failed. Use the **checked** count on Scan Results and the breakdown under **Limits**. If one of two stocks returned a result and the other request failed, only one was checked. Only an evaluated stock with no qualifying signal counts as **no match**.
+
+**Timing.** The history setting is the lookback window. At explanation time the app flags a quote older than two minutes, a report at least five minutes old and a last daily bar more than seven calendar days old in Vietnam. Rerun with `R` on Scan Results for a new report.
+
+**Check the model's wording.** Compare the signal name and direction with the local explanation. Check the exact grade including any `+` or `−`, and verify each reading against its own label and unit. A correct number beside the wrong moving average can still mislead.

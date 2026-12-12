@@ -32,7 +32,7 @@
 **You are the learner.** Reviewing Lessons does not retrain the model, change its weights or give it hidden memory. The app saves evidence and outcomes so you can compare decisions. The built-in Agent uses forms and prepared actions; for a free-form conversation with your own AI client, use [MCP](mcp.md).
 
 - **Go rule (`free`):** Fixed, deterministic rule built into `vnt`. Uses the 6 non-flow technical factors (`sum >= +3` to propose 1 lot BUY, `sum < 0` to SELL settled lots) with zero external API spend.
-- **Model (`paid per request`):** Reads the same frozen Go-built candidates and numbered facts using your configured OpenAI key (`OPENAI_API_KEY`). It chooses an action or waits; it cannot change the share count, price, stop or account limits. Review the cost preview before consenting. An API key alone is not sufficient: the exact model/settings must be supported for Agent decisions; an unsupported configuration is refused rather than silently substituted.
+- **Model (`paid per request`):** Reads the same frozen Go-built candidates and numbered facts using your configured OpenAI key (`OPENAI_API_KEY`). It chooses an action or waits; it cannot change the share count, price, stop or account limits. Check the estimated cost before choosing the model. An API key alone is not sufficient: the exact model/settings must be supported for Agent decisions; an unsupported configuration is refused rather than silently substituted.
 
 *(See [How `vnt`'s LLM AI Agent works](ai-agents.md#3-what-factors-control-prices-and-buy-and-sell-choices-without-ai-vs-with-ai) for every price-evaluation and BUY/SELL rule compared side-by-side.)*
 
@@ -79,6 +79,8 @@ Review and confirm the selected control, then inspect its receipt; a refused con
 ## 3. Decisions (`Needs you`)
 
 **Purpose:** Review each built-in Agent proposal before allowing a paper order. This differs from **Auto paper**, where starting the session authorizes later eligible actions within its scope.
+
+For one stock, enter `:agent review ACCOUNT SYMBOL` with your enrolled account and ticker. Press `g` for the free Go rule. **Uppercase `M` can start a paid model decision immediately** when eligible. Requesting the decision and approving its order are separate steps. The model can choose HOLD even when the Go rule would sell. A proposed order still needs your review and must pass the paper checks.
 
 A manual Agent proposal expires **60 seconds after publication**, or earlier when its frozen evidence reaches **five minutes old** or the **14:30 ICT BUY/SELL cutoff** is reached. `c` checks an eligible expired/stale proposal again locally, without another model request; it cannot extend the original evidence window. After that window or the cutoff, obtain a new decision in an eligible session.
 
@@ -207,7 +209,9 @@ Select **Stop discipline** with `↑` or `↓` and press `t` to start the free L
 
 ![Agent Model log listing saved AI requests, timestamps, costs, and status](images/agent-model-log.png)
 
-A known cost and an answered request do not prove an order filled or that the answer was useful. Inspect the outcome and order receipts separately. A failed/canceled request can still have provider usage; do not assume it was free. External MCP host-model conversations are billed/logged by the host/provider rather than this log.
+**Read saved answers for free.** Use `:agent history FPT` for stock explanations and `:agent history scans FPT` for scan explanations. Replace FPT with your symbol. Agent Home → **Ask about a stock** opens the local score. Pressing `M` there can send a new paid request immediately.
+
+A known cost and a completed answer do not prove an order filled or that the answer was useful. Check the order receipts separately. A failed or cancelled call can still incur charges. External MCP conversations use the host's billing and logs.
 
 ---
 

@@ -101,7 +101,9 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
 
 ![Paper Performance Details reconciling closed-trade P&L with separate unfilled-order advance fees](images/paper-unfilled-advances.png)
 
-Selecting any closed trade opens **Trade review**, putting **Your plan** beside **What happened** over an enlarged price chart marking entry (`B`), exit (`S`), plan edits (`◆`), and fill receipts (plus an optional paid AI Trade coach reading objective facts only):
+Open a closed trade to compare **Your plan** with **What happened**. The chart marks entries (`B`), exits (`S`) and plan edits (`◆`). Read the fill receipts for actual execution prices.
+
+**Trade coach.** Press `M` to see the estimated cost. Press `y` to send trade facts and cached bars or `Esc` to cancel. Your notes stay local. Check units in the answer. A price of `42,000 VND/share` for 100 shares gives an entry total of `4,200,000 VND` before fees. Compare the planned stop with the lowest actual sale price separately. They can differ.
 
 ![Trade review screen comparing your entry plan, what happened, daily price chart with buy/sell/plan-change marks, and fill receipts](images/paper-trade-review.png)
 

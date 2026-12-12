@@ -125,7 +125,9 @@ Press **`e`** on Summary (or `PgDn` in **Technicals**) to view **`WHAT WOULD CHA
 ![Why this grade inside Stock Technicals showing What Would Change It close threshold and 20-session grade history](images/stock-why-grade.png)
 
 ### Optional Model explanation (`Ask the model`, paid per request)
-With an API key configured and explicit cost confirmation, asks a language model to explain the 7 numbers in plain words — separating verified numeric **Facts (`●`)** from **Interpretation** and storing answers offline for later free reading:
+Press `e` on Summary or Technicals for the free local score. **With a model configured, pressing `M` on either tab or entering `:agent explain` can start a paid request immediately.** The model can receive the score, quote context and up to three recent stored news items. `Esc` can cancel a pending request, but a call already sent may still cost money. Read saved answers for free with `:agent history` or `:agent history FPT`.
+
+Compare **Facts** with the readings saved for that request. Check the last trade separately from the reference price, even when equal. Read MA20 and MA50 against their own labels. In the FPT example above, `63.52` is the RSI14 reading, `+1.0` is its contribution, `+3.5` is the total and `B+` is the grade. A later quote or grade can differ. Treat **Interpretation** as the model's reading of that evidence.
 
 ![Saved model explanation screen separating checked Facts from Interpretation](images/stock-model-answer.png)
 
@@ -181,7 +183,7 @@ Open any stock by pressing `Enter` or `F2` on a row anywhere in `vnt`, or open *
 | `e` | Jump to **What would change it** and **20-session grade** inside **Technicals** (`Enter` on a factor expands its rule) |
 | `g` | Jump to **Lab → Grade check** (from Summary / Technicals) |
 | `d` | Note a briefing decision (from Summary; `Enter` on `Open research & evidence` opens Find research decisions) |
-| `M` | Ask configured AI model to explain the score (shows `$` cost first; on Summary / Technicals) |
+| `M` | Request a paid score explanation immediately on Summary or Technicals when configured |
 
 ### Chart tab controls
 | Key | Action |

@@ -148,4 +148,4 @@ On a first run, **Get started** opens over the Market board. Later launches open
 | `:` | Open the **Command bar** (`Tab` edits a suggestion, `↑` recalls history, `Enter` runs) |
 | `q` | Quit from Today or Market board (asks first if an unsaved draft exists) |
 
-*Note: Letter keys are intentionally case-sensitive for safety — lowercase keys inspect or navigate (`a` add stock, `r` size/refresh, `d` details/draw), while **capital letters** start runs, open tickets, or remove items (`A` Alerts/Approve/Amend, `B`/`X` Buy/Sell, `R` Run/Reset, `D` Delete — destructive actions always ask first). Pressing `F3` safely asks you to finish or `Esc` if you have unsaved edits in a form or order ticket.*
+**Keys are case-sensitive and depend on the page.** For example, `e` opens free Evidence in Find → Results, but on a matched `:scan` row it can send a paid request. On Stock → Summary or Technicals, `e` opens the local score and `M` can send a paid request. Check the footer and [model costs](safety-and-data.md#model-features) before trying a shortcut.

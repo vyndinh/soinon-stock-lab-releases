@@ -61,16 +61,19 @@ cost nothing**. These optional features call a language model and are
 
 | Feature | Where |
 |---|---|
-| Explain a stock's score | `M` on Stock → Summary or Technicals |
-| Describe a screen in words | Find → Describe, `:find` |
+| Explain a stock's score | `M` on Stock → Summary or Technicals, or `:agent explain` |
+| Explain a scan match | `e` on a matched row in [`:scan`](find.md#scan-and-explain-a-match) |
+| Describe a screen in words | Find → Describe, or `:find` followed by your request |
 | Research brief | `a` in the daily briefing, `:brief agent` |
 | Pre-trade stress-test | `M` on Paper ticket `2 Review` (`$0` Go yardsticks first; model tensions opt-in; never blocks Place) |
 | Habit coach | `H` on Paper → `5 Review` (`$0` Go cohort facts & drills first; model unlocks at `>= 10` trips or `>= 15` study calls) |
 | Trade coach | `M` on a closed trade under Paper → Performance or Review |
 | Model decisions | Agent: Auto paper or approvals with the model; agent practice |
 
-Before a request, the app shows what will be sent and its estimated cost,
-and waits for you to confirm. Some requests need the typed word `send`.
+**Stock and scan explanations can start without a separate cost prompt.** The same applies to uppercase `M` in [manual Agent review](agent.md#3-decisions-needs-you). A model request there does not approve an order. For free local evidence, press `e` on Stock → Summary or Technicals, or on Find → Results. To read saved explanations, use `:agent history` for the selected stock or `:agent history scans` for scans.
+
+Some workflows require the typed word `send`. Auto paper uses the session permission you give at Start. A cancelled request may still incur a charge.
+
 News and notes included in a request are sent as quoted data. Agent → Model
 log lists these built-in model requests with their costs. External MCP chat
 usage is billed and recorded by its host/provider instead; see the
