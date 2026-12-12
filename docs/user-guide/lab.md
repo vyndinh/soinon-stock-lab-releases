@@ -66,7 +66,7 @@ Switch to **Saved runs**, select a row with **↑/↓**, and press **Enter** to 
 
 ![Saved Backtest summaries with green positive returns, red losses, and a selected row preserving its result colors](images/lab-saved-runs.png)
 
-This separate example shows three older saved summaries. The selected `SSI` row returned **+4.2%**, or **+1.3 percentage points** above holding. `HPG` returned **−2.1%** in red but **+0.4 points** versus holding in green: it lost money while losing less than holding did. The gray row background only marks your selection. **▲** warns that a record uses older definitions; compare rankings only when stocks, dates, costs and execution assumptions are compatible.
+This separate example shows three older saved summaries. The selected `SSI` row returned **+4.2%**, or **+1.3 percentage points** above holding. `HPG` returned **−2.1%** in red but **+0.4 points** versus holding in green: it lost money while losing less than holding did. The `›` marker identifies the selected row. **▲** warns that a record uses older definitions; compare rankings only when stocks, dates, costs and execution assumptions are compatible.
 
 ### Arriving from Find (`FROM FIND`) & reading `RUN DETAILS` (`d`)
 When you press **`b`** on an eligible single-signal match in **Find** (`Oversold`, `Golden cross`, or `Breakout` in Pick v3 / Idea 4 v2 without a liquidity minimum), Backtest opens with that stock, rule, 2-year window, and paper cost profile prefilled — **waiting cleanly until you press `R` to run** (if you already had an edited or unrun setup open, Backtest asks whether to **Keep** or **Replace** it first):
