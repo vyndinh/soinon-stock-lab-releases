@@ -10,7 +10,7 @@
 
 - **Finding bounce candidates fast without memorizing formulas:** *"I'm new to indicators and want to find liquid `VN100` stocks that have pulled back sharply right above historical support."* → Use **Idea 1** (*Oversold near support*).
 - **Combining multiple confirmations cleanly:** *"I only want stocks breaking above a 20-day high **with** 5 straight days of foreign investor buying."* → Combine **Breakout** + **Foreign buying** under **Pick signals** using *All ticked*.
-- **Plain-English search without hidden AI magic:** *"Let me type what I'm looking for in words, but prove to me exactly how my words became numeric filters — and keep my portfolio private."* → **Describe** asks first, shows a 1-to-1 translation table, and runs the filter purely locally.
+- **Plain-English search without hidden AI magic:** *"Let me type what I'm looking for in words, but prove to me exactly how my words became numeric filters — and keep my portfolio private."* → **Describe** asks by default and shows the proposed conditions. You decide whether to run that filter locally.
 
 ---
 
@@ -39,7 +39,9 @@ Press **`1`–`6`** (or `Enter` / `R`) on any ready-made Idea to view its matche
 Type a plain-English request such as *"HOSE banks with RSI14 under 35"*.
 
 ### Privacy consent & numeric verification
-On your very first Describe request (when an API key is configured), `vnt` pauses to show **exactly what goes out** (your text, field names, sector names) vs **what never leaves your computer** (holdings, notes, prices, keys):
+**Ask me again** is the default. Review the model and estimate, scroll to the end if needed, then press `y` for one paid translation or `n` to leave without sending. The provider receives your words, field names and sector names. Keep private details out of the request. The app does not add holdings, orders, notes or watchlists.
+
+Use `←` or `→` to choose **don't ask again for Find** before pressing `y` only if you want to skip future reviews. After that, submitting text with `Enter` or `:find REQUEST` can incur a charge immediately. Type `:find off` to restore the prompt.
 
 ![Find Describe first-request consent screen listing exactly what leaves your machine and what stays local](images/find-describe-consent.png)
 
@@ -124,7 +126,7 @@ Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board. Use `:decis
 | `a` / `n` | Add match to watchlist / set price alert |
 | `f` / `s` (on Results) | Filter / sort results |
 | `x` | Export results to `~/vnt-exports` |
-| `y` / `:find off` | Confirm first-request Describe consent / withdraw consent |
+| `y` / `:find off` | Send the reviewed Describe request / restore the prompt |
 
 ---
 
@@ -142,4 +144,4 @@ Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board. Use `:decis
 
 **Timing.** The history setting is the lookback window. At explanation time the app flags a quote older than two minutes, a report at least five minutes old and a last daily bar more than seven calendar days old in Vietnam. Rerun with `R` on Scan Results for a new report.
 
-**Check the model's wording.** Compare the signal name and direction with the local explanation. Check the exact grade including any `+` or `−`, and verify each reading against its own label and unit. A correct number beside the wrong moving average can still mislead.
+**Check the model's wording.** Compare each reason and its direction with the actual matches on Scan Results. A filter can list a signal that never fired. Check the report time separately from the quote and last daily bar. Check the exact grade including any `+` or `−`, and verify each reading against its own label and unit. A correct number beside the wrong moving average can still mislead.

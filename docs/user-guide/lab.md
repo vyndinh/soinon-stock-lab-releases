@@ -186,6 +186,8 @@ In **Your studies** (`S` on Lab Home), `vnt` aggregates across reviewed studies 
 
 ![Agent practice setup screen configuring stock, period, Go rule or model, and limits](images/lab-agent-practice.png)
 
+**Model practice can incur provider charges even though the trades are simulated.** Review the spending cap, any separate token-counting terms and the provider terms. Use `↓` or `PgDn` to read the whole preview before pressing `y`. RC9 and RC10 can accept `y` while terms are still below the visible area. Press `n` to cancel. After creating the session, press `R` in the runner to begin decisions.
+
 ![Agent practice live runner showing simulated session progress, active stops, and decision log](images/lab-agent-practice-runner.png)
 
 ---

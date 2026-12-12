@@ -4,7 +4,7 @@ The primary way to use Soinon Stock Lab is the full-screen terminal interface (`
 
 Every command accepts `--db PATH` to target a custom SQLite database and `--help` to inspect exact flags.
 
-> **Database ownership rule:** While `vnt tui` is open, it holds the write lock on your SQLite database. Write commands (`watch add`, `paper buy`, `backup restore`, `sectors import`) stop safely with `"database is already open"` instead of risking corruption. **Read commands** (`quote`, `paper positions`, `journal ls`, `watch ls`, `alert ls`, `brief`, and `vnt mcp serve`) work concurrently beside an open TUI. Close the TUI first before running write or restore commands.
+> **Database ownership rule:** While `vnt tui` is open, it holds the write lock on your SQLite database. Commands that need write access to that file (`watch add`, `paper buy`, `backup create`, `sectors import`) stop safely with `"database is already open"` instead of risking corruption. **Read commands** (`quote`, `paper positions`, `journal ls`, `watch ls`, `alert ls`, `brief`, and `vnt mcp serve`) work concurrently beside an open TUI. Close the TUI first before running write or restore commands.
 
 ---
 
@@ -34,7 +34,7 @@ All checks passed.
 If offline or a calendar year is missing, the failing check prints `ERROR — ...` and exits nonzero (`Some checks failed.`). *(Append `--mark-reviewed` to `vnt brief` once you finish reviewing to save today's baseline for tomorrow.)*
 
 ### Safe SQLite backup & non-destructive restore
-Verify integrity and restore into a **new** file cleanly so your original database stays untouched:
+Close the full-screen app before using `vnt backup create`, or use [Records → Backup](records.md#4-backup) inside the running app. Verify the snapshot and restore to a **new** file. The original stays untouched.
 
 **macOS / Linux (`bash` / `zsh`):**
 ```sh
@@ -53,7 +53,7 @@ vnt --db ~/vnt-restored.db doctor
 .\vnt.exe --db "$HOME\vnt-restored.db" doctor
 ```
 
-**Expected `vnt backup create` / `verify` output:**
+**Example from RC9.** `create` prints `backup created` and `verify` prints `backup verified`. Your path, time and version can differ.
 ```text
 backup created: /Users/you/vnt-backup-2026-11.db
 timestamp: 2026-11-16T08:30:00Z
@@ -149,12 +149,14 @@ In addition to **Auto paper**, `vnt` includes an experimental **`forward`** ledg
 
 It runs from dedicated ledger files (often under `~/vnt-ledgers/`):
 - `vnt forward init --ledger FILE --name NAME --first-session YYYY-MM-DD` creates an isolated forward portfolio ledger. `--name` and `--first-session` are required. Comparison arms such as `--experiment v2` also require `--run RUN_ID`.
-- `vnt forward run --ledger FILE --no-model` commits finished sessions using the Go-rule benchmark and records the model book as missed.
-- `vnt forward run --ledger FILE --model openai --provider-consent` enables one paid model request per eligible session within the experiment and spend caps. Without either model flag, the model book remains pending until the 08:45 ICT deadline.
+- `vnt forward run --ledger FILE --no-model` commits finished sessions using the Go-rule benchmark, skips model recovery and records the model step as missed.
+- `vnt forward run --ledger FILE --model openai --provider-consent` authorizes a paid model decision per eligible session, including the possible retry below. Use `--spend FILE` to specify the spend record. Without either model flag, the model book remains pending until the 08:45 ICT deadline.
 - `vnt forward recover --ledger FILE --spend SPEND_FILE` reuses an interrupted frozen request without another provider call or a new session commit. A recovered answer after 08:45 is retained without creating orders.
 - `vnt forward status`, `vnt forward report`, and `vnt forward dashboard` inspect comparisons and claims.
-- `vnt forward schedule` prints an OS scheduler helper for morning runs.
+- `vnt forward schedule --ledger FILE` prints a scheduler entry. You install it separately. Adding `--model openai` includes `--provider-consent` in the scheduled commands, so installed jobs can spend without another prompt.
 - Pass **`vnt tui --experiment`** to unlock option **`6`** on **Agent Home** and view those daily forward books inside the terminal UI.
+
+**A retry can cost extra.** Before the decision deadline, a timeout or connection failure can trigger one more attempt using the same frozen inputs if budget allows. Both attempts can count toward spend. Recovery itself is offline. The next paid run can still make a pending retry.
 
 *(Results from `vnt forward` use simulated daily-bar fills for longitudinal research and never constitute investment advice.)*
 

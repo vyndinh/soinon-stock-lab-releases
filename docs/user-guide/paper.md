@@ -103,12 +103,12 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
 
 Open a closed trade to compare **Your plan** with **What happened**. The chart marks entries (`B`), exits (`S`) and plan edits (`◆`). Read the fill receipts for actual execution prices.
 
-**Trade coach.** Press `M` to see the estimated cost. Press `y` to send trade facts and cached bars or `Esc` to cancel. Your notes stay local. Check units in the answer. A price of `42,000 VND/share` for 100 shares gives an entry total of `4,200,000 VND` before fees. Compare the planned stop with the lowest actual sale price separately. They can differ.
+**Trade coach.** Press `M` to see the estimated cost. Press `y` to send trade facts and summaries of cached bars or `Esc` to cancel the preview. Journal notes stay local. Closing the review after sending can leave the call running. Check the Model log before trying again to avoid a second charge. Check units in the answer. A price of `42,000 VND/share` for 100 shares gives an entry total of `4,200,000 VND` before fees. Compare the planned stop with the lowest actual sale price separately. They can differ.
 
 ![Trade review screen comparing your entry plan, what happened, daily price chart with buy/sell/plan-change marks, and fill receipts](images/paper-trade-review.png)
 
 #### Frozen Research on `Trade review` (`e`) & honest price-basis checks
-When an order carried an attached **Research decision** (such as `Review plan · v1`), **Trade review** displays that exact frozen revision right at the top (`e` opens the original source evidence — editing that decision into `v2` later never alters your historical trade record!). Notice also that whenever public daily bars lack a verified adjustment match against raw account fill prices, `Trade review` lists fills cleanly instead of plotting mismatched scales on one chart, and you can press **`x`** to save a standalone offline **HTML page** (or **`s`** for a redacted sharing copy; see [8 · Records — Exports](records.md#5-exports--standalone-html-pages)):
+When an order carried an attached **Research decision** (such as `Review plan · v1`), **Trade review** displays that exact frozen revision right at the top (`e` opens the original source evidence — editing that decision into `v2` later never alters your historical trade record!). Notice also that whenever public daily bars lack a verified adjustment match against raw account fill prices, `Trade review` lists fills cleanly instead of plotting mismatched scales on one chart, and you can press **`x`** to open the export preview. Choose **Page (HTML)** for an offline file, or press **`s`** in that preview for a redacted sharing copy (see [8 · Records — Exports](records.md#5-exports--standalone-html-pages)):
 
 ![Trade review showing attached frozen Research v1 revision, account fill timestamps, and explicit price-basis disclosure](images/paper-trade-review-research.png)
 

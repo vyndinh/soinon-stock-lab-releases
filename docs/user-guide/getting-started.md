@@ -77,6 +77,9 @@ Notice each row clearly states **what you get**, **what local data it reads**, *
 ---
 
 ### 4. Quick actions (`Command bar`)
+
+Press `:` on the Market board. **RC10** also accepts `:` on Paper Portfolio tabs. In **RC9**, leave Portfolio first and open the bar from the board.
+
 **Purpose:** Run direct jumps, set alerts, or run exports by typing — with smart typo correction and explanation before executing anything.
 
 ![Command bar suggesting a corrected alert command from misspelled input](images/command-bar.png)

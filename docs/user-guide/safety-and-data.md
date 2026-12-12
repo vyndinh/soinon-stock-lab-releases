@@ -24,30 +24,31 @@ loss, and the number of actions. A model cannot change or bypass them.
 
 ## Where your data lives
 
-| Stays on this computer | Comes from the internet | Goes out only if you agree |
+| Stored locally | Public feed requests | Optional sharing |
 |---|---|---|
-| Watchlists, paper accounts, orders, journal and notes, real holdings, decisions, replays, backtests | Prices (VPS), daily bars (Entrade), trades (KBS), news (CafeF RSS), corporate actions; no account or key | A model request, with your consent or inside a session you authorised |
+| Watchlists, paper accounts, orders, journal and notes, real holdings, decisions, replays, backtests | The app can send stock codes to fetch quotes, daily bars, trades, news and company events without a key | A model request can include saved data. A connected MCP host can receive information within its permissions |
 
-All of it is in one SQLite file in your application-data folder, or the file
-you name with `--db`. Records → Backup saves a checked copy.
+The main SQLite database lives in your application-data folder or at the
+path set with `--db`. [Records → Backup](records.md#4-backup) creates a
+checked copy of that database. Other files have separate lifetimes.
 
 ### What a SQLite backup includes vs excludes
 
 | Item / artifact | Included in `Records → Backup` / `vnt backup create`? | Notes |
 |---|---|---|
-| **Main SQLite database** *(watchlists, alerts, saved daily bars, Paper accounts/orders/fills/journal, Real holdings/trips/reasons, Research decisions, Backtests, Replays, Chart studies, Model log metadata)* | **Yes** | Consistent fsynced snapshot verified against schema & integrity checks. |
-| **Pending MCP queue (`.mcp-inbox`)** | **No** | Ephemeral `5`-minute JSON requests waiting outside SQLite until confirmed (`submitted`/`confirmed` actions saved in DB are kept). |
+| **Main SQLite database** *(watchlists, alerts, saved daily bars, Paper accounts/orders/fills/journal, Real holdings/trips/reasons, Research decisions, Backtests, Replays, Chart studies)* | **Yes** | Consistent fsynced snapshot verified against schema & integrity checks. |
+| **Model log (`agent-audit.db` beside the main database)** | **No** | Saved explanations and their call records are separate. Restoring the main database does not restore this history. |
+| **Pending MCP queue (`.mcp-inbox`)** | **No** | Requests wait up to five minutes outside SQLite. The main backup includes recorded outcomes. |
 | **Debug logs (`--debug` / `VNT_DEBUG=1`)** | **No** | Temporary diagnostic logs stay outside the database file. |
-| **HTML/CSV/JSON exports (`~/vnt-exports`) & `vnt forward` experimental ledgers** | **No** | Separate standalone files; copy or back up those folders separately if needed. |
+| **HTML/CSV/JSON exports (`~/vnt-exports`) and experimental portfolio ledgers and spend records** | **No** | Separate standalone files; copy or back up those folders separately if needed. |
 
-**Upgrading safely between releases:** Before installing a newer `vnt` binary,
+**Before upgrading**,
 close all `vnt` windows, disconnect any local MCP chat hosts, and save a
 verified backup (`vnt backup create pre-upgrade.db` followed by
 `vnt backup verify pre-upgrade.db`). Launch `vnt tui` once after upgrading
-before reconnecting `vnt mcp serve`: on its first write-capable open, `vnt`
-automatically writes a timestamped `data.db.pre-migrate-...bak` copy beside
-your database before migrating the schema (older binaries cannot open a newer
-schema in place).
+before reconnecting `vnt mcp serve`. When an existing database needs a schema
+upgrade, `vnt` saves a timestamped `.pre-migrate-…bak` copy beside it before
+migrating. Older binaries cannot open a newer schema in place.
 
 Data from public feeds can be late, missing or wrong. Pages say how old
 their data is and name gaps instead of filling them in.
@@ -56,28 +57,50 @@ their data is and name gaps instead of filling them in.
 
 Market data, charts, Find ideas and Pick signals, backtests, Replay,
 guided practice, paper trading and the Go-rule agent need **no key and
-cost nothing**. These optional features call a language model and are
-**paid per request**:
+cost nothing**. With a model configured, even a simulated trade or
+practice session can incur provider charges.
 
-| Feature | Where |
+### Shortcuts that can send immediately
+
+In **RC9 and RC10**, these actions can start a paid request without a
+separate cost prompt. Closing a screen after sending can still incur a charge.
+
+| Paid action | Free alternative |
 |---|---|
-| Explain a stock's score | `M` on Stock → Summary or Technicals, or `:agent explain` |
-| Explain a scan match | `e` on a matched row in [`:scan`](find.md#scan-and-explain-a-match) |
-| Describe a screen in words | Find → Describe, or `:find` followed by your request |
-| Research brief | `a` in the daily briefing, `:brief agent` |
-| Pre-trade stress-test | `M` on Paper ticket `2 Review` (`$0` Go yardsticks first; model tensions opt-in; never blocks Place) |
-| Habit coach | `H` on Paper → `5 Review` (`$0` Go cohort facts & drills first; model unlocks at `>= 10` trips or `>= 15` study calls) |
-| Trade coach | `M` on a closed trade under Paper → Performance or Review |
-| Model decisions | Agent: Auto paper or approvals with the model; agent practice |
+| `M` on Stock → Summary or Technicals, or `:agent explain` | Press `e` on either tab for the local score |
+| `e` on a matched [`:scan` row](find.md#scan-and-explain-a-match) | Inspect Scan Results directly, or read saved answers with `:agent history scans`. In Find → Results, `e` is free |
+| `M` in [Agent Decisions](agent.md#3-decisions-needs-you) | Press `g` for a Go decision. Any proposed order still needs your approval |
 
-**Stock and scan explanations can start without a separate cost prompt.** The same applies to uppercase `M` in [manual Agent review](agent.md#3-decisions-needs-you). A model request there does not approve an order. For free local evidence, press `e` on Stock → Summary or Technicals, or on Find → Results. To read saved explanations, use `:agent history` for the selected stock or `:agent history scans` for scans.
+### Requests with a review
 
-Some workflows require the typed word `send`. Auto paper uses the session permission you give at Start. A cancelled request may still incur a charge.
+| Feature | How to confirm |
+|---|---|
+| [Find → Describe](find.md#privacy-consent--numeric-verification) | `y` sends once by default. Choosing **don't ask again for Find** lets subsequent requests send directly until `:find off` |
+| [Research brief](market.md#optional-ai-research-brief-a-paid-per-request) | `a` in Daily briefing or `:brief agent`. Check the data scope, including saved notes and possible portfolio summary. Type `send` and press `Enter` for a new brief |
+| [Ask Again](agent.md#6-model-log) | Reading a saved stock answer is free. `M` there opens a new review. Type `send` and press `Enter` to submit |
+| Trade coach | On a closed trade in Paper → Performance or Review, `M` previews the cost and `y` sends |
+| [Stress-Test and Habit Coach](agent.md#5-pre-trade-stress-test--habit-coach) | `M` in ticket Review or `H` in Paper → 5 Review opens free facts. Inspect inputs with `d`. When offered, `y` sends and `n` skips |
 
-News and notes included in a request are sent as quoted data. Agent → Model
-log lists these built-in model requests with their costs. External MCP chat
-usage is billed and recorded by its host/provider instead; see the
-[MCP permissions and data guide](mcp.md).
+Lesson Model Review is disabled in these releases. Reading lessons is free.
+If a review is cut off, enlarge the terminal before confirming. Pasting or
+resizing can leave a typed confirmation in place. Use `Esc` to cancel the
+preview and reopen it if unsure.
+
+### Sessions and runs
+
+One confirmation can authorize multiple paid calls.
+
+| Feature | What you authorize |
+|---|---|
+| [Auto paper](agent.md#2-auto-paper) | At Start, type `send` and press `Enter` to authorize up to one call per stock per trading day and eligible paper actions within session limits |
+| [Agent practice](lab.md) | Review the cap and provider terms. Press `y` to create the session, then `R` in the runner to begin decisions |
+| [Daily update](agent.md#7-experimental-daily-update) | Type `send` and press `Enter` for a paid run. A timed-out or disconnected request can be retried once within budget before the deadline |
+
+Check **Agent → Model log** for requests saved in `agent-audit.db`.
+Experimental daily runs use the spend record named in the review.
+External [MCP chat](mcp.md) uses the host's plan and logs.
+
+### Model setup
 
 To turn model features on, set `OPENAI_API_KEY` in your shell or in a `.env`
 file in the folder you start `vnt` from. Never put the key in a command argument

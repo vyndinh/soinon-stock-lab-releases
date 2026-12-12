@@ -94,7 +94,9 @@ Supported triggers:
 ![Briefing Mark reviewed confirmation recording today's baseline](images/market-briefing-mark.png)
 
 ### Optional AI Research brief (`a`, paid per request)
-Press `a` in Daily briefing to review up to five stocks. For a new model request, check the proposed data and estimated cost before typing `send` and pressing `Enter`. You can reopen a saved brief offline for free.
+Press `a` in Daily briefing or use `:brief agent`. Reopening an available saved brief is free. For a new brief, review the model, estimate and up to five focus stocks. Press `p` before typing to choose stocks. Type `send` and press `Enter` only when ready.
+
+**What can leave your computer.** The request can include saved changes, headlines, position details and notes, plus other stock symbols. Even with just one pinned stock, the provider can receive a summary of the entire paper portfolio, company events, notice text and market closures. RC9 and RC10 do not list all these extras in the preview. The same scope applies to a new CLI brief.
 
 ![Saved FPT brief with a 46.80 close, B+ grade, numbered evidence and decision and rating shortcuts](images/market-briefing-agent.png)
 

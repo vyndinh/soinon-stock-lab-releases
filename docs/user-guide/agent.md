@@ -32,7 +32,7 @@
 **You are the learner.** Reviewing Lessons does not retrain the model, change its weights or give it hidden memory. The app saves evidence and outcomes so you can compare decisions. The built-in Agent uses forms and prepared actions; for a free-form conversation with your own AI client, use [MCP](mcp.md).
 
 - **Go rule (`free`):** Fixed, deterministic rule built into `vnt`. Uses the 6 non-flow technical factors (`sum >= +3` to propose 1 lot BUY, `sum < 0` to SELL settled lots) with zero external API spend.
-- **Model (`paid per request`):** Reads the same frozen Go-built candidates and numbered facts using your configured OpenAI key (`OPENAI_API_KEY`). It chooses an action or waits; it cannot change the share count, price, stop or account limits. Check the estimated cost before choosing the model. An API key alone is not sufficient: the exact model/settings must be supported for Agent decisions; an unsupported configuration is refused rather than silently substituted.
+- **Model (`paid per request`):** Reads the same frozen Go-built candidates and numbered facts using your configured OpenAI key (`OPENAI_API_KEY`). It chooses an action or waits; it cannot change the share count, price, stop or account limits. In Decisions, `M` can send immediately. Auto paper shows the session estimate before Start. An API key alone is not sufficient: the exact model/settings must be supported for Agent decisions; an unsupported configuration is refused rather than silently substituted.
 
 *(See [How `vnt`'s LLM AI Agent works](ai-agents.md#3-what-factors-control-prices-and-buy-and-sell-choices-without-ai-vs-with-ai) for every price-evaluation and BUY/SELL rule compared side-by-side.)*
 
@@ -169,7 +169,9 @@ Press `e` to inspect evidence or `n` to add a note. Scroll down to **Model revie
 
 ## 5. Pre-trade Stress-Test & Habit Coach
 
-Both screens calculate local facts for free. If a model request is available, review its cost and inputs before pressing `y` to ask or `n` to keep the free results. Press `d` to show or hide the read-only input details. The illustrations use short names for the evidence that RC9 and RC10 show as field paths.
+Both screens calculate local facts for free. Stress-Test can send the draft order reason and a saved resistance note. Habit Coach can send reason labels and saved Chart Study reason text. A call can continue after you close the page. Wait for it to finish before sending again.
+
+If a model request is available, review its cost and inputs before pressing `y` to ask or `n` to keep the free results. Press `d` to show or hide the read-only input details. The illustrations use short names for the evidence that RC9 and RC10 show as field paths.
 
 ### Pre-trade Stress-Test
 
@@ -205,13 +207,25 @@ Select **Stop discipline** with `↑` or `↓` and press `t` to start the free L
 
 ## 6. Model log
 
-**Purpose:** Audit built-in model requests made by `vnt` with top tabs (`all features`, `explanations`, `scan explanations`, `trade coach`, `decisions`, `find`), table columns (`WHEN`, `FEATURE`, `SYMBOL`, `COST`, `OUTCOME`, `MODEL`), and **`SELECTED`** details (`Request` ID, `evidence sha256`, prompt identifier, and latency, plus 7-day answer / 30-day cost retention):
+Open **Agent → Model log** to inspect saved requests in `agent-audit.db` beside your main data file. Use `Tab` to filter by feature, `/` to search and `c` to see 30-day spend. The selected row shows the request ID, evidence hash, prompt identifier and latency when available.
+
+For standalone explanations, evidence and answers expire after seven days and the remaining request records after 30 days. The 1,000-request limit can remove older completed records sooner. Export anything you need to keep and check for private information.
 
 ![Agent Model log listing saved AI requests, timestamps, costs, and status](images/agent-model-log.png)
 
 **Read saved answers for free.** Use `:agent history FPT` for stock explanations and `:agent history scans FPT` for scan explanations. Replace FPT with your symbol. Agent Home → **Ask about a stock** opens the local score. Pressing `M` there can send a new paid request immediately.
 
+**Ask Again** on a saved stock answer is a new request. Press `M` there to review the stock, current data and estimate. Type `send` and press `Enter` to submit. The original answer stays in history until it expires.
+
 A known cost and a completed answer do not prove an order filled or that the answer was useful. Check the order receipts separately. A failed or cancelled call can still incur charges. External MCP conversations use the host's billing and logs.
+
+---
+
+## 7. Experimental daily update
+
+Start with `vnt tui --experiment` and open Agent → Portfolios. With a writable portfolio, use `m` and choose **Run daily update**. Check the selected ledger, mode, session limit, context and spend record. Press `y` for a free run. For a paid run, read the entire review before typing `send` and pressing `Enter`. Enlarge the terminal if details are cut off.
+
+**One decision can involve two paid attempts.** Before the deadline, a timeout or lost connection can trigger one retry using the same inputs if the budget allows. Both attempts can count toward spend. Check the portfolio’s spend record. See [scheduled runs and offline recovery](command-line.md#3-experimental-daily-forward-portfolios-vnt-forward).
 
 ---
 
