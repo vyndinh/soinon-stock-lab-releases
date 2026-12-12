@@ -86,7 +86,9 @@ A manual Agent proposal expires **60 seconds after publication**, or earlier whe
 
 ![Agent Decisions showing an in-session BUY 100 FPT limit 55.40 proposal with a one-minute expiry, Go-rendered reasons and local checks](images/agent-decisions.png)
 
-This is the **same `100 FPT · limit 55.40` pending proposal shown on Agent Home**, captured at `10:00 ICT` on Friday 13 November 2026. The VCB session runs on the separate `AUTO_01` account; FPT awaits review on `DEMO_01`. Historical results on Home are separate saved context; these are illustrative paper records, not a claim about actual FPT market history or model performance.
+Read `Price / MA20 +1` as one point toward the score. RC9 and RC10 may also show `Factor price_ma20 contributes +1.` on the same line. Count it once. The score of `+3` just reaches the BUY threshold. The `against` line warns that one point less would put it below that threshold.
+
+This is the **same `100 FPT · limit 55.40` proposal shown on Agent Home** at `10:00 ICT` on Friday 13 November 2026. FPT awaits review on `DEMO_01`. The VCB session runs on a separate account, `AUTO_01`. The example uses illustrative paper records.
 
 1. **Prepare the facts.** Go reads completed daily bars and a fresh quote, calculates the technical factors and builds the permitted order terms. A `55.40` quote means **`55,400 ₫` per share**. The displayed **Score without flow** sums six price/volume factors; it is different from Stock’s seven-factor Grade because current Agent decisions exclude foreign flow.
 2. **Ask for a choice.** The model receives prepared candidates and facts. In this example it selects the **BUY 100 FPT** candidate and cites supporting facts plus a caution. Go writes the displayed rationale from those references; the model does not type a new price, stop or share count.
@@ -136,22 +138,22 @@ Queued external **MCP orders and Research notes** also appear under `Needs you`,
 
 ## 4. Track record, Smart-Veto Audit & Lessons
 
-- **What it means (`Track Record`):** Benchmarks **`MODEL`** sessions side-by-side against the matched free **`GO RULE`** cohort (`0` extra model calls from saved bars) and audits **`DIFFERING CHOICES VS GO RULE`**:
-  - `Model HOLD/ABSTAIN on Go BUY`: a breakdown such as **`7 filled · 2 unfilled`** separates hypothetical fills from unfilled limits. Pending entries and missing entry bars are listed separately and excluded from the filled count. The `5d`/`20d` avoided-loss vs missed-gain outcomes follow; rows without unfilled limit tracking show `—`.
-  - `Model SELL when Go HOLD` and `Model HOLD/ABSTAIN on Go SELL`
-  - **`RECENT VETO EXAMPLES`** right underneath
-- **Reading the comparison** — Track record estimates what might have happened under the other rule. A closed-trade Lesson shows the recorded outcome and checks the original reasons against the evidence at exit.
+Track record compares **MODEL** and **GO RULE** sessions with holding the same stocks. The lower section uses saved bars to examine decisions where the model and Go rule differed. Reading it costs no extra model calls.
 
-![Agent Track record comparing Model vs Go Rule cohorts, differing veto choices, and outcomes](images/agent-track-record.png)
+![Track record showing 18 paired checkpoints, nine skipped Go BUYs, two unfilled limits and seven hypothetical fills](images/agent-track-record.png)
 
-Green and red on the account totals describe gains and losses. In `avoided loss/stop (−4.6% avg)`, the red percentage describes the hypothetical price decline after the vetoed BUY; the neutral label says that decline was avoided. It is not money earned or lost by the account.
+**Read the two sections separately.** The model closed three paper trades for `+642,000 ₫`, which is `232,000 ₫` above holding. Go rule closed four trades for `+195,000 ₫`. Both records are still marked `Too early to tell`.
 
-- **Reading the Track Record denominators above:**
-  - **Paired checkpoints (`18` total):** Across `18` paired `09:30` checkpoints in the `14`-session `VCB, FPT` watch, Model and Go rule agreed **`6` times** and disagreed **`12` times**: `9` **`Model HOLD/ABSTAIN on Go BUY`**, `2` **`Model SELL when Go HOLD`**, and `1` **`Model HOLD/ABSTAIN on Go SELL`**.
-  - **BUY-veto funnel (`9` → `2` unfilled → `7` filled candidates):** Out of those `9` Go BUY proposals vetoed by Model, **`2` (`UNFILLED`)** would never have filled at the limit price anyway, leaving **`7` filled candidate trades** audited post-`T+2`:
-    - At **`5d`**: **`5` avoided loss/stop** (`-4.6% avg`) + **`2` missed gain** (`+2.4%`) = `7` completed outcomes.
-    - At **`20d`**: **`4` avoided loss/stop** (`-5.8% avg`) + **`2` missed gain** (`+3.1%`) + **`1` pending** = `7` outcomes.
-  - **Hypothetical veto outcomes vs realized account P&L:** Keep `avoided loss` strictly separate from real account results. `Model` closed `3` actual simulated trades totaling **`+642,000 ₫`** (`+232,000 ₫` vs Holding) against Go rule's `4` trades (`+195,000 ₫`); by contrast, `5 avoided loss/stop (-4.6% avg)` measures a **hypothetical post-`T+2` what-if** had the vetoed BUY filled, not cash actually earned in the account.
+Under **DIFFERING CHOICES VS GO RULE**, the two agreed at `6` of `18` paired checkpoints. Of the `12` differences, the model skipped `9` Go BUYs, sold twice when Go would hold and held or abstained once when Go would sell.
+
+**Read the nine skipped BUYs across the row.** In RC9 and RC10, the counts `9` and `2` sit directly beside `7 filled · 2 unfilled at limit`. The illustration adds a divider and the word `Hypothetical` to the row. The `2` under `UNFILLED` and the `2 unfilled` in the explanation refer to the same two limits. Seven entries would have filled under the saved-bar assumptions. Pending entries and missing entry bars are excluded from the filled count.
+
+| Horizon | Avoided loss or stop | Missed gain | Pending |
+|---|---|---|---|
+| `5d` | 5 (−4.6% average) | 2 (+2.4% average) | 0 |
+| `20d` | 4 (−5.8% average) | 2 (+3.1% average) | 1 |
+
+Both rows follow the same seven hypothetical entries. The example uses synthetic outcomes to illustrate the two horizons. In your own record, a 20-session result stays pending until 20 trading sessions have elapsed after entry. The red `−4.6%` describes the average decline on the five skipped entries. It does not change the paper account balance. Scroll to **RECENT VETO EXAMPLES** to inspect individual cases. For a closed paper trade, open **Lessons** to compare the saved reasons with the outcome.
 
 ![VCB paper trade showing a net gain of 168,000 ₫ and two of three reasons still holding at exit](images/agent-lesson.png)
 
@@ -165,21 +167,31 @@ Press `e` to inspect evidence or `n` to add a note. Scroll down to **Model revie
 
 ## 5. Pre-trade Stress-Test & Habit Coach
 
-Two deterministic coaching tools compute **`$0` free Go yardsticks and behavioral facts first** before any optional paid AI request can run:
-- **Pre-trade Stress-Test (`M` on Paper ticket `2 Review`):** Reads the order draft read-only (never edits fields or blocks `Place`):
-  - **First screen (`$0` yardsticks & consent):** Shows **`FREE $0 GO YARDSTICKS`** (`Stop / usual day` vs `ATR14`, `Nearest ceiling` in `R`, `Target reward`, `T+2 settlement` calendar lock days, `Sector % after`, `Quote` vs `MA20`) and **`QUESTIONS TO CHECK`** immediately, beside exact worst-case list-price cost before asking **`[y] ask model` / `[n] keep $0 yardsticks only`**:
+Both screens calculate local facts for free. If a model request is available, review its cost and inputs before pressing `y` to ask or `n` to keep the free results. Press `d` to show or hide the read-only input details. The illustrations use short names for the evidence that RC9 and RC10 show as field paths.
 
-![Pre-trade Stress-Test consent screen showing free Go yardsticks and Questions to check before model call](images/agent-stress-consent.png)
+### Pre-trade Stress-Test
 
-![Pre-trade Stress-Test panel showing free Go yardsticks alongside model tensions](images/agent-stress-test.png)
+Press `M` on the Paper ticket’s `2 Review` step. The stress test reads the draft without changing it or blocking **Place**. The normal order checks still apply.
 
-- **Habit Coach (`H` on Paper → `5 Review`):**
-  - **`FREE $0 GO COHORT FACTS` (always available):** Summarizes up to `30` closed round-trips and `40` completed Chart Study calls (`Win / loss R`, median — middle — hold days, `Stops kept vs not`, `Your reasons`) plus **`FREE LAB BLIND DRILLS`** (`t` launches a drill).
-  - **Sample floor gate (`agent-habit-floor`):** A paid model summary stays locked (`Sample floor not met`) until the account reaches at least **`>= 10` closed round-trips or `>= 15` completed study calls**:
+![Stress-Test showing free Go yardsticks and questions before an optional model request](images/agent-stress-consent.png)
 
-![Habit Coach panel before meeting the 10-trip or 15-study sample floor showing free Go facts and drills](images/agent-habit-floor.png)
+![Stress-Test for 300 VCB at 62.00 showing resistance at 65.00, a target at 70.00 and four calendar days to settlement](images/agent-stress-test.png)
 
-![Habit Coach panel showing Go cohort facts and blind drill links](images/agent-habit-coach.png)
+In this synthetic VCB example, the entry is `62.00` and the stop is `4.00` below it. That distance is `1 R`, twice the `2.00` average true range. The nearest saved resistance at `65.00` is only `0.75 R` above entry, before the `2 R` target at `70.00`. In RC9 and RC10, look for `risk/stop_in_usual_days` and `levels/resistance_r` beneath the model’s first observation.
+
+The second observation compares bank exposure before and after the proposed order (`37.8%` to `40.9%`). Settlement from 13 to 17 November spans four calendar days, including the weekend.
+
+### Habit Coach
+
+Press `H` on Paper → `5 Review`. The free summary covers up to `30` closed round-trips and `40` completed Chart Study calls. A model summary requires at least `10` closed round-trips **or** `15` completed study calls.
+
+![Habit Coach below the sample threshold with free facts and drills available](images/agent-habit-floor.png)
+
+![Habit Coach showing 12 closed trades, 11 wins, one loss and a Stop discipline drill](images/agent-habit-coach.png)
+
+Here `12` closed trades qualify even with zero study calls. RC9 and RC10 show `sample/closed_trades` for **Closed trades** and `stops/stops_not_kept` for **Stops not kept**. The model says all 12 lacked a stop, but the cited count groups widened and missing stops together. Check individual trades to distinguish the two.
+
+All 12 trades are in the same stop group. The screen rounds the same `11` wins out of `12` to `91.7%` overall and `92%` in that group. Select **Stop discipline** with `↑` or `↓` and press `t` to start the free Lab drill.
 
 ---
 

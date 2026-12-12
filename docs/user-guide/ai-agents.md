@@ -137,7 +137,9 @@ For example, in *“VCB closed at `62.10`, `+3.85%` above `MA50 59.80`,”* the 
 
 ### Decision anatomy, Smart-Veto Audit & Accountability (`Track Record` & `Lessons`)
 
-![Agent Decisions tab showing pending BUY 100 FPT proposal, reasons for/against, after-trade cash impact, and Approve/Decline buttons](images/agent-decisions.png)
+![Agent Decisions showing a pending BUY of 100 FPT, the score of +3, cash after the trade and the review action](images/agent-decisions.png)
+
+The illustration shortens the MA20 reason. In RC9 and RC10, `price_ma20` and `Price / MA20 +1` refer to one contribution. Pressing `A` opens Review. The paper order still needs your confirmation there.
 
 Read three separate records after a decision:
 1. **What it saw & proposed:** The frozen factor/candidate evidence, cited reasons, any invalidation rule, Go-built stop and local cost/risk checks. The [FPT walkthrough](agent.md#one-complete-fpt-example-facts--choice--your-confirmation) uses the same valid `100 FPT · 55.40` proposal as Agent Home. Foreign flow is excluded from this decision model; other Stock features may still display it.
@@ -145,6 +147,8 @@ Read three separate records after a decision:
 3. **Track record and Lessons.** Track record uses saved bars to compare Model and Go rule decisions without another model call. For a skipped BUY, it separates unfilled limits from hypothetical gains or losses after 5 and 20 sessions. For a closed trade, **Lessons** compares the original reasons with the evidence at exit.
 
 ![Agent Track Record comparing Model vs Go Rule outcomes and veto disagreements](images/agent-track-record.png)
+
+The illustration adds a divider after `UNFILLED`. In RC9 and RC10, read the adjacent figures as **nine skipped BUYs, two unfilled limits and seven hypothetical fills**. The five- and twenty-session rows follow the same seven entries. See [how to read the comparison](agent.md#4-track-record-smart-veto-audit--lessons).
 
 ![VCB paper trade showing a net gain of 168,000 ₫ and two of three reasons still holding at exit](images/agent-lesson.png)
 
@@ -159,13 +163,15 @@ When the evidence is complete, the app counts the reasons as held if a majority 
 
 ### Pre-Trade Stress-Test (`M`) & Habit Coach (`H`)
 
-Two review helpers give deterministic **`$0` Go yardsticks first** before any paid AI call is allowed:
-- **Pre-trade Stress-Test (`M` on Paper `2 Review`):** Reads your draft without editing or blocking `Place`, computing **`FREE $0 GO YARDSTICKS`** (`Stop / usual day` vs `ATR14`, nearest ceiling in `R`, `T+2` lock days, `Sector % after`, `Quote` vs `MA20`) immediately; asking the model for tensions requires explicit `y`/`n` consent.
-- **Habit Coach (`H` on Paper `5 Review`):** Summarizes up to `30` closed round-trips and `40` completed study calls (`win/loss R`, median hold, stop adherence, reason breakdown) and links blind drills (`t`); paid coaching unlocks only after **`>= 10` closed round-trips or `>= 15` completed study calls**.
+Both helpers show local facts for free. When offered, an optional model request requires consent. Press `d` to inspect the inputs. The illustrations shorten the field paths shown under the model answers in RC9 and RC10.
 
-![Pre-trade Stress-Test panel showing free Go yardsticks alongside model tensions](images/agent-stress-test.png)
+![Stress-Test comparing the planned stop with usual movement and the distance to resistance](images/agent-stress-test.png)
 
-![Habit Coach panel showing Go cohort facts and blind drill links](images/agent-habit-coach.png)
+Press `M` on the ticket’s `2 Review` step. **Resistance in R** (`levels/resistance_r`) is `0.75 R` here, closer than the `2 R` target. The stress test leaves the draft unchanged and does not block **Place**.
+
+![Habit Coach showing 12 closed trades and the Stop discipline drill](images/agent-habit-coach.png)
+
+Press `H` on Paper → `5 Review`. **Closed trades** (`sample/closed_trades`) is `12` here. The model summary requires at least `10` closed round-trips or `15` completed study calls. Press `t` to launch a selected free drill. See the [worked coaching examples](agent.md#5-pre-trade-stress-test--habit-coach).
 
 ### Benchmarking & Cost Transparency (`Model log`)
 

@@ -66,8 +66,8 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
     2. **`100`-share partial fill:** Debits **`6,189,270 ₫`** (`6,180,000 ₫` notional + `9,270 ₫` buy fee) and delivers **`100 VCB`** settling at `T+2 13:00` (`Can sell = 0` until then); **`18,567,810 ₫`** remains reserved for the open `300` shares.
     3. **Cancel remaining `300` shares (`c`):** Unlocks **`18,567,810 ₫`** (`18,540,000 ₫` + `27,810 ₫` fee) back to free settled cash (`6,189,270 + 18,567,810 = 24,757,080 ₫`).
   - *What it does NOT do:* Canceling the unfilled `300`-share remainder **never reverses or cancels the already-filled `100` shares**—you still hold `100 VCB` settling at `T+2 13:00` (check **Positions** and set a protective stop once settled).
-- **Split-target brackets (`FPT` example):**
-  - *What it means:* On a BUY of `200+` shares (`s` inside `1 Edit`), you can split profit exits across **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`). When `Target 1` fills, `vnt` **reduces the stop quantity automatically** (`600 -> 300` runner shares) without moving your stop price.
+- **Split-target brackets (`FPT` example)**
+  - On a BUY of at least `200` shares, press `s` in `1 Edit` to split the exit. Each fill at Target 1 reduces the number of shares covered by the stop. Its price stays fixed. See the [600-share FPT example](#separate-walkthrough-a-split-target-buy-bracket-600-fpt-synthetic-data).
 - **Unsettled sale cash (`UNSETTLED T+2 SALE RECEIVABLES`):**
   - *What it means:* A **receivable** is cash owed to your account from a completed sale waiting to finish clearing (`#0010 VNM 21,180,000 ₫` settling `Wed 18 Nov 13:00`).
   - *Why it matters:* Unlike unsettled *bought shares* shown under Risk, this table tracks **sale cash** you cannot reuse for new buys until `T+2 13:00` (unless `T+2 + advance` mode is on). Both Review and Submit recognize sale cash that has reached `T+2 13:00` consistently.
@@ -172,11 +172,16 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 ![Paper order Filled result confirming order #0001 for 500 FPT, settlement date, and read-only YOUR REASON summary](images/paper-order-result.png)
 
 ### Separate walkthrough A: Split-target BUY bracket (`600 FPT`, synthetic data)
-- **What it means:** On any BUY order of `200` shares or more, pressing **`s`** inside `1 Edit` splits exit profit-taking into **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`) while leaving one protective **`STOP`** (`600 @ 84.80`).
-- **Why it matters:** If `Target 1` fills, `vnt` **reduces the stop quantity automatically** from `600` to `300` runner shares without moving your stop price—letting you lock in partial gains while letting the remaining half run.
-- **What the picture shows:** Below, `SPLIT TARGETS` previews net outcomes after fees, `0.10%` sell tax, and estimated `T+2` advance cost across stop-out (`-2,463,915 ₫`), `Target 1` + runner stop (`+289,185 ₫`), and full target hit (`+4,688,160 ₫`).
 
-![Split Targets configuration for synthetic 600 FPT order showing Target 1, Runner Target 2, and net outcomes](images/paper-split-target.png)
+In `1 Edit`, enter a BUY for `600` FPT at `88.50` with a stop at `84.80`. With the share field selected, press `s` and set **Target 1** to `94.00` for `300` shares and **Runner Target 2** to `99.50` for the other `300`. Select **Apply split target & return to Edit** and press `Enter` to update the draft.
+
+![Split Target preview for 600 FPT showing a fixed stop at 84.80, two 300-share targets and an estimated advance fee of 37,065 ₫](images/paper-split-target.png)
+
+**Check the cash before placing the order.** This preview is short by **36,715 ₫**. Buying `600 × 88,500 ₫` plus the `0.15%` commission requires `53,179,650 ₫`. The most available after the advance fee is `32,000,000 + 21,180,000 − 37,065 = 53,142,935 ₫`. With those balances, Review blocks the order. Reduce the quantity and recheck both targets, or wait for the sale cash to settle and review the updated estimate.
+
+**How the stop changes.** In RC9 and RC10, `STOP lowers 600 -> 300` refers to shares. Assuming all `600` shares were bought and settled, a partial sale of `100` at Target 1 leaves `500` covered. Selling the remaining `200` at Target 1 leaves `300` covered. The stop price stays at **`84.80`** throughout.
+
+**Read the estimates.** The three hypothetical outcomes include commissions, `0.10%` sell tax and the illustrated advance fee. Selling all shares at the stop gives `−2,463,915 ₫`. Reaching Target 1 and stopping out the rest gives `+289,185 ₫`. Reaching both targets gives `+4,688,160 ₫`. Changing the draft or funding changes the estimates.
 
 ### Separate walkthrough B: Cash-advance order & cancellation (`500 VNM`, synthetic data)
 - **What it means:** In an account using `T+2 + advance (Ứng trước)`, `2 Review` lets a BUY draw against unsettled sale receivables using `vnt`'s paper-simulation defaults (`3.5 bps/day`, `10,000 ₫` minimum fee per order; actual broker policies vary).
