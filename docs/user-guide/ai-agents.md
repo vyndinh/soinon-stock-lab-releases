@@ -171,7 +171,7 @@ Press `M` on the ticket’s `2 Review` step. **Resistance in R** (`levels/resist
 
 ![Habit Coach showing 12 closed trades and the Stop discipline drill](images/agent-habit-coach.png)
 
-Press `H` on Paper → `5 Review`. **Closed trades** (`sample/closed_trades`) is `12` here. The model summary requires at least `10` closed round-trips or `15` completed study calls. Press `t` to launch a selected free drill. See the [worked coaching examples](agent.md#5-pre-trade-stress-test--habit-coach).
+Press `H` on Paper → `5 Review`. In this example, **Closed trades** (`sample/closed_trades`) and **Trades without a stop** (`stops/no_stop_trades`) both equal `12`. In RC9 and RC10, `widened/no stop` combines multiple outcomes. That total alone cannot tell you how many trades lacked a stop. The model summary requires at least `10` closed round-trips or `15` completed study calls. Press `t` to launch a selected free drill. See the [worked coaching examples](agent.md#5-pre-trade-stress-test--habit-coach).
 
 ### Benchmarking & Cost Transparency (`Model log`)
 

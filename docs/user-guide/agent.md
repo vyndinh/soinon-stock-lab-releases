@@ -185,13 +185,15 @@ The second observation compares bank exposure before and after the proposed orde
 
 Press `H` on Paper → `5 Review`. The free summary covers up to `30` closed round-trips and `40` completed Chart Study calls. A model summary requires at least `10` closed round-trips **or** `15` completed study calls.
 
-![Habit Coach below the sample threshold with free facts and drills available](images/agent-habit-floor.png)
+![Habit Coach showing four closed trades below the model threshold, with free facts and drills available](images/agent-habit-floor.png)
 
-![Habit Coach showing 12 closed trades, 11 wins, one loss and a Stop discipline drill](images/agent-habit-coach.png)
+![Habit Coach showing 12 closed trades, 12 without a recorded stop and zero with a moved or broken stop](images/agent-habit-coach.png)
 
-Here `12` closed trades qualify even with zero study calls. RC9 and RC10 show `sample/closed_trades` for **Closed trades** and `stops/stops_not_kept` for **Stops not kept**. The model says all 12 lacked a stop, but the cited count groups widened and missing stops together. Check individual trades to distinguish the two.
+In the second example, `12` closed trades qualify even with zero study calls. **Trades without a stop** (`stops/no_stop_trades`) confirms that all 12 lacked a recorded stop. The same 11 wins out of 12 appear as `91.7%` overall and `92%` in the stop group.
 
-All 12 trades are in the same stop group. The screen rounds the same `11` wins out of `12` to `91.7%` overall and `92%` in that group. Select **Stop discipline** with `↑` or `↓` and press `t` to start the free Lab drill.
+**Reading RC9 and RC10.** These versions show field paths under the answer and label the combined group `widened/no stop`. The group (`stops/stops_not_kept`) includes trades with no recorded stop, a changed stop, or a sale below the stop. Unavailable stop data counts separately. The illustrations separate missing stops from moved or broken stops beside the drill. In RC9 and RC10, `d` shows a shortened input preview. If the counts are cut off, check individual trades before drawing conclusions from the combined group.
+
+Select **Stop discipline** with `↑` or `↓` and press `t` to start the free Lab drill.
 
 ---
 
