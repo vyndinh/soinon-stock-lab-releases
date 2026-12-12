@@ -173,11 +173,15 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 
 ### Separate walkthrough A: Split-target BUY bracket (`600 FPT`, synthetic data)
 
-In `1 Edit`, enter a BUY for `600` FPT at `88.50` with a stop at `84.80`. With the share field selected, press `s` and set **Target 1** to `94.00` for `300` shares and **Runner Target 2** to `99.50` for the other `300`. Select **Apply split target & return to Edit** and press `Enter` to update the draft.
+In `1 Edit`, enter a BUY for `600` FPT at `88.50` with a stop at `84.80`. With the share field selected, press `s` and set **Target 1** to `94.00` for `300` shares and **Runner Target 2** to `99.50` for the other `300`.
 
-![Split Target preview for 600 FPT showing a fixed stop at 84.80, two 300-share targets and an estimated advance fee of 37,065 ₫](images/paper-split-target.png)
+![Split Target preview for 600 FPT with a fixed stop at 84.80, two 300-share targets, a 37,065 ₫ advance fee and a 36,715 ₫ cash shortfall](images/paper-split-target.png)
 
-**Check the cash before placing the order.** This preview is short by **36,715 ₫**. Buying `600 × 88,500 ₫` plus the `0.15%` commission requires `53,179,650 ₫`. The most available after the advance fee is `32,000,000 + 21,180,000 − 37,065 = 53,142,935 ₫`. With those balances, Review blocks the order. Reduce the quantity and recheck both targets, or wait for the sale cash to settle and review the updated estimate.
+**Check the cash.** The illustration shows `Cash shortfall: 36,715 ₫` in the preview. **RC9 and RC10** show the estimated advance fee here and flag insufficient cash in `2 Review`. They do not display the remaining gap on this screen.
+
+Buying `600 × 88,500 ₫` plus the `0.15%` commission requires **53,179,650 ₫**. After the advance fee, at most `32,000,000 + 21,180,000 − 37,065 = 53,142,935 ₫` is available. That leaves **36,715 ₫** uncovered.
+
+Select **Apply split target & return to Edit** and press `Enter` to update the draft. Review blocks this order with the balances shown. Reduce the quantity and recheck both targets, or wait for the sale cash to settle and review the updated estimate.
 
 **How the stop changes.** In RC9 and RC10, `STOP lowers 600 -> 300` refers to shares. Assuming all `600` shares were bought and settled, a partial sale of `100` at Target 1 leaves `500` covered. Selling the remaining `200` at Target 1 leaves `300` covered. The stop price stays at **`84.80`** throughout.
 
