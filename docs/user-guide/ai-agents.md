@@ -167,7 +167,7 @@ Both helpers show local facts for free. When offered, an optional model request 
 
 ![Stress-Test comparing the planned stop with usual movement and the distance to resistance](images/agent-stress-test.png)
 
-Press `M` on the ticket’s `2 Review` step. **Resistance in R** (`levels/resistance_r`) is `0.75 R` here, closer than the `2 R` target. The stress test leaves the draft unchanged and does not block **Place**.
+Press `M` on the ticket’s `2 Review` step. **Resistance in R** (`levels/resistance_r`) is `0.75 R` here, closer than the `2 R` target. The `+1.64%` beside **Quote** compares the entry with MA20. The illustration adds the word `entry`, which RC9 and RC10 omit. See the [worked example](agent.md#pre-trade-stress-test) for how to check numbers against their citations. The stress test leaves the draft unchanged and does not block **Place**.
 
 ![Habit Coach showing 12 closed trades and the Stop discipline drill](images/agent-habit-coach.png)
 

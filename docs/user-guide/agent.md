@@ -179,7 +179,11 @@ Press `M` on the Paper ticket’s `2 Review` step. The stress test reads the dra
 
 In this synthetic VCB example, the entry is `62.00` and the stop is `4.00` below it. That distance is `1 R`, twice the `2.00` average true range. The nearest saved resistance at `65.00` is only `0.75 R` above entry, before the `2 R` target at `70.00`. In RC9 and RC10, look for `risk/stop_in_usual_days` and `levels/resistance_r` beneath the model’s first observation.
 
-The second observation compares bank exposure before and after the proposed order (`37.8%` to `40.9%`). Settlement from 13 to 17 November spans four calendar days, including the weekend.
+The **Quote** row shows `62.20`. The `+1.64%` beside it compares the planned entry of `62.00` with MA20 at `61.00`. The illustrations add the word `entry` to make that clear. RC9 and RC10 show `+1.64% vs MA20` without that label.
+
+The second observation compares bank exposure before and after the proposed order. The model example uses the input values (`37.79%` and `40.89%`). The free yardstick rounds them to `37.8%` and `40.9%`. Settlement from 13 to 17 November spans four calendar days, including two weekend days.
+
+Check the field as well as the number. In this example, the stop spans `2` usual days (`risk/stop_in_usual_days`), the target is `2 R` (`order/target_r`) and the weekend accounts for `2` days (`settlement/weekend_days`). RC9 and RC10 can accept a matching number from a different cited field.
 
 ### Habit Coach
 
