@@ -20,29 +20,31 @@
 
 ## Screen walkthrough & worked example
 
-![Today during continuous trading with FPT selected near its stop, a waiting ACB limit buy and a BID decision](images/today.png)
+![Today during continuous trading with GEX near its stop, a waiting ACB sell order and a pending FPT decision](images/today.png)
 
-At `10:42:06` on Mon 16 Nov, the selected row is FPT. Check the quote time before interpreting the distances.
+In this example, the quotes were observed at `10:42:06` on Mon 16 Nov. Check the quote time before interpreting the distances.
 
 ### 1. `MOVING NOW` — stocks near a trigger
 
-- **FPT** trades at `41.10`, just `0.2%` above the saved stop of `41.00`. The stop order is active. The row underneath the stocks shows the selected symbol’s bid and ask.
-- **ACB** trades at `21.40`. A limit buy for `300` shares at `21.50` is still marked `waiting`. The last price alone does not confirm a fill.
-- **BID** trades at `27.30`, `0.4%` below resistance at `27.40`. Foreign investors have bought a net `310K` shares today.
+- **GEX** trades at `26.95`, just `0.6%` above the stop at `26.80`. Press `Enter` to inspect GEX while it is selected.
+- **HDB** trades at `27.30`, about `0.4%` below resistance at `27.40`. Foreign investors have bought a net `310K` shares today.
+- **ACB** trades at `21.40`. The limit sell for `4,300` shares at `21.50` is still waiting. A nearby price does not confirm a fill.
+
+Use `↑` and `↓` to change the selected stock. When the feed supplies market depth, you may also see the bid and ask for that stock.
 
 ### 2. `YOUR BOOK` & `AGENT`
 
-**DEMO_01** has live equity of `499,910,000 ₫`, one position, one waiting order and one armed stop. The daily return is unavailable. The separate daily loss line shows `0 ₫` used out of `20,000,000 ₫`.
+**DEMO_01** shows `498.1 M ₫` in equity, down `0.3%` today. It holds five positions with `71%` invested, one waiting order and three armed stops. GEX is closest to its stop. The daily loss line shows `1,290,000 ₫` used out of `20,000,000 ₫`.
 
-**Agent** shows an active Auto paper session on VCB with its next checkpoint on Tue 17 Nov at `09:30`. The pending decision concerns **BID**, a different stock. Press `A` to inspect it in Agent. Pending requests from [external assistants](mcp.md) also require a separate local review.
+**Agent** shows an active Auto paper session on VCB with its next checkpoint on Tue 17 Nov at `09:30`. The pending decision concerns **FPT**, a different stock. Press `A` to inspect it in Agent. Pending requests from [external assistants](mcp.md) also require separate local review.
 
 ### 3. `SINCE YOU LAST LOOKED` & `COMING UP`
 
-Two changes have occurred since the [Daily briefing](market.md#3-daily-briefing) was marked reviewed on Fri 13 Nov at `12:00`. The schedule shows today's lunch break and closing auction, plus a confirmed BID ex-dividend date on Tue 17 Nov.
+The [Daily briefing](market.md#3-daily-briefing) was marked reviewed at `08:52` today. The schedule shows today's lunch break and closing auction, plus a confirmed HDB ex-dividend date on Tue 17 Nov.
 
 ### 4. `DO NEXT` — prioritized actions
 
-Use the key printed next to each action. Here `Enter` opens FPT, `v` reviews the two changes, `A` opens Agent and `2` opens the board. The arrow keys change the selected stock in **Moving now**.
+Use the key beside each action. Here `Enter` opens GEX, `A` opens Agent to review the FPT proposal and `2` opens the board. Press `v` to review the Daily briefing even when it is absent from this list.
 
 ### After hours or missing history: what Today shows & what to do next
 
@@ -55,7 +57,7 @@ Use the key printed next to each action. Here `Enter` opens FPT, `v` reviews the
 ## Beginner morning routine example
 
 1. Open `vnt` and use `F3` → `1` for Today if you start on the board.
-2. Scan **`MOVING NOW`** to see if any holding is close to its stop or testing resistance (`FPT` above).
+2. Scan **`MOVING NOW`** to see if any holding is close to its stop or testing resistance (`GEX` above).
 3. Check **`COMING UP`** for any ex-dividend dates in the next few days.
 4. Once a day, open the **Daily briefing** (`review changes`) to compare today against your previous baseline.
 
