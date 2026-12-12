@@ -12,7 +12,7 @@
 
 - **Observing a rules-based bot safely:** *"I want to see how a mechanical daily rule manages 100-share lots, stops, and limits over 20 trading days without risking money or spending API credits."* → Start **Auto paper** with the free **Go rule**.
 - **Human-approved trade proposals (`Needs you`):** *"Let an assistant propose trades with clear pros/cons and stop math, while I make every final yes/no decision."* → Use **Decisions**, approving proposals into Paper Review or declining them.
-- **Separating luck from sound reasoning:** *"When an agent trade made or lost money, did its technical reasons hold 5–20 sessions later, or did it just get lucky?"* → Open **Lessons** to compare `Then` vs `Now` numbers side-by-side.
+- **Reviewing the reasons for a trade** — Open **Lessons** to see which signals still held at exit. Compare `Then` and `At end` with the result after fees and tax.
 
 ---
 
@@ -42,11 +42,15 @@
 
 **Purpose:** Run a scheduled once-per-day (`09:30 ICT`) paper experiment across up to 5 stocks for `5` to `60` trading days inside strict user-approved risk caps.
 
-![Agent Auto paper setup screen selecting stocks, Go rule vs model, horizon, and hard risk limits](images/agent-auto-setup.png)
+![Auto paper setup for VCB on AGENT_ACC with Model selected, 20 trading days, a $1.2000 spend ceiling and account limits](images/agent-auto-setup.png)
 
 Use a dedicated ordinary paper account, enroll it with `:agent enroll ACCOUNT`, and save enough completed daily history for its stocks. Start with **Go rule** to check the workflow without model charges. For **Model**, configure your key privately and inspect the model/data/cost preview before confirming.
 
-Before starting, setup shows exact hard checks (`WHAT WILL HAPPEN` — `09:30` daily cadence, bracket stops arming on `T+2 13:00`, worst-case model `$` cost) beside **`YOUR LIMITS`** (`One buy <= 50 M ₫`, per-stock, account, `5` stocks, daily/open loss caps enforced in Go) and warns that manual buys/approvals on `AGENT_ACC` turn off while the session runs (`closing vnt pauses cleanly`).
+In this example, **Who decides** is set to **Model** for one stock, `VCB`, over 20 trading days. The preview allows at most 20 calls, one per checkpoint, with no retry. At up to `$0.0600` per day, the session ceiling is `$1.2000`. Check the figures in your own preview.
+
+- With **Who decides** selected, `←`/`→` changes the choice and `Enter` moves to the next field. Nothing has started.
+- Press `L` to review **Your limits**. Here, one buy is capped at 50 million ₫. Manual buys and approvals on `AGENT_ACC` are disabled while the session runs. Protective stops arm when the shares settle.
+- Select **Start paper session** and press `Enter`. In Model mode, review the data and cost, then type `send` and press `Enter` to authorize the session.
 
 The schedule has one checkpoint **per stock per trading day**, attempted between **09:30 and 09:40 ICT**. Keep the app open: this is not a background service, and a missed checkpoint is not replayed later as a catch-up trade. After reopening, inspect the saved state and explicitly Resume if appropriate.
 
@@ -136,7 +140,7 @@ Queued external **MCP orders and Research notes** also appear under `Needs you`,
   - `Model HOLD/ABSTAIN on Go BUY`: a breakdown such as **`7 filled · 2 unfilled`** separates hypothetical fills from unfilled limits. Pending entries and missing entry bars are listed separately and excluded from the filled count. The `5d`/`20d` avoided-loss vs missed-gain outcomes follow; rows without unfilled limit tracking show `—`.
   - `Model SELL when Go HOLD` and `Model HOLD/ABSTAIN on Go SELL`
   - **`RECENT VETO EXAMPLES`** right underneath
-- **Why it matters:** Shows whether AI overrides actually saved losses or missed gains relative to the deterministic rule, while **Lessons** compares **`Before`** (`Wrong if`) against **`After`** (`DID THE REASONS HOLD?`):
+- **Reading the comparison** — Track record estimates what might have happened under the other rule. A closed-trade Lesson shows the recorded outcome and checks the original reasons against the evidence at exit.
 
 ![Agent Track record comparing Model vs Go Rule cohorts, differing veto choices, and outcomes](images/agent-track-record.png)
 
@@ -149,7 +153,11 @@ Green and red on the account totals describe gains and losses. In `avoided loss/
     - At **`20d`**: **`4` avoided loss/stop** (`-5.8% avg`) + **`2` missed gain** (`+3.1%`) + **`1` pending** = `7` outcomes.
   - **Hypothetical veto outcomes vs realized account P&L:** Keep `avoided loss` strictly separate from real account results. `Model` closed `3` actual simulated trades totaling **`+642,000 ₫`** (`+232,000 ₫` vs Holding) against Go rule's `4` trades (`+195,000 ₫`); by contrast, `5 avoided loss/stop (-4.6% avg)` measures a **hypothetical post-`T+2` what-if** had the vetoed BUY filled, not cash actually earned in the account.
 
-![Agent Lesson view comparing Before thesis and Wrong-if line against After 5/20-day outcomes and Did the reasons hold table](images/agent-lesson.png)
+![VCB paper trade showing a net gain of 168,000 ₫ and two of three reasons still holding at exit](images/agent-lesson.png)
+
+In this VCB example, price stayed above MA20 and MA20 stayed above MA50. Volume fell from `1.6×` to `0.8×` its average, so that reason flipped. The trade gained **168,000 ₫ (+0.88 R)** after fees and tax. The two checks that held do not establish what caused the gain.
+
+Press `e` to inspect evidence or `n` to add a note. Scroll down to **Model review** to check availability. In RC9 and RC10, the footer shows `M model`, but optional Lesson model review is disabled. Reading the saved lesson is free.
 
 ---
 

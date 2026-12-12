@@ -94,9 +94,13 @@ Supported triggers:
 ![Briefing Mark reviewed confirmation recording today's baseline](images/market-briefing-mark.png)
 
 ### Optional AI Research brief (`a`, paid per request)
-If an AI model key is configured, you can ask for a read-only synthesis across up to 5 stocks in the briefing. `vnt` previews exact data sent and dollar cost first (`send` confirms), clearly separates verified **Facts (`●`)** from **Interpretation**, and keeps saved briefs readable offline for free:
+Press `a` in Daily briefing to review up to five stocks. For a new model request, check the proposed data and estimated cost before typing `send` and pressing `Enter`. You can reopen a saved brief offline for free.
 
-![Agent research brief listing cited facts and market interpretation separated cleanly](images/market-briefing-agent.png)
+![Saved FPT brief with a 46.80 close, B+ grade, numbered evidence and decision and rating shortcuts](images/market-briefing-agent.png)
+
+In this offline example, press `e` to check the sources. `[1]` is FPT’s saved close of `46.80` and `[2]` is its `B+` grade. **Observed** reports the grade. **Tension** explains why individual signals may disagree. **NOT READ** lists stocks outside this brief, here `ACB` and `BID`.
+
+On the completed brief, `Enter` opens the selected stock, `d` records a decision and `u` rates the brief. Press `A` to review a new request before regenerating.
 
 ---
 

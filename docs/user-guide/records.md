@@ -86,18 +86,18 @@ In this populated example, `300 FPT × 88,500 ₫` plus `500 SSI × 31,200 ₫` 
 ![Records Exports manager listing written CSV/JSON/HTML exports and bundle options](images/records-exports.png)
 
 ### Saving a `Page (HTML)` report & creating a redacted `Sharing copy` (`s`)
-Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons** ledger as **`Page (HTML)`** writes one self-contained static `.html` file (`~40 KB`, inline SVG chart, comfortable on desktop, narrow phone screens, and print, with **zero JavaScript and zero internet requests**):
+Choose **Page (HTML)** in a **Trade review**, finished **Replay**, **Backtest** or **Your reasons** report to save a self-contained file. It works offline without JavaScript. The preview estimates the file size for that report.
 
 ![Trade review HTML export before the sharing preset, with amounts and words visible and the account name hidden](images/records-export-html.png)
 
-The example still includes amounts and your own words. For a sharing copy, press `s` **before** saving, check that all three choices say hidden, then press `Enter`. The full report below illustrates what a private copy can contain.
+This FPT example includes attached Research. Only the account name is hidden. Press `s` **before saving** to hide amounts, your own words and the account name. Check all three settings, then press `Enter`. **Public prices, symbols, order numbers and dates remain visible**, along with percentages and R values where available. Review the file before sharing it.
 
 - **Frozen Research & exact trade notation:** On **Trade review** HTML exports, any order with attached Research embeds the exact decision revision saved with that order (`Order #0005 · Review plan · v1` — later edits to `v2` never rewrite the trade report), keeping `#0005` order numbers and Vietnam-time fill timestamps down to the second:
 
 ![Standalone exported Trade review HTML page rendered in a browser showing frozen Research v1, Your Plan, What Happened, and inline SVG price chart](images/records-export-trade-review-page.png)
 
-- **One-key Sharing preset (`s` for sharing):** Pressing **`s`** before saving switches all three privacy choices at once — hiding **`Amounts in ₫`** (leaving percentage and `R` fields where the report has them), hiding **`Your own words`** (redacting free-text "why", notes, and written Research words), and hiding **`Account name`** (`"paper account"`). Public stock symbols, prices, order numbers and dates remain visible. Suggested filenames append **`-sharing`**, existing files are **never overwritten** (numbered `-2`, `-3` automatically), and **Records → Exports** labels the saved file as a sharing copy.
-  - *Privacy reminder:* Exported HTML is a static snapshot that does not auto-update, and **stock symbols, public prices, and dates remain visible** even in a sharing copy — always glance over the file before sending it to someone else.
+- **Finding the sharing copy** — The suggested filename ends in `-sharing.html`. If the file already exists, the app adds a number instead of overwriting it. **Records → Exports** identifies sharing copies.
+- **Research privacy** — Hiding your own words also hides written Research notes and the names of searches and scopes. The report still identifies the saved decision revision.
 
 ---
 
@@ -125,7 +125,8 @@ The example still includes amounts and your own words. For a sharing copy, press
 
 ![Records Theme picker choosing terminal background and directional color palette](images/records-theme.png)
 
-- **About:** Breaks down **`WHAT THIS APP IS`** (simulation notice), **`YOUR DATA`** (on-computer vs internet feeds vs opt-in model calls, plus `d` data folder and `m` Model log shortcuts), readable **`DOCUMENTS`** (`Terms`, `Third-party notices`, `Support`, `Security`), and **`HELP`** (`x` exports a redacted bug report containing zero private account data):
+- **About** — Under **Your data**, check what stays on this computer and what comes from public feeds. A model request requires your consent or an already authorized session. For example, an authorized Auto paper session can make scheduled calls within its limits. Press `m` to inspect requests and costs in **Model log** or `d` to open the data folder.
+- **Documents and help** — Select Terms, Third-party notices, Support or Security and press `Enter` to read it. Press `x` to save a bug report with version, terminal size and Health information. It excludes account data.
 
 ![Records About screen summarizing local data boundaries, legal documents, and bug-report export](images/records-about.png)
 
