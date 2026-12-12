@@ -85,7 +85,7 @@ Pressing **`d`** after running opens the unified **`RUN DETAILS`** page, groupin
 
 The **Compare** tab benchmarks all four rules side-by-side from the exact same post-warmup bar (`bar 52`) against **Holding**, highlighting **Worst drop (max drawdown)**, **In market %**, **`BAND-DEFERRED`** lock waits (`+blk` when an exit stayed blocked at window close), the `Sizing:` summary line, and **Enough?** (`>= 30` trades required before drawing conclusions — 2 lucky trades prove nothing!). You can also test across every stock in your **Watchlist** (`w`), switch to **Shared-pool (`P`)**, or jump into **Replay** (`p`):
 
-![Lab Backtest compare tab contrasting all 4 rules against Holding with 30-trade significance flag](images/lab-backtest-compare.png)
+![Backtest Compare showing four rules against holding FPT, with each rule below the 30-trade threshold for judging results](images/lab-backtest-compare.png)
 
 ### Shared-pool portfolio backtest (`P`)
 - **What it means:** Runs one strategy across **`VN30`** or **`WATCHLIST`** using one shared cash ledger, a slot cap (e.g., `Max 5 slots`), `100-sh` round lots, and **`T+2` sale-cash settlement** (`0` network calls; `1` `bps` = `0.01%`).

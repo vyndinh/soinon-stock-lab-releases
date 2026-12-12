@@ -46,7 +46,7 @@
 
 Use a dedicated ordinary paper account, enroll it with `:agent enroll ACCOUNT`, and save enough completed daily history for its stocks. Start with **Go rule** to check the workflow without model charges. For **Model**, configure your key privately and inspect the model/data/cost preview before confirming.
 
-In this example, **Who decides** is set to **Model** for one stock, `VCB`, over 20 trading days. The preview allows at most 20 calls, one per checkpoint, with no retry. At up to `$0.0600` per day, the session ceiling is `$1.2000`. Check the figures in your own preview.
+The illustration puts field descriptions beside the choices. In the terminal, some descriptions appear below the field. **Who decides** is set to **Model** for one stock, `VCB`, over 20 trading days. The preview allows at most 20 calls, one per checkpoint, with no retry. At up to `$0.0600` per day, the session ceiling is `$1.2000`. Check the figures in your own preview.
 
 - With **Who decides** selected, `←`/`→` changes the choice and `Enter` moves to the next field. Nothing has started.
 - Press `L` to review **Your limits**. Here, one buy is capped at 50 million ₫. Manual buys and approvals on `AGENT_ACC` are disabled while the session runs. Protective stops arm when the shares settle.
@@ -154,6 +154,8 @@ Green and red on the account totals describe gains and losses. In `avoided loss/
   - **Hypothetical veto outcomes vs realized account P&L:** Keep `avoided loss` strictly separate from real account results. `Model` closed `3` actual simulated trades totaling **`+642,000 ₫`** (`+232,000 ₫` vs Holding) against Go rule's `4` trades (`+195,000 ₫`); by contrast, `5 avoided loss/stop (-4.6% avg)` measures a **hypothetical post-`T+2` what-if** had the vetoed BUY filled, not cash actually earned in the account.
 
 ![VCB paper trade showing a net gain of 168,000 ₫ and two of three reasons still holding at exit](images/agent-lesson.png)
+
+This illustration puts each reason in a table. In RC9 and RC10, read the **Then** and **At end** lines under each reason. The table highlights **same side** in green and **flipped** in amber. The terminal shows both labels in plain text.
 
 In this VCB example, price stayed above MA20 and MA20 stayed above MA50. Volume fell from `1.6×` to `0.8×` its average, so that reason flipped. The trade gained **168,000 ₫ (+0.88 R)** after fees and tax. The two checks that held do not establish what caused the gain.
 

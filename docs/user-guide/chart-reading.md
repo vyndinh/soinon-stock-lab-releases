@@ -69,7 +69,7 @@ When price returns to a drawn horizontal level, one of four factual outcomes occ
 
 In **Lab → Chart study**, drawing a horizontal level (`d` → `h`) and opening **Level touches** (`Enter` on the level, or `l` in Review) shades that `±1%` zone and counts every revealed visit (`1`, `2`, `3`) causally — marking visits that happened *after* you drew the line (`•`) so you can test your eye without hindsight bias:
 
-![Chart study Level Touches with one visit that crossed the ±1% zone from below on day 12](images/lab-study-level-touches.png)
+![Level Touches showing a visit from below that began on day 12 and was confirmed as a crossing on day 15](images/lab-study-level-touches.png)
 
 ---
 

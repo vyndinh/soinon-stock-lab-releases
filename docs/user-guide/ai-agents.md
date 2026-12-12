@@ -148,7 +148,7 @@ Read three separate records after a decision:
 
 ![VCB paper trade showing a net gain of 168,000 ₫ and two of three reasons still holding at exit](images/agent-lesson.png)
 
-The VCB lesson shows a closed paper trade. Under **DID THE REASONS HOLD**, two of three supporting reasons stayed on the same side. The daily close never fell below `59.30`, the recorded invalidation threshold. The optional `M model` review in Lessons is disabled in RC9 and RC10. The separate Trade coach is available from **Paper → Review**.
+The table summarizes a closed VCB paper trade. In RC9 and RC10, each reason has separate **Then** and **At end** lines. Scroll down for notes and model review. Under **DID THE REASONS HOLD**, two of three supporting reasons stayed on the same side. The daily close never fell below `59.30`, the recorded invalidation threshold. The optional `M model` review in Lessons is disabled in RC9 and RC10. The separate Trade coach is available from **Paper → Review**.
 
 When the evidence is complete, the app counts the reasons as held if a majority stayed on the same side and the invalidation rule did not trigger before the exit session. Agent Home groups these lessons by outcome, excluding break-even trades.
 

@@ -97,7 +97,7 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
 - **Unfilled-order advance disclosure:** If a cash-advance limit order was canceled or expired before filling, its financing fee appears separately as **`Unfilled-order advances`** beside **`Net after unfilled adv.`** (and remains visible even after account resets) instead of vanishing or altering unrelated trades.
 - **Slippage & risk beyond `-1R`:** Shows decision-to-fill slippage coverage and total net loss beyond original planned risk (`-1R`).
 
-![Paper Performance tab showing equity curve vs VN-Index, advance-fee P&L bridge, and closed trades table](images/paper-performance.png)
+![Paper Performance Details showing an FPT loss of 179,529 ₫ after costs, including 14,829 ₫ in advance fees](images/paper-performance.png)
 
 ![Paper Performance Details reconciling closed-trade P&L with separate unfilled-order advance fees](images/paper-unfilled-advances.png)
 
