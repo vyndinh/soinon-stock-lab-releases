@@ -113,18 +113,22 @@ When an order carried an attached **Research decision** (such as `Review plan ·
 ![Trade review showing attached frozen Research v1 revision, account fill timestamps, and explicit price-basis disclosure](images/paper-trade-review-research.png)
 
 ### `5 Review` & `Your reasons`
-**Purpose:** Evaluate your *process* each week (stop usage, written reasons, benchmark vs agent & `VN-Index`), never grading or lecturing you:
+Use **Review** to check your weekly trading habits and compare results over the same period.
 
-![Paper Review tab tracking weekly trades opened, stop discipline, benchmark comparison, and entry reasons](images/paper-review.png)
+![Paper Review showing six closed trades, two losses without stops and a summary of eight buys](images/paper-review.png)
 
-**What each section shows (illustrative `DEMO_01` synthetic screen):**
-- **`THIS WEEK` & `YOU, THE AGENT AND THE INDEX`:** Summarizes weekly closed/opened counts with vs without stops, beside cumulative return against your `AGENT_ACC` book (`Too early to tell` when under 20 trades) and `VN-Index`.
-- **`WHAT YOUR CLOSED TRADES SHOW`:** Compares stop-protected trades (`3 trades · avg +0.6 R`) against unstopped trades (`two losses = 133% of total loss`) so emotional exceptions stand out immediately.
-- **`CLOSED TRADES` table & shortcuts:** Lists `CLOSED`, `STOCK`, `NET ₫`, `RESULT %`, `R`, `PLAN`, `NOTE`, and **`REVIEW`** status (`Enter` opens Trade review, `M` asks Trade coach, `w` opens **Your reasons**, `H` opens **Habit coach**, `A` opens Agent Track record).
+- **This week** counts trades opened and closed during the week. The six rows under **Closed trades** include earlier weeks.
+- **You, the agent and the index** compares the two paper accounts with VN-Index. The agent has only four closed trades. A comparison needs at least 60 sessions and 20 closed trades before the agent can receive a verdict.
+- **What your closed trades show** groups trades by whether the plan included a stop. VND lost `8,184,925 ₫` and SSI lost `11,420,000 ₫`. Both trades had no stop. Together they account for **100.0% of gross realized losses** (`19,604,925 ₫`). This percentage counts losing trades only. Gains on the other four trades reduce the net loss.
+- Select a closed trade and press `Enter` for **Trade review**. For a new **Trade coach** request, `M` previews the cost and `y` sends it. Press `H` for the free [Habit coach summary](agent.md#5-pre-trade-stress-test--habit-coach) or `A` for **Agent Track record**.
 
-Opening **Your reasons (`w`)** groups closed trades by the structured entry reasons you chose on buy tickets (*Volume confirmation*, *Price above MA20*, *A level you named*) and checks how often each condition still held 5 and 20 sessions later (*blind replays are counted separately so practice stays clean*). Pressing **`H`** opens **Habit coach** across up to 30 closed round-trips and 40 completed Chart Study calls (`$0` Go cohort facts + blind drill links via `t`; model summary unlocks once the account reaches `>= 10` closed round-trips or `>= 15` study calls — see [7 · Agent](agent.md#5-pre-trade-stress-test--habit-coach)):
+Press `w` for **Your reasons**. Use `←` and `→` to switch between filled buys and sells. The separate example below shows 37 filled buys, including trades still open. Blind replays have their own totals.
 
-![Your reasons ledger grouping trades by entry reason such as Volume confirmation and Price above MA20](images/paper-your-reasons.png)
+![Your reasons showing 37 filled buys, 31 with a reason and six without](images/paper-your-reasons.png)
+
+**Held** tells you whether the reason still applied after 5 or 20 sessions. For **Volume confirmation**, 10 of 11 buys have a 20-session result. The condition held for three, including one losing trade. The eleventh buy is still waiting for its 20th session.
+
+Press `Enter` to list the selected reason’s trades. RC9 and RC10 also offer `t` on the reason row to practise with a blind drill when matching history is available.
 
 ### `More` → `Accounts` & `Risk`
 - **Accounts:** Switch active accounts, create new sandboxes, or edit fees, limits, and **Sale cash** policy (`Instant (legacy)`, `T+2 settled`, or **`T+2 + advance (Ứng trước)`**, which uses `vnt`'s paper-simulation defaults of `3.5 bps/day` — `1 bps = 0.01%` — and a `10,000 ₫` minimum fee per order; real broker policies vary). Changes apply strictly from the next order without rewriting past fills, and resetting an account saves a backup and keeps retained advance disclosures first:
