@@ -95,15 +95,17 @@ Adjust your **stop** or **target** visually against candlesticks and support lin
 
 ## 3. Book
 
-**Purpose:** Inspect live best bid/ask depth queues when supplied by the public feed, plus price impact estimates, foreign room, and nearby support/resistance. When a feed supplies no depth levels, Book says so honestly instead of guessing.
+Open **Book** to see the best bids and asks available from the public feed. The price ladder shows what other traders are offering. Your paper account determines how many shares you can sell.
 
-![Stock Book tab showing bid/ask order depth, buy/sell impact estimates, foreign room, and support/resistance](images/stock-book.png)
+![GEX order book showing a stop for all 5,600 shares at 26.80, no free shares and a hypothetical purchase averaging 27.47](images/stock-book.png)
 
-**What each section shows (illustrative `GEX` synthetic screen):**
-- **`ORDER BOOK` (top-left):** Lists the **3 best public price tiers** (`BUYERS` green bars, `PRICE`, `SELLERS` red bars around `last 27.40`), plus your active `your stop · sell 5,600` (`26.80`) and `your cost` (`25.00`) right underneath.
-- **`BALANCE` (bottom-left):** Compares total visible buyer volume vs seller volume (`47,700` vs `23,700` = `67% buyers`) across those top 3 tiers. **What it does not prove:** `67% buyers` describes only those **top 3 visible depth levels** right now — hidden institutional orders, deeper price tiers, and future cancellations never appear here.
-- **Execution impact (`IF YOU SOLD ALL 5,600 NOW` / `IF YOU BOUGHT 5,600 MORE`, top-right):** Estimates average fill price against those visible levels (`27.40` sell vs `27.47` buy across `27.45` and `27.50`), reminding you a larger market order can slip further beyond level 3.
-- **`FOREIGN INVESTORS` & `NEAR THE PRICE` (bottom-right):** Today's net foreign shares + remaining room alongside nearby `Resistance` (`28.30 · 28.90`) and `Support` (`26.90 · 26.10`).
+**Why does Book say “No free, settled shares” when you hold 5,600 GEX?**
+
+The active stop at `26.80` already reserves all `5,600` shares. You have **0 shares available for another sell order**, even though buyers are bidding `27.40`. Check **Can sell** in [Paper → Positions](paper.md#1-positions--detailed-holdings--can-sell) to see how many shares are free.
+
+- **If you bought 5,600 more** estimates a separate purchase. The visible asks cover `3,200` shares at `27.45` and the remaining `2,400` at `27.50`. That averages `27.47`, about `0.3%` above the last price. The estimate places no order.
+- **Balance** shows `47,700` shares on the bid side and `23,700` on the ask side. Buyers account for `67%` of the volume at the three visible levels on each side. Orders can change before a fill, and larger orders can reach prices beyond those levels.
+- **Foreign investors** shows net foreign trading and remaining room. **Near the price** lists resistance at `28.30` and `28.90` and support at `26.90` and `26.10`.
 
 ---
 
