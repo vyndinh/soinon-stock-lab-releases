@@ -1,5 +1,7 @@
 # 4 · Find
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+
 **Purpose:** Scan local saved daily bars across `VN30`, `VN100`, your watchlists, or custom ticker lists to discover stocks worth studying — using **6 free built-in quantitative Ideas**, custom **Pick signals** (with optional divergence and liquidity filters), or an optional plain-English **Describe** translator that always shows its exact rules before scanning — plus a read-only **`Decisions`** inbox across your saved Find and Briefing notes.
 
 > Find runs **locally** on saved daily bars and **never** places orders or edits your watchlists unless you ask.
@@ -132,7 +134,7 @@ Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board. Use `:decis
 
 ## Scan and explain a match
 
-**Check the screen before pressing `e`.** In Find → Results, `e` opens free local Evidence. On a matched row in `:scan`, the same key opens a local explanation and can immediately start a paid request when a model is configured.
+**RC9 and RC10 only. Check the screen before pressing `e`.** In Find → Results, `e` opens free local Evidence. On a matched row in `:scan`, the same key opens a local explanation and can immediately start a paid request when a model is configured.
 
 1. Type `:scan` in the app. Choose a watchlist group, typed symbols or a file. For a shell command, use [`vnt scan`](command-line.md).
 2. Open **Signals** with `Enter`. Toggle names with `Space` and apply with `Enter`. To allow every signal type, press `a` in the picker and then `Enter`. **Direction** still applies. **All** allows mixed directions. **Bearish or neutral** includes Doji.

@@ -1,5 +1,7 @@
 # 8 · Records
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#paper-orders-and-exports).
+
 **Purpose:** Manage everything private on your computer — read-only tracking of shares you actually own across **`Holdings & Plans`**, **`Closed Trips`**, and **`Real Reasons`**, corporate dividends and ex-dates, **Annual Fees & Tax** separated cleanly between Real and Paper, verified SQLite database backups, CSV/JSON/HTML exports, feed & calendar diagnostics, industry sector tags, visual themes, and terms/bug reports. **Nothing in Records sends private account data anywhere or places broker orders.**
 
 ---

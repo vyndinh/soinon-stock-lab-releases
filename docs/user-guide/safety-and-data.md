@@ -1,5 +1,7 @@
 # Safety and your data
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+
 ## Paper only
 
 - Every order in the app is simulated. Nothing is sent to a broker, and the

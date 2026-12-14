@@ -1,5 +1,7 @@
 # How `vnt`'s LLM AI Agent works (Concepts & theory)
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+
 A large language model (LLM) can help compare supplied facts, explain a technical score and review your trading habits. **Soinon supplies the facts and prepared choices; Go code calculates order terms and enforces execution checks.** The model has no direct broker connection or permission to change those limits.
 
 **The learner is you.** The app saves evidence, decisions and outcomes; reading Lessons does not train the model, update its weights or give it hidden memory. Validated output can still be an unhelpful interpretation, and a profitable paper trade does not establish predictive skill.
@@ -122,8 +124,8 @@ For example, in *“VCB closed at `62.10`, `+3.85%` above `MA50 59.80`,”* the 
 | Feature | Mode & Key needed | What goes to a model | What you get back |
 |---|---|---|---|
 | **Market data, Charts, `Find` Ideas & Pick, `Backtest`, `Replay`, `Chart study`, `Paper`, `Go rule` agent, `$0` Pre-trade yardsticks & Habit drills** | **100% Free** (no key) | **No data is sent to a language model**; public quote/history requests still contact data feeds | All quotes, indicators, backtests, simulations, `$0` Go stress yardsticks/drills, and the `Go rule` baseline |
-| **Stock score (`M` on Summary or Technicals)** | Paid request can start immediately | Frozen technical readings, quote context and up to three stored news items | Explanation of the grade, contributing factors and limitations |
-| **Scan match (`e` in `:scan` results)** | Paid request can start immediately | Selected symbol and signals, report counts, filters and scope. A group name can be included. A file path stays local. | Local explanation plus a model answer when available |
+| **Stock score (`M` on Summary or Technicals)** | Paid request can start immediately in RC9 and RC10 | Frozen technical readings, quote context and up to three stored news items | Explanation of the grade, contributing factors and limitations |
+| **Scan match (`e` in `:scan` results)** | Paid request can start immediately in RC9 and RC10 | Selected symbol and signals, report counts, filters and scope. A group name can be included. A file path stays local. | Local explanation plus a model answer when available |
 | **Research brief (`Market → Daily briefing → a`)** | Paid per call (`OPENAI_API_KEY`) | Focus stock facts, saved notes, headlines and positions. A whole-book summary, events, notice text and closures can also be included | Cross-stock priority (`look_first`), `tension` alerts, and follow-up questions *(zero trade advice)* |
 | **Find in words (`Find → Describe`)** | Paid per call (`OPENAI_API_KEY`) | Your words, field names and sector names. Use `:find off` to restore the default cost review | Deterministic filter preview run locally across saved stocks |
 | **Pre-trade stress-test (`M` on Paper Review)** | `$0` Go first; model tensions opt-in (`y`/`n`) | Draft terms, yardsticks, sector exposure, order reason and any saved resistance note | `$0` ATR/ceiling/`T+2`/sector checks at once; optional model tensions (never edits or blocks Place) |

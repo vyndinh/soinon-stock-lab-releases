@@ -1,5 +1,7 @@
 # 1 · Today
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+
 Open Today with `F3` → `1` to check which stocks are near a saved level, how your paper account is doing and whether Agent needs a decision. The page also lists upcoming session breaks and corporate events.
 
 > Today never places orders. Simulated stops and price alerts are evaluated **only while `vnt` is running**.

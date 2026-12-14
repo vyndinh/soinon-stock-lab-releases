@@ -4,9 +4,9 @@
 
 > **Research and practice software only.** Every order in Soinon Stock Lab is a local paper simulation. Nothing ever reaches a real broker, and the app never gives investment, financial, or tax advice.
 
-> **Check your version** with `vnt version`. This guide covers RC9 and RC10. RC10 adds the `:` command bar across Paper Portfolio tabs and cancels the initial news prefetch when the app exits.
+> **Check your version** with `vnt version`. For the RC11 candidate, start with the [RC11 shortcut and upgrade guide](rc11.md). The illustrated chapters cover RC9 and RC10. RC10 adds the `:` command bar across Paper Portfolio tabs and cancels the initial news prefetch when the app exits.
 
-> **Before trying model shortcuts**, check [which keys can send a paid request](safety-and-data.md#model-features). In both releases, `M` on Stock → Summary or Technicals, `:agent explain`, `M` in Agent Decisions and `e` on a matched `:scan` row or in experimental Agent Portfolios can send immediately. For free evidence, use `e` in Find → Results or on Stock → Summary or Technicals.
+> **Before trying model shortcuts**, check [which keys can send a paid request](safety-and-data.md#model-features). In **RC9 and RC10**, `M` on Stock → Summary or Technicals, `:agent explain`, `M` in Agent Decisions and `e` on a matched `:scan` row or in experimental Agent Portfolios can send immediately. For free evidence, use `e` in Find → Results or on Stock → Summary or Technicals.
 
 Examples use illustrative, offline data. Some illustrations group information to make it easier to compare. In the terminal, the same details may appear on separate lines or require scrolling. Most screenshots show populated inputs and results so you can learn what the screen contains; setup, consent and warning examples show those specific states. Different walkthroughs may use different accounts or periods. Labels and keyboard hints can vary between application versions.
 

@@ -1,5 +1,7 @@
 # 3 · Stock
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+
 **Purpose:** Inspect any single stock deeply before you make a decision — checking its technical grade and *exact* flip thresholds, reading daily/weekly/intraday candlestick charts beside your own position and saved levels, inspecting live order-book depth and matched trades, and previewing how four classic rules performed on its history.
 
 > Want to learn the chart concepts first? Read [Reading charts & technical analysis](chart-reading.md).
@@ -185,7 +187,7 @@ Open any stock by pressing `Enter` or `F2` on a row anywhere in `vnt`, or open *
 | `e` | Jump to **What would change it** and **20-session grade** inside **Technicals** (`Enter` on a factor expands its rule) |
 | `g` | Jump to **Lab → Grade check** (from Summary / Technicals) |
 | `d` | Note a briefing decision (from Summary; `Enter` on `Open research & evidence` opens Find research decisions) |
-| `M` | Request a paid score explanation immediately on Summary or Technicals when configured |
+| `M` | In RC9 and RC10, request a paid score explanation immediately on Summary or Technicals when configured |
 
 ### Chart tab controls
 | Key | Action |

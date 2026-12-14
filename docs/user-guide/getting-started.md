@@ -1,5 +1,7 @@
 # Getting started
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+
 This chapter introduces Soinon Stock Lab (`vnt`): how every screen is organized, how Vietnamese prices and volumes are written, how the eight workspaces fit together, and how the app helps newcomers safely explore without accidentally placing orders or spending money.
 
 *(Brand new to Vietnamese stocks, `100`-share lots, `±7%/10%/15%` bands, or `T+2 13:00` settlement? Read [Stock market basics & how Vietnam's exchanges work](vietnam-stock-basics.md) first — or skip to [How to install, open, and navigate](#how-to-install-open-and-navigate-keys) at the bottom after skimming the screens.)*
@@ -78,7 +80,7 @@ Notice each row clearly states **what you get**, **what local data it reads**, *
 
 ### 4. Quick actions (`Command bar`)
 
-Press `:` on the Market board. **RC10** also accepts `:` on Paper Portfolio tabs. In **RC9**, leave Portfolio first and open the bar from the board.
+Press `:` on the Market board. **RC10 and RC11** also accept `:` on Paper Portfolio tabs. In **RC9**, leave Portfolio first and open the bar from the board.
 
 **Purpose:** Run direct jumps, set alerts, or run exports by typing — with smart typo correction and explanation before executing anything.
 

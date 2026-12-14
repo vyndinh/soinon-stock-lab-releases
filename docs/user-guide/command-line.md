@@ -1,5 +1,7 @@
 # Command line
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#before-upgrading).
+
 The primary way to use Soinon Stock Lab is the full-screen terminal interface (`vnt` or `vnt tui`). Alongside it, `vnt` provides fast CLI subcommands for **morning automation, scripting, health checks, database recovery, and MCP hosting**.
 
 Every command accepts `--db PATH` to target a custom SQLite database and `--help` to inspect exact flags.
