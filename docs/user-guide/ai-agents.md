@@ -194,5 +194,5 @@ The host can use five reusable prompts, read saved stock/decision/trade facts, c
 ## 7. Recommended workflow for beginners using AI safely
 
 1. **Start completely free first:** Run **Auto paper** or **Lab → Agent practice** with the deterministic **Go rule (`free`)** so you understand 100-share lots, `T+2` holds, stops, and session caps with zero spend.
-2. **Compare before scaling:** Enable `OPENAI_API_KEY` only when you want natural-language briefs (`Research brief`), trade coaching (`Trade coach`), or to compare how **Model** choices differ from the **Go rule** on identical limits (`Agent Home` tracks exact disagreements and returns).
-3. **Audit monthly:** Check **Agent → Lessons** (`sound` rate) and **Agent → Model log** (`30-day spend`) to verify that paid AI requests are genuinely improving your clarity and discipline.
+2. **Compare before scaling:** Use **Agent → Track record** to compare saved Model and Go rule decisions. Reading the comparison makes no new model requests.
+3. **Audit monthly:** Check which reasons held in **Lessons** and press `c` in **Model log** for estimated costs. Decide whether the paid requests helped you.

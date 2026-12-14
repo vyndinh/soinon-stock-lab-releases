@@ -67,7 +67,8 @@ separate cost prompt. Closing a screen after sending can still incur a charge.
 
 | Paid action | Free alternative |
 |---|---|
-| `M` on Stock → Summary or Technicals, or `:agent explain` | Press `e` on either tab for the local score |
+| `M` on Stock → Summary or Technicals, or `:agent explain` | Press `e` on either Stock tab for the local score |
+| `e` in experimental Agent Portfolios with stock analysis loaded | Open Stock → Technicals and use `e` there for free |
 | `e` on a matched [`:scan` row](find.md#scan-and-explain-a-match) | Inspect Scan Results directly, or read saved answers with `:agent history scans`. In Find → Results, `e` is free |
 | `M` in [Agent Decisions](agent.md#3-decisions-needs-you) | Press `g` for a Go decision. Any proposed order still needs your approval |
 

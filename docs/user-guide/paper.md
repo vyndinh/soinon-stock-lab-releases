@@ -60,12 +60,12 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
   - *What it means:* Vietnamese exchanges fill same-price limit orders in **first-in, first-out (`FIFO`)** order. Open limit buys estimate shares ahead from public top-of-book depth and matched trades (for example `BUY 400 VCB @ 61.80` showing `QUEUE · ~142,300 sh ahead (42,700 traded) of 185,000 initial`; cancellations ahead between polls are not observable).
   - *What to do when amending (`A`):* **Reducing shares** keeps your place in line; **changing price** moves your order to the back of the new tier; **increasing shares is refused**, so place a separate new order for extra shares instead of disturbing your older spot.
 - **Partial fills & canceling the remainder (worked `BUY 400 VCB @ 61.80` example, `0.15%` buy commission):**
-  - *What it means:* If top-of-book depth is thinner than your order (`100` shares available instead of `400`), `vnt` fills the available `100` shares immediately (`PARTIAL · 100/400`), keeps the remaining `300` shares waiting in line, and lets you cancel (`c`) that unfilled remainder anytime.
+  - *What it means:* A resting limit order can fill in stages. In this example, a matching quote fills `100` of the `400` shares at the limit price. The other `300` stay open.
   - *Worked money trail:*
     1. **Submitted (`400` shares):** Reserves `400 × 61,800 = 24,720,000 ₫` + `37,080 ₫` fee = **`24,757,080 ₫`** out of free cash.
     2. **`100`-share partial fill:** Debits **`6,189,270 ₫`** (`6,180,000 ₫` notional + `9,270 ₫` buy fee) and delivers **`100 VCB`** settling at `T+2 13:00` (`Can sell = 0` until then); **`18,567,810 ₫`** remains reserved for the open `300` shares.
-    3. **Cancel remaining `300` shares (`c`):** Unlocks **`18,567,810 ₫`** (`18,540,000 ₫` + `27,810 ₫` fee) back to free settled cash (`6,189,270 + 18,567,810 = 24,757,080 ₫`).
-  - *What it does NOT do:* Canceling the unfilled `300`-share remainder **never reverses or cancels the already-filled `100` shares**—you still hold `100 VCB` settling at `T+2 13:00` (check **Positions** and set a protective stop once settled).
+    3. **Cancel the remaining `300` shares.** Select the order and press uppercase `C`. Check the remaining quantity and press `Enter` to confirm or `Esc` to keep the order. A successful cancellation in this example releases **`18,567,810 ₫`** (`18,540,000 ₫` + `27,810 ₫` fee) back to free settled cash (`6,189,270 + 18,567,810 = 24,757,080 ₫`).
+  - **Reading RC9 and RC10.** Order details can still show the original reservation as `Cash held` after a partial fill or cancellation. Check the remaining quantity and account balance. Canceling the remainder leaves the `100` filled shares in **Positions** pending settlement.
 - **Split-target brackets (`FPT` example)**
   - On a BUY of at least `200` shares, press `s` in `1 Edit` to split the exit. Each fill at Target 1 reduces the number of shares covered by the stop. Its price stays fixed. See the [600-share FPT example](#separate-walkthrough-a-split-target-buy-bracket-600-fpt-synthetic-data).
 - **Unsettled sale cash (`UNSETTLED T+2 SALE RECEIVABLES`):**

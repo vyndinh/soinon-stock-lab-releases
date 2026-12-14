@@ -207,7 +207,7 @@ Select **Stop discipline** with `↑` or `↓` and press `t` to start the free L
 
 ## 6. Model log
 
-Open **Agent → Model log** to inspect saved requests in `agent-audit.db` beside your main data file. Use `Tab` to filter by feature, `/` to search and `c` to see 30-day spend. The selected row shows the request ID, evidence hash, prompt identifier and latency when available.
+Open **Agent → Model log** to inspect saved requests in `agent-audit.db` beside your main data file. Use `Tab` to filter by feature, `/` to search and `c` for estimated costs across retained requests. Unknown usage counts the full reservation. Check your provider for actual charges. The selected row shows the request ID, evidence hash, prompt identifier and latency when available.
 
 For standalone explanations, evidence and answers expire after seven days and the remaining request records after 30 days. The 1,000-request limit can remove older completed records sooner. Export anything you need to keep and check for private information.
 
@@ -223,9 +223,11 @@ A known cost and a completed answer do not prove an order filled or that the ans
 
 ## 7. Experimental daily update
 
-Start with `vnt tui --experiment` and open Agent → Portfolios. With a writable portfolio, use `m` and choose **Run daily update**. Check the selected ledger, mode, session limit, context and spend record. Press `y` for a free run. For a paid run, read the entire review before typing `send` and pressing `Enter`. Enlarge the terminal if details are cut off.
+Start with `vnt tui --experiment` and open Agent → Portfolios. **With stock analysis loaded, `e` in Portfolios can send a paid stock explanation immediately.** For a free score, use `e` on Stock → Technicals.
 
-**One decision can involve two paid attempts.** Before the deadline, a timeout or lost connection can trigger one retry using the same inputs if the budget allows. Both attempts can count toward spend. Check the portfolio’s spend record. See [scheduled runs and offline recovery](command-line.md#3-experimental-daily-forward-portfolios-vnt-forward).
+With a writable portfolio, use `m` and choose **Run daily update**. Check the selected ledger, mode, session range, context and spend record. One update can cover several sessions. Press `y` for a free run. For a paid run, read the entire review before typing `send` and pressing `Enter`. Enlarge the terminal if details are cut off.
+
+**Each eligible session can involve a paid request and a retry.** Before the deadline, a timeout or lost connection can trigger one retry using the same inputs if the budget allows. Both attempts can count toward spend. Check the portfolio’s spend record. See [scheduled runs and offline recovery](command-line.md#3-experimental-daily-forward-portfolios-vnt-forward).
 
 ---
 
@@ -236,4 +238,4 @@ Open **Agent** via `F3` → `7`, `:agent`, or `A` from Today. Navigate tabs with
 - **Agent Home:** `1`–`5` start/open workflow · `Enter` open selected running/waiting item · `l` open Lesson · `h` Model log · `o` allow/block MCP chat order requests.
 - **Auto paper:** `L` configure hard limits · `P` pause · `E` end (keeps protective exits) · `T` take over (cancels Agent exits and can leave shares unprotected) · `e` view decision evidence.
 - **Decisions:** `A` open Review, then `Tab` → `[ Approve paper action ]` → `Enter` after reading to the end · `N` open decline confirmation (`Tab` → `[ Decline ]` → `Enter`) · `e` view evidence (or decline queued MCP order & copy to local draft) · `l` lesson · `f` filter history · `Esc` decide later.
-- **Track record, Stress-test (`M`), Habit coach (`H`) & Model log:** `Enter` open decisions/answer · `l` lessons · `PgUp`/`PgDn` scroll · `d` inputs · `u` rate · `t` launch drill · `/` search · `c` 30-day model cost · `x` export.
+- **Track record, Stress-test (`M`), Habit coach (`H`) & Model log:** `Enter` open decisions/answer · `l` lessons · `PgUp`/`PgDn` scroll · `d` inputs · `u` rate · `t` launch drill · `/` search · `c` estimated cost · `x` export.
