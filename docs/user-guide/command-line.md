@@ -1,10 +1,12 @@
 # Command line
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#before-upgrading).
+
 The primary way to use Soinon Stock Lab is the full-screen terminal interface (`vnt` or `vnt tui`). Alongside it, `vnt` provides fast CLI subcommands for **morning automation, scripting, health checks, database recovery, and MCP hosting**.
 
 Every command accepts `--db PATH` to target a custom SQLite database and `--help` to inspect exact flags.
 
-> **Database ownership rule:** While `vnt tui` is open, it holds the write lock on your SQLite database. Write commands (`watch add`, `paper buy`, `backup restore`, `sectors import`) stop safely with `"database is already open"` instead of risking corruption. **Read commands** (`quote`, `paper positions`, `journal ls`, `watch ls`, `alert ls`, `brief`, and `vnt mcp serve`) work concurrently beside an open TUI. Close the TUI first before running write or restore commands.
+> **Database ownership rule:** While `vnt tui` is open, it holds the write lock on your SQLite database. Commands that need write access to that file (`watch add`, `paper buy`, `backup create`, `sectors import`) stop safely with `"database is already open"` instead of risking corruption. **Read commands** (`quote`, `paper positions`, `journal ls`, `watch ls`, `alert ls`, `brief`, and `vnt mcp serve`) work concurrently beside an open TUI. Close the TUI first before running write or restore commands.
 
 ---
 
@@ -34,7 +36,7 @@ All checks passed.
 If offline or a calendar year is missing, the failing check prints `ERROR — ...` and exits nonzero (`Some checks failed.`). *(Append `--mark-reviewed` to `vnt brief` once you finish reviewing to save today's baseline for tomorrow.)*
 
 ### Safe SQLite backup & non-destructive restore
-Verify integrity and restore into a **new** file cleanly so your original database stays untouched:
+Close the full-screen app before using `vnt backup create`, or use [Records → Backup](records.md#4-backup) inside the running app. Verify the snapshot and restore to a **new** file. The original stays untouched.
 
 **macOS / Linux (`bash` / `zsh`):**
 ```sh
@@ -53,7 +55,7 @@ vnt --db ~/vnt-restored.db doctor
 .\vnt.exe --db "$HOME\vnt-restored.db" doctor
 ```
 
-**Expected `vnt backup create` / `verify` output:**
+**Example from RC9.** `create` prints `backup created` and `verify` prints `backup verified`. Your path, time and version can differ.
 ```text
 backup created: /Users/you/vnt-backup-2026-11.db
 timestamp: 2026-11-16T08:30:00Z
@@ -129,11 +131,11 @@ vnt scan --help
 | Command | Does |
 |---|---|
 | `vnt paper account …` | Create, list (`ls`), inspect, or reset paper accounts |
-| `vnt paper buy` / `sell` | Submit simulated day-limit orders (enforces the same Go checks & guards as the TUI) |
+| `vnt paper buy SYMBOL QTY` / `sell SYMBOL QTY` | Submit simulated orders. The default is `MKT` at the latest cached quote; use `--type LMT --price VND` for a limit order. Add `--account ACCOUNT` when working outside the documented default. The same Go checks and guards apply as in the TUI. |
 | `vnt paper cancel` | Cancel a waiting paper order |
 | `vnt paper orders` / `positions` / `cash` | Inspect open orders, settled vs settling shares, and cash |
 | `vnt paper trades` / `review` / `performance` | Inspect closed round-trips and portfolio performance |
-| `vnt paper valuation` | Save a current equity snapshot |
+| `vnt paper valuation capture ACCOUNT` | Save a current equity snapshot and recent cached marks. This does not create a historical series by itself. |
 | `vnt journal …` | Add and list journal notes |
 | `vnt portfolio real …` | Manage read-only real holdings records |
 | `vnt dividends …` | Read corporate-action notices |
@@ -148,11 +150,15 @@ In addition to **Auto paper**, `vnt` includes an experimental **`forward`** ledg
 3. **Equal-weight Buy-and-Hold**
 
 It runs from dedicated ledger files (often under `~/vnt-ledgers/`):
-- `vnt forward init --ledger FILE` creates an isolated forward portfolio ledger.
-- `vnt forward run --ledger FILE` commits finished sessions and records the next session's decisions.
+- `vnt forward init --ledger FILE --name NAME --first-session YYYY-MM-DD` creates an isolated forward portfolio ledger. `--name` and `--first-session` are required. Comparison arms such as `--experiment v2` also require `--run RUN_ID`.
+- `vnt forward run --ledger FILE --no-model` commits finished sessions using the Go-rule benchmark, skips model recovery and records the model step as missed.
+- `vnt forward run --ledger FILE --model openai --provider-consent` authorizes a paid model decision per eligible session, including the possible retry below. Use `--spend FILE` to specify the spend record. Without either model flag, the model book remains pending until the 08:45 ICT deadline.
+- `vnt forward recover --ledger FILE --spend SPEND_FILE` reuses an interrupted frozen request without another provider call or a new session commit. A recovered answer after 08:45 is retained without creating orders.
 - `vnt forward status`, `vnt forward report`, and `vnt forward dashboard` inspect comparisons and claims.
-- `vnt forward schedule` prints an OS scheduler helper for morning runs.
+- `vnt forward schedule --ledger FILE` prints a scheduler entry. You install it separately. Adding `--model openai` includes `--provider-consent` in the scheduled commands, so installed jobs can spend without another prompt.
 - Pass **`vnt tui --experiment`** to unlock option **`6`** on **Agent Home** and view those daily forward books inside the terminal UI.
+
+**A retry can cost extra.** Before the decision deadline, a timeout or connection failure can trigger one more attempt using the same frozen inputs if budget allows. Both attempts can count toward spend. Recovery itself is offline. The next paid run can still make a pending retry.
 
 *(Results from `vnt forward` use simulated daily-bar fills for longitudinal research and never constitute investment advice.)*
 

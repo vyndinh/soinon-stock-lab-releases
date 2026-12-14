@@ -1,5 +1,7 @@
 # 6 · Lab
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#replay-setup).
+
 **Purpose:** Practise reading charts and testing systematic ideas on **saved historical prices** with zero risk to your paper or real money. Every workflow in Lab is descriptive (counts and returns over past bars — never a forecast) and free unless you explicitly request an optional paid AI run in Agent practice.
 
 ---
@@ -66,26 +68,26 @@ Switch to **Saved runs**, select a row with **↑/↓**, and press **Enter** to 
 
 ![Saved Backtest summaries with green positive returns, red losses, and a selected row preserving its result colors](images/lab-saved-runs.png)
 
-This separate example shows three older saved summaries. The selected `SSI` row returned **+4.2%**, or **+1.3 percentage points** above holding. `HPG` returned **−2.1%** in red but **+0.4 points** versus holding in green: it lost money while losing less than holding did. The gray row background only marks your selection. **▲** warns that a record uses older definitions; compare rankings only when stocks, dates, costs and execution assumptions are compatible.
+This separate example shows three older saved summaries. The selected `SSI` row returned **+4.2%**, or **+1.3 percentage points** above holding. `HPG` returned **−2.1%** in red but **+0.4 points** versus holding in green: it lost money while losing less than holding did. The `›` marker identifies the selected row. **▲** warns that a record uses older definitions; compare rankings only when stocks, dates, costs and execution assumptions are compatible.
 
 ### Arriving from Find (`FROM FIND`) & reading `RUN DETAILS` (`d`)
 When you press **`b`** on an eligible single-signal match in **Find** (`Oversold`, `Golden cross`, or `Breakout` in Pick v3 / Idea 4 v2 without a liquidity minimum), Backtest opens with that stock, rule, 2-year window, and paper cost profile prefilled — **waiting cleanly until you press `R` to run** (if you already had an edited or unrun setup open, Backtest asks whether to **Keep** or **Replace** it first):
 
-![Lab Backtest setup opened from Find showing FROM FIND provenance and What R Will Test scope](images/lab-backtest-from-find.png)
+![VHM Oversold setup from Find with R to run, s for sizing and P for the shared pool](images/lab-backtest-from-find.png)
 
-Notice **`WHAT R WILL TEST`** states **`Scope: One stock (VHM), not the Find search run across history`** — reminding beginners that testing one ticker you just spotted today is a single-stock history check, not a market-wide historical scan.
+This VHM example starts from **Oversold**, a separate search from the HPG Breakout example in [Find](find.md). **WHAT R WILL TEST** covers one stock over its saved history. Check the period and costs before running. Use `s` to change sizing or `P` to open the separate shared-pool test.
 
 Pressing **`d`** after running opens the unified **`RUN DETAILS`** page, grouping four audit sections together:
 - **`FROM FIND`:** Provenance banner when handed off from Find (`Scope: One stock`, not a market-wide historical scan).
 - **`DATA USED`:** `Asked for` dates vs actual `Saved bars`, `51 warm-up bars`, `Left out` unfinished session bars, and any price gaps.
-- **`RESULT IN NUMBERS`:** Full metrics (`Profit factor`, `Return ex-best`, `MaxDD intrabar / trade-seq`, `Sharpe ratio`, and `Degraded fills`).
-- **`FILLS`:** Paired signal-date close beside next-eligible open fill date and price (including any `Band-deferred` waits).
+- **`RESULT IN NUMBERS`** separates the return including the open position (`−6.7%`) from closed trades after costs (`−5.7%`). Only three trades closed, so the screen warns that it is too early to judge the rule.
+- **`FILLS`** shows whether price limits delayed any entries or exits. Here none waited. The first buy signal came on Mon 24 Mar 2025 and filled at the next eligible open on Tue 25 Mar at `52.80`. Use `PgDn` to see the remaining data notes.
 
-![Lab Backtest Run Details screen showing FROM FIND provenance, Data Used, Result in Numbers, and paired signal-to-open Fills](images/lab-backtest-run-details.png)
+![VHM Run Details with three closed trades, zero locked-session delays and the first buy and last sell dates](images/lab-backtest-run-details.png)
 
 The **Compare** tab benchmarks all four rules side-by-side from the exact same post-warmup bar (`bar 52`) against **Holding**, highlighting **Worst drop (max drawdown)**, **In market %**, **`BAND-DEFERRED`** lock waits (`+blk` when an exit stayed blocked at window close), the `Sizing:` summary line, and **Enough?** (`>= 30` trades required before drawing conclusions — 2 lucky trades prove nothing!). You can also test across every stock in your **Watchlist** (`w`), switch to **Shared-pool (`P`)**, or jump into **Replay** (`p`):
 
-![Lab Backtest compare tab contrasting all 4 rules against Holding with 30-trade significance flag](images/lab-backtest-compare.png)
+![Backtest Compare showing four rules against holding FPT, with each rule below the 30-trade threshold for judging results](images/lab-backtest-compare.png)
 
 ### Shared-pool portfolio backtest (`P`)
 - **What it means:** Runs one strategy across **`VN30`** or **`WATCHLIST`** using one shared cash ledger, a slot cap (e.g., `Max 5 slots`), `100-sh` round lots, and **`T+2` sale-cash settlement** (`0` network calls; `1` `bps` = `0.01%`).
@@ -157,13 +159,13 @@ After recording **`BUY at 54.00`** with `stop 49.00` and `target 58.00` on day `
 
 ### Step 4: Unified 3-tab Review (`Calls`, `Touches`, `Trade`) & Your studies
 Once finished, switch Review tabs with `1`–`3` or `Tab`:
-- **`[1 Calls]` (separate completed `FPT` study example):** Shows `+5 BARS`, `+10 BARS`, `+20 BARS`, `FIRST HIT`, `R`-multiple excursions, and ceiling/floor `T ↑` / `S ↓` limit counts (`l` jumps straight to drawn level touches; descriptive counts only, never a skill score):
+- **`[1 Calls]` (separate completed `FPT` study example):** Shows `+5 BARS`, `+10 BARS`, `+20 BARS`, `FIRST HIT`, `R`-multiple excursions, and the horizontal target (`T ↑ 99.0`) and stop (`S ↓ 40.0`) lines (`l` jumps straight to drawn level touches; descriptive counts only, never a skill score):
 
 ![Chart study Review of a completed FPT study showing +5/+10/+20 bar outcomes, high/low excursions, and R outcome](images/lab-study-review.png)
 
 - **Why the same call shows `-6.1%` at 5 bars and `+9.8%` at 20 bars (`lab-study-review.png`):** In this separate completed `FPT` example, after committing `BUY FPT @ 48.31` on day `0`, price dipped first to `44.47` (`-8.0%`) on day `6` (`+5 BARS: -6.1%`, `+10 BARS: -4.3%`) before rallying to close at `53.02` (`+20 BARS: +9.8%`, `high 53.82` on day `20`). Neither `40.00` stop nor `99.00` target was hit (`FIRST HIT: neither hit`). Remember: `+5`/`+10`/`+20` figures in Chart Study are **raw close-to-close price observations**, not realized net trading profit after commissions, `0.10%` sell tax, slippage, or `T+2` locks.
 
-- **`[2 Touches]`:** Shows `LEVEL TOUCHES` across drawn `±1%` zones (`←`/`→` or `[`/`]` switches levels).
+- **`[2 Touches]`:** The Calls example above has zero touches. The [separate level example](chart-reading.md#support--resistance-are-zones-1-not-razor-thin-lines) shows one return through a drawn `±1%` zone (`←`/`→` or `[`/`]` switches levels).
 - **`[3 Trade]`:** Compares **`YOUR CALL · PRICE OUTCOME`** beside **`ORIGINAL · FROZEN RECORD`** and your written **`REFLECTION`** (`n`) when studying your own **closed Paper trades** (`Study your trades`), noting adjusted study candles vs raw paper fill prices:
 
 ![Chart study review of an own closed paper trade showing frozen trade record, reflection, and price-basis note](images/lab-study-own-trade.png)
@@ -185,6 +187,10 @@ In **Your studies** (`S` on Lab Home), `vnt` aggregates across reviewed studies 
 - **Agent practice:** Watch the free **Go rule** (or optional paid **Model**) run across a past period inside strict capital limits (`Pause` or `Take over` anytime):
 
 ![Agent practice setup screen configuring stock, period, Go rule or model, and limits](images/lab-agent-practice.png)
+
+RC9 and RC10 can also show **Round-trip costs at this size** under the limits. This estimates simulated fees, tax and slippage for a buy and sale at the same price. It is separate from any model charge.
+
+**Model practice can incur provider charges even though the trades are simulated.** Review the spending cap, any separate token-counting terms and the provider terms. Use `↓` or `PgDn` to read the whole preview before pressing `y`. RC9 and RC10 can accept `y` while terms are still below the visible area. Press `n` to cancel. After creating the session, press `R` in the runner to begin decisions.
 
 ![Agent practice live runner showing simulated session progress, active stops, and decision log](images/lab-agent-practice-runner.png)
 

@@ -1,5 +1,7 @@
 # 4 · Find
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+
 **Purpose:** Scan local saved daily bars across `VN30`, `VN100`, your watchlists, or custom ticker lists to discover stocks worth studying — using **6 free built-in quantitative Ideas**, custom **Pick signals** (with optional divergence and liquidity filters), or an optional plain-English **Describe** translator that always shows its exact rules before scanning — plus a read-only **`Decisions`** inbox across your saved Find and Briefing notes.
 
 > Find runs **locally** on saved daily bars and **never** places orders or edits your watchlists unless you ask.
@@ -10,7 +12,7 @@
 
 - **Finding bounce candidates fast without memorizing formulas:** *"I'm new to indicators and want to find liquid `VN100` stocks that have pulled back sharply right above historical support."* → Use **Idea 1** (*Oversold near support*).
 - **Combining multiple confirmations cleanly:** *"I only want stocks breaking above a 20-day high **with** 5 straight days of foreign investor buying."* → Combine **Breakout** + **Foreign buying** under **Pick signals** using *All ticked*.
-- **Plain-English search without hidden AI magic:** *"Let me type what I'm looking for in words, but prove to me exactly how my words became numeric filters — and keep my portfolio private."* → **Describe** asks first, shows a 1-to-1 translation table, and runs the filter purely locally.
+- **Plain-English search without hidden AI magic:** *"Let me type what I'm looking for in words, but prove to me exactly how my words became numeric filters — and keep my portfolio private."* → **Describe** asks by default and shows the proposed conditions. You decide whether to run that filter locally.
 
 ---
 
@@ -39,7 +41,9 @@ Press **`1`–`6`** (or `Enter` / `R`) on any ready-made Idea to view its matche
 Type a plain-English request such as *"HOSE banks with RSI14 under 35"*.
 
 ### Privacy consent & numeric verification
-On your very first Describe request (when an API key is configured), `vnt` pauses to show **exactly what goes out** (your text, field names, sector names) vs **what never leaves your computer** (holdings, notes, prices, keys):
+**Ask me again** is the default. Review the model and estimate, scroll to the end if needed, then press `y` for one paid translation or `n` to leave without sending. The provider receives your words, field names and sector names. Keep private details out of the request. The app does not add holdings, orders, notes or watchlists.
+
+Use `←` or `→` to choose **don't ask again for Find** before pressing `y` only if you want to skip future reviews. After that, submitting text with `Enter` or `:find REQUEST` can incur a charge immediately. Type `:find off` to restore the prompt.
 
 ![Find Describe first-request consent screen listing exactly what leaves your machine and what stays local](images/find-describe-consent.png)
 
@@ -96,7 +100,7 @@ Pressing **`e`** on any matched stock opens its frozen **Evidence** screen (`WHY
 
 From a match in **Find**, you have three safe research paths — **none of which place an order**:
 1. **Open the stock with `FROM FIND` preserved (`Enter` or `F2`):** Jumps to **Stock** while keeping an immutable `FROM FIND` banner and **`Open research & evidence`** action at the top, so you can compare the scan's original numbers against live quotes and charts (see [3 · Stock — Connected research](stock.md#connected-research-from-find-source-evidence--saved-decisions)).
-2. **Save and review dated Research decisions:** Press `Enter` on `Open research & evidence` to record `No change`, `Watch`, `Review plan`, or `Plan to act` (with an optional 200-character note), either **account-free** or scoped to a paper account. Browse saved Find and Briefing decisions together in the read-only **`Decisions`** tab (also `:decisions` or Briefing `D`), showing each row's `ORIGIN` (`Find` vs `Briefing`).
+2. **Save and review dated Research decisions:** Press `Enter` on `Open research & evidence` to inspect the original match. Press `Tab` and use `←` or `→` to choose `No change`, `Watch`, `Review plan` or `Plan to act`. Optionally press `Tab` again to add a note of up to 200 characters. Press `Enter` from either editor field to save. Browse saved Find and Briefing decisions together in the read-only **`Decisions`** tab (also `:decisions` or Briefing `D`), showing each row's `ORIGIN` (`Find` vs `Briefing`).
 3. **Hand off single-signal scans to Backtest (`b`):** When a **Pick signals** search uses a supported single-signal entry rule without a liquidity minimum (**`Oversold`** → `RSI under 30, exit over 70`; **`Golden cross`** → `MA cross 20/50`; or **`Breakout`** in Pick v3 / Idea 4 v2 → `20-day breakout`, as shown on **`HPG`** above), pressing **`b`** opens **Lab → Backtest** prefilled with that stock, rule, 2-year window, and active paper cost profile — **waiting for `R` before running** (`Esc` returns straight back to Evidence).
    - *Why multi-signal scans, liquidity minimums, and legacy Breakout don't map to `b`:* Searches with an extra signal, a `Min value` threshold, legacy v1 Breakout, or most ready-made Ideas add rules the single Backtest preset cannot reproduce. Instead of silently dropping part of your filter, `vnt` explains inline why `b` refuses that search.
 
@@ -104,7 +108,7 @@ From a match in **Find**, you have three safe research paths — **none of which
 
 ## How to open and run Find (Controls)
 
-Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board (CLI equivalent: `vnt scan`; `:decisions` opens the read-only `Decisions` inbox).
+Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board. Use `:decisions` to open the read-only Decisions inbox. For a separate scan of a group, typed codes or a file, see [Scan and explain a match](#scan-and-explain-a-match).
 
 | Key | Action |
 |---|---|
@@ -124,4 +128,22 @@ Open **Find** via `F3` → `4`, `:find`, or `S` on the Market board (CLI equival
 | `a` / `n` | Add match to watchlist / set price alert |
 | `f` / `s` (on Results) | Filter / sort results |
 | `x` | Export results to `~/vnt-exports` |
-| `y` / `:find off` | Confirm first-request Describe consent / withdraw consent |
+| `y` / `:find off` | Send the reviewed Describe request / restore the prompt |
+
+---
+
+## Scan and explain a match
+
+**RC9 and RC10 only. Check the screen before pressing `e`.** In Find → Results, `e` opens free local Evidence. On a matched row in `:scan`, the same key opens a local explanation and can immediately start a paid request when a model is configured.
+
+1. Type `:scan` in the app. Choose a watchlist group, typed symbols or a file. For a shell command, use [`vnt scan`](command-line.md).
+2. Open **Signals** with `Enter`. Toggle names with `Space` and apply with `Enter`. To allow every signal type, press `a` in the picker and then `Enter`. **Direction** still applies. **All** allows mixed directions. **Bearish or neutral** includes Doji.
+3. Press `R` to fetch quotes and daily history from public feeds. The scan itself uses no model. `Ctrl+X` stops the scan and keeps completed results.
+4. Read the selected row. For example, if you selected **Breakout** and **Oversold**, either can qualify a stock. If only Oversold fired, both names belong under **Filter**, but only Oversold explains the match. The daily grade gives context.
+5. To look up a saved explanation for free, press `h` on the scan page or enter `:agent history scans FPT` for one stock. `Esc` closes an open explanation. A request already sent can still incur a charge.
+
+**Partial results.** In RC9 and RC10 the local explanation can count the whole group as checked even when a request failed. Use the **checked** count on Scan Results and the breakdown under **Limits**. If one of two stocks returned a result and the other request failed, only one was checked. Only an evaluated stock with no qualifying signal counts as **no match**.
+
+**Timing.** The history setting is the lookback window. At explanation time the app flags a quote older than two minutes, a report at least five minutes old and a last daily bar more than seven calendar days old in Vietnam. Rerun with `R` on Scan Results for a new report.
+
+**Check the model's wording.** Compare each reason and its direction with the actual matches on Scan Results. A filter can list a signal that never fired. Check the report time separately from the quote and last daily bar. Check the exact grade including any `+` or `−`, and verify each reading against its own label and unit. A correct number beside the wrong moving average can still mislead.

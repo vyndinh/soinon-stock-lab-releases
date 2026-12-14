@@ -1,5 +1,7 @@
 # 5 · Paper
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#paper-orders-and-exports).
+
 **Purpose:** Practise trading stocks with simulated cash under authentic Vietnamese market mechanics — **100-share lots, exchange ticks, `±7%/10%/15%` daily bands, T+2 settlement at `13:00`, broker fees, and sell tax** — plan your stop-loss and target before entering, keep hard risk guards on, and audit your decisions honestly when trades close.
 
 *(New to position sizing, `1R`, `ATR14` stop distance, expectancy, or Vietnam `T+2` / gap hazards? Read [Risk management & position sizing](risk-management.md).)*
@@ -60,14 +62,14 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
   - *What it means:* Vietnamese exchanges fill same-price limit orders in **first-in, first-out (`FIFO`)** order. Open limit buys estimate shares ahead from public top-of-book depth and matched trades (for example `BUY 400 VCB @ 61.80` showing `QUEUE · ~142,300 sh ahead (42,700 traded) of 185,000 initial`; cancellations ahead between polls are not observable).
   - *What to do when amending (`A`):* **Reducing shares** keeps your place in line; **changing price** moves your order to the back of the new tier; **increasing shares is refused**, so place a separate new order for extra shares instead of disturbing your older spot.
 - **Partial fills & canceling the remainder (worked `BUY 400 VCB @ 61.80` example, `0.15%` buy commission):**
-  - *What it means:* If top-of-book depth is thinner than your order (`100` shares available instead of `400`), `vnt` fills the available `100` shares immediately (`PARTIAL · 100/400`), keeps the remaining `300` shares waiting in line, and lets you cancel (`c`) that unfilled remainder anytime.
+  - *What it means:* A resting limit order can fill in stages. In this example, a matching quote fills `100` of the `400` shares at the limit price. The other `300` stay open.
   - *Worked money trail:*
     1. **Submitted (`400` shares):** Reserves `400 × 61,800 = 24,720,000 ₫` + `37,080 ₫` fee = **`24,757,080 ₫`** out of free cash.
     2. **`100`-share partial fill:** Debits **`6,189,270 ₫`** (`6,180,000 ₫` notional + `9,270 ₫` buy fee) and delivers **`100 VCB`** settling at `T+2 13:00` (`Can sell = 0` until then); **`18,567,810 ₫`** remains reserved for the open `300` shares.
-    3. **Cancel remaining `300` shares (`c`):** Unlocks **`18,567,810 ₫`** (`18,540,000 ₫` + `27,810 ₫` fee) back to free settled cash (`6,189,270 + 18,567,810 = 24,757,080 ₫`).
-  - *What it does NOT do:* Canceling the unfilled `300`-share remainder **never reverses or cancels the already-filled `100` shares**—you still hold `100 VCB` settling at `T+2 13:00` (check **Positions** and set a protective stop once settled).
-- **Split-target brackets (`FPT` example):**
-  - *What it means:* On a BUY of `200+` shares (`s` inside `1 Edit`), you can split profit exits across **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`). When `Target 1` fills, `vnt` **reduces the stop quantity automatically** (`600 -> 300` runner shares) without moving your stop price.
+    3. **Cancel the remaining `300` shares.** Select the order and press uppercase `C`. Check the remaining quantity and press `Enter` to confirm or `Esc` to keep the order. A successful cancellation in this example releases **`18,567,810 ₫`** (`18,540,000 ₫` + `27,810 ₫` fee) back to free settled cash (`6,189,270 + 18,567,810 = 24,757,080 ₫`).
+  - **Reading RC9 and RC10.** Order details can still show the original reservation as `Cash held` after a partial fill or cancellation. Check the remaining quantity and account balance. Canceling the remainder leaves the `100` filled shares in **Positions** pending settlement.
+- **Split-target brackets (`FPT` example)**
+  - On a BUY of at least `200` shares, press `s` in `1 Edit` to split the exit. Each fill at Target 1 reduces the number of shares covered by the stop. Its price stays fixed. See the [600-share FPT example](#separate-walkthrough-a-split-target-buy-bracket-600-fpt-synthetic-data).
 - **Unsettled sale cash (`UNSETTLED T+2 SALE RECEIVABLES`):**
   - *What it means:* A **receivable** is cash owed to your account from a completed sale waiting to finish clearing (`#0010 VNM 21,180,000 ₫` settling `Wed 18 Nov 13:00`).
   - *Why it matters:* Unlike unsettled *bought shares* shown under Risk, this table tracks **sale cash** you cannot reuse for new buys until `T+2 13:00` (unless `T+2 + advance` mode is on). Both Review and Submit recognize sale cash that has reached `T+2 13:00` consistently.
@@ -97,32 +99,38 @@ On your first visit, Paper offers a simple guided setup (`500,000,000 ₫` or cu
 - **Unfilled-order advance disclosure:** If a cash-advance limit order was canceled or expired before filling, its financing fee appears separately as **`Unfilled-order advances`** beside **`Net after unfilled adv.`** (and remains visible even after account resets) instead of vanishing or altering unrelated trades.
 - **Slippage & risk beyond `-1R`:** Shows decision-to-fill slippage coverage and total net loss beyond original planned risk (`-1R`).
 
-![Paper Performance tab showing equity curve vs VN-Index, advance-fee P&L bridge, and closed trades table](images/paper-performance.png)
+![Paper Performance Details showing an FPT loss of 179,529 ₫ after costs, including 14,829 ₫ in advance fees](images/paper-performance.png)
 
 ![Paper Performance Details reconciling closed-trade P&L with separate unfilled-order advance fees](images/paper-unfilled-advances.png)
 
-Selecting any closed trade opens **Trade review**, putting **Your plan** beside **What happened** over an enlarged price chart marking entry (`B`), exit (`S`), plan edits (`◆`), and fill receipts (plus an optional paid AI Trade coach reading objective facts only):
+Open a closed trade to compare **Your plan** with **What happened**. The chart marks entries (`B`), exits (`S`) and plan edits (`◆`). Read the fill receipts for actual execution prices.
+
+**Trade coach.** Press `M` to see the estimated cost. Press `y` to send trade facts and summaries of cached bars or `Esc` to cancel the preview. Journal notes stay local. Closing the review after sending can leave the call running. Check the Model log before trying again to avoid a second charge. Check units in the answer. A price of `42,000 VND/share` for 100 shares gives an entry total of `4,200,000 VND` before fees. Compare the planned stop with the lowest actual sale price separately. They can differ.
 
 ![Trade review screen comparing your entry plan, what happened, daily price chart with buy/sell/plan-change marks, and fill receipts](images/paper-trade-review.png)
 
 #### Frozen Research on `Trade review` (`e`) & honest price-basis checks
-When an order carried an attached **Research decision** (such as `Review plan · v1`), **Trade review** displays that exact frozen revision right at the top (`e` opens the original source evidence — editing that decision into `v2` later never alters your historical trade record!). Notice also that whenever public daily bars lack a verified adjustment match against raw account fill prices, `Trade review` lists fills cleanly instead of plotting mismatched scales on one chart, and you can press **`x`** to save a standalone offline **HTML page** (or **`s`** for a redacted sharing copy; see [8 · Records — Exports](records.md#5-exports--standalone-html-pages)):
+When an order carried an attached **Research decision** (such as `Review plan · v1`), **Trade review** displays that exact frozen revision right at the top (`e` opens the original source evidence — editing that decision into `v2` later never alters your historical trade record!). Notice also that whenever public daily bars lack a verified adjustment match against raw account fill prices, `Trade review` lists fills cleanly instead of plotting mismatched scales on one chart, and you can press **`x`** to open the export preview. Choose **Page (HTML)** for an offline file, or press **`s`** in that preview for a redacted sharing copy (see [8 · Records — Exports](records.md#5-exports--standalone-html-pages)):
 
 ![Trade review showing attached frozen Research v1 revision, account fill timestamps, and explicit price-basis disclosure](images/paper-trade-review-research.png)
 
 ### `5 Review` & `Your reasons`
-**Purpose:** Evaluate your *process* each week (stop usage, written reasons, benchmark vs agent & `VN-Index`), never grading or lecturing you:
+Use **Review** to check your weekly trading habits and compare results over the same period.
 
-![Paper Review tab tracking weekly trades opened, stop discipline, benchmark comparison, and entry reasons](images/paper-review.png)
+![Paper Review showing six closed trades, two losses without stops and a summary of eight buys](images/paper-review.png)
 
-**What each section shows (illustrative `DEMO_01` synthetic screen):**
-- **`THIS WEEK` & `YOU, THE AGENT AND THE INDEX`:** Summarizes weekly closed/opened counts with vs without stops, beside cumulative return against your `AGENT_ACC` book (`Too early to tell` when under 20 trades) and `VN-Index`.
-- **`WHAT YOUR CLOSED TRADES SHOW`:** Compares stop-protected trades (`3 trades · avg +0.6 R`) against unstopped trades (`two losses = 133% of total loss`) so emotional exceptions stand out immediately.
-- **`CLOSED TRADES` table & shortcuts:** Lists `CLOSED`, `STOCK`, `NET ₫`, `RESULT %`, `R`, `PLAN`, `NOTE`, and **`REVIEW`** status (`Enter` opens Trade review, `M` asks Trade coach, `w` opens **Your reasons**, `H` opens **Habit coach**, `A` opens Agent Track record).
+- **This week** counts trades opened and closed during the week. The six rows under **Closed trades** include earlier weeks.
+- **You, the agent and the index** compares the two paper accounts with VN-Index. The agent has only four closed trades. A comparison needs at least 60 sessions and 20 closed trades before the agent can receive a verdict.
+- **What your closed trades show** groups trades by whether the plan included a stop. VND lost `8,184,925 ₫` and SSI lost `11,420,000 ₫`. Both trades had no stop. Together they account for **100.0% of gross realized losses** (`19,604,925 ₫`). This percentage counts losing trades only. Gains on the other four trades reduce the net loss.
+- Select a closed trade and press `Enter` for **Trade review**. For a new **Trade coach** request, `M` previews the cost and `y` sends it. Press `H` for the free [Habit coach summary](agent.md#5-pre-trade-stress-test--habit-coach) or `A` for **Agent Track record**.
 
-Opening **Your reasons (`w`)** groups closed trades by the structured entry reasons you chose on buy tickets (*Volume confirmation*, *Price above MA20*, *A level you named*) and checks how often each condition still held 5 and 20 sessions later (*blind replays are counted separately so practice stays clean*). Pressing **`H`** opens **Habit coach** across up to 30 closed round-trips and 40 completed Chart Study calls (`$0` Go cohort facts + blind drill links via `t`; model summary unlocks once the account reaches `>= 10` closed round-trips or `>= 15` study calls — see [7 · Agent](agent.md#5-pre-trade-stress-test--habit-coach)):
+Press `w` for **Your reasons**. Use `←` and `→` to switch between filled buys and sells. The separate example below shows 37 filled buys, including trades still open. Blind replays have their own totals.
 
-![Your reasons ledger grouping trades by entry reason such as Volume confirmation and Price above MA20](images/paper-your-reasons.png)
+![Your reasons showing 37 filled buys, 31 with a reason and six without](images/paper-your-reasons.png)
+
+**Held** tells you whether the reason still applied after 5 or 20 sessions. For **Volume confirmation**, 10 of 11 buys have a 20-session result. The condition held for three, including one losing trade. The eleventh buy is still waiting for its 20th session.
+
+Press `Enter` to list the selected reason’s trades. RC9 and RC10 also offer `t` on the reason row to practise with a blind drill when matching history is available.
 
 ### `More` → `Accounts` & `Risk`
 - **Accounts:** Switch active accounts, create new sandboxes, or edit fees, limits, and **Sale cash** policy (`Instant (legacy)`, `T+2 settled`, or **`T+2 + advance (Ứng trước)`**, which uses `vnt`'s paper-simulation defaults of `3.5 bps/day` — `1 bps = 0.01%` — and a `10,000 ₫` minimum fee per order; real broker policies vary). Changes apply strictly from the next order without rewriting past fills, and resetting an account saves a backup and keeps retained advance disclosures first:
@@ -165,16 +173,27 @@ Before filling any order, the engine enforces Vietnam's exact market rules:
 
 ![Paper order Review screen confirming all checks pass for BUY 500 FPT with Research and Reason before submission](images/paper-order-review.png)
 
+   Read the full review, scrolling to the end if needed. The screenshot already has **Place paper order** selected. If it is not selected, use `Tab` and check the action shown. Press `Enter` on **Place paper order** only when ready to submit. A refresh or resize can clear the selection. `Esc` returns to Edit.
+
 6. **`3 Result` (`500 FPT`, populated-reason variant):** Once filled, see order confirmation (**`#0001 · 500 FPT at 43.00 · 10:00:00`**), remaining settled cash (`428,467,750 ₫`), and settlement timing (`Fri 18 Sep 13:00`). Because this walkthrough populated `Research` and `YOUR REASON` on `1 Edit`, `3 Result` displays the read-only **`YOUR REASON · saved with the order on 1 Edit`** summary and carries those fields straight into **Journal** (`paper-journal.png` above); if all reason fields are left blank on `1 Edit`, `3 Result` shows an optional `200`-character `WHY YOU BOUGHT` text box instead:
 
 ![Paper order Filled result confirming order #0001 for 500 FPT, settlement date, and read-only YOUR REASON summary](images/paper-order-result.png)
 
 ### Separate walkthrough A: Split-target BUY bracket (`600 FPT`, synthetic data)
-- **What it means:** On any BUY order of `200` shares or more, pressing **`s`** inside `1 Edit` splits exit profit-taking into **`Target 1`** (e.g., `300 FPT @ 94.00`) and **`Runner Target 2`** (`300 FPT @ 99.50`) while leaving one protective **`STOP`** (`600 @ 84.80`).
-- **Why it matters:** If `Target 1` fills, `vnt` **reduces the stop quantity automatically** from `600` to `300` runner shares without moving your stop price—letting you lock in partial gains while letting the remaining half run.
-- **What the picture shows:** Below, `SPLIT TARGETS` previews net outcomes after fees, `0.10%` sell tax, and estimated `T+2` advance cost across stop-out (`-2,463,915 ₫`), `Target 1` + runner stop (`+289,185 ₫`), and full target hit (`+4,688,160 ₫`).
 
-![Split Targets configuration for synthetic 600 FPT order showing Target 1, Runner Target 2, and net outcomes](images/paper-split-target.png)
+In `1 Edit`, enter a BUY for `600` FPT at `88.50` with a stop at `84.80`. With the share field selected, press `s` and set **Target 1** to `94.00` for `300` shares and **Runner Target 2** to `99.50` for the other `300`.
+
+![Split Target preview for 600 FPT with a fixed stop at 84.80, two 300-share targets, a 37,065 ₫ advance fee and a 36,715 ₫ cash shortfall](images/paper-split-target.png)
+
+**Check the cash.** The illustration shows `Cash shortfall: 36,715 ₫` in the preview. **RC9 and RC10** show the estimated advance fee here and flag insufficient cash in `2 Review`. They do not display the remaining gap on this screen.
+
+Buying `600 × 88,500 ₫` plus the `0.15%` commission requires **53,179,650 ₫**. After the advance fee, at most `32,000,000 + 21,180,000 − 37,065 = 53,142,935 ₫` is available. That leaves **36,715 ₫** uncovered.
+
+Select **Apply split target & return to Edit** and press `Enter` to update the draft. Review blocks this order with the balances shown. Reduce the quantity and recheck both targets, or wait for the sale cash to settle and review the updated estimate.
+
+**How the stop changes.** In RC9 and RC10, `STOP lowers 600 -> 300` refers to shares. Assuming all `600` shares were bought and settled, a partial sale of `100` at Target 1 leaves `500` covered. Selling the remaining `200` at Target 1 leaves `300` covered. The stop price stays at **`84.80`** throughout.
+
+**Read the estimates.** The three hypothetical outcomes include commissions, `0.10%` sell tax and the illustrated advance fee. Selling all shares at the stop gives `−2,463,915 ₫`. Reaching Target 1 and stopping out the rest gives `+289,185 ₫`. Reaching both targets gives `+4,688,160 ₫`. Changing the draft or funding changes the estimates.
 
 ### Separate walkthrough B: Cash-advance order & cancellation (`500 VNM`, synthetic data)
 - **What it means:** In an account using `T+2 + advance (Ứng trước)`, `2 Review` lets a BUY draw against unsettled sale receivables using `vnt`'s paper-simulation defaults (`3.5 bps/day`, `10,000 ₫` minimum fee per order; actual broker policies vary).
@@ -221,7 +240,7 @@ Open **`:plan [SYMBOL]`** from anywhere — or press **`p`** on a flat Stock pag
 Open **Paper** via `F3` → `5`, `:portfolio`, or `P` on the Market board (`:plan [SYMBOL]` opens the calculator). Switch tabs with `←` `→` or `0`–`5`, and open **Accounts / Risk** with `m` (`Esc`/`q` closes Paper).
 
 ### Quick reference keys
-- **Order ticket (`B` buy / `X` sell anywhere):** `↑` `↓` field · `←` `→` choice · `t` order type · `r` size from risk (or remove attached research when on `Research`) · `s` Split Targets (`>= 200` BUY shares) · `M` (`2 Review`) Pre-trade `STRESS-TEST` · `c` choose research (on `Research` field) or list checks · `Enter` Review → submit (`r` refreshes stale quotes) · `Esc` discard.
+- **Order ticket (`B` buy / `X` sell anywhere):** `↑` `↓` field · `←` `→` choice · `t` order type · `r` size from risk (or remove attached research when on `Research`) · `s` Split Targets (`>= 200` BUY shares) · `M` (`2 Review`) Pre-trade `STRESS-TEST` · `c` choose research (on `Research` field) or list checks · `Enter` to review · `r` to refresh checks · `Tab` to select **Place paper order** · `Enter` on that action to submit · `Esc` from Review to edit.
 - **Positions:** `B` / `X` buy/sell · `p` edit stop/target plan · `n` note · `F2` open Stock page.
 - **Orders:** `Enter` details (`e` inspect attached Research) · `A` amend (reduces qty keeping FIFO priority, changes price moving to back; extra shares need a new order) · `C` cancel (asks first) · `f` filter · `d` drafts & queued orders.
 - **Journal:** `n` new note · `A`/`Enter` edit/annotate · `D` delete (asks first) · `v` by trade/event · `/` filter · `r` note history · `x` export CSV.

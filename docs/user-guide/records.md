@@ -1,5 +1,7 @@
 # 8 · Records
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#paper-orders-and-exports).
+
 **Purpose:** Manage everything private on your computer — read-only tracking of shares you actually own across **`Holdings & Plans`**, **`Closed Trips`**, and **`Real Reasons`**, corporate dividends and ex-dates, **Annual Fees & Tax** separated cleanly between Real and Paper, verified SQLite database backups, CSV/JSON/HTML exports, feed & calendar diagnostics, industry sector tags, visual themes, and terms/bug reports. **Nothing in Records sends private account data anywhere or places broker orders.**
 
 ---
@@ -75,7 +77,7 @@ In this populated example, `300 FPT × 88,500 ₫` plus `500 SSI × 31,200 ₫` 
 
 ![Records Backup screen showing backup path, verify check, and 7-day/30-day reminder schedule](images/records-backup.png)
 
-*(Logs, experimental agent portfolios, and separate model spend files live outside the main SQLite database — back those up separately if used.)*
+The backup excludes `agent-audit.db` (Model log), experimental ledgers, spend records, pending MCP requests, exports and debug logs. See [what a backup includes](safety-and-data.md#what-a-sqlite-backup-includes-vs-excludes).
 
 ---
 
@@ -86,16 +88,18 @@ In this populated example, `300 FPT × 88,500 ₫` plus `500 SSI × 31,200 ₫` 
 ![Records Exports manager listing written CSV/JSON/HTML exports and bundle options](images/records-exports.png)
 
 ### Saving a `Page (HTML)` report & creating a redacted `Sharing copy` (`s`)
-Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons** ledger as **`Page (HTML)`** writes one self-contained static `.html` file (`~40 KB`, inline SVG chart, comfortable on desktop, narrow phone screens, and print, with **zero JavaScript and zero internet requests**):
+Choose **Page (HTML)** in a **Trade review**, finished **Replay**, **Backtest** or **Your reasons** report to save a self-contained file. It works offline without JavaScript. The preview estimates the file size for that report.
 
-![Save export screen writing a standalone static HTML Trade review page](images/records-export-html.png)
+![Trade review HTML export before the sharing preset, with amounts and words visible and the account name hidden](images/records-export-html.png)
+
+This FPT example includes attached Research. Only the account name is hidden. Press `s` **before saving** to hide amounts, your own words and the account name. Check all three settings, then press `Enter`. **Public prices, symbols, order numbers and dates remain visible**, along with percentages and R values where available. Review the file before sharing it. The HTML privacy settings do not apply to CSV or JSON.
 
 - **Frozen Research & exact trade notation:** On **Trade review** HTML exports, any order with attached Research embeds the exact decision revision saved with that order (`Order #0005 · Review plan · v1` — later edits to `v2` never rewrite the trade report), keeping `#0005` order numbers and Vietnam-time fill timestamps down to the second:
 
 ![Standalone exported Trade review HTML page rendered in a browser showing frozen Research v1, Your Plan, What Happened, and inline SVG price chart](images/records-export-trade-review-page.png)
 
-- **One-key Sharing preset (`s` for sharing):** Pressing **`s`** before saving switches all three privacy choices at once — hiding **`Amounts in ₫`** (leaving `%` and `R` only), hiding **`Your own words`** (redacting free-text "why", notes, and written Research words), and hiding **`Account name`** (`"paper account"`). Suggested filenames append **`-sharing`**, existing files are **never overwritten** (numbered `-2`, `-3` automatically), and **Records → Exports** labels the saved file as a sharing copy.
-  - *Privacy reminder:* Exported HTML is a static snapshot that does not auto-update, and **stock symbols, public prices, and dates remain visible** even in a sharing copy — always glance over the file before sending it to someone else.
+- **Finding the sharing copy** — The suggested filename ends in `-sharing.html`. If the file already exists, the app adds a number instead of overwriting it. Select the sharing copy in **Records → Exports** and press `Enter` to open it.
+- **Research privacy** — Hiding your own words also hides written Research notes and the names of searches and scopes. The report still identifies the saved decision revision.
 
 ---
 
@@ -123,7 +127,8 @@ Saving a **Trade review**, finished **Replay**, **Backtest**, or **Your reasons*
 
 ![Records Theme picker choosing terminal background and directional color palette](images/records-theme.png)
 
-- **About:** Breaks down **`WHAT THIS APP IS`** (simulation notice), **`YOUR DATA`** (on-computer vs internet feeds vs opt-in model calls, plus `d` data folder and `m` Model log shortcuts), readable **`DOCUMENTS`** (`Terms`, `Third-party notices`, `Support`, `Security`), and **`HELP`** (`x` exports a redacted bug report containing zero private account data):
+- **About** — Under **Your data**, check what stays on this computer and what comes from public feeds. Some [model shortcuts](safety-and-data.md#shortcuts-that-can-send-immediately) can send immediately. For example, an authorized Auto paper session can make scheduled calls within its limits. Press `m` to inspect requests and costs in **Model log** or `d` to open the data folder.
+- **Documents and help** — Select Terms, Third-party notices, Support or Security and press `Enter` to read it. Press `x` to save a bug report with version, terminal size and Health information. It excludes account data.
 
 ![Records About screen summarizing local data boundaries, legal documents, and bug-report export](images/records-about.png)
 
@@ -141,4 +146,4 @@ Open **Records** via `F3` → `8` or `:records` (`↑` `↓` and `Enter` open ro
   vnt backup restore FILE NEW.db
   vnt --db NEW.db
   ```
-- **Exports, Health, Sectors, Theme, About:** `o` open folder · `c` copy path · `D` delete export · `r` re-check Health · `d` open data folder · `x` export bug report.
+- **Exports, Health, Sectors, Theme, About:** `o` open folder · `c` copy path · `D` review removal, then `Enter` delete from disk or `Esc` keep · `r` re-check Health · `d` open data folder · `x` export bug report.

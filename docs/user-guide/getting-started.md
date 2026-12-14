@@ -1,5 +1,7 @@
 # Getting started
 
+> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+
 This chapter introduces Soinon Stock Lab (`vnt`): how every screen is organized, how Vietnamese prices and volumes are written, how the eight workspaces fit together, and how the app helps newcomers safely explore without accidentally placing orders or spending money.
 
 *(Brand new to Vietnamese stocks, `100`-share lots, `±7%/10%/15%` bands, or `T+2 13:00` settlement? Read [Stock market basics & how Vietnam's exchanges work](vietnam-stock-basics.md) first — or skip to [How to install, open, and navigate](#how-to-install-open-and-navigate-keys) at the bottom after skimming the screens.)*
@@ -65,7 +67,7 @@ Notice each row clearly states **what you get**, **what local data it reads**, *
 - **What partial completion means:** If you stop with `Ctrl+X` or one ticker fails to respond, bars already downloaded remain saved in SQLite — your work is never lost, and pressing `f` later picks up only missing tickers.
 - **Why `60` sessions is only a beginning (and what Starter history does not fetch):** `60` saved daily sessions on watched stocks provides the indicator context for **Stock**'s 7-factor **Grade**, **but** Starter history (`f`) fetches watched stocks only (it does **not** fetch `VN-Index`), **Chart Study** additionally needs hidden bars (at least **`70` saved bars** overall for the shortest study, or **`80` bars** for the default 20-bar study), and `60` sessions is far too short for a serious Backtest (since `MA50` needs `51` warm-up bars before trading even starts, leaving barely any room to reach `>= 30` completed trades).
 - **How to fetch and save longer stock + `VN-Index` history into SQLite:** Use **Daily briefing (`:brief` → `f`)** to download and save **`400` calendar days** of daily bars for your watched stocks **and `VN-Index`** (plus foreign flow), or open the **History library** (`Ctrl+L` in Chart Study setup / `h` in Replay setup → `f` preview → `y` confirm) to fetch and store multi-year custom date ranges into SQLite. *(Note: the CLI command `vnt history CODE --days N` fetches `N` **calendar** days and prints them to your terminal without saving to SQLite.)*
-- **Where to go right after `Get started`:** Open **`Today`** (`F3` → `1`) for your daily triage, **`Market`** (`2`) to inspect live quotes and news, or **`Stock`** (`Enter` on any ticker) to read trends and `ATR14`.
+- **Where to go right after `Get started`:** Open **`Today`** (`F3` → `1`) for your daily triage, **`Market`** (`2`) to inspect live quotes and news, or **`Stock`** (`Enter` on a Watchlist row) to read trends and `ATR14`.
 
 ---
 
@@ -77,6 +79,9 @@ Notice each row clearly states **what you get**, **what local data it reads**, *
 ---
 
 ### 4. Quick actions (`Command bar`)
+
+Press `:` on the Market board. **RC10 and RC11** also accept `:` on Paper Portfolio tabs. In **RC9**, leave Portfolio first and open the bar from the board.
+
 **Purpose:** Run direct jumps, set alerts, or run exports by typing — with smart typo correction and explanation before executing anything.
 
 ![Command bar suggesting a corrected alert command from misspelled input](images/command-bar.png)
@@ -127,10 +132,12 @@ Once you are ready to run `vnt`, download the archive for your OS from the [down
 ```text
 ./vnt version     prints the installed version
 ./vnt doctor      checks your local database and public market feeds
-./vnt             opens the app on Today (or Get started on first run)
+./vnt             opens the terminal
 ```
 
 *(On Windows use `.\vnt.exe`. Pass `--db PATH` to open a separate database for experiments.)*
+
+On a first run, **Get started** opens over the Market board. Later launches open [Today](today.md) when you have a saved briefing review or an open Auto paper session. Otherwise you start on the board. Use `./vnt --board` to go straight to the board.
 
 ### Essential navigation controls
 
@@ -146,4 +153,4 @@ Once you are ready to run `vnt`, download the archive for your OS from the [down
 | `:` | Open the **Command bar** (`Tab` edits a suggestion, `↑` recalls history, `Enter` runs) |
 | `q` | Quit from Today or Market board (asks first if an unsaved draft exists) |
 
-*Note: Letter keys are intentionally case-sensitive for safety — lowercase keys inspect or navigate (`a` add stock, `r` size/refresh, `d` details/draw), while **capital letters** start runs, open tickets, or remove items (`A` Alerts/Approve/Amend, `B`/`X` Buy/Sell, `R` Run/Reset, `D` Delete — destructive actions always ask first). Pressing `F3` safely asks you to finish or `Esc` if you have unsaved edits in a form or order ticket.*
+**Keys are case-sensitive and depend on the page.** For example, `e` opens free Evidence in Find → Results, but on a matched `:scan` row it can send a paid request. On Stock → Summary or Technicals, `e` opens the local score and `M` can send a paid request. Check the footer and [model costs](safety-and-data.md#model-features) before trying a shortcut.
