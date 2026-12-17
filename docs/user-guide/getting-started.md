@@ -1,6 +1,6 @@
 # Getting started
 
-> **RC9 and RC10 walkthrough.**
+> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#before-upgrading).
 
 This chapter introduces Soinon Stock Lab (`vnt`): how every screen is organized, how Vietnamese prices and volumes are written, how the eight workspaces fit together, and how the app helps newcomers safely explore without accidentally placing orders or spending money.
 

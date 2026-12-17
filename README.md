@@ -5,25 +5,22 @@ This is the public, binary-only release repository for **Soinon Stock Lab**
 The application source repository is private and no public source-code license
 is granted here.
 
-The current approved prerelease is published on this repository's Releases page
-with SHA-256 checksums, release notes, binary-use terms, and third-party notices.
-Do not download artifacts from issues, comments, forks, or unofficial mirrors.
+[Download RC12](https://github.com/vyndinh/soinon-stock-lab-releases/releases/tag/v0.2.0-rc.12), an unsigned prerelease for limited testing.
+Verify your archive against `checksums.txt` on the release page.
+**Upgrading from RC9 or RC10?** [Back up your database before opening RC12](docs/user-guide/rc12.md#before-upgrading).
+The upgrade changes the database from schema 79 to 80.
 
-The [user guide](docs/user-guide/README.md) covers setup, keyboard shortcuts, and each part of the app.
-
-Run `vnt version` before using model features. Check the
-[paid shortcut warnings](docs/user-guide/safety-and-data.md#shortcuts-that-can-send-immediately)
-for your version.
+Read the [RC12 guide](docs/user-guide/rc12.md) for Strategy preview, paper trading,
+[AI spending limits and repeat approvals](docs/user-guide/rc12.md#free-evidence-and-paid-requests).
+The [illustrated user guide](docs/user-guide/README.md) covers the older versions.
+Run `vnt version` before using model features. Some [RC9 and RC10 shortcuts](docs/user-guide/safety-and-data.md#shortcuts-that-can-send-immediately)
+can send a paid request immediately.
 
 ## Download website
 
-The official GitHub Pages site is prepared at
-<https://vyndinh.github.io/soinon-stock-lab-releases/>. Until an approved
-release exists, it deliberately shows a no-release state and no download
-buttons. `site/site-config.json` references a same-origin copy of the approved
-release manifest plus the current canonical public terms and notices. Each
-release promotion updates that copy from the immutable release asset. The
-browser never receives a repository credential.
+Check the version on the [download site](https://vyndinh.github.io/soinon-stock-lab-releases/).
+If it shows an earlier version, use the RC12 release link above.
+Only download archives from this repository’s releases.
 
 ## Policies and notices
 

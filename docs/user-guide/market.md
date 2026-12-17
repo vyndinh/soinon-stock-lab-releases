@@ -1,6 +1,6 @@
 # 2 · Market
 
-> **RC9 and RC10 walkthrough.**
+> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#daily-briefing-and-saved-decisions).
 
 **Purpose:** Follow live Vietnamese market prices across your watchlists, organize stocks into groups, read matched financial news and foreign investor flows, spot technical signals or sector moves, manage price alerts, and run a calm 2-minute Daily briefing after the close.
 

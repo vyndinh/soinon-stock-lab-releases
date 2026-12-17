@@ -1,0 +1,322 @@
+name: Release candidate smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published prerelease tag to verify
+        required: true
+        type: string
+        default: v0.2.0-rc.12
+      source_commit:
+        description: Expected 40-character source_commit from releases.json
+        required: true
+        type: string
+        default: 1ba5797d40cd741b5741d182e1a02af1b8e184ff
+
+permissions: {}
+
+concurrency:
+  group: release-smoke-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_REPOSITORY: vyndinh/soinon-stock-lab-releases
+  RELEASE_TAG: ${{ inputs.release_tag }}
+  EXPECTED_SOURCE_COMMIT: ${{ inputs.source_commit }}
+
+jobs:
+  unix-smoke:
+    if: github.ref == 'refs/heads/main'
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS arm64
+            runner: macos-15
+            target: darwin_arm64
+            expected_machine: arm64
+          - name: Linux amd64
+            runner: ubuntu-latest
+            target: linux_amd64
+            expected_machine: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    env:
+      TARGET: ${{ matrix.target }}
+      EXPECTED_MACHINE: ${{ matrix.expected_machine }}
+
+    steps:
+      - name: Validate requested release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::release_tag must be a semantic v* tag."
+            exit 1
+          fi
+          if [[ ! "$EXPECTED_SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::source_commit must be a lowercase 40-character SHA."
+            exit 1
+          fi
+          machine="$(uname -m)"
+          if [[ "$machine" != "$EXPECTED_MACHINE" ]]; then
+            echo "::error::Expected runner architecture $EXPECTED_MACHINE, got $machine."
+            exit 1
+          fi
+
+      - name: Download public archive and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          stem="soinon-stock-lab_${version}_${TARGET}"
+          release_url="https://github.com/${RELEASE_REPOSITORY}/releases/download/${RELEASE_TAG}"
+          install_dir="$RUNNER_TEMP/vnt-release-smoke"
+          mkdir -p "$install_dir"
+          cd "$install_dir"
+          curl --fail --location --retry 3 --output checksums.txt "$release_url/checksums.txt"
+          archive="${stem}.tar.xz"
+          if ! awk -v name="$archive" '$2 == name { found=1 } END { exit !found }' checksums.txt; then
+            archive="${stem}.tar.gz"
+          fi
+          curl --fail --location --retry 3 --output "$archive" "$release_url/$archive"
+          {
+            echo "ARCHIVE=$archive"
+            echo "INSTALL_DIR=$install_dir"
+          } >> "$GITHUB_ENV"
+
+      - name: Verify checksum and extract
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$INSTALL_DIR"
+          expected="$(awk -v name="$ARCHIVE" '$2 == name {print $1}' checksums.txt)"
+          if [[ ! "$expected" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error::Expected exactly one SHA-256 entry for $ARCHIVE."
+            exit 1
+          fi
+          actual="$(shasum -a 256 "$ARCHIVE" | awk '{print $1}')"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::SHA-256 mismatch for $ARCHIVE."
+            exit 1
+          fi
+          tar -xf "$ARCHIVE"
+          archive_dir="${ARCHIVE%.tar.*}"
+          binary="$INSTALL_DIR/$archive_dir/vnt"
+          test -x "$binary"
+          test -f "$INSTALL_DIR/$archive_dir/INSTALL.md"
+          echo "VNT_BINARY=$binary" >> "$GITHUB_ENV"
+
+      - name: Verify embedded version metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$("$VNT_BINARY" version)"
+          printf '%s\n' "$output"
+          [[ "$output" == "vnt $RELEASE_TAG (commit $EXPECTED_SOURCE_COMMIT, "* ]]
+
+      - name: Run doctor and record provider health
+        shell: bash
+        run: |
+          set -euo pipefail
+          # doctor exits 1 for failed provider probes as well as SQLite errors.
+          # Inspect the report before classifying that recognized outcome.
+          set +e
+          output="$("$VNT_BINARY" doctor 2>&1)"
+          doctor_status=$?
+          set -e
+          printf '%s\n' "$output"
+          if [[ "$doctor_status" -ne 0 && "$doctor_status" -ne 1 ]]; then
+            echo "::error::Doctor exited unexpectedly ($doctor_status)."
+            exit 1
+          fi
+          grep -Fq "SQLite:        OK" <<< "$output"
+          if [[ "$doctor_status" -eq 0 ]] && grep -Fq "All checks passed." <<< "$output"; then
+            doctor_result="all checks passed"
+          elif [[ "$doctor_status" -eq 1 ]] && grep -Fq "Some checks failed." <<< "$output"; then
+            doctor_result="SQLite passed; one or more provider probes unavailable"
+            echo "::warning::Doctor completed with provider-health failures on this hosted runner."
+          else
+            echo "::error::Doctor output did not contain a recognized completion status."
+            exit 1
+          fi
+          echo "DOCTOR_RESULT=$doctor_result" >> "$GITHUB_ENV"
+
+      - name: Launch and quit TUI through a pseudo-terminal
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/vnt-tui.log"
+          # A fresh profile opens Get started, which closes with Esc; q then
+          # quits from the board.
+          set +e
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            (sleep 5; printf '\033'; sleep 1; printf q) |
+              timeout 20s script -q -e -c "$VNT_BINARY tui" /dev/null > "$log" 2>&1
+          else
+            (sleep 5; printf '\033'; sleep 1; printf q) |
+              perl -e 'alarm 20; exec @ARGV' script -q /dev/null "$VNT_BINARY" tui > "$log" 2>&1
+          fi
+          status=$?
+          set -e
+          if [[ "$status" -ne 0 ]]; then
+            sed -n '1,160p' "$log"
+            echo "::error::TUI did not launch and quit cleanly (status $status)."
+            exit 1
+          fi
+          echo "TUI launched in a pseudo-terminal and exited after Esc and q."
+
+      - name: Summarize evidence
+        shell: bash
+        run: |
+          {
+            echo "### ${{ matrix.name }} release smoke"
+            echo
+            echo "- Runner: $RUNNER_NAME / ${ImageOS:-unknown}"
+            echo "- Architecture: $(uname -m)"
+            echo "- Archive: $ARCHIVE"
+            echo "- Checksum: verified"
+            echo "- Version metadata: $RELEASE_TAG / $EXPECTED_SOURCE_COMMIT"
+            echo "- Doctor: $DOCTOR_RESULT"
+            echo "- TUI: launched in a pseudo-terminal and quit cleanly"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  windows-smoke:
+    if: github.ref == 'refs/heads/main'
+    name: Windows amd64
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Validate requested release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ($env:RELEASE_TAG -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$') {
+            throw "release_tag must be a semantic v* tag."
+          }
+          if ($env:EXPECTED_SOURCE_COMMIT -cnotmatch '^[0-9a-f]{40}$') {
+            throw "source_commit must be a lowercase 40-character SHA."
+          }
+          $architecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
+          if ($architecture -ne [System.Runtime.InteropServices.Architecture]::X64) {
+            throw "Expected an x64 runner, got $architecture."
+          }
+
+      - name: Download public archive and checksums
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = $env:RELEASE_TAG.Substring(1)
+          $archive = "soinon-stock-lab_${version}_windows_amd64.zip"
+          $releaseURL = "https://github.com/$env:RELEASE_REPOSITORY/releases/download/$env:RELEASE_TAG"
+          $installDir = Join-Path $env:RUNNER_TEMP "vnt-release-smoke"
+          New-Item -ItemType Directory -Path $installDir -Force | Out-Null
+          Invoke-WebRequest -Uri "$releaseURL/checksums.txt" -OutFile (Join-Path $installDir "checksums.txt")
+          Invoke-WebRequest -Uri "$releaseURL/$archive" -OutFile (Join-Path $installDir $archive)
+          "ARCHIVE=$archive" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "INSTALL_DIR=$installDir" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Verify checksum and extract
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $checksumPath = Join-Path $env:INSTALL_DIR "checksums.txt"
+          $archivePath = Join-Path $env:INSTALL_DIR $env:ARCHIVE
+          $escapedArchive = [regex]::Escape($env:ARCHIVE)
+          $matchingLines = @(Get-Content $checksumPath | Where-Object { $_ -match "^[0-9a-f]{64}\s+$escapedArchive$" })
+          if ($matchingLines.Count -ne 1) {
+            throw "Expected exactly one SHA-256 entry for $env:ARCHIVE."
+          }
+          $expected = ($matchingLines[0] -split '\s+')[0]
+          $actual = (Get-FileHash -Algorithm SHA256 $archivePath).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) {
+            throw "SHA-256 mismatch for $env:ARCHIVE."
+          }
+          Expand-Archive -Path $archivePath -DestinationPath $env:INSTALL_DIR
+          $archiveDir = $env:ARCHIVE.Substring(0, $env:ARCHIVE.Length - 4)
+          $binary = Join-Path $env:INSTALL_DIR "$archiveDir\vnt.exe"
+          if (-not (Test-Path $binary -PathType Leaf)) {
+            throw "Missing extracted vnt.exe."
+          }
+          $installGuide = Join-Path $env:INSTALL_DIR "$archiveDir\INSTALL.md"
+          if (-not (Test-Path $installGuide -PathType Leaf)) {
+            throw "Missing extracted INSTALL.md."
+          }
+          "VNT_BINARY=$binary" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Verify embedded version metadata
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $output = (& $env:VNT_BINARY version | Out-String).Trim()
+          $output
+          $prefix = "vnt $env:RELEASE_TAG (commit $env:EXPECTED_SOURCE_COMMIT, "
+          if ($LASTEXITCODE -ne 0 -or -not $output.StartsWith($prefix, [StringComparison]::Ordinal)) {
+            throw "Unexpected version or source commit."
+          }
+
+      - name: Run doctor and record provider health
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $false
+          $output = (& $env:VNT_BINARY doctor 2>&1 | Out-String)
+          $doctorStatus = $LASTEXITCODE
+          $output
+          if ($doctorStatus -notin @(0, 1)) {
+            throw "Doctor exited unexpectedly ($doctorStatus)."
+          }
+          if (-not $output.Contains("SQLite:        OK")) {
+            throw "Doctor did not validate SQLite."
+          }
+          if ($doctorStatus -eq 0 -and $output.Contains("All checks passed.")) {
+            $doctorResult = "all checks passed"
+          }
+          elseif ($doctorStatus -eq 1 -and $output.Contains("Some checks failed.")) {
+            $doctorResult = "SQLite passed; one or more provider probes unavailable"
+            Write-Warning "Doctor completed with provider-health failures on this hosted runner."
+          }
+          else {
+            throw "Doctor output did not contain a recognized completion status."
+          }
+          "DOCTOR_RESULT=$doctorResult" | Out-File -FilePath $env:GITHUB_ENV -Append
+          # GitHub's pwsh wrapper propagates the last native exit code.
+          $global:LASTEXITCODE = 0
+
+      - name: Confirm TUI remains running after launch
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $process = $null
+          try {
+            $process = Start-Process -FilePath $env:VNT_BINARY -ArgumentList "tui" -PassThru -NoNewWindow
+            Start-Sleep -Seconds 8
+            if ($process.HasExited) {
+              throw "TUI exited during the launch observation window with code $($process.ExitCode)."
+            }
+          }
+          finally {
+            if ($null -ne $process -and -not $process.HasExited) {
+              Stop-Process -Id $process.Id
+              $process.WaitForExit()
+            }
+          }
+          "TUI remained running for the eight-second launch observation window."
+
+      - name: Summarize evidence
+        shell: pwsh
+        run: |
+          @"
+          ### Windows amd64 release smoke
+
+          - Runner: $env:RUNNER_NAME / $env:ImageOS
+          - Architecture: x64
+          - Archive: $env:ARCHIVE
+          - Checksum: verified
+          - Version metadata: $env:RELEASE_TAG / $env:EXPECTED_SOURCE_COMMIT
+          - Doctor: $env:DOCTOR_RESULT
+          - TUI: remained running for an eight-second launch observation window
+          "@ | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
