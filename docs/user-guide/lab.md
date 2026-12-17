@@ -1,18 +1,12 @@
-# 6 · Lab
+# Lab · Practise on historical data
 
-> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#replay-setup). See the RC12 screens for [Strategy Preview and Lab](rc12-strategy.md).
+[User guide](README.md) · [Glossary](stock-terms.md) · [Safety and permissions](safety-and-data.md)
 
-**Purpose:** Practise reading charts and testing systematic ideas on **saved historical prices** with zero risk to your paper or real money. Every workflow in Lab is descriptive (counts and returns over past bars — never a forecast) and free unless you explicitly request an optional paid AI run in Agent practice.
+Press `F3` then `6`. [Strategy Preview](strategy.md) uses made-up stocks to explain allocation. Lab uses saved history. Check the dates and assumptions before comparing results.
 
----
+## Review a saved run
 
-## Use cases & user stories (Benefits)
-
-- **Validating popular rules before trusting them:** *"Does buying `RSI < 30` or `MA20/MA50` golden crosses actually beat holding `FPT` over two years?"* → Run **Backtest** and verify across at least **30 trades**.
-- **Breaking hindsight bias bar-by-bar:** *"Static charts make every past bottom look obvious. Let me hide the right half of the chart, commit a call (`BUY`, `SELL`, or `WAIT`) with a stop and target, and see what unfolds."* → Use **Chart study** in blind mode (`Stock A`) or **Replay**.
-- **Testing `vnt`'s technical grades statistically:** *"Do `A`-graded days really outperform `D`-graded days over the next 5 and 20 sessions on my saved history?"* → Run **Grade check**.
-
----
+![Saved backtest and run settings](images/lab/saved-run.png)
 
 ## 1. Lab Home
 
@@ -101,6 +95,8 @@ The **Compare** tab benchmarks all four rules side-by-side from the exact same p
 
 ## 3. Replay (`Could I have traded it myself?`)
 
+Use `:replay new` to choose a stock and dates. A dated command such as `:replay FPT 2026-01-02 2026-03-31 ma-cross` opens review. Adding `manual` at the end skips review and creates the session immediately.
+
 **Purpose:** Practise daily buying, selling, stop placement, and `T+2` cash management one day at a time while future bars stay hidden (`today`'s high/low/close stay locked until you close the day).
 
 ![Replay library listing ongoing and finished manual and strategy replays](images/lab-replay-library.png)
@@ -182,19 +178,15 @@ In **Your studies** (`S` on Lab Home), `vnt` aggregates across reviewed studies 
 
 ![Guided practice answer screen before reveal showing technical facts and your decision draft](images/lab-guided-practice.png)
 
-![Guided practice reveal comparing your answer against the agent's choice and 5/20-day outcomes](images/lab-guided-reveal.png)
+![Guided Practice reveal after saving an answer](images/lab/lab-guided-reveal.png)
 
 - **Agent practice:** Watch the free **Go rule** (or optional paid **Model**) run across a past period inside strict capital limits (`Pause` or `Take over` anytime):
 
 ![Agent practice setup screen configuring stock, period, Go rule or model, and limits](images/lab-agent-practice.png)
 
-RC9 and RC10 can also show **Round-trip costs at this size** under the limits. This estimates simulated fees, tax and slippage for a buy and sale at the same price. It is separate from any model charge.
+Read the [model budget and session terms](safety-and-data.md#sessions-and-retries) before authorizing paid practice. The free example below follows a Go rule. HOLD can mean staying in cash when the account has no shares.
 
-**Model practice can incur provider charges even though the trades are simulated.** Review the spending cap, any separate token-counting terms and the provider terms. Use `↓` or `PgDn` to read the whole preview before pressing `y`. RC9 and RC10 can accept `y` while terms are still below the visible area. Press `n` to cancel. After creating the session, press `R` in the runner to begin decisions.
-
-![Agent practice live runner showing simulated session progress, active stops, and decision log](images/lab-agent-practice-runner.png)
-
----
+![Completed practice session with five HOLD decisions](images/lab/lab-agent-practice-runner.png)
 
 ## 6. Grade check & Idea Check (`Grades (g)` / `Ideas (i)`)
 

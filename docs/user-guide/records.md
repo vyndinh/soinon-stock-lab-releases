@@ -1,28 +1,20 @@
-# 8 · Records
+# Records · Files and account history
 
-> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#daily-briefing-and-saved-decisions). See the RC12 screens for [Agent and Records](rc12-agent-records.md) and [AI approvals](rc12-ai.md).
+[User guide](README.md) · [Glossary](stock-terms.md) · [Safety and permissions](safety-and-data.md)
 
-**Purpose:** Manage everything private on your computer — read-only tracking of shares you actually own across **`Holdings & Plans`**, **`Closed Trips`**, and **`Real Reasons`**, corporate dividends and ex-dates, **Annual Fees & Tax** separated cleanly between Real and Paper, verified SQLite database backups, CSV/JSON/HTML exports, feed & calendar diagnostics, industry sector tags, visual themes, and terms/bug reports. **Nothing in Records sends private account data anywhere or places broker orders.**
+## Manage local files
 
----
+Press `F3` then `8` for Records. A backup helps you recover your data. An export is a file for reading or sharing and cannot replace a backup. Check Health for warnings and use `b` for a backup. Follow the [upgrade procedure](upgrades/README.md) to verify a backup before migrating.
 
-## Use cases & user stories (Benefits)
+![Records destinations and backup shortcut](images/records/records-home.png)
 
-- **Monitoring real broker stocks & round-trip tax privately:** *"I own 3 real stocks at my broker and want `vnt` to show their technical grades, planned stops, closed FIFO profit after fees/tax, and annual tax totals without touching any broker login."* → Keep them in **Real holdings** (`:portfolio real`) and **Annual Fees & Tax** (`:fees`).
-- **Preventing surprise ex-dividend stop triggers:** *"Why did my stock drop `-4%` at open on ex-dividend day and hit my stop?"* → Track upcoming dates in **Dividends** so warnings appear ahead of time on Today, Briefing, and Stock charts.
-- **Peace-of-mind backups & shareable offline reports:** *"Before updating `vnt`, I want a verified database backup — plus clean standalone HTML reports I can view in any browser."* → Run **Backup** and **Save as page (HTML)**.
+![Local health checks and backup controls](images/records/records-health.png)
 
----
+In Exports, select a file and press `Enter` to inspect it. Review even a sharing copy before sending it to anyone. To change the terminal theme, choose a theme and press `Enter` to apply it.
 
-## 1. Records Home
+![Original trade review export and a sharing copy](images/records/records-exports.png)
 
-Records puts local health, Real vs Paper **Fees & tax**, backup reminders (`▲ No backup yet`), calendar warnings (`2027 calendar not loaded`), and uncategorized sector reminders in one clean index:
-
-![Records Home showing two stocks valued at 42,150,000 dong, two dividends to review, a backup made today, saved exports and sample feed-health status](images/records-home.png)
-
-In this populated example, `300 FPT × 88,500 ₫` plus `500 SSI × 31,200 ₫` gives the **`42,150,000 ₫`** saved holdings value. **`2 to review`** means dividend entries still need checking, not that cash has been credited. **`Last backup today`** and the export count show work already saved on this computer. `Fees & tax: none recorded yet` means this example has no recorded charges to summarize; it does not imply that trading is free. The Backup walkthrough below starts from a separate first-use state before any backup exists.
-
----
+![Theme selection and apply shortcut](images/records/records-theme.png)
 
 ## 2. Real holdings (`:portfolio real`)
 
@@ -85,8 +77,6 @@ The backup excludes `agent-audit.db` (Model log), experimental ledgers, spend re
 
 **Purpose:** Export individual views or your entire year/account bundle as portable **CSV**, **JSON**, or **single-file offline HTML pages** under `~/vnt-exports` (readable comfortably at both wide 120-column and compact 80-column terminals, showing each file's source and sharing status when selected):
 
-![Records Exports manager listing written CSV/JSON/HTML exports and bundle options](images/records-exports.png)
-
 ### Saving a `Page (HTML)` report & creating a redacted `Sharing copy` (`s`)
 Choose **Page (HTML)** in a **Trade review**, finished **Replay**, **Backtest** or **Your reasons** report to save a self-contained file. It works offline without JavaScript. The preview estimates the file size for that report.
 
@@ -105,10 +95,6 @@ This FPT example includes attached Research. Only the account name is hidden. Pr
 
 ## 6. Health, Sectors, Theme & About
 
-- **Health:** Runs the same diagnostics as `vnt doctor` across four clear blocks — **`THE DATA YOU RELY ON`** (watchlist count, daily bars, briefing baseline, VSDC dividends, exchange calendar coverage, and last backup status), **`PUBLIC FEEDS`** (`VPS`, `Entrade`, `KBS`, `CafeF RSS` status and response time in ms), **`THE AGENT`**, and **`THIS COMPUTER`** (terminal geometry `120×32` and theme):
-
-![Records Health diagnostics showing local data checks, public feed response times, and terminal status](images/records-health.png)
-
 ### Warning & status recovery (`Message → Meaning → Limitation → Next step`)
 
 | Message / Warning | Meaning | What it cannot prove / Limitation | Next step (what resolves it) |
@@ -125,9 +111,7 @@ This FPT example includes attached Research. Only the account name is hidden. Pr
 
 - **Theme:** Switch between **Light**, **Dark**, or **Auto-detect** terminal background and choose **Standard**, **Vietnam board** (ceiling purple / floor cyan / reference amber), or **Colour-blind safe** palettes:
 
-![Records Theme picker choosing terminal background and directional color palette](images/records-theme.png)
-
-- **About** — Under **Your data**, check what stays on this computer and what comes from public feeds. Some [model shortcuts](safety-and-data.md#shortcuts-that-can-send-immediately) can send immediately. For example, an authorized Auto paper session can make scheduled calls within its limits. Press `m` to inspect requests and costs in **Model log** or `d` to open the data folder.
+- **About** — Under **Your data**, check what stays on this computer and what comes from public feeds. Some [model shortcuts](ai-consent.md#know-when-m-can-charge-you) can send immediately. For example, an authorized Auto paper session can make scheduled calls within its limits. Press `m` to inspect requests and costs in **Model log** or `d` to open the data folder.
 - **Documents and help** — Select Terms, Third-party notices, Support or Security and press `Enter` to read it. Press `x` to save a bug report with version, terminal size and Health information. It excludes account data.
 
 ![Records About screen summarizing local data boundaries, legal documents, and bug-report export](images/records-about.png)

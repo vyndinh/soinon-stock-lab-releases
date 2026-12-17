@@ -1,26 +1,26 @@
 # Your first paper trade · Follow 100 FPT shares
 
-[User guide](README.md) · [First 15 minutes](rc12-start.md) · [Paper reference](rc12-paper.md)
+[User guide](README.md) · [First 15 minutes](getting-started.md) · [Paper reference](paper.md)
 
 A paper trade is a rehearsal with simulated money. Nothing goes to a broker. Follow the screenshots to finish the whole exercise now, even when the market is closed. No AI or API key is required.
 
-**All ten screens follow one RC12 practice account, DEMO_01.** The example uses simulated quotes from Monday 16 November to Wednesday 18 November 2026. These are teaching prices. Your quotes, dates, fees and results can differ. The live paper screen follows market time and won't fast-forward. If the example prices don't fit your quote, follow along here without placing anything.
+**All ten screens follow one practice account, DEMO_01.** The example uses simulated quotes from Monday 16 November to Wednesday 18 November 2026. These are teaching prices. Your quotes, dates, fees and results can differ. The live paper screen follows market time and won't fast-forward. If the example prices don't fit your quote, follow along here without placing anything.
 
 ## 1. Start with an empty account
 
 Press `F3` then `5` for Paper. On a fresh setup, keep the example starting balance of 500,000,000 ₫ and the prompt to include a stop-loss. Read the limits and costs. Press `Enter` to create the practice account.
 
-![First-run form with DEMO_01, 500 million đồng and the stop-loss prompt enabled](images/rc12/first-account.png)
+![First-run form with DEMO_01, 500 million đồng and the stop-loss prompt enabled](images/first-paper-trade/first-account.png)
 
 Already have an account? Use `:accounts` to check which one is active. Press `n` there to make a separate account with an unused name if you want to practise from scratch. Leave your existing history intact.
 
 On **0 Overview**, check the name, cash and number of positions. A position is a stock you hold. With no holdings or open orders, all 500 million đồng is available.
 
-![DEMO_01 Overview showing the opening balance and zero positions](images/rc12/first-cash.png)
+![DEMO_01 Overview showing the opening balance and zero positions](images/first-paper-trade/first-cash.png)
 
 ## 2. Read the buy ticket
 
-Return to Board with `F3` then `2`. Select FPT in the [watchlist](rc12-start.md) and press uppercase `B`. Check that the header says **BUY FPT** and shows the right paper account. Use `↑/↓` to move through fields.
+Return to Board with `F3` then `2`. Select FPT in the [watchlist](getting-started.md) and press uppercase `B`. Check that the header says **BUY FPT** and shows the right paper account. Use `↑/↓` to move through fields.
 
 | Field | Example | Meaning |
 | --- | --- | --- |
@@ -31,9 +31,9 @@ Return to Board with `F3` then `2`. Select FPT in the [watchlist](rc12-start.md)
 | Target | 46 | Offer the shares for sale at 46.00 or better after settlement. |
 | After it settles | Place the stop and target for me | Create two linked exits for the same 100 shares. |
 
-![Buy ticket for 100 FPT with a 43.00 offer, 41.00 stop and 46.00 target](images/rc12/first-edit.png)
+![Buy ticket for 100 FPT with a 43.00 offer, 41.00 stop and 46.00 target](images/first-paper-trade/first-edit.png)
 
-**Watch the units.** This ticket shows prices in thousands of đồng. The separate [Plan a Trade calculator](rc12-paper.md) takes whole đồng. A stop of `41` here means `41000` in the calculator.
+**Watch the units.** This ticket shows prices in thousands of đồng. The separate [Plan a Trade calculator](paper.md) takes whole đồng. A stop of `41` here means `41000` in the calculator.
 
 ## 3. Check the cost before confirming
 
@@ -43,7 +43,7 @@ Move to **Review order** and press `Enter`. Nothing has been placed yet. Check t
 - The example buy fee is 0.15% × 4,300,000 ₫ = 6,450 ₫.
 - Total cost is **4,306,450 ₫**, leaving **495,693,550 ₫**.
 
-![Review showing the buy cost, remaining cash and warning about the unprotected period](images/rc12/first-check.png)
+![Review showing the buy cost, remaining cash and warning about the unprotected period](images/first-paper-trade/first-check.png)
 
 The warning matters. The shares cannot be sold before settlement, so the stop cannot protect them during that wait. Even once active, a stop needs a buyer. A fill may happen below the stop price or may not happen at all.
 
@@ -53,31 +53,31 @@ Use `Esc` to edit. **When the footer says Enter place paper order, pressing `Ent
 
 A fill (*khớp lệnh*) records how many shares actually traded and at what price. Here order **#0001** filled all 100 shares at 43.00. If your order is waiting or only partly filled, check **2 Orders** before doing anything else. Submitting another buy could double the intended quantity.
 
-![Buy receipt showing 100 FPT filled and the Wednesday settlement time](images/rc12/first-buy.png)
+![Buy receipt showing 100 FPT filled and the Wednesday settlement time](images/first-paper-trade/first-buy.png)
 
 Press `Enter` on the receipt to open Positions, or return to Paper → **1 Positions**. Read **QTY** and **CAN SELL** separately. Monday's purchase appears immediately, but zero shares are ready to sell. This example has no saved closing price. The dashes and incomplete valuation do not mean the shares are worthless.
 
-![Positions showing 100 FPT held, zero sellable and a Wednesday settlement date](images/rc12/first-position.png)
+![Positions showing 100 FPT held, zero sellable and a Wednesday settlement date](images/first-paper-trade/first-position.png)
 
 ## 5. Follow the exit through settlement
 
-In this example, **T** is Monday, the trade date. Tuesday is the first trading session after purchase. Wednesday is the second, **T+2**. RC12 shows settlement at 13:00 Vietnam time on Wednesday. Use the date in your receipt because non-trading days can change the wait.
+In this example, **T** is Monday, the trade date. Tuesday is the first trading session after purchase. Wednesday is the second, **T+2**. The receipt shows settlement at 13:00 Vietnam time on Wednesday. Use the date in your receipt because non-trading days can change the wait.
 
 Open **2 Orders**. At 13:42 on Wednesday the paper engine has activated the stop **#0002** and target **#0003**. The two rows refer to the same 100 shares. There is no need to submit another sale.
 
-![Orders after settlement with a 41.00 stop and 46.00 sell limit both open](images/rc12/first-armed.png)
+![Orders after settlement with a 41.00 stop and 46.00 sell limit both open](images/first-paper-trade/first-armed.png)
 
 At 13:43 a simulated buyer offers 46.00 for all 100 shares. The target fills and the linked stop is canceled. The header now counts **two filled orders** (one buy and one sale), **one canceled** and **zero open**.
 
-![Completed target sale and automatically canceled stop in Orders](images/rc12/first-sale.png)
+![Completed target sale and automatically canceled stop in Orders](images/first-paper-trade/first-sale.png)
 
-RC12 checks paper orders only while the app is running. It does not replay price moves that happened while it was closed. Reaching a displayed price alone does not guarantee enough buyers for your shares.
+The app checks paper orders only while the app is running. It does not replay price moves that happened while it was closed. Reaching a displayed price alone does not guarantee enough buyers for your shares.
 
 ## 6. Explain the result in your own words
 
 Open **4 Performance**. The trade is closed, even though this account has too few saved daily snapshots to draw its equity history. A completed trade has its own record of fills.
 
-![Performance showing one closed FPT trade, a net gain of 282,050 đồng and no complete daily snapshots](images/rc12/first-net.png)
+![Performance showing one closed FPT trade, a net gain of 282,050 đồng and no complete daily snapshots](images/first-paper-trade/first-net.png)
 
 Why didn't the account earn the full 300,000 ₫ price difference?
 
@@ -92,7 +92,7 @@ Why didn't the account earn the full 300,000 ₫ price difference?
 
 Select FPT and press `Enter` to open Trade Review. Compare the planned levels on the left with the recorded fills. The review can show the fills even when a chart is unavailable.
 
-![Trade Review linking the Monday purchase to the Wednesday target sale, with the original stop and both fill prices](images/rc12/first-review.png)
+![Trade Review linking the Monday purchase to the Wednesday target sale, with the original stop and both fill prices](images/first-paper-trade/first-review.png)
 
 The **+6.6%** is the return on this trade. It does not describe the whole 500 million đồng account. **1 R** here is the original price risk before costs, (43,000 − 41,000) × 100 = 200,000 ₫. Dividing the net result by 200,000 gives **+1.4 R** rounded. The ticket's earlier 1.3× estimate uses the loss including costs if the stop fills exactly at 41.00. That loss would be 216,700 ₫.
 
@@ -105,4 +105,4 @@ They were two alternative ways out of one position. Once the target sold all 100
 
 </details>
 
-One profitable example cannot show whether a strategy works. [Learn how to read performance across trades](rc12-review.md) or [explore other order outcomes](rc12-paper.md).
+One profitable example cannot show whether a strategy works. [Learn how to read performance across trades](performance.md) or [explore other order outcomes](paper.md).

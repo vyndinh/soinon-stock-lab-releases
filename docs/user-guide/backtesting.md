@@ -1,12 +1,12 @@
 # Backtesting theory & how `vnt` tests rules
 
-> **RC9 and RC10 walkthrough.** See the RC12 screens for [Strategy Preview and Lab](rc12-strategy.md).
+[User guide](README.md) · [Glossary](stock-terms.md) · [Safety and permissions](safety-and-data.md)
 
 Before committing paper cash — let alone real money — to any indicator rule, a trader asks an objective question: **"If I had followed this exact rule mechanically over saved history, with Vietnam's real market friction turned on, what would actually have happened?"**
 
 This guide explains **the theory behind honest backtesting**, **why naive backtests mislead beginners**, **how `vnt`'s engine simulates Vietnam trades step by step**, and **how to read every metric without fooling yourself**.
 
-*(To launch runs interactively inside the app, see [6 · Lab — Backtest](lab.md#2-backtest-would-a-rule-have-worked) and [3 · Stock — Backtest preview](stock.md#6-backtest-preview).)*
+*(To launch runs interactively inside the app, see [6 · Lab — Backtest](lab.md#2-backtest-would-a-rule-have-worked) and [3 · Stock — Backtest preview](stock.md#backtest-preview).)*
 
 ---
 
@@ -78,7 +78,7 @@ No single indicator works in every market condition. Knowing **when each rule th
 - **Return (`Total return MTM` vs `Realized Net`):** Net `%` profit/loss after fees, sell tax, and slippage. **MTM** marks any open position at the final bar's close; **Realized** counts only closed trades.
 - **Holding (`Buy & hold`) & Difference (`Alpha`):** Holding measures the return of buying once at the first tradable post-warmup open and holding until the end; **Difference (`Alpha`)** equals **`strategy return − holding return`**, measured in **percentage points (`pts`)** (`+` means the strategy beat holding; `−` means it trailed).
   - *Example from the `FPT` Run screenshot above (`Thu 09 Oct 2025 to Thu 12 Nov`):* `MA cross 20/50` lost **`-9.2%`** while Holding `FPT` lost **`-7.0%`**, giving **`-2.2 pts`** (`-9.2 - (-7.0) = -2.2 pts`). Even though its worst drop was larger (`-12.1%` vs `-9.1%`), it spent `46%` of days in the market across `4` losing trades (`0` above zero; `costs 2.0% of capital`).
-  - *Separate `Compare` (`100-sh account`) example below (`Wed 01 Jan 2025 to Tue 14 Jul`):* Note this independent synthetic fixture covers an earlier date range and explicit `100-sh` account rules (`100 M ₫`, `risk 2%`, `T+2 settled`), so do not read it as a unit-vs-account comparison over October–November above. On this `Jan–Jul` window, `MA cross 20/50` lost **`-8.8%`** (**`-1.8 pts`** vs `-7.0%` holding) and `RSI under 30, exit over 70` lost **`-12.6%`** (**`-5.5 pts`**), while `20-day breakout` and `Bollinger reversion` did not trigger any trades (`T+2 settled` skipped `0` buys). Contrast that with [Stock → Backtest](stock.md#6-backtest-preview), where over May–October `MA cross 20/50` lost `-2.4%` vs Holding `-2.7%` (**`+0.4 pts`** — still `0` winning trades, just sitting in cash safely!).
+  - *Separate `Compare` (`100-sh account`) example below (`Wed 01 Jan 2025 to Tue 14 Jul`):* Note this independent synthetic fixture covers an earlier date range and explicit `100-sh` account rules (`100 M ₫`, `risk 2%`, `T+2 settled`), so do not read it as a unit-vs-account comparison over October–November above. On this `Jan–Jul` window, `MA cross 20/50` lost **`-8.8%`** (**`-1.8 pts`** vs `-7.0%` holding) and `RSI under 30, exit over 70` lost **`-12.6%`** (**`-5.5 pts`**), while `20-day breakout` and `Bollinger reversion` did not trigger any trades (`T+2 settled` skipped `0` buys). Contrast that with [Stock → Backtest](stock.md#backtest-preview), where over May–October `MA cross 20/50` lost `-2.4%` vs Holding `-2.7%` (**`+0.4 pts`** — still `0` winning trades, just sitting in cash safely!).
 
 ![Backtest Compare showing four rules against holding FPT, with each rule below the 30-trade threshold for judging results](images/lab-backtest-compare.png)
 
@@ -107,7 +107,7 @@ Passing `Enough? yes` (`>= 30` trades) or seeing a positive confidence interval 
 
 ---
 
-## 6. Shared-Cash Portfolio Pool Backtests & Idea Check (`v0.2.0-rc.9`)
+## 6. Shared-Cash Portfolio Pool Backtests & Idea Check
 
 - **What it means:** Testing one ticker at a time hides **capital contention**: signals cluster together in rallies, competing for the same cash and position slots while **`T+2 13:00` settlement** holds sale proceeds (`receivables`) between exits and re-entries.
 - **Why it matters:** A strategy that looked great across 30 separate single-stock backtests behaves very differently when all 30 stocks share one finite pool of cash.

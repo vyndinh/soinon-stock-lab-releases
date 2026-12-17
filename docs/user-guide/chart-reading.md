@@ -1,6 +1,6 @@
 # Reading charts & technical analysis (Beginner guide)
 
-> **RC9 and RC10 walkthrough.** See the RC12 screens for [stock research](rc12-research.md).
+[User guide](README.md) · [Glossary](stock-terms.md) · [Safety and permissions](safety-and-data.md)
 
 If you have never read a stock chart before, candlesticks, moving averages, volume bars, and acronyms like `MA20`, `RSI14`, `MACD`, `OBV`, `ADX14`, and `ATR14` can look intimidating. This guide teaches the **core technical analysis theory behind `vnt`'s charts and scorecards** in plain English, with visual mental models, market-regime rules, and common beginner traps to avoid.
 
@@ -48,11 +48,11 @@ Low 1      --'                                '--    /        Low 2 (lower low)
 - **Role Reversal:** Once price breaks cleanly *above* an old resistance ceiling on heavy volume, buyers who missed the breakout often step in on a pullback to that same price — turning **old resistance into new support**. The reverse happens when major support breaks down.
 - **False Breakouts ("Bull Traps"):** Price pokes briefly above resistance on weak volume, lures impatient buyers in, then snaps right back below the line by the close. Waiting for a **strong daily close** backed by volume helps filter traps.
 
-> **Newbie tip for stops:** Never place your stop-loss *directly on* an obvious round support number (like `60.00`), because market noise frequently sweeps just a tick below round levels before bouncing. Tuck stops slightly *under* support and beyond normal daily noise (`ATR14`).
+> **Practice check** — A price can move through a support zone. Even an active stop needs an available buyer. [Follow a simulated exit](first-paper-trade.md) before interpreting the line on a chart.
 
-![Stock Chart showing daily candlesticks, MA20 and MA50 lines, personal saved levels, and stop/target reference](images/stock-chart.png)
+![FPT daily candles with the last price, moving averages and a saved stop](images/stock/stock-chart.png)
 
-In `vnt`'s **`GEX`** chart above, you can visually inspect candlesticks against current price (**`27.40 last`**), **`25.00 your cost`**, **`26.80 your stop`**, **`29.60 resistance`**, **`31.00 target`**, and **`MA20`** / **`MA50`** on one canvas — save personal levels (`Your level`), and toggle the **Measure** tool to check exact `%` and `vs VN-Index` gains between any two swings:
+On the FPT chart, the last price is **43.00**. Compare it with the 20-session average (**42.91**), the 50-session average (**41.83**) and the saved stop (**41.00**). These lines help you compare prices over time. Use Measure to compare a move with the VN-Index over the same dates.
 
 ![Chart Measure tool comparing swing percentage return and VN-Index relative change between two bars](images/stock-chart-measure.png)
 
@@ -171,7 +171,7 @@ Measures the gap between the fast/slow trend difference (`12/26 EMA`) and its 9-
 - **Crosses from negative to positive:** Early momentum shift ahead of slower `MA20/MA50` crosses.
 - `vnt` treats tiny readings inside `±0.005` as **neutral (`0`)** to prevent noisy score flips.
 
-![Stock Chart cycling lower indicator panes such as RSI14, MACD histogram, and vs VN-Index](images/stock-chart-lower-pane.png)
+![Stock Chart cycling lower indicator panes such as RSI14, MACD histogram, and vs VN-Index](images/stock/stock-chart-lower-pane.png)
 
 ### `Stochastic Oscillator`
 Compares where today's close sits inside the 14-day High–Low range (`0–100`), useful for spotting short-term swings inside sideways ranges (available on the Market board lower pane and Chart study).
@@ -247,7 +247,7 @@ Whenever you inspect a stock in **`3 · Stock`**, answer these five questions in
 4. **Is momentum healthy or stretched?** Avoid combining 3 oscillators that measure the exact same thing (`RSI` + `Stochastic` + `MACD` = **indicator redundancy**). Pick **one factor per category**: Trend + Level + Volume + Momentum.
 5. **Where am I wrong, and does math favor me?** Place your **Stop-loss** slightly *under* support and at least **`1.0×–1.5× ATR14`** away, verify reward is **`>= 1.5R–2R`**, size shares from **`0.5%–1%` account risk**, and remember **`T+2 13:00` settlement** locks new buys for two trading days!
 
-### Curing hindsight bias: Blind Chart Study, Regime Packs & Idea Check (`v0.2.0-rc.9`)
+### Curing hindsight bias: Blind Chart Study, Regime Packs & Idea Check
 Static charts fool every beginner because the right half of the chart already shows who won. In **`6 · Lab`**, you can train your eye without peeking:
 - **Regime Packs (`Lab → Chart study → Regime packs`):** Drills `5` blind windows (`Stock A–E`, 60 visible bars + 20 hidden bars) grouped strictly on pre-reveal bars `0..59` (**`Uptrend`**, **`Downtrend`**, or **`Sideways`**) across `VN30`, `VN100`, or your saved history—so you practice matching strategy to regime before seeing the ticker or date.
 
@@ -270,7 +270,7 @@ In a separate completed study, the marked return began on day 12 and its result 
 ### Treating grades as descriptions, never predictions
 `vnt`'s 7-factor Grade (`A+` to `D`) simply adds 7 transparent daily checks. Verify how grades performed on your own saved history using **Lab → Grade check** and practise reading charts blind in **Lab → Chart study** before risking real convictions.
 
-![Why this grade inside Stock Technicals showing the 7 weighted factor scores, exact flip thresholds, and 20-session grade history](images/stock-why-grade.png)
+![Why this grade inside Stock Technicals showing the 7 weighted factor scores, exact flip thresholds, and 20-session grade history](images/stock/stock-why-grade.png)
 
 ### How `vnt` computes the 7-Factor Grade (`A+` to `D`)
 

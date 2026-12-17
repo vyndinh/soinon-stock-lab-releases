@@ -7,13 +7,13 @@ is granted here.
 
 [Download RC12](https://github.com/vyndinh/soinon-stock-lab-releases/releases/tag/v0.2.0-rc.12), an unsigned prerelease for limited testing.
 Verify your archive against `checksums.txt` on the release page.
-**Upgrading from RC9 or RC10?** [Back up your database before opening RC12](docs/user-guide/rc12.md#before-upgrading).
+**Upgrading from RC9 or RC10?** [Back up your database before opening RC12](docs/user-guide/upgrades/rc12.md#before-upgrading).
 The upgrade changes the database from schema 79 to 80.
 
-Read the [RC12 guide](docs/user-guide/rc12.md) for Strategy preview, paper trading,
-[AI spending limits and repeat approvals](docs/user-guide/rc12.md#free-evidence-and-paid-requests).
-New here? Try [your first 15 minutes](docs/user-guide/rc12-start.md) and [your first paper trade](docs/user-guide/rc12-first-trade.md).
-The [illustrated user guide](docs/user-guide/README.md) starts with RC12 and keeps separate walkthroughs for RC9 and RC10.
+Read the [RC12 guide](docs/user-guide/upgrades/rc12.md) for Strategy preview, paper trading,
+[AI spending limits and repeat approvals](docs/user-guide/safety-and-data.md#free-evidence-and-paid-requests).
+New here? Try [your first 15 minutes](docs/user-guide/getting-started.md) and [your first paper trade](docs/user-guide/first-paper-trade.md).
+The [illustrated user guide](docs/user-guide/README.md) covers the current version and links to archived walkthroughs.
 Run `vnt version` before using model features. Some [RC9 and RC10 shortcuts](docs/user-guide/safety-and-data.md#shortcuts-that-can-send-immediately)
 can send a paid request immediately.
 

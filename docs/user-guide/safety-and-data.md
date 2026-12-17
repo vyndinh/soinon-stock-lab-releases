@@ -1,6 +1,6 @@
 # Safety and your data
 
-> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#free-evidence-and-paid-requests).
+[User guide](README.md) · [AI approval screens](ai-consent.md)
 
 ## Paper only
 
@@ -62,6 +62,8 @@ guided practice, paper trading and the Go-rule agent need **no key and
 cost nothing**. With a model configured, even a simulated trade or
 practice session can incur provider charges.
 
+For the current version, [read the approval screens](ai-consent.md) and [check the spending limits](#check-spending-limits-before-sending).
+
 ### Shortcuts that can send immediately
 
 In **RC9 and RC10**, these actions can start a paid request without a
@@ -72,36 +74,113 @@ separate cost prompt. Closing a screen after sending can still incur a charge.
 | `M` on Stock → Summary or Technicals, or `:agent explain` | Press `e` on either Stock tab for the local score |
 | `e` in experimental Agent Portfolios with stock analysis loaded | Open Stock → Technicals and use `e` there for free |
 | `e` on a matched [`:scan` row](find.md#scan-and-explain-a-match) | Inspect Scan Results directly, or read saved answers with `:agent history scans`. In Find → Results, `e` is free |
-| `M` in [Agent Decisions](agent.md#3-decisions-needs-you) | Press `g` for a Go decision. Any proposed order still needs your approval |
+| `M` in [Agent Decisions](agent.md#inspect-a-pending-decision) | Press `g` for a Go decision. Any proposed order still needs your approval |
 
-### Requests with a review
+## Free evidence and paid requests
 
-| Feature | How to confirm |
-|---|---|
-| [Find → Describe](find.md#privacy-consent--numeric-verification) | `y` sends once by default. Choosing **don't ask again for Find** lets subsequent requests send directly until `:find off` |
-| [Research brief](market.md#optional-ai-research-brief-a-paid-per-request) | `a` in Daily briefing or `:brief agent`. Check the data scope, including saved notes and possible portfolio summary. Type `send` and press `Enter` for a new brief |
-| [Ask Again](agent.md#6-model-log) | Reading a saved stock answer is free. `M` there opens a new review. Type `send` and press `Enter` to submit |
-| Trade coach | On a closed trade in Paper → Performance or Review, `M` previews the cost and `y` sends |
-| [Stress-Test and Habit Coach](agent.md#5-pre-trade-stress-test--habit-coach) | `M` in ticket Review or `H` in Paper → 5 Review opens free facts. Inspect inputs with `d`. When offered, `y` sends and `n` skips |
+In the current version, `e` is free in Find → Results, on a matched `:scan` row and on Stock → Summary or Technicals. On a scan match, compare the signals that fired with the selected filters and check how many stocks were evaluated.
 
-Lesson Model Review is disabled in these releases. Reading lessons is free.
-If a review is cut off, enlarge the terminal before confirming. Pasting or
-resizing can leave a typed confirmation in place. Use `Esc` to cancel the
-preview and reopen it if unsure.
+### Check spending limits before sending
 
-### Sessions and runs
+Before generating an answer, the app reserves part of your local budget.
+The table shows the most it can reserve per call.
 
-One confirmation can authorize multiple paid calls.
+| Model | Stock or Scan Explain, coaching or research brief | Agent Practice decision |
+| --- | ---: | ---: |
+| GPT-6.1 or 6.2 Sol | $0.06 | $0.08 |
+| GPT-6.2 or 6.3 Astra | $0.24 | $0.32 |
 
-| Feature | What you authorize |
-|---|---|
-| [Auto paper](agent.md#2-auto-paper) | At Start, type `send` and press `Enter` to authorize up to one call per stock per trading day and eligible paper actions within session limits |
-| [Agent practice](lab.md) | Review the cap and provider terms. Press `y` to create the session, then `R` in the runner to begin decisions |
-| [Daily update](agent.md#7-experimental-daily-update) | Type `send` and press `Enter` for a paid run. A timed-out or disconnected request can be retried once within budget before the deadline |
+For these Sol models, explanations and coaching previously had a $0.05
+ceiling. The research brief ceiling is unchanged. Astra 6.3 is optional.
+Find Describe and Agent Decisions still require GPT-6.1 Sol for model calls.
 
-Check **Agent → Model log** for requests saved in `agent-audit.db`.
-Experimental daily runs use the spend record named in the review.
-External [MCP chat](mcp.md) uses the host's plan and logs.
+**Optional daily limit.** For example, set `VNT_AI_DAILY_LIMIT_USD=1.50`
+before starting the app to allow up to $1.50 of generation spending per
+day. Use the same setting for every launch, including CLI research
+briefs. Use up to six decimal places. Set `0` to block covered calls, or
+leave it unset to keep only the existing safeguards. Restart after changes.
+
+Calls sharing the same `agent-audit.db` share the daily total. A reservation
+counts on the day it starts, even across restarts. Known usage replaces the
+reserved amount. If usage is unknown after dispatch, the full reservation
+counts. A new day starts at midnight in Vietnam. For example, with $0.05
+left, a request that needs a $0.06 reservation cannot generate an answer,
+even if you previously approved the workflow for this session.
+
+Practice, Forward and stress runs have separate budgets. Remote counting
+fees are outside the generation limit. Provider prices and charges can
+differ from the app’s local estimates.
+
+### First request and repeat shortcuts
+
+**Ask every time** is the default. Older Find approvals do not carry over.
+Check the provider, model and shared data, even if no estimate appears.
+Remote token counting can send data to the provider before generation and
+may have an unknown fee. With **Ask every time**, press `y` to send once
+or `Esc` to cancel.
+
+If offered, use `←` or `→` to select **This session** for one workflow.
+Only `y` (**send & remember**) confirms it. **When the paid reminder is
+visible, the repeat actions below can send immediately and incur charges.**
+
+| Workflow | Open the first review | Paid shortcut with session approval |
+| --- | --- | --- |
+| Find Describe | Enter your request in Describe and press `Enter` | Press `Enter` in Describe or submit an exact typed `:find REQUEST`. Suggestions and clipped requests still need review |
+| Stock Explain | Press `M` on Stock → Summary or Technicals | Press `M` on Technicals. Summary still opens review |
+| Scan Explain | On a matched `:scan` row, press `e` for the free explanation, then `M` | Press `M` inside the local explanation |
+| Trade Coach | Press `M` on a closed trade in Paper → Performance or Review | Press `M` in an open Trade Review for the same paper account. The trade list still opens review |
+
+Quitting ends session approval. Changes to the model or approved terms
+require a fresh review. Unknown counting fees, unavailable approval status
+or a reminder that cannot fit on screen also require review. Session approval
+never authorizes paper orders, other workflows or scheduled runs.
+
+**To restore review**, open `:agent cost`, select a workflow with `←` or `→`
+and press `Enter`. Press `R` to reset all four, or use `:find off` for Find
+alone. If saving a reset fails, shortcuts stop in this session but other
+sessions may still send. Press `R` to retry the full reset. Requests already
+sent may still cost money.
+
+### Other paid requests
+
+| Workflow | Review first | Authorize a paid request |
+| --- | --- | --- |
+| Agent Decisions | Press `M` to review the model and shared data | `y` allows one call if needed. Approve any proposed paper order separately |
+| Daily briefing | Press `a` or enter `:brief agent`. Check for notes and a portfolio summary | Type `send` and press `Enter` |
+| Stress-test or Habit Coach | Press `M` in Paper Order Review or `H` in Paper → Review for free facts. Inspect inputs with `d` | With the full preview visible, `y` sends once and `n` skips |
+| Ask Again | Press `M` on a saved stock answer and compare the latest inputs | Type `send` and press `Enter`. The original stays saved |
+
+With analysis loaded, `:agent explain` and `e` in experimental Agent Portfolios open the Stock review. Lesson Model Review is disabled. Reading saved stock and scan answers is free. Press `u` on a saved row or answer to rate it locally, then `Enter` to save or `Esc` to cancel.
+
+## Sessions and retries
+
+Simulated trades can involve real AI charges. One confirmation can cover multiple requests.
+
+- **Auto paper with a model** — Check automatic order permissions and request limits. Type `send` and press `Enter` to start.
+- **Agent Practice with a model** — Read to the end of the preview. Press `y` to create the session, then `R` in the runner to start decisions.
+- **Daily Run** — In experimental Agent Portfolios (`vnt tui --experiment`), press `U` on a writable dashboard. Check the session range, deadline and spend record. Scroll to the end of the paid review, type `send` and press `Enter`. Each eligible session can make a request. A timeout or lost connection can trigger one retry before the deadline if the budget allows. **Both attempts can count toward spend.** Press `d` on the dashboard for spending details. Manage → Recover reads the record offline. A later paid run can still send a pending retry.
+
+### Scheduled Forward runs (experimental)
+
+Run `vnt forward authorize --help` for the separate approval process for
+a matched Sol v2/v3 pair. Preview the pair with the original shared spend
+file. Check the provider, shared data, spending limit and dates (up to five
+trading sessions). Include `--retry` in both preview and approval only if
+you accept one paid retry per decision after a timeout or connection failure.
+Confirm the exact preview with `--approve DIGEST`. Approval replaces the
+previous grant for that spend file and does not install a job.
+
+**To stop future scheduled requests**, run
+`vnt forward authorize --spend FILE --withdraw` with the original spend
+file, even from another terminal during a run. This also blocks a pending
+retry or second portfolio request. It cannot recall requests already sent
+or stop manual commands. Disable installed jobs separately.
+
+**During recovery**, keep jobs disabled. Keep `.forward-permit` and
+`.forward-epoch` beside the spend database. Never restore them from backup.
+Restoring both together can revive a withdrawn approval. If either file is
+lost or restored, withdraw first, then preview and approve the pair again
+before resuming.
 
 ### Model setup
 

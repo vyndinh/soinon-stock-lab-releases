@@ -253,7 +253,7 @@ test("links the promoted prerelease to its upgrade guide before first launch", a
   const manifest = validateManifest(JSON.parse(await readFile(new URL("../releases.json", import.meta.url), "utf8")));
   const rc = manifest.tag.match(/-rc\.(\d+)$/)?.[1];
   assert.ok(rc, "Review upgrade guidance when promoting a stable release");
-  const path = `docs/user-guide/rc${rc}.md`;
+  const path = `docs/user-guide/upgrades/rc${rc}.md`;
   const guide = `https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/${path}`;
   const text = await readFile(new URL(`../../${path}`, import.meta.url), "utf8");
   assert.match(text, /^## Before upgrading$/m);

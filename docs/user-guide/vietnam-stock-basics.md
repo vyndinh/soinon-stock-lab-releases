@@ -233,7 +233,7 @@ Vietnamese exchanges publish **real-time and daily foreign investor buying and s
 
 ## Where to go next
 
-**Using RC12?** [Read your first quote](rc12-start.md) and [follow a paper trade through settlement](rc12-first-trade.md). The older chapters below use RC9 and RC10 screens.
+[Read your first quote](getting-started.md) and [follow a paper trade through settlement](first-paper-trade.md).
 
 1. Learn how candlesticks, support/resistance zones, moving averages, RSI, MACD, and `ATR14` work in [Reading charts & technical analysis](chart-reading.md).
 2. Learn how to size positions safely (`0.5%–1%` equity risk) in [Risk management & position sizing](risk-management.md).
