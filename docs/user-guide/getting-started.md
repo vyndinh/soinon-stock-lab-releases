@@ -1,5 +1,7 @@
 # Getting started
 
+> **Using RC12?** [Start with the current first-launch screens](rc12-start.md).
+
 > **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#before-upgrading). See the RC12 screens for [Today and Board](rc12-market.md).
 
 This chapter introduces Soinon Stock Lab (`vnt`): how every screen is organized, how Vietnamese prices and volumes are written, how the eight workspaces fit together, and how the app helps newcomers safely explore without accidentally placing orders or spending money.

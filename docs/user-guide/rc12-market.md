@@ -4,6 +4,8 @@
 
 *RC12 · Independent offline examples. Orders use simulated money.*
 
+First launch? [Start with the guided tour](rc12-start.md) to set up your watchlist and price history.
+
 ## Find your way around
 
 Press `F3` and choose a workspace with `1–8`, or type a stock code and press `Enter`. Use `0` for Get Started or `?` for Help. From Today, select an item and press `Enter` to review it. Press `2` to open the Board.
@@ -15,6 +17,16 @@ Press `F3` and choose a workspace with `1–8`, or type a stock code and press `
 ## Read a quote in context
 
 Use `↑/↓` to select a stock and `Tab` to change panels. Check the market status and quote time before reading the change. A quote of 9.63 in thousands of đồng means 9,630 ₫ per share.
+
+Read the selected DIG row from left to right. The app shows the day's price move separately from the return on shares already held.
+
+| What you see | How to read it |
+| --- | --- |
+| DIG · B+ ↑ | DIG is the stock code. The grade rose from B at the last review. The arrow describes the grade. |
+| Last 9.63 | The last trade was at 9,630 ₫ per share. CLOSED means this is a past price. |
+| Change −0.15 · −1.5% | The stock is down about 150 ₫ per share from its reference price. |
+| Volume 4.6M | About 4.6 million shares changed hands. |
+| Held 1,000 · cost 9.20 · +4.7% | The sample account paid about 9,200 ₫ per share. The last price is still above that cost even though the stock fell today. |
 
 ![Board with a watchlist and the selected quote](images/rc12/market-board.png)
 

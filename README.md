@@ -12,6 +12,7 @@ The upgrade changes the database from schema 79 to 80.
 
 Read the [RC12 guide](docs/user-guide/rc12.md) for Strategy preview, paper trading,
 [AI spending limits and repeat approvals](docs/user-guide/rc12.md#free-evidence-and-paid-requests).
+New here? Try [your first 15 minutes](docs/user-guide/rc12-start.md) and [your first paper trade](docs/user-guide/rc12-first-trade.md).
 The [illustrated user guide](docs/user-guide/README.md) starts with RC12 and keeps separate walkthroughs for RC9 and RC10.
 Run `vnt version` before using model features. Some [RC9 and RC10 shortcuts](docs/user-guide/safety-and-data.md#shortcuts-that-can-send-immediately)
 can send a paid request immediately.

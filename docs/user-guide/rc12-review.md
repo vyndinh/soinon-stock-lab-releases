@@ -6,7 +6,11 @@
 
 ## Read the two totals separately
 
+New to the numbers? [Trace one trade through fees and tax](rc12-first-trade.md) first. **Equity** is the value of the account, including holdings. **Realized** means a trade has closed. A gain on a stock you still own is **unrealized**.
+
 Open **4 Performance** in the portfolio. The upper section tracks sampled account equity. The six closed trades below it net −4,460,000 ₫ after fees and tax. These figures can cover different periods. Check gaps before comparing with the index. SESS counts trading sessions.
+
+**How can four winners and two losers add up to a loss?** Four gains averaging 463,500 ₫ make 1,854,000 ₫. Two losses averaging 3,157,000 ₫ cost 6,314,000 ₫. The difference is **−4,460,000 ₫**. Count the size of each outcome as well as how often it happened.
 
 ![Account A equity and six closed trades](images/rc12/performance-summary.png)
 

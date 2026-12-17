@@ -6,13 +6,15 @@
 
 ## Inspect a pending decision
 
-Open Agent and check the account and session state. In Decisions, select a proposal and press `e` for evidence or `A` to review. Check quantity, price and expiry before deciding whether to approve it.
+An Agent proposal is a suggested paper action. An active Auto paper session can act within its limits. If you only want to learn the screens, leave setup without starting a session.
+
+Press `F3` then `7` for Agent and check the account and session state. In Decisions, select a proposal and press `e` for evidence or `A` to review. Check quantity, price and expiry before deciding whether to approve it.
 
 ![Agent Home with a running Go rule session](images/rc12/agent-home.png)
 
 ![Proposed FPT buy awaiting review](images/rc12/agent-decisions.png)
 
-Requests from an external MCP host appear under Needs You. Check each request separately, even when two involve the same stock. The examples below differ in price and protective levels.
+MCP is a way for an external chat tool to communicate with Soinon. Requests from that tool appear under Needs You. Check each request separately, even when two involve the same stock. The examples below differ in price and protective levels.
 
 ![Two pending FPT requests from chat](images/rc12/mcp-needs-you.png)
 
@@ -30,7 +32,7 @@ Open a lesson with `l` from Decisions. Compare what was known at decision time w
 
 ## Manage local files
 
-Open Records. Check Health for warnings and use `b` for a backup. Follow the [upgrade procedure](rc12.md#before-upgrading) to verify a backup before migrating.
+Press `F3` then `8` for Records. A backup helps you recover your data. An export is a file for reading or sharing and cannot replace a backup. Check Health for warnings and use `b` for a backup. Follow the [upgrade procedure](rc12.md#before-upgrading) to verify a backup before migrating.
 
 ![Records destinations and backup shortcut](images/rc12/records-home.png)
 

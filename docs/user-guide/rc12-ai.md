@@ -4,6 +4,8 @@
 
 *RC12 · Independent offline examples. Orders use simulated money.*
 
+For a free route, use Find → Ideas, or press `e` on Stock → Summary for local evidence. You can skip AI entirely. A paid request means the app sends information to a model provider that may bill your account.
+
 ## Start with a single request
 
 Check `vnt version` and [review the spending limits and older-version warnings](rc12.md). The examples here use offline data. A configured provider can charge you for a real request.

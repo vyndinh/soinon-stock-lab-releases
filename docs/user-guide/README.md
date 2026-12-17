@@ -1,8 +1,22 @@
 # Soinon Stock Lab user guide
 
-**Soinon Stock Lab (`vnt`)** is a local-first desktop terminal workbench for following Vietnamese stocks on **HOSE**, **HNX**, and **UPCoM**, learning how to read charts honestly, practising trades with simulated paper money, and testing rules on historical data. The main records stay in a local SQLite file. Public market feeds use the network, and optional model calls or external MCP hosts can send the data needed for those requests outside the app. Market data needs **no brokerage account or API key**.
+Use Soinon Stock Lab (`vnt`) to follow Vietnamese stocks and practise with simulated money. You can start without a brokerage account, an API key or any paid AI requests. **No order goes to a real broker.**
 
-> **Research and practice software only.** Every order in Soinon Stock Lab is a local paper simulation. Nothing ever reaches a real broker, and the app never gives investment, financial, or tax advice.
+## Start here if you're new
+
+These lessons use **RC12**, an unsigned prerelease for testing. If you already use an older version, [back up before upgrading](rc12.md#before-upgrading). [Older model shortcuts can charge you immediately](safety-and-data.md#shortcuts-that-can-send-immediately).
+
+| I want to… | Start with |
+| --- | --- |
+| Understand what a share is and how Vietnam's market works | [Stock market basics](vietnam-stock-basics.md) · [Look up a term](stock-terms.md) |
+| Open the app and read my first price | [Your first 15 minutes](rc12-start.md) |
+| Practise buying and selling without risking money | [One FPT paper trade from start to finish](rc12-first-trade.md) |
+| See how a strategy picks stocks without live data | [Offline Strategy Preview](rc12-strategy.md) |
+| Know what gets sent and what can cost money | [AI requests and approvals](rc12-ai.md) |
+
+**Suggested first session** — Try the 15-minute tour, then follow the paper trade. You can read the entire trade without waiting for the market to open.
+
+Your main records stay on your device. Live data uses the internet. Optional AI and external chat tools can share information outside the app. [Check privacy and backups](safety-and-data.md). The examples are for learning and do not provide investment or tax advice.
 
 ## RC12 · unsigned prerelease
 
@@ -16,7 +30,7 @@ Run `vnt version` to check your version. [Start with the RC12 guide](rc12.md).
 
 ## RC12 illustrated walkthroughs
 
-These screens show independent offline examples from RC12. Accounts, dates and prices vary between examples. Open an image for a closer look. Expand the compact examples to see the same task at 80×24.
+Use these chapters as a reference after the [first two lessons](#start-here-if-youre-new). They show independent offline examples from RC12. Accounts, dates and prices vary between examples. Open an image for a closer look. Expand the compact examples to see the same task at 80×24.
 
 | Task | What to look for |
 | --- | --- |

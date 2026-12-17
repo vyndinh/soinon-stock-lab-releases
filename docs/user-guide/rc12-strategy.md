@@ -8,6 +8,8 @@
 
 Enter `:strategy` or press `s` on Agent Home. The preview uses synthetic stocks and places no orders. Use `1–4` to change style. In Balanced, 4,000,000 ₫ of the 10,000,000 ₫ starting cash stays in reserve. Two lots cost an estimated 2,003,000 ₫ including fees, leaving 3,997,000 ₫ unused above the reserve.
 
+**Reserve** means money kept aside. A **target** is the amount assigned to a stock before the lot check. The preview tries one lot for each pick. BBB and CCC each use 1,001,500 ₫ of their 3,000,000 ₫ targets. Fit means the lot passes the rules. It says nothing about future profit.
+
 ![Balanced portfolio with two one-lot estimates](images/rc12/strategy.png)
 
 Select a stock and press `Enter` to inspect its rank and target. Use `c` to compare styles or `r` to inspect the cash floor and caps.

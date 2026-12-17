@@ -4,9 +4,13 @@
 
 *RC12 · Independent offline examples. Orders use simulated money.*
 
+For your first attempt, [follow one FPT trade](rc12-first-trade.md). The examples below use different accounts and quotes to explain individual controls.
+
 ## Estimate size without placing an order
 
 Enter `:plan`. In this FPT example, type `88500` for the entry price in đồng. For a 0.15% fee and 0.10% sell tax, enter **0.15** and **0.10**. Entering 15 and 10 would make the rates 100 times larger. Check the suggested lots, buy outlay and estimated loss at the stop.
+
+Here 500 shares at 88,500 ₫ cost 44,250,000 ₫ before fees. Adding the 66,375 ₫ buy fee gives the displayed **44,316,375 ₫ outlay**. The smaller **1,972,500 ₫** is the estimated loss if the stop fills at 84,900 ₫. A worse fill can increase that loss.
 
 ![Trade setup and after-cost sizing for FPT](images/rc12/paper-plan-calc.png)
 
