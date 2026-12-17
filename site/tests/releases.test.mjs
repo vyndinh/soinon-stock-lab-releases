@@ -247,3 +247,26 @@ test("rejects mismatched package names and download destinations", () => {
     assert.throws(() => validateManifest(changed));
   }
 });
+
+test("links the promoted prerelease to its upgrade guide before first launch", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const manifest = validateManifest(JSON.parse(await readFile(new URL("../releases.json", import.meta.url), "utf8")));
+  const rc = manifest.tag.match(/-rc\.(\d+)$/)?.[1];
+  assert.ok(rc, "Review upgrade guidance when promoting a stable release");
+  const path = `docs/user-guide/rc${rc}.md`;
+  const guide = `https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/${path}`;
+  const text = await readFile(new URL(`../../${path}`, import.meta.url), "utf8");
+  assert.match(text, /^## Before upgrading$/m);
+  assert.ok(text.includes(`/releases/tag/${manifest.tag})`));
+
+  const links = html.match(/<p class="release-links">([\s\S]*?)<\/p>/)?.[1];
+  assert.deepEqual([...links.matchAll(/<a [^>]+>([^<]+)<\/a>/g)].map((m) => m[1]),
+    ["Release notes", "Upgrade guide", "checksums.txt"]);
+  assert.ok(links.includes(`href="${guide}">Upgrade guide</a>`));
+  const notice = html.match(/<p class="upgrade-note">([\s\S]*?)<\/p>/)?.[1];
+  assert.match(notice, /Back up your database/);
+  assert.ok(notice.includes(`href="${guide}#before-upgrading">RC${rc} upgrade guide</a>`));
+  const steps = html.match(/<ol class="steps-list">([\s\S]*?)<\/ol>/)?.[1];
+  const upgrade = steps.indexOf(`href="${guide}">RC${rc} upgrade and testing guide</a>`);
+  assert.ok(upgrade >= 0 && upgrade < steps.indexOf("First-launch commands"));
+});
