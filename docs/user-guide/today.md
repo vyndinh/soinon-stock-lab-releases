@@ -1,6 +1,6 @@
 # 1 · Today
 
-> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+> **RC9 and RC10 walkthrough.** For the RC12 candidate, see the [RC12 guide](rc12.md#daily-briefing-and-saved-decisions).
 
 Open Today with `F3` → `1` to check which stocks are near a saved level, how your paper account is doing and whether Agent needs a decision. The page also lists upcoming session breaks and corporate events.
 

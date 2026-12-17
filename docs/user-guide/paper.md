@@ -1,6 +1,6 @@
 # 5 · Paper
 
-> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#paper-orders-and-exports).
+> **RC9 and RC10 walkthrough.** For the RC12 candidate, see the [RC12 guide](rc12.md#paper-orders-and-exports).
 
 **Purpose:** Practise trading stocks with simulated cash under authentic Vietnamese market mechanics — **100-share lots, exchange ticks, `±7%/10%/15%` daily bands, T+2 settlement at `13:00`, broker fees, and sell tax** — plan your stop-loss and target before entering, keep hard risk guards on, and audit your decisions honestly when trades close.
 

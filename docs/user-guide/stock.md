@@ -1,6 +1,6 @@
 # 3 · Stock
 
-> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+> **RC9 and RC10 walkthrough.** For the RC12 candidate, see the [RC12 guide](rc12.md#free-evidence-and-paid-requests).
 
 **Purpose:** Inspect any single stock deeply before you make a decision — checking its technical grade and *exact* flip thresholds, reading daily/weekly/intraday candlestick charts beside your own position and saved levels, inspecting live order-book depth and matched trades, and previewing how four classic rules performed on its history.
 
