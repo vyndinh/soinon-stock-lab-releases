@@ -34,6 +34,7 @@
           <span class="brand-cmd">vnt</span>
         </a>
         <div class="nav-links">
+          <a class="nav-anchor" href="#gallery-heading">Screens</a>
           <a class="nav-anchor" href="#downloads-heading">Download</a>
           <a class="nav-anchor" href="#install-heading">Install</a>
           <span class="status-badge">
@@ -109,76 +110,53 @@
               </div>
               <div class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Workspace preview">
                 <button type="button" class="preview-tab active" role="tab" aria-selected="true" tabindex="0" id="tab-board" aria-controls="panel-board" data-preview-tab="board">Board</button>
-                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-paper" aria-controls="panel-paper" data-preview-tab="paper">Paper Order</button>
-                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-strategy" aria-controls="panel-strategy" data-preview-tab="strategy">Strategy</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-chart" aria-controls="panel-chart" data-preview-tab="chart">Chart</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-paper" aria-controls="panel-paper" data-preview-tab="paper">Portfolio</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-backtest" aria-controls="panel-backtest" data-preview-tab="backtest">Backtest</button>
               </div>
-              <span class="preview-badge">Illustrative sample</span>
+              <button type="button" class="preview-expand-btn" id="hero-expand-btn" title="Expand screenshot">Expand ⤢</button>
             </div>
 
-            <div class="preview-body">
-              <pre class="tui-screen" role="tabpanel" id="panel-board" aria-labelledby="tab-board" data-preview-panel="board"><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 14:18</span>  VNI 1,741.62 <span class="t-dn">▼-0.8%</span>       <span class="t-paper">▌PAPER A</span>
-<span class="t-head">BOARD</span> · prices in 1,000 ₫                    Today  <span class="t-acc">[Board]</span>  F3 Go to
-<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
-<span class="t-head">WATCHLIST · 1/4</span>                     │ <span class="t-head">STOCK — FPT</span>
-  SYM    GRD     LAST    CHG%  VOL  │ LAST   132.50  <span class="t-up">+1.60  +1.2%</span>
-<span class="t-sel">› FPT    B+    132.50   <span class="t-up">+1.2%</span> 3.8M </span> │ GRADE  <span class="t-up">B+</span> <span class="t-dim">(saved close)</span>
-  VCB    A-     91.20   <span class="t-dn">-0.4%</span> 2.1M  │ HELD   300 sh @ 128.00
-  MBB    B      25.40   <span class="t-up">+0.8%</span> 9.8M  │ STOP   124.50 <span class="t-dim">(active)</span>
-  HPG    B-     27.10   <span class="t-dn">-0.7%</span> 6.4M  │ ROOM   <span class="t-warn">FULL</span> · Foreign <span class="t-up">+4.2B</span>
-<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
-<span class="t-head">BOARD</span>  ↑↓ stock  Tab panel  F2 stock  C study  P portfolio  <span class="t-dim">q quit</span></code><code class="compact-screen"><span class="t-head">BOARD</span> · prices in 1,000 ₫
-  SYM    GRD     LAST    CHG%  VOL
-<span class="t-sel">› FPT    B+    132.50   <span class="t-up">+1.2%</span> 3.8M</span>
-  VCB    A-     91.20   <span class="t-dn">-0.4%</span> 2.1M
-  MBB    B      25.40   <span class="t-up">+0.8%</span> 9.8M
-  HPG    B-     27.10   <span class="t-dn">-0.7%</span> 6.4M
+            <div class="preview-stage">
+              <figure class="preview-panel" role="tabpanel" id="panel-board" aria-labelledby="tab-board" data-preview-panel="board" data-gallery-index="0">
+                <button type="button" class="preview-img-btn" data-open-lightbox="0" aria-label="Expand Market Board screenshot">
+                  <img src="./images/market-board.png" alt="Soinon Stock Lab Market Board with watchlist, 1-minute candlestick chart, grade factors, news, and foreign flow">
+                </button>
+                <figcaption class="preview-caption">
+                  <span><strong>Market Board</strong> — Watchlist, 1m candlesticks, grade breakdown, news, and foreign flow.</span>
+                  <a href="#gallery-heading">All 8 screens ↓</a>
+                </figcaption>
+              </figure>
 
-<span class="t-paper">PAPER A</span> · FPT 300 sh @ 128.00
-Stop 124.50 (active)</code></pre>
+              <figure class="preview-panel" role="tabpanel" id="panel-chart" aria-labelledby="tab-chart" data-preview-panel="chart" data-gallery-index="1" hidden>
+                <button type="button" class="preview-img-btn" data-open-lightbox="1" aria-label="Expand Stock Chart screenshot">
+                  <img src="./images/stock-chart.png" alt="Soinon Stock Lab daily candlestick chart with moving averages, target, resistance, stop-loss, and buy markers" loading="lazy">
+                </button>
+                <figcaption class="preview-caption">
+                  <span><strong>Stock Chart</strong> — Daily candlesticks, MA20/MA50, your cost/stop/target lines, and buy markers.</span>
+                  <a href="#gallery-heading">All 8 screens ↓</a>
+                </figcaption>
+              </figure>
 
-              <pre class="tui-screen" role="tabpanel" id="panel-paper" aria-labelledby="tab-paper" data-preview-panel="paper" hidden><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 10:42</span>  VNI 1,748.20 <span class="t-dn">▼-0.4%</span>       <span class="t-paper">▌PAPER A</span>
-<span class="t-head">PAPER ORDER · BUY VCB</span>  ask 62.20          <span class="t-acc">[1 Edit]</span> › 2 Review › 3 Result
-<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
-<span class="t-sel">› Shares    [ 300   ]  lot 100 · r sizes up to 1,300 (pre-fees)    </span>
-  Price     ‹ Limit › [ 62.20 ]     Good for  ‹ Today ›
-  Stop-loss [ 60.30 ] <span class="t-dn">-3.1%</span>         Target    [ 66.00 ] <span class="t-up">+6.1%</span>
+              <figure class="preview-panel" role="tabpanel" id="panel-paper" aria-labelledby="tab-paper" data-preview-panel="paper" data-gallery-index="4" hidden>
+                <button type="button" class="preview-img-btn" data-open-lightbox="4" aria-label="Expand Paper Portfolio screenshot">
+                  <img src="./images/paper-overview.png" alt="Soinon Stock Lab Paper Portfolio overview showing equity, cash reserve, positions, risk gauges, and active stop status" loading="lazy">
+                </button>
+                <figcaption class="preview-caption">
+                  <span><strong>Paper Portfolio</strong> — Reconciled equity, available vs reserved cash, risk gauges, and stop status.</span>
+                  <a href="#gallery-heading">All 8 screens ↓</a>
+                </figcaption>
+              </figure>
 
-<span class="t-head">WHAT HAPPENS</span>
-  Now        BUY 300 VCB at 62.20 · about 18,687,990 ₫ with fees
-  T+2 13:00  shares settle · then SELL stop 60.30 / limit 66.00
-  <span class="t-warn">▲ Until T+2 13:00 nothing protects these shares.</span>
-<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
-<span class="t-head">EDIT</span>  ↑/↓ field  ←/→ change  r size  Enter review  ? keys  <span class="t-dim">Esc back</span></code><code class="compact-screen"><span class="t-head">PAPER ORDER · BUY VCB</span>   <span class="t-acc">[Edit]</span>
-<span class="t-sel">› Shares      300</span>
-  Limit       62.20
-  Stop-loss   60.30  <span class="t-dn">-3.1%</span>
-  Target      66.00  <span class="t-up">+6.1%</span>
-
-With fees     18,687,990 ₫
-<span class="t-warn">Unprotected until settlement
-at T+2 13:00</span></code></pre>
-
-              <pre class="tui-screen" role="tabpanel" id="panel-strategy" aria-labelledby="tab-strategy" data-preview-panel="strategy" hidden><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-dim">○ OFFLINE</span>  Synthetic example            <span class="t-paper">▌READ-ONLY</span>
-<span class="t-head">STRATEGY PREVIEW</span> · <span class="t-acc">Balanced</span> · 10,000,000 ₫ · 40% cash reserve
-<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
-  Budget: 6,000,000 ₫  ·  Reserve: 4,000,000 ₫  ·  Unused: 3,997,000 ₫
-  1 Defensive  <span class="t-acc">[2 Balanced]</span>  3 Growth  4 Equal weight
-
-  STOCK  STATUS     TARGET ₫      EST. 1 LOT     REASON
-<span class="t-sel">› BBB    Selected   3,000,000 ₫   1,001,500 ₫    Top-2 balanced rank</span>
-  CCC    Selected   3,000,000 ₫   1,001,500 ₫    Top-2 balanced rank
-  AAA    <span class="t-dim">Below cut  —             —              Eligible · rank #3</span>
-  <span class="t-dim">Synthetic example only · no orders or paid calls are sent.</span>
-<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
-<span class="t-head">STRATEGY</span>  1-4 switch  Enter explain  c compare  r cash  <span class="t-dim">Esc back</span></code><code class="compact-screen"><span class="t-head">STRATEGY PREVIEW</span> · <span class="t-acc">Balanced</span>
-<span class="t-dim">Synthetic · no orders or AI calls</span>
-Cash                10,000,000 ₫
-Reserve (40%)        4,000,000 ₫
-
-<span class="t-sel">› BBB   1 lot        1,001,500 ₫</span>
-  CCC   1 lot        1,001,500 ₫
-
-Unused budget        3,997,000 ₫</code></pre>
+              <figure class="preview-panel" role="tabpanel" id="panel-backtest" aria-labelledby="tab-backtest" data-preview-panel="backtest" data-gallery-index="6" hidden>
+                <button type="button" class="preview-img-btn" data-open-lightbox="6" aria-label="Expand Lab Backtest screenshot">
+                  <img src="./images/lab-backtest.png" alt="Soinon Stock Lab deterministic backtest screen comparing moving average cross rule against holding" loading="lazy">
+                </button>
+                <figcaption class="preview-caption">
+                  <span><strong>Lab Backtest</strong> — Test rules on past prices against buy-and-hold with transparent trade logs.</span>
+                  <a href="#gallery-heading">All 8 screens ↓</a>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -210,6 +188,50 @@ Unused budget        3,997,000 ₫</code></pre>
             <h3>Deterministic Safety Guards</h3>
             <p>Risk checks run locally. With session approval, some AI shortcuts can send paid requests immediately. <a href="https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/docs/user-guide/rc12.md#first-request-and-repeat-shortcuts">Review approvals</a>.</p>
           </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="gallery-heading" class="gallery-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Inside the terminal · Sample captures</p>
+            <h2 id="gallery-heading">Explore the workspaces</h2>
+          </div>
+          <span class="gallery-hint">Click any screen to zoom · ←/→ to browse</span>
+        </div>
+        <div class="gallery-grid" id="screen-gallery">
+          <button type="button" class="gallery-card" data-open-lightbox="0" data-title="Market Board" data-caption="Watchlist, 1-minute candlesticks, 7-factor grade breakdown, news, and foreign flow." data-src="./images/market-board.png">
+            <div class="gallery-thumb"><img src="./images/market-board.png" alt="Market Board screenshot" loading="lazy"><span class="zoom-pill">Zoom ⤢</span></div>
+            <div class="gallery-meta"><span class="gallery-tag">Market</span><h3>Market Board</h3><p>Live watchlist, 1m candlesticks, grade breakdown, news &amp; foreign flow.</p></div>
+          </button>
+          <button type="button" class="gallery-card" data-open-lightbox="1" data-title="Stock Chart" data-caption="Daily candlesticks with MA20/MA50, your cost, stop, target lines, and buy/note markers." data-src="./images/stock-chart.png">
+            <div class="gallery-thumb"><img src="./images/stock-chart.png" alt="Stock Chart screenshot" loading="lazy"><span class="zoom-pill">Zoom ⤢</span></div>
+            <div class="gallery-meta"><span class="gallery-tag">Stock</span><h3>Stock Chart</h3><p>Candlesticks with moving averages, your levels, and trade markers.</p></div>
+          </button>
+          <button type="button" class="gallery-card" data-open-lightbox="2" data-title="Today Briefing" data-caption="What changed in your watchlist, portfolio health, pending decisions, and next actions." data-src="./images/today.png">
+            <div class="gallery-thumb"><img src="./images/today.png" alt="Today Briefing screenshot" loading="lazy"><span class="zoom-pill">Zoom ⤢</span></div>
+            <div class="gallery-meta"><span class="gallery-tag">Today</span><h3>Daily Summary</h3><p>Changes across your watchlist, portfolio, and pending decisions.</p></div>
+          </button>
+          <button type="button" class="gallery-card" data-open-lightbox="3" data-title="Find & Screen" data-caption="Technical screening results with signal explanations, traded-value floors, and evidence." data-src="./images/find-results.png">
+            <div class="gallery-thumb"><img src="./images/find-results.png" alt="Find Results screenshot" loading="lazy"><span class="zoom-pill">Zoom ⤢</span></div>
+            <div class="gallery-meta"><span class="gallery-tag">Find</span><h3>Signal Screening</h3><p>Scan symbols for technical setups with transparent signal reasons.</p></div>
+          </button>
+          <button type="button" class="gallery-card" data-open-lightbox="4" data-title="Paper Portfolio" data-caption="Simulated equity, available vs reserved cash, open positions, risk gauges, and stop protection." data-src="./images/paper-overview.png">
+            <div class="gallery-thumb"><img src="./images/paper-overview.png" alt="Paper Portfolio screenshot" loading="lazy"><span class="zoom-pill">Zoom ⤢</span></div>
+            <div class="gallery-meta"><span class="gallery-tag">Paper</span><h3>Portfolio &amp; Risk</h3><p>Equity, cash reserves, risk gauges, and active stop protection.</p></div>
+          </button>
+          <button type="button" class="gallery-card" data-open-lightbox="5" data-title="Paper Order Entry" data-caption="Risk-based position sizing, T+2 settlement timeline, fees/tax preview, and stop warnings." data-src="./images/paper-order-edit.png">
+            <div class="gallery-thumb"><img src="./images/paper-order-edit.png" alt="Paper Order Entry screenshot" loading="lazy"><span class="zoom-pill">Zoom ⤢</span></div>
+            <div class="gallery-meta"><span class="gallery-tag">Paper</span><h3>Order Entry</h3><p>Risk sizing, T+2 settlement timeline, fees, and protection warnings.</p></div>
+          </button>
+          <button type="button" class="gallery-card" data-open-lightbox="6" data-title="Lab Backtest" data-caption="Test deterministic rules on historical prices against buy-and-hold with full trade logs." data-src="./images/lab-backtest.png">
+            <div class="gallery-thumb"><img src="./images/lab-backtest.png" alt="Lab Backtest screenshot" loading="lazy"><span class="zoom-pill">Zoom ⤢</span></div>
+            <div class="gallery-meta"><span class="gallery-tag">Lab</span><h3>Backtest Lab</h3><p>Rule vs buy-and-hold comparison, drawdown, and trade history.</p></div>
+          </button>
+          <button type="button" class="gallery-card" data-open-lightbox="7" data-title="Agent Home" data-caption="Auto Paper status, pending human approvals, lessons, and offline Strategy Preview." data-src="./images/agent-home.png">
+            <div class="gallery-thumb"><img src="./images/agent-home.png" alt="Agent Home screenshot" loading="lazy"><span class="zoom-pill">Zoom ⤢</span></div>
+            <div class="gallery-meta"><span class="gallery-tag">Agent</span><h3>Agent &amp; Approvals</h3><p>Auto Paper controls, human-in-the-loop approvals, and Strategy Preview.</p></div>
+          </button>
         </div>
       </section>
 
@@ -350,6 +372,27 @@ Unused budget        3,997,000 ₫</code></pre>
         <p>Soinon Stock Lab · Binary-only public distribution · Research software only</p>
       </div>
     </footer>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+      <div class="lightbox-backdrop" data-close-lightbox></div>
+      <div class="lightbox-dialog">
+        <div class="lightbox-bar">
+          <div class="lightbox-heading">
+            <span id="lightbox-counter" class="lightbox-counter">1 / 8</span>
+            <h3 id="lightbox-title">Market Board</h3>
+          </div>
+          <div class="lightbox-controls">
+            <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Previous screen">← Prev</button>
+            <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Next screen">Next →</button>
+            <button type="button" class="lightbox-btn close" data-close-lightbox aria-label="Close preview">✕ Esc</button>
+          </div>
+        </div>
+        <div class="lightbox-frame">
+          <img id="lightbox-img" src="" alt="">
+        </div>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
 
     <script>
       // Fallback for direct local file:// inspection where browsers block ES module loading
@@ -515,6 +558,70 @@ Unused budget        3,997,000 ₫</code></pre>
             try { localStorage.setItem("theme", current); } catch {}
           });
         }
+
+        // Lightbox gallery viewer shared across Hero preview and 8-screen gallery
+        var galleryItems = Array.prototype.slice.call(document.querySelectorAll("#screen-gallery .gallery-card")).map(function(card) {
+          return {
+            src: card.getAttribute("data-src"),
+            title: card.getAttribute("data-title"),
+            caption: card.getAttribute("data-caption")
+          };
+        });
+        var lightbox = document.querySelector("#lightbox");
+        var lbImg = document.querySelector("#lightbox-img");
+        var lbTitle = document.querySelector("#lightbox-title");
+        var lbCaption = document.querySelector("#lightbox-caption");
+        var lbCounter = document.querySelector("#lightbox-counter");
+        var lbIndex = 0;
+
+        function showLightbox(idx) {
+          if (!lightbox || !galleryItems.length) return;
+          lbIndex = (idx + galleryItems.length) % galleryItems.length;
+          var item = galleryItems[lbIndex];
+          lbImg.src = item.src;
+          lbImg.alt = item.title + " screenshot";
+          lbTitle.textContent = item.title;
+          lbCaption.textContent = item.caption;
+          lbCounter.textContent = (lbIndex + 1) + " / " + galleryItems.length;
+          lightbox.hidden = false;
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+          if (!lightbox) return;
+          lightbox.hidden = true;
+          document.body.style.overflow = "";
+        }
+
+        document.querySelectorAll("[data-open-lightbox]").forEach(function(el) {
+          el.addEventListener("click", function() {
+            showLightbox(parseInt(el.getAttribute("data-open-lightbox"), 10) || 0);
+          });
+        });
+
+        var heroExpandBtn = document.querySelector("#hero-expand-btn");
+        if (heroExpandBtn) {
+          heroExpandBtn.addEventListener("click", function() {
+            var activePanel = document.querySelector(".preview-panel:not([hidden])");
+            var idx = activePanel ? parseInt(activePanel.getAttribute("data-gallery-index"), 10) || 0 : 0;
+            showLightbox(idx);
+          });
+        }
+
+        document.querySelectorAll("[data-close-lightbox]").forEach(function(el) {
+          el.addEventListener("click", closeLightbox);
+        });
+        var lbPrev = document.querySelector("#lightbox-prev");
+        var lbNext = document.querySelector("#lightbox-next");
+        if (lbPrev) lbPrev.addEventListener("click", function() { showLightbox(lbIndex - 1); });
+        if (lbNext) lbNext.addEventListener("click", function() { showLightbox(lbIndex + 1); });
+
+        document.addEventListener("keydown", function(event) {
+          if (!lightbox || lightbox.hidden) return;
+          if (event.key === "Escape") closeLightbox();
+          else if (event.key === "ArrowLeft") showLightbox(lbIndex - 1);
+          else if (event.key === "ArrowRight") showLightbox(lbIndex + 1);
+        });
       });
     </script>
   </body>
