@@ -1,12 +1,12 @@
 # How `vnt`'s LLM AI Agent works (Concepts & theory)
 
-> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md).
+[User guide](README.md) · [Glossary](stock-terms.md) · [Safety and permissions](safety-and-data.md)
 
 A large language model (LLM) can help compare supplied facts, explain a technical score and review your trading habits. **Soinon supplies the facts and prepared choices; Go code calculates order terms and enforces execution checks.** The model has no direct broker connection or permission to change those limits.
 
 **The learner is you.** The app saves evidence, decisions and outcomes; reading Lessons does not train the model, update its weights or give it hidden memory. Validated output can still be an unhelpful interpretation, and a profitable paper trade does not establish predictive skill.
 
-Start with the practical [FPT decision walkthrough and sequence diagram](agent.md#one-complete-fpt-example-facts--choice--your-confirmation). This companion explains the boundaries behind it.
+Start with the practical [FPT proposal and approval walkthrough](agent.md#inspect-a-pending-decision). This companion explains the boundaries behind it.
 
 **Scope:** Built-in Agent decisions, coaching/explanations and external MCP chat have different validation paths. MCP uses your chat host's own model; its prose does not automatically pass Soinon's checks. Local order limits still apply. See the [MCP walkthrough](mcp.md).
 
@@ -100,7 +100,7 @@ For **current-market Agent Decisions and Auto paper**, the LLM chooses from Go-b
 
 ## 4. How `vnt`'s LLM request pipeline works step by step
 
-The app checks configuration and limits what a model receives. **Auto paper** asks for session permission at Start. **Stock and scan explanations** and **manual Agent decisions** can start a paid call directly from the keyboard. Check [which keys send a request](safety-and-data.md#model-features) before trying them. Agent decisions require a supported model and settings. Changing `VNT_OPENAI_MODEL` alone cannot qualify another model.
+The app checks configuration and limits what a model receives. **Auto paper** asks for session permission at Start. Stock and Scan Explain can send directly when the session reminder is visible. In Agent Decisions, `M` opens review and `y` authorizes one call if needed. A proposed paper order needs separate approval. Check [which keys send a request](safety-and-data.md#model-features) before trying them. Agent decisions require a supported model and settings. Changing `VNT_OPENAI_MODEL` alone cannot qualify another model.
 
 ### Path A: current-market Agent decisions choose prepared actions
 
@@ -117,84 +117,6 @@ For example, in *“VCB closed at `62.10`, `+3.85%` above `MA50 59.80`,”* the 
 
 **Privacy:** No-key Go features do not send data to a language model. Public quote/history requests still contact market-data providers. Built-in paid model features send their feature-specific context to the configured provider. External MCP conversations use a separate host/provider and its permissions and billing; they are not routed through these built-in response validators.
 
----
+## Model requests and practice
 
-## 5. Every AI capability in `vnt` (Free vs Model vs MCP)
-
-| Feature | Mode & Key needed | What goes to a model | What you get back |
-|---|---|---|---|
-| **Market data, Charts, `Find` Ideas & Pick, `Backtest`, `Replay`, `Chart study`, `Paper`, `Go rule` agent, `$0` Pre-trade yardsticks & Habit drills** | **100% Free** (no key) | **No data is sent to a language model**; public quote/history requests still contact data feeds | All quotes, indicators, backtests, simulations, `$0` Go stress yardsticks/drills, and the `Go rule` baseline |
-| **Stock score (`M` on Summary or Technicals)** | Paid request can start immediately in RC9 and RC10 | Frozen technical readings, quote context and up to three stored news items | Explanation of the grade, contributing factors and limitations |
-| **Scan match (`e` in `:scan` results)** | Paid request can start immediately in RC9 and RC10 | Selected symbol and signals, report counts, filters and scope. A group name can be included. A file path stays local. | Local explanation plus a model answer when available |
-| **Research brief (`Market → Daily briefing → a`)** | Paid per call (`OPENAI_API_KEY`) | Focus stock facts, saved notes, headlines and positions. A whole-book summary, events, notice text and closures can also be included | Cross-stock priority (`look_first`), `tension` alerts, and follow-up questions *(zero trade advice)* |
-| **Find in words (`Find → Describe`)** | Paid per call (`OPENAI_API_KEY`) | Your words, field names and sector names. Use `:find off` to restore the default cost review | Deterministic filter preview run locally across saved stocks |
-| **Pre-trade stress-test (`M` on Paper Review)** | `$0` Go first; model tensions opt-in (`y`/`n`) | Draft terms, yardsticks, sector exposure, order reason and any saved resistance note | `$0` ATR/ceiling/`T+2`/sector checks at once; optional model tensions (never edits or blocks Place) |
-| **Habit coach (`H` on Portfolio → `5 Review`)** | `$0` Go first; model locked until `>= 10` trips or `>= 15` studies | Cohort statistics, reason labels and possible excerpts from saved Study reasons | Behavioral pattern facts + blind drill links (`t`) without coaching predictions |
-| **Trade coach (`M` on a closed trade)** | Review the estimate, then press `y` to send | Trade facts, available plan details and cached bars. Your notes stay local. | Review of entry, exit and stop discipline |
-| **Model decisions (Agent → Decisions or Auto paper)** | Paid per model call | Prepared choices, position, quote and technical facts | A candidate, HOLD or ABSTAIN with cited facts. The app handles cancellation of earlier orders locally. |
-| **Agent practice (Lab)** | Go rule free, model paid | Historical evidence and eligible actions at the replay date | A practice decision in the replay account |
-| **External Chat (`vnt mcp serve`)** | Your **Codex / Claude / Cursor** plan | Quotes/holdings/notes you ask your chat host about | Built-in `/` prompts, 8 quant/review tools, inline SVG charts & queued orders/decisions |
-
----
-
-## 6. Inside Agent Decisions, Smart-Veto Audit, Stress-Test, Habit Coach & MCP
-
-### Decision anatomy, Smart-Veto Audit & Accountability (`Track Record` & `Lessons`)
-
-![Agent Decisions showing a pending BUY of 100 FPT, the score of +3, cash after the trade and the review action](images/agent-decisions.png)
-
-The illustration shortens the MA20 reason. In RC9 and RC10, `price_ma20` and `Price / MA20 +1` refer to one contribution. Pressing `A` opens Review. The paper order still needs your confirmation there.
-
-Read three separate records after a decision:
-1. **What it saw & proposed:** The frozen factor/candidate evidence, cited reasons, any invalidation rule, Go-built stop and local cost/risk checks. The [FPT walkthrough](agent.md#one-complete-fpt-example-facts--choice--your-confirmation) uses the same valid `100 FPT · 55.40` proposal as Agent Home. Foreign flow is excluded from this decision model; other Stock features may still display it.
-2. **Engine checks at publication & submission:** Capital limits, stop-loss guard, `T+2` settlement rules, and session timing are checked **both** when proposed and again when executed.
-3. **Track record and Lessons.** Track record uses saved bars to compare Model and Go rule decisions without another model call. For a skipped BUY, it separates unfilled limits from hypothetical gains or losses after 5 and 20 sessions. For a closed trade, **Lessons** compares the original reasons with the evidence at exit.
-
-![Agent Track Record comparing Model vs Go Rule outcomes and veto disagreements](images/agent-track-record.png)
-
-The illustration adds a divider after `UNFILLED`. In RC9 and RC10, read the adjacent figures as **nine skipped BUYs, two unfilled limits and seven hypothetical fills**. The five- and twenty-session rows follow the same seven entries. See [how to read the comparison](agent.md#4-track-record-smart-veto-audit--lessons).
-
-![VCB paper trade showing a net gain of 168,000 ₫ and two of three reasons still holding at exit](images/agent-lesson.png)
-
-The table summarizes a closed VCB paper trade. In RC9 and RC10, each reason has separate **Then** and **At end** lines. Scroll down for notes and model review. Under **DID THE REASONS HOLD**, two of three supporting reasons stayed on the same side. The daily close never fell below `59.30`, the recorded invalidation threshold. The optional `M model` review in Lessons is disabled in RC9 and RC10. The separate Trade coach is available from **Paper → Review**.
-
-When the evidence is complete, the app counts the reasons as held if a majority stayed on the same side and the invalidation rule did not trigger before the exit session. Agent Home groups these lessons by outcome, excluding break-even trades.
-
-- **`Sound, and it paid`** — The reasons held and the trade made money, as in this example (`+0.88 R`).
-- **`Sound, and it lost`** — The reasons held and the trade lost money.
-- **`Paid anyway`** — The reasons broke and the trade made money.
-- **`Broke, and it lost`** — The reasons broke and the trade lost money.
-
-### Pre-Trade Stress-Test (`M`) & Habit Coach (`H`)
-
-Both helpers show local facts for free. When offered, an optional model request requires consent. Press `d` to inspect the inputs. The illustrations shorten the field paths shown under the model answers in RC9 and RC10.
-
-![Stress-Test comparing the planned stop with usual movement and the distance to resistance](images/agent-stress-test.png)
-
-Press `M` on the ticket’s `2 Review` step. **Resistance in R** (`levels/resistance_r`) is `0.75 R` here, closer than the `2 R` target. The `+1.64%` beside **Quote** compares the entry with MA20. The illustration adds the word `entry`, which RC9 and RC10 omit. See the [worked example](agent.md#pre-trade-stress-test) for how to check numbers against their citations. The stress test leaves the draft unchanged and does not block **Place**.
-
-![Habit Coach showing 12 closed trades and the Stop discipline drill](images/agent-habit-coach.png)
-
-Press `H` on Paper → `5 Review`. In this example, **Closed trades** (`sample/closed_trades`) and **Trades without a stop** (`stops/no_stop_trades`) both equal `12`. In RC9 and RC10, `widened/no stop` combines multiple outcomes. That total alone cannot tell you how many trades lacked a stop. The model summary requires at least `10` closed round-trips or `15` completed study calls. Press `t` to launch a selected free drill. See the [worked coaching examples](agent.md#5-pre-trade-stress-test--habit-coach).
-
-### Benchmarking & Cost Transparency (`Model log`)
-
-![Agent Model log listing saved AI requests, timestamps, costs, and status](images/agent-model-log.png)
-
-[Agent → Model log](agent.md#6-model-log) shows saved requests, known costs and outcomes from the app's audit file. A failed or cancelled request can still cost money. Reading saved evidence and Track Record is free. Check the [daily portfolio experiment](agent.md#7-experimental-daily-update) against its own spend record. A paid request, a paper fill and a profitable trade are separate outcomes.
-
-### External AI via MCP (`vnt mcp setup | doctor | serve`)
-
-MCP connects your own **Codex**, **Claude Code**, **Claude Desktop** or **Cursor** chat to local Soinon tools. Start with `vnt mcp setup --account DEMO_01` and `vnt mcp doctor --account DEMO_01`; setup prints registration snippets, while doctor checks local readiness. Neither enables chat orders automatically.
-
-The host can use five reusable prompts, read saved stock/decision/trade facts, calculate a size, preview an order, and read public SVG chart resources. A queued order needs **Review → Tab → Enter on Place**; a queued Research note needs **Tab → Enter on Confirm** and creates no order. Pressing `e` on a pending order first declines that immutable request, then opens a separate editable local draft.
-
-**External chat is a different validation and billing path:** MCP prompts supply instructions, not a guarantee that the host’s free-form answer has passed `CheckNumerals` or the built-in Agent’s wording checks. Compare its answer with returned dated tool values. Host model charges belong to the host/provider and do not appear in Soinon’s Agent → Model log. Go sizing and execution checks remain local. See the [complete MCP examples and connection guide](mcp.md).
-
----
-
-## 7. Recommended workflow for beginners using AI safely
-
-1. **Start completely free first:** Run **Auto paper** or **Lab → Agent practice** with the deterministic **Go rule (`free`)** so you understand 100-share lots, `T+2` holds, stops, and session caps with zero spend.
-2. **Compare before scaling:** Use **Agent → Track record** to compare saved Model and Go rule decisions. Reading the comparison makes no new model requests.
-3. **Audit monthly:** Check which reasons held in **Lessons** and press `c` in **Model log** for estimated costs. Decide whether the paid requests helped you.
+[Review shared data and paid shortcuts](ai-consent.md) before asking for an explanation. Check [session limits and retries](safety-and-data.md#sessions-and-retries) before starting a run. [Inspect Agent proposals](agent.md) and [review the results](performance.md) separately.

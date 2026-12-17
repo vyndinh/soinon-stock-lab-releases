@@ -1,5 +1,7 @@
 # Soinon in Codex, Claude Code, Desktop and Cursor (MCP)
 
+[User guide](README.md) · [Glossary](stock-terms.md) · [Safety and permissions](safety-and-data.md)
+
 Connect a local **Codex**, **Claude Code**, **Claude Desktop**, or **Cursor** chat directly to Soinon Stock Lab (`vnt`) through the **Model Context Protocol (MCP)**. Use built-in `/` prompts, run saved-data quant and trade-review tools, view script-free inline SVG charts, troubleshoot missing quotes, queue research decisions (`Needs you`), and send time-limited paper-order requests to `vnt`'s TUI for final human confirmation — all while your TUI remains open beside the chat.
 
 **MCP is the connection, not another trading model.** Your chat host supplies the AI model through its own sign-in and usage plan (requiring **no OpenAI API key inside `vnt`**). MCP opens your SQLite database **read-only**, **never exposes credentials, real holdings, SQL, or file paths**, and **never places an order or writes a research note from chat** without you pressing **Place** or confirming inside `vnt`.
@@ -209,11 +211,11 @@ This separate screenshot walkthrough uses **Wednesday 16 September, 10:00 ICT**,
    `preview_paper_order` returns `ready`, `checks`, `refusals` and an `estimate`. `ready: false` can be a successfully delivered tool result with blocked trading checks, not a connection error. Read the reasons. For this example, `100 × 42,900 + 6,435` buy commission gives **`4,296,435 ₫`** estimated cost.
 
    To queue, `request_paper_order` takes the same fields plus a new `idempotency_key`, such as `fpt-demo-20260916-1000`. The response contains an opaque `request_id`, `pending_review` and an expiry. Host permission to call that tool approves **queueing only**.
-3. **Open Needs you:** The illustrated queue contains both an order and a separate Research-note request. Arrival leaves your current screen/focus alone. The static `until 10:05` means the five-minute deadline on this computer's clock, not a recommendation to rush.
+3. **Open Needs You.** In this separate example, both requests are for 100 FPT shares. One specifies 42.90 with a stop and target. The other specifies 42.80. Check the price, protection and review deadline before selecting one.
 
-[Optional screenshot: Needs you with an order and a separate note request](images/mcp-needs-you.png)
+[Two separate FPT paper order requests from chat](images/agent/mcp-needs-you.png)
 
-The `Model spend ... 0 requests` line counts Soinon’s built-in model calls, not this external chat. Your chat host may charge for its own model usage even while that local count remains zero.
+Model Cost covers built-in requests. Your external chat provider can charge separately.
 
 4. **Review the order:** Select its row and press `Enter`. The **From chat** line distinguishes this immutable request from an ordinary local draft. Read the money, protection and checks; use `End` if necessary to reach the final rows. `Enter` on its own does not approve it. Press `Tab` to select **Place paper order**, then a separate `Enter` to submit. Go reruns the checks using the state at submission.
 
@@ -280,7 +282,7 @@ With the default `15` bps buy/sell commission and `10` bps sell tax, the calcula
 | `target_net_profit_vnd: 3563625` | Modeled net gain if all shares exit at the target |
 | `reward_risk_ratio: ≈ 1.81` | Target net gain divided by modeled stopped loss |
 
-`600` shares would have a modeled stopped loss of `2,367,000 ₫`, above the chosen budget, so lot rounding stops at `500`. This is the same sizing math as [:plan](paper.md#4-account-free-trade-calculator-plan--p). `ATR14` and `stop_in_atr` depend on the saved bars, so different data can produce a different volatility yardstick.
+`600` shares would have a modeled stopped loss of `2,367,000 ₫`, above the chosen budget, so lot rounding stops at `500`. This is the same sizing math as [:plan](paper.md#estimate-size-without-placing-an-order). `ATR14` and `stop_in_atr` depend on the saved bars, so different data can produce a different volatility yardstick.
 
 This calculation does **not** say the account has `44.3M` spendable cash, that its caps allow the position, or that the stop is a guaranteed maximum loss. New buys remain unsettled until T+2; gaps, fees and liquidity can make an actual loss larger. Name an allowed account and preview the exact terms before asking to queue. Ask for the account’s sector and portfolio-heat snapshot as in [Situation 10](#situation-10--understand-sector-concentration-and-portfolio-heat), or inspect [Paper → Risk](paper.md).
 
@@ -352,7 +354,7 @@ First find your actual ordinary account ID with `vnt paper account ls`; `DEMO_01
 A healthy local report may contain these lines (paths/fingerprint omitted here):
 
 ```text
-[OK  ] Database (read-only): readable without owner lease (schema v79), fingerprint ...
+[OK  ] Database (read-only): readable without owner lease (schema v80), fingerprint ...
 [WARN] Request inbox (.mcp-inbox): not created yet ...
 [OK  ] Account DEMO_01: ordinary paper account; chat order requests are OFF ...
 ```

@@ -1,5 +1,7 @@
 # Risk management & position sizing (Beginner guide)
 
+[User guide](README.md) · [Glossary](stock-terms.md) · [Safety and permissions](safety-and-data.md)
+
 Predicting where a stock goes tomorrow is uncertain. **While no one can cap a worst-case market gap, your position size and planned risk before clicking Buy are directly in your hands** (provided you also leave a buffer for `T+2` settlement locks, gaps below stops, and transaction costs). This guide explains the **risk-first math behind `vnt`'s Paper order ticket, `:plan` calculator, `ATR14` check, and hard account guards** so one bad call never wipes out weeks of careful progress.
 
 *(To place or review simulated orders inside the TUI, see [5 · Paper](paper.md).)*
@@ -24,7 +26,7 @@ $$\text{Suggested shares before costs} = \frac{\text{Account equity} \times \tex
 
 ### Worked example 1: From the Paper Order Ticket (`500 FPT`)
 
-![Paper order Edit screen buying 500 FPT with stop-loss, target, risk sizing, Research attachment, and Your Reason](images/paper-order-edit.png)
+[See a separate illustrated buy ticket for 100 shares](first-paper-trade.md). The calculation below uses a larger order.
 
 The ticket separates your sizing choices from the account checks enforced before submission:
 
@@ -48,18 +50,18 @@ Your `2,271,000 ₫` sizing budget, the planned risk of an isolated `500 FPT @ 4
 ### Worked example 2: Account-free Trade Calculator (`:plan FPT`)
 
 - **What it means:** Open **`:plan [SYMBOL]`** from anywhere (or press `p` on a flat Stock page with no position or plan) to calculate lot-rounded size, cash outlay, `R` reward, and `T+2` dates before creating an order.
-- **Why it matters:** Trying sizing numbers inside `:plan` lets you test stops and capital impact in seconds with zero accidental orders. *(Remember **`1 bps` = `0.01%`**, so `15 bps = 0.15%` buy/sell fee and `10 bps = 0.10%` sell tax.)*
+Enter the fee and tax as percentages. For 15 and 10 basis points, type `0.15` and `0.10` respectively. The calculator places no orders.
 - **What the pictures show (illustrative HOSE example using synthetic data):**
 
-![Plan a Trade calculator sizing 500 FPT on HOSE from 0.80% risk with fee, tax, ATR14 multiple, T+2 settlement, and broker checklist](images/paper-plan-calc.png)
+![Plan a Trade calculator sizing 500 FPT on HOSE from 0.80% risk with fee, tax, ATR14 multiple, T+2 settlement, and broker checklist](images/paper/paper-plan-calc.png)
 
 In this generated **`FPT`** scenario (`250,000,000 ₫` custom capital, **`0.80%`** risk = `2,000,000 ₫`, entry **`88,500 ₫`**, stop **`84,900 ₫`** (`-3,600 ₫` = `4.1%`, `0.8× ATR14`), and target **`96,000 ₫`**):
 - **Lot-rounded size:** **`500` shares (`5` lots)** requiring **`44,316,375 ₫`** (including `66,375 ₫` buy commission).
 - **Outcomes:** Stopping out at `84,900 ₫` nets **`-1,972,500 ₫`** (`-0.8%` of capital including commissions and `0.10%` sell tax); hitting target nets **`+3,563,625 ₫`** (**`+1.81 R`**). Shares unlock for sale at **`Tue 17 Nov 13:00`**.
 - **Account caps check (`paper-plan-calc-caps`):** When paired with an active paper account, `:plan` checks `17.7% vs 25% stock cap` and `Technology: 17.7% vs 40% sector cap`.
-- **What to do next:** Press `c` (`Ctrl+Y`) to copy the plain-text **`BROKER ORDER CHECKLIST`**, press `d` to save a frozen **`Plan to act`** Research decision (`no order placed`), or press `B` to prefill an editable paper BUY limit draft while preserving validated exchange metadata (for example carrying **`SHS / HNX`** even when no live quote is cached yet).
+- **What to do next** — Use `Ctrl+Y` to copy a valid checklist. While editing Symbol, letters change the code. Move to another field to use `c` for copy, `d` for a research decision or `B` for a paper ticket.
 
-![Plan a Trade calculator showing stock and sector concentration cap checks for FPT](images/paper-plan-calc-caps.png)
+![Plan a Trade calculator showing stock and sector concentration cap checks for FPT](images/paper/paper-plan-calc-caps.png)
 
 ---
 
@@ -116,6 +118,8 @@ Suppose you buy `1,000 shares` at `60,000 ₫` (`T`) with a planned stop at `57,
 ## 6. Deterministic Risk Guards & Portfolio Heat built into `vnt`
 
 ![Paper Risk view showing five guards, unsettled T+2 shares, stop decline, and unstopped exposure](images/paper-risk.png)
+
+[Walk through the account limits and open risk](paper.md#account-settings-and-risk-limits).
 
 Inside **Paper → More → Risk**, every manual trade **and every AI agent trade** must pass non-bypassable checks written directly in Go code before an order can enter:
 - **Hard Engine Limits:** **Daily loss cap** (blocks new buys once realized/open daily loss hits limit) and **Max open positions** (prevents over-diversified clutter).

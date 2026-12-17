@@ -1,53 +1,102 @@
-# 2 · Market
+# Market Board and Daily Briefing
 
-> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#daily-briefing-and-saved-decisions).
+[User guide](README.md) · [Glossary](stock-terms.md)
 
-**Purpose:** Follow live Vietnamese market prices across your watchlists, organize stocks into groups, read matched financial news and foreign investor flows, spot technical signals or sector moves, manage price alerts, and run a calm 2-minute Daily briefing after the close.
+Press `F3` then `2` for Board. [Learn the controls](today.md) or [set up your watchlist](getting-started.md).
 
----
+## Read a quote in context
 
-## Use cases & user stories (Benefits)
+Use `↑/↓` to select a stock and `Tab` to change panels. Check the market status and quote time before reading the change. A quote of 9.63 in thousands of đồng means 9,630 ₫ per share.
 
-- **Watching live movers without juggling windows:** *"I follow 10 bank and tech stocks and want live quotes, intraday candles, 7-factor grades, headlines, and foreign flow all updating together in one place."* → The **Market board** links all six panels cleanly as you step down your watchlist.
-- **Seeing the market mood at a glance:** *"When VN-Index drops, I want to tell whether selling is hitting every industry or only one sector — or quickly scan my active watchlist group for technical signals."* → **Sector heat map** shows industry breadth, and **`S`** opens **Find** pre-scoped to the active watchlist group.
-- **Stepping away from the screen safely:** *"I can't stare at quotes all day. Tell me when FPT drops near support or crosses MA20."* → Set rule-based **Alerts** with clear distance readouts in **Alert inbox**.
-- **Two-minute end-of-day review:** *"Show me only what moved, changed grade, or approached a stop since my last check."* → Run the **Daily briefing** and advance your baseline only when you finish reviewing.
+Read the selected DIG row from left to right. The app shows the day's price move separately from the return on shares already held.
 
----
+| What you see | How to read it |
+| --- | --- |
+| DIG · B+ ↑ | DIG is the stock code. The grade rose from B at the last review. The arrow describes the grade. |
+| Last 9.63 | The last trade was at 9,630 ₫ per share. CLOSED means this is a past price. |
+| Change −0.15 · −1.5% | The stock is down about 150 ₫ per share from its reference price. |
+| Volume 4.6M | About 4.6 million shares changed hands. |
+| Held 1,000 · cost 9.20 · +4.7% | The sample account paid about 9,200 ₫ per share. The last price is still above that cost even though the stock fell today. |
 
-## 1. The Market board
+**Read beyond the row**
 
-Select a symbol in **Watchlist** to update its quote, chart and grade. Press `Enter` there to open **Stock**. The footer changes with the focused panel.
+| Panel | How to interpret this example |
+| --- | --- |
+| Top line | VNI and VN30 are market indices. Their percentage changes are separate from DIG's. The feed was observed at 19:58. The exchange timestamp is unavailable. |
+| Stock | A 9.00 stop lies about 6.5% below 9.63. Support at 9.50 and resistance at 9.76 are chart references. They do not place orders. |
+| Candle | Each bar covers one minute. VWAP weights prices by volume. MA20 averages the last 20 bars in that interval. |
+| Why grade | Read the signs beside the factors. Missing volume evidence and a neutral reading mean different things. Check the daily data on [Stock](stock.md) before comparing with the minute chart. |
+| Foreign flow | −124.7K means foreign investors sold about 124,700 more shares than they bought in this sample. Room is the displayed remaining capacity, a separate measure. |
 
-![Market board with DIG selected, grade C down from B, a saved stop at 9.00 and the Enter stock shortcut](images/market-board.png)
+![Board with a watchlist and the selected quote](images/market/market-board.png)
 
-### What each panel means (worked example: `DIG`)
+<details>
+<summary>80×24 · Board with compact navigation and quit shortcut</summary>
 
-- **Watchlist** shows DIG at `9.63`, down `0.15` (`1.5%`) for the day. The dot marks a change since your last review. `C↓` means the grade fell. The feed was observed at `10:42:06`, with no exchange timestamp supplied.
-- **Stock** shows the previous grade `B` and a paper holding of `1,000` shares at `9.20`. The holding is up `4.7%` on cost even though the daily change is negative. The saved stop is `9.00`, below support at `9.50`. When fresh market depth is available, **Order book** can appear here instead.
-- **Candle** shows 30 one-minute bars from `10:12` through `10:41`, with `VWAP 9.71`, `MA20 9.65` and `MA50 9.70`.
-- **Why grade** breaks down the daily grade into seven factors. The three positive contributions total `+3`, the negative ones total `−2.5` and volume is neutral. The separate timeframe strip shows `N/A` here.
-- **News** lists matched headlines. The first story concerns PNJ even though DIG is selected above.
-- **Foreign flow** shows net shares traded today. Foreign investors sold a net `124.7K` DIG shares and bought a net `4.3K` HPG shares.
+**SYM** is the code, **GRD** the grade and **CHG%** the percentage move. Narrow layouts prioritize the selected quote. Use `Tab` to change panels and `F2` for a larger chart and the stock's evidence.
 
-On compact **80×24** terminals the board omits borders and `TODAY` sparklines. After hours, check the time shown with the saved quotes.
+![Board with compact navigation and quit shortcut](images/market/market-board-compact.png)
 
-### Sector Heat Map (`H`) & Group Scanning (`S` → Find)
-- **Sector heat map (`H`):** Replaces **Foreign flow** with the equal-weighted average daily change and stock count for each tagged industry. In this example, Banking is up `1.2%` on one stock, while Real Estate is down `1.0%` across two. *(Pressing **`S`** from the Market board opens **Find** directly pre-scoped to the active watchlist group to scan for technical signals across its symbols.)*
-- **Interpretation cautions (`Market` panels):**
-  - **Sector averages & missing sector tags:** Any stock without an assigned sector tag is **excluded** from sector averages, and a tiny ticker can swing an equal-weighted small sector average just as much as a mega-cap leader. Tag your stocks under **Records → Sectors** (`vnt sectors import`) first.
-  - **Partial news & foreign-flow coverage:** `NEWS` shows recent matched headlines only (not full company disclosures), and `FOREIGN FLOW` reflects the public intraday window available — compare across multi-day windows (`Stock → Summary`) before reacting to one headline or one hour of flow.
+</details>
 
-![Sectors replaces Foreign flow, with Banking first and Real Estate last](images/market-sector-heatmap.png)
+In News, `W` restricts headlines to your stocks. Press `H` to show sectors and again to hide them.
 
-### Focused News reader
-Press `N` to focus **News**. The marker moves to the PNJ story and the line below the panels shows the headline, CafeF and `15m ago`. Use `↑` or `↓` to select a story, then `Enter` or `o` to open its link. On a grouped row, `Enter` narrows the list. Use `W` to filter to your watchlist and `D` to change the time window.
+**Read the source and date.** The 7d window covers seven days and relevance sorting can put an older item first. The selected PNJ headline came from CafeF on 13 November. Press `R` to change sorting, `D` to change the window and `Enter` to open the article. Its ticker can differ from the selected quote above.
 
-![News focused on the PNJ gold price story from CafeF, with Enter/o open in the footer](images/market-news-focused.png)
+![News panel in focus with headline controls](images/market/market-news-focused.png)
 
----
+**Read the sector count before comparing bars.** In this sample both Banking and Securities show −1.5%. Banking has one stock and Securities has two. The percentage is the average change for included stocks. The sign shows direction even without color. A sector absent from the panel has no displayed result.
 
-## 2. Alerts (New alert & Alert inbox)
+![Sector view alongside market news](images/market/market-sector-heatmap.png)
+
+## Review a briefing
+
+Enter `:brief`. Press `Enter` on a stock to see what changed, or `b` for the book. Check coverage first. With 0/5 priced, the known value alone cannot tell you what the whole portfolio is worth.
+
+**First review sets a baseline.** FPT has a saved close of 46.80. **Since** has no earlier reviewed value yet. **Flow 10d** summarizes foreign flow over ten sessions in billions of đồng. ACB and BID lack closes. Use `c` to inspect gaps.
+
+**Your book** can show 1/1 priced even with two missing watchlist closes because only one stock is held here. The cash and fill records do not reconcile, so some weights and comparisons are unavailable. **Coming up** lists saved events only.
+
+![Daily Briefing with three stocks in scope](images/market/market-briefing-summary.png)
+
+**What changed for FPT?** The price fell 0.7% since review while the grade rose from C to B+. The grade combines several factors. Compare the 60-session chart with the holding on the left. At 46.80 the distance to 41.00 is 5,800 ₫ per share. For 100 shares that is a 580,000 ₫ decline before costs. Check the prior note and news before recording a decision.
+
+![FPT grade change and recent closes](images/market/market-briefing-stock.png)
+
+**Why does the book still have a value?** In this separate example 159,623,000 ₫ is the known cash component. All five stock values are missing. Weights, returns and the invested share require complete marks and reconciled cash. Reload Briefing after refreshing prices. The saved report keeps the original coverage.
+
+![Book with closing prices missing for all five positions](images/market/market-briefing-book.png)
+
+Use `d` to record a decision. An existing Agent brief can be rated with `u`. [Generating a new brief can cost money](safety-and-data.md#other-paid-requests). Return to the summary and press `m` to review the confirmation before marking the briefing reviewed.
+
+**Reading the saved brief.** Here `fixture` identifies an offline example. The packet is a snapshot from Friday at 19:58. **Look first** points to FPT. **Observed** describes the saved close, while **Tension** flags what it cannot show. Use `e` to check the source behind [1]. **Not read** means the brief did not evaluate ACB or BID. The reader chose *Partly useful* because the brief omitted flow. A rating records feedback without generating another answer.
+
+![Agent brief with evidence and rating controls](images/market/market-briefing-agent.png)
+
+**What does marking reviewed change?** This example has two changed stocks without notes. Press `d` to add notes first, `y` to save the local snapshot for the next comparison or `Esc` to leave the baseline untouched. Marking reviewed sends no request and places no order.
+
+![Mark reviewed prompt with an option to add notes first](images/market/market-briefing-mark.png)
+
+## Revisit a decision
+
+Press `D` from Briefing. Use `/` to filter, then `Enter` to open a selection. The summary uses eligible decisions from the latest 500 Briefing notes loaded for the account. Filtering changes the list only. Check the export preview before sharing, since the export can include hidden rows.
+
+**Compare like with like.** At +20 sessions the Watch closely row shows +2.2% against +1.8% for the index, a difference of **+0.4 percentage points**. The selected Review my plan row belongs to an earlier account lifetime. You can read it, but it does not count in this account's summary.
+
+*Not yet due* means the checkpoint is still ahead. *No saved price* means the calculation lacks evidence. A choice needs five complete comparisons for an average. Brief ratings are counted separately.
+
+![Saved Decisions list and selected note](images/market/saved-decisions.png)
+
+<details>
+<summary>80×24 · Saved Decisions with compact filter and navigation hints</summary>
+
+**Brief** identifies a briefing decision. The number in parentheses is the index return. The selected strip identifies a prior account lifetime. Use `Enter` for the full note. Watch 1/5 means one eligible comparison toward the five required, even if you filter the list.
+
+![Saved Decisions with compact filter and navigation hints](images/market/saved-decisions-compact.png)
+
+</details>
+
+## Set an alert and check the inbox
 
 **Purpose:** Watch price levels or technical thresholds automatically while `vnt` is open so you never chase moves late. **Alerts only notify you — they never place orders.**
 
@@ -75,66 +124,4 @@ Supported triggers:
 
 ---
 
-## 3. Daily briefing
-
-**Purpose:** Replace chaotic scrolling with a calm **2-minute daily check**. Unlike live quotes, the Daily briefing compares today's saved daily closes against your **last reviewed baseline** — folding unchanged stocks out of the way.
-
-![Daily briefing Summary showing portfolio change, needs-you count, changed stocks, and folded unchanged rows](images/market-briefing-summary.png)
-
-### Example evening briefing flow
-1. **Summary table:** Check the top equity strip (`514.15M ₫`, `▲ +14.15M ₫ since start`), **`NEEDS YOU`** warnings (e.g., holdings lacking an armed stop order), and stocks flagged under **`WHAT CHANGED`** (a `>= 2%` price swing, grade change, approaching stop, or upcoming event).
-2. **Stock review:** Open any mover to inspect **60 sessions of closes**, **10-session foreign flow**, **20-session relative strength vs VN-Index**, a visual **`stop ──●─────── target`** gauge, your last decision note with how price moved since then, and record a new judgment note (**Watch closely**, **No change**, **Review my plan**, **Plan to act**) without placing any order:
-
-![Briefing stock review showing what changed, 60-session sparkline, position stop gauge, foreign flow, news, and Decide selector](images/market-briefing-stock.png)
-
-3. **Whole-book exposure check:** Check overall portfolio weight, biggest holdings/sectors, and stop protection across your entire book in one view:
-
-![Briefing Book screen summarizing total equity, exposure weights, and stop protection](images/market-briefing-book.png)
-
-4. **Mark reviewed:** Lock today's close as tomorrow's baseline only when you explicitly confirm (`view-only` browsing never resets your baseline):
-
-![Briefing Mark reviewed confirmation recording today's baseline](images/market-briefing-mark.png)
-
-### Optional AI Research brief (`a`, paid per request)
-Press `a` in Daily briefing or use `:brief agent`. Reopening an available saved brief is free. For a new brief, review the model, estimate and up to five focus stocks. Press `p` before typing to choose stocks. Type `send` and press `Enter` only when ready.
-
-**What can leave your computer.** The request can include saved changes, headlines, position details and notes, plus other stock symbols. Even with just one pinned stock, the provider can receive a summary of the entire paper portfolio, company events, notice text and market closures. RC9 and RC10 do not list all these extras in the preview. The same scope applies to a new CLI brief.
-
-![Saved FPT brief with a 46.80 close, B+ grade, numbered evidence and decision and rating shortcuts](images/market-briefing-agent.png)
-
-In this offline example, press `e` to check the sources. `[1]` is FPT’s saved close of `46.80` and `[2]` is its `B+` grade. **Observed** reports the grade. **Tension** explains why individual signals may disagree. **NOT READ** lists stocks outside this brief, here `ACB` and `BID`.
-
-On the completed brief, `Enter` opens the selected stock, `d` records a decision and `u` rates the brief. Press `A` to review a new request before regenerating.
-
----
-
-## How to open and use Market (Controls)
-
-Open **Market** via `F3` → `2`, `:market`, or `2`/`Esc` from Today. Open **Alert inbox** with `:alerts` (or `A` on the board) and **Daily briefing** with `:brief` (or `v` on Today).
-
-### Market board keys
-
-| Key | Action |
-|---|---|
-| `↑` `↓` | Select a stock in the Watchlist |
-| `Tab` | Cycle panel focus and check the footer for available actions |
-| `Enter` | Open **Stock** from Watchlist or the selected story from News |
-| `1` `5` `F` `4` `W` | With Candle focused, switch to `1m`, `5m`, `15m`, daily or weekly |
-| `'` | With Candle focused, cycle the lower pane (`Volume`, `RSI14`, `MACD`, `Stochastic`) |
-| `L` / `V` / `M` | Toggle prev-day H/L/C lines, VWAP, and pivots/Fibonacci on the board chart |
-| `a` / `D` | Add / remove a stock in the active watchlist group |
-| `K` / `J` | Reorder stocks manually up / down |
-| `s` `p` `v` `m` | Sort by code, % change, volume, or manual order |
-| `G`, `[` `]` | Manage watchlist groups (`n` new, `r` rename, `D` delete); switch prev/next group |
-| `S` / `H` | Open **Find** for the active watchlist group / toggle **Sector heat map** |
-| `N` | Focus **News** (`D` 1/3/7/30 days, `R` relevance/time, `W` watchlist filter, `:news export`) |
-| `e` / `t` | Open full **Why this grade** breakdown / recent **Trades** prints |
-| `n` / `A` | New alert on selected stock / open **Alert inbox** |
-| `C` | Start a blind **Chart study** on this stock |
-| `B` / `X` | Open Paper BUY / SELL order ticket |
-| `P` / `1` | Open Paper portfolio / open Today from Watchlist |
-
-### Alert inbox & Daily briefing keys
-
-- **Alert inbox:** `Enter` open stock · `u` mark read · `n` new alert · `R` re-arm (asks first) · `D` delete (asks first) · `f` filter (`waiting` / `fired` / `all`).
-- **Daily briefing:** `f` fetch fresh daily bars · `Enter` stock review · `b` whole-book summary · `d` decision note · `D` decision log · `m` mark reviewed (`y` confirms) · `a` AI research brief · `x` export JSON.
+Next · [Investigate a stock](stock.md)

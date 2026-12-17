@@ -1,6 +1,6 @@
 # Command line
 
-> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#before-upgrading).
+[User guide](README.md) · [Glossary](stock-terms.md) · [Safety and permissions](safety-and-data.md)
 
 The primary way to use Soinon Stock Lab is the full-screen terminal interface (`vnt` or `vnt tui`). Alongside it, `vnt` provides fast CLI subcommands for **morning automation, scripting, health checks, database recovery, and MCP hosting**.
 
@@ -55,13 +55,8 @@ vnt --db ~/vnt-restored.db doctor
 .\vnt.exe --db "$HOME\vnt-restored.db" doctor
 ```
 
-**Example from RC9.** `create` prints `backup created` and `verify` prints `backup verified`. Your path, time and version can differ.
-```text
-backup created: /Users/you/vnt-backup-2026-11.db
-timestamp: 2026-11-16T08:30:00Z
-app: v0.2.0-rc.9
-schema: v79
-```
+Check the backup path and wait for `backup verified` before continuing. Keep the original database separate.
+
 If the destination file already exists (`backup destination already exists`) or the database is locked by a running `vnt tui` session, `vnt` stops cleanly without overwriting anything.
 
 **Shell environment syntax (`--debug`):** Use `VNT_DEBUG=1 vnt doctor` on macOS/Linux vs `$env:VNT_DEBUG="1"; .\vnt.exe doctor` in Windows PowerShell.
@@ -155,7 +150,7 @@ It runs from dedicated ledger files (often under `~/vnt-ledgers/`):
 - `vnt forward run --ledger FILE --model openai --provider-consent` authorizes a paid model decision per eligible session, including the possible retry below. Use `--spend FILE` to specify the spend record. Without either model flag, the model book remains pending until the 08:45 ICT deadline.
 - `vnt forward recover --ledger FILE --spend SPEND_FILE` reuses an interrupted frozen request without another provider call or a new session commit. A recovered answer after 08:45 is retained without creating orders.
 - `vnt forward status`, `vnt forward report`, and `vnt forward dashboard` inspect comparisons and claims.
-- `vnt forward schedule --ledger FILE` prints a scheduler entry. You install it separately. Adding `--model openai` includes `--provider-consent` in the scheduled commands, so installed jobs can spend without another prompt.
+- Scheduled paid runs require [separate authorization](safety-and-data.md#scheduled-forward-runs-experimental). Review the permitted pair, spend limits and withdrawal instructions before installing any schedule.
 - Pass **`vnt tui --experiment`** to unlock option **`6`** on **Agent Home** and view those daily forward books inside the terminal UI.
 
 **A retry can cost extra.** Before the decision deadline, a timeout or connection failure can trigger one more attempt using the same frozen inputs if budget allows. Both attempts can count toward spend. Recovery itself is offline. The next paid run can still make a pending retry.
