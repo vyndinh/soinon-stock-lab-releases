@@ -10,7 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
       (function() {
-        var saved = localStorage.getItem("theme");
+        var saved;
+        try { saved = localStorage.getItem("theme"); } catch {}
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         var theme = saved || (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
@@ -77,10 +78,9 @@
           </div>
           <h1>Soinon Stock Lab</h1>
           <p class="summary">
-            A keyboard-driven terminal workbench for Vietnam stock-market research,
-            technical screening, and deterministic paper trading. Built on local SQLite
-            storage and public no-key feeds. The application source is private; approved
-            binaries are distributed from the public release repository.
+            Follow Vietnamese stocks, screen for opportunities and practise trades
+            in your terminal. Explore strategies offline with sample data, or use
+            public market feeds without an API key.
           </p>
           <div class="hero-cta-row">
             <a id="hero-download-cta" class="hero-btn primary" href="#downloads-heading">Download binary</a>
@@ -108,15 +108,15 @@
                 <span class="terminal-dot dot-green"></span>
               </div>
               <div class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Workspace preview">
-                <button type="button" class="preview-tab active" role="tab" aria-selected="true" tabindex="0" data-preview-tab="board">Board</button>
-                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" data-preview-tab="paper">Paper Order</button>
-                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" data-preview-tab="strategy">Strategy</button>
+                <button type="button" class="preview-tab active" role="tab" aria-selected="true" tabindex="0" id="tab-board" aria-controls="panel-board" data-preview-tab="board">Board</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-paper" aria-controls="panel-paper" data-preview-tab="paper">Paper Order</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-strategy" aria-controls="panel-strategy" data-preview-tab="strategy">Strategy</button>
               </div>
               <span class="preview-badge">Illustrative sample</span>
             </div>
 
             <div class="preview-body">
-              <pre class="tui-screen" data-preview-panel="board"><code><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 14:18</span>  VNI 1,741.62 <span class="t-dn">▼-0.8%</span>       <span class="t-paper">▌PAPER A</span>
+              <pre class="tui-screen" role="tabpanel" id="panel-board" aria-labelledby="tab-board" data-preview-panel="board"><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 14:18</span>  VNI 1,741.62 <span class="t-dn">▼-0.8%</span>       <span class="t-paper">▌PAPER A</span>
 <span class="t-head">BOARD</span> · prices in 1,000 ₫                    Today  <span class="t-acc">[Board]</span>  F3 Go to
 <span class="t-dim">────────────────────────────────────────────────────────────────────</span>
 <span class="t-head">WATCHLIST · 1/4</span>                     │ <span class="t-head">STOCK — FPT</span>
@@ -126,9 +126,17 @@
   MBB    B      25.40   <span class="t-up">+0.8%</span> 9.8M  │ STOP   124.50 <span class="t-dim">(active)</span>
   HPG    B-     27.10   <span class="t-dn">-0.7%</span> 6.4M  │ ROOM   <span class="t-warn">FULL</span> · Foreign <span class="t-up">+4.2B</span>
 <span class="t-dim">────────────────────────────────────────────────────────────────────</span>
-<span class="t-head">BOARD</span>  ↑↓ stock  Tab panel  F2 stock  C study  P portfolio  <span class="t-dim">q quit</span></code></pre>
+<span class="t-head">BOARD</span>  ↑↓ stock  Tab panel  F2 stock  C study  P portfolio  <span class="t-dim">q quit</span></code><code class="compact-screen"><span class="t-head">BOARD</span> · prices in 1,000 ₫
+  SYM    GRD     LAST    CHG%  VOL
+<span class="t-sel">› FPT    B+    132.50   <span class="t-up">+1.2%</span> 3.8M</span>
+  VCB    A-     91.20   <span class="t-dn">-0.4%</span> 2.1M
+  MBB    B      25.40   <span class="t-up">+0.8%</span> 9.8M
+  HPG    B-     27.10   <span class="t-dn">-0.7%</span> 6.4M
 
-              <pre class="tui-screen" data-preview-panel="paper" hidden><code><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 10:42</span>  VNI 1,748.20 <span class="t-dn">▼-0.4%</span>       <span class="t-paper">▌PAPER A</span>
+<span class="t-paper">PAPER A</span> · FPT 300 sh @ 128.00
+Stop 124.50 (active)</code></pre>
+
+              <pre class="tui-screen" role="tabpanel" id="panel-paper" aria-labelledby="tab-paper" data-preview-panel="paper" hidden><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 10:42</span>  VNI 1,748.20 <span class="t-dn">▼-0.4%</span>       <span class="t-paper">▌PAPER A</span>
 <span class="t-head">PAPER ORDER · BUY VCB</span>  ask 62.20          <span class="t-acc">[1 Edit]</span> › 2 Review › 3 Result
 <span class="t-dim">────────────────────────────────────────────────────────────────────</span>
 <span class="t-sel">› Shares    [ 300   ]  lot 100 · r sizes up to 1,300 (pre-fees)    </span>
@@ -140,9 +148,17 @@
   T+2 13:00  shares settle · then SELL stop 60.30 / limit 66.00
   <span class="t-warn">▲ Until T+2 13:00 nothing protects these shares.</span>
 <span class="t-dim">────────────────────────────────────────────────────────────────────</span>
-<span class="t-head">EDIT</span>  ↑/↓ field  ←/→ change  r size  Enter review  ? keys  <span class="t-dim">Esc back</span></code></pre>
+<span class="t-head">EDIT</span>  ↑/↓ field  ←/→ change  r size  Enter review  ? keys  <span class="t-dim">Esc back</span></code><code class="compact-screen"><span class="t-head">PAPER ORDER · BUY VCB</span>   <span class="t-acc">[Edit]</span>
+<span class="t-sel">› Shares      300</span>
+  Limit       62.20
+  Stop-loss   60.30  <span class="t-dn">-3.1%</span>
+  Target      66.00  <span class="t-up">+6.1%</span>
 
-              <pre class="tui-screen" data-preview-panel="strategy" hidden><code><span class="t-brand">Soinon Stock Lab</span>  <span class="t-dim">○ OFFLINE</span>  Synthetic example            <span class="t-paper">▌READ-ONLY</span>
+With fees     18,687,990 ₫
+<span class="t-warn">Unprotected until settlement
+at T+2 13:00</span></code></pre>
+
+              <pre class="tui-screen" role="tabpanel" id="panel-strategy" aria-labelledby="tab-strategy" data-preview-panel="strategy" hidden><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-dim">○ OFFLINE</span>  Synthetic example            <span class="t-paper">▌READ-ONLY</span>
 <span class="t-head">STRATEGY PREVIEW</span> · <span class="t-acc">Balanced</span> · 10,000,000 ₫ · 40% cash reserve
 <span class="t-dim">────────────────────────────────────────────────────────────────────</span>
   Budget: 6,000,000 ₫  ·  Reserve: 4,000,000 ₫  ·  Unused: 3,997,000 ₫
@@ -154,7 +170,15 @@
   AAA    <span class="t-dim">Below cut  —             —              Eligible · rank #3</span>
   <span class="t-dim">Synthetic example only · no orders or paid calls are sent.</span>
 <span class="t-dim">────────────────────────────────────────────────────────────────────</span>
-<span class="t-head">STRATEGY</span>  1-4 switch  Enter explain  c compare  r cash  <span class="t-dim">Esc back</span></code></pre>
+<span class="t-head">STRATEGY</span>  1-4 switch  Enter explain  c compare  r cash  <span class="t-dim">Esc back</span></code><code class="compact-screen"><span class="t-head">STRATEGY PREVIEW</span> · <span class="t-acc">Balanced</span>
+<span class="t-dim">Synthetic · no orders or AI calls</span>
+Cash                10,000,000 ₫
+Reserve (40%)        4,000,000 ₫
+
+<span class="t-sel">› BBB   1 lot        1,001,500 ₫</span>
+  CCC   1 lot        1,001,500 ₫
+
+Unused budget        3,997,000 ₫</code></pre>
             </div>
           </div>
         </div>
@@ -172,7 +196,7 @@
         <div class="highlights-grid">
           <article class="highlight-card">
             <h3>8 Keyboard-First Workspaces</h3>
-            <p>Jump with <code>F3</code> between Today, Market, Stock, Find, Paper, Lab, Agent, and Records—engineered for 80×24 and wide terminals.</p>
+            <p>Press <code>F3</code> to switch between Today, Market, Stock, Find, Paper, Lab, Agent and Records.</p>
           </article>
           <article class="highlight-card">
             <h3>Vietnam Market Rules Built In</h3>
@@ -180,11 +204,11 @@
           </article>
           <article class="highlight-card">
             <h3>Local-First &amp; Offline Ready</h3>
-            <p>Single local SQLite database, telemetry off by default, public no-key feeds, plus offline Strategy Preview and replay.</p>
+            <p>Keep your work in local SQLite storage. Strategy Preview and replay work offline. Telemetry is off by default.</p>
           </article>
           <article class="highlight-card">
             <h3>Deterministic Safety Guards</h3>
-            <p>Position, stop-loss, exposure, and drawdown checks run locally in Go. Optional AI features ask before paid requests.</p>
+            <p>Risk checks run locally. With session approval, some AI shortcuts can send paid requests immediately. <a href="https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/docs/user-guide/rc12.md#first-request-and-repeat-shortcuts">Review approvals</a>.</p>
           </article>
         </div>
       </section>
@@ -206,7 +230,7 @@
         </div>
 
         <div id="release-status" class="status" role="status" aria-live="polite">
-          Checking the approved release manifest…
+          Checking the approved release manifest… <a href="https://github.com/vyndinh/soinon-stock-lab-releases/releases">Browse releases on GitHub</a>
         </div>
 
         <div id="release-details" hidden>
@@ -222,16 +246,25 @@
             </p>
           </div>
 
+          <details class="platform-help">
+            <summary>Which processor do I have?</summary>
+            <ul>
+              <li><strong>macOS</strong> · In About This Mac, choose ARM64 for Apple chips or x64 for Intel.</li>
+              <li><strong>Windows</strong> · Check System type in Settings → System → About for x64 or ARM64.</li>
+              <li><strong>Linux</strong> · Run <code>uname -m</code>. Choose x64 for x86_64 or ARM64 for aarch64.</li>
+            </ul>
+          </details>
           <div class="platform-filter-wrapper">
             <span class="filter-label">Platform:</span>
-            <div class="platform-filter" id="platform-filter" role="tablist" aria-label="Platform selection">
-              <button type="button" class="filter-btn active" data-platform="all" role="tab" aria-selected="true">All</button>
-              <button type="button" class="filter-btn" data-platform="darwin" role="tab" aria-selected="false">macOS</button>
-              <button type="button" class="filter-btn" data-platform="windows" role="tab" aria-selected="false">Windows</button>
-              <button type="button" class="filter-btn" data-platform="linux" role="tab" aria-selected="false">Linux</button>
+            <div class="platform-filter" id="platform-filter" role="group" aria-label="Platform selection">
+              <button type="button" class="filter-btn active" data-platform="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-platform="darwin" aria-pressed="false">macOS</button>
+              <button type="button" class="filter-btn" data-platform="windows" aria-pressed="false">Windows</button>
+              <button type="button" class="filter-btn" data-platform="linux" aria-pressed="false">Linux</button>
             </div>
           </div>
 
+          <p class="upgrade-note">Unsigned prerelease · <a href="https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/docs/user-guide/rc12.md#before-upgrading">Back up your database before upgrading to RC12</a>.</p>
           <div id="downloads" class="download-list"></div>
         </div>
       </section>
@@ -250,7 +283,7 @@
         </p>
         <ol class="steps-list">
           <li>Choose the archive matching your operating system and CPU architecture.</li>
-          <li>Verify its SHA-256 value against the checksum shown here or <code>checksums.txt</code>.</li>
+          <li>Keep the archive in Downloads. Use “Copy verification command” if available, then run it in your terminal, or compare the full SHA-256 value with <code>checksums.txt</code>. Stop if verification fails.</li>
           <li>Upgrading to RC12? <a href="https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/docs/user-guide/rc12.md#before-upgrading">Back up your database</a> before opening it with the new version.</li>
           <li>Open “First-launch commands” under your download and copy the exact extraction and launch commands.</li>
           <li>Run <code>version</code>, then <code>doctor</code>, before starting <code>tui</code>.</li>
@@ -321,8 +354,45 @@
     <script>
       // Fallback for direct local file:// inspection where browsers block ES module loading
       window.addEventListener("DOMContentLoaded", function() {
-        setTimeout(function() {
-          if (window.__APP_LOADED__) return;
+        function initPreviewTabs() {
+          const tablist = document.querySelector("#preview-tabs");
+          if (!tablist) return;
+          const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+          const panels = Array.from(document.querySelectorAll('[data-preview-panel]'));
+
+          function activate(tab) {
+            const key = tab.dataset.previewTab;
+            tabs.forEach((t) => {
+              const active = t === tab;
+              t.classList.toggle("active", active);
+              t.setAttribute("aria-selected", active ? "true" : "false");
+              t.tabIndex = active ? 0 : -1;
+            });
+            panels.forEach((p) => {
+              p.hidden = p.dataset.previewPanel !== key;
+            });
+          }
+
+          tabs.forEach((tab, idx) => {
+            tab.addEventListener("click", () => activate(tab));
+            tab.addEventListener("keydown", (event) => {
+              if (event.key === "ArrowRight") {
+                event.preventDefault();
+                const next = tabs[(idx + 1) % tabs.length];
+                activate(next);
+                next.focus();
+              } else if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+                activate(prev);
+                prev.focus();
+              }
+            });
+          });
+        }
+        initPreviewTabs();
+
+        if (location.protocol === "file:") {
           var manifest = {
             "tag": "v0.2.0-rc.12",
             "channel": "prerelease",
@@ -332,9 +402,9 @@
             "artifacts": [
               {"os":"darwin","arch":"arm64","name":"macOS — Apple Silicon / ARM64","filename":"soinon-stock-lab_0.2.0-rc.12_darwin_arm64.tar.xz","size":"12.3 MB","sha256":"197bab2478f24c5b254a81c2cbd2a51ea6e8ecd9903a68b22dd3f667ede30b85","url":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_darwin_arm64.tar.xz","sbom":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_darwin_arm64.tar.xz.spdx.json","cmds":"cd ~/Downloads\ntar -xJf soinon-stock-lab_0.2.0-rc.12_darwin_arm64.tar.xz\ncd soinon-stock-lab_0.2.0-rc.12_darwin_arm64\nchmod +x ./vnt\n./vnt version\n./vnt doctor\n./vnt tui"},
               {"os":"darwin","arch":"amd64","name":"macOS — Intel / x64","filename":"soinon-stock-lab_0.2.0-rc.12_darwin_amd64.tar.xz","size":"13.6 MB","sha256":"e7cde76568d9bb9fd33d1e9b96ed9b125bb744952c5c5b3a017b076b2257e7a8","url":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_darwin_amd64.tar.xz","sbom":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_darwin_amd64.tar.xz.spdx.json","cmds":"cd ~/Downloads\ntar -xJf soinon-stock-lab_0.2.0-rc.12_darwin_amd64.tar.xz\ncd soinon-stock-lab_0.2.0-rc.12_darwin_amd64\nchmod +x ./vnt\n./vnt version\n./vnt doctor\n./vnt tui"},
-              {"os":"windows","arch":"amd64","name":"Windows — Intel / x64","filename":"soinon-stock-lab_0.2.0-rc.12_windows_amd64.zip","size":"15.1 MB","sha256":"d2d5122d911605d691753ba3ecffe234c662072c365e0000d99ca52ac2ba0646","url":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_windows_amd64.zip","sbom":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_windows_amd64.zip.spdx.json","cmds":"Set-Location \"$HOME\\Downloads\"\nExpand-Archive -LiteralPath \".\\soinon-stock-lab_0.2.0-rc.12_windows_amd64.zip\" -DestinationPath \".\"\nSet-Location \".\\soinon-stock-lab_0.2.0-rc.12_windows_amd64\"\n.\\vnt.exe version\n.\\vnt.exe doctor\n.\\vnt.exe tui"},
+              {"os":"windows","arch":"amd64","name":"Windows — x64 (AMD / Intel)","filename":"soinon-stock-lab_0.2.0-rc.12_windows_amd64.zip","size":"15.1 MB","sha256":"d2d5122d911605d691753ba3ecffe234c662072c365e0000d99ca52ac2ba0646","url":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_windows_amd64.zip","sbom":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_windows_amd64.zip.spdx.json","cmds":"Set-Location \"$HOME\\Downloads\"\nExpand-Archive -LiteralPath \".\\soinon-stock-lab_0.2.0-rc.12_windows_amd64.zip\" -DestinationPath \".\"\nSet-Location \".\\soinon-stock-lab_0.2.0-rc.12_windows_amd64\"\n.\\vnt.exe version\n.\\vnt.exe doctor\n.\\vnt.exe tui"},
               {"os":"windows","arch":"arm64","name":"Windows — ARM64","filename":"soinon-stock-lab_0.2.0-rc.12_windows_arm64.zip","size":"14.0 MB","sha256":"6d883ae1505b495c720e24a1b2fe07320ad5dffc923cb18182b77093b70fb6d4","url":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_windows_arm64.zip","sbom":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_windows_arm64.zip.spdx.json","cmds":"Set-Location \"$HOME\\Downloads\"\nExpand-Archive -LiteralPath \".\\soinon-stock-lab_0.2.0-rc.12_windows_arm64.zip\" -DestinationPath \".\"\nSet-Location \".\\soinon-stock-lab_0.2.0-rc.12_windows_arm64\"\n.\\vnt.exe version\n.\\vnt.exe doctor\n.\\vnt.exe tui"},
-              {"os":"linux","arch":"amd64","name":"Linux — Intel / x64","filename":"soinon-stock-lab_0.2.0-rc.12_linux_amd64.tar.xz","size":"13.6 MB","sha256":"1b849d87cb06e9babf48b61b5781ad5a83b931f04d0be5f892cab489499bfc43","url":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_linux_amd64.tar.xz","sbom":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_linux_amd64.tar.xz.spdx.json","cmds":"cd ~/Downloads\ntar -xJf soinon-stock-lab_0.2.0-rc.12_linux_amd64.tar.xz\ncd soinon-stock-lab_0.2.0-rc.12_linux_amd64\nchmod +x ./vnt\n./vnt version\n./vnt doctor\n./vnt tui"},
+              {"os":"linux","arch":"amd64","name":"Linux — x64 (AMD / Intel)","filename":"soinon-stock-lab_0.2.0-rc.12_linux_amd64.tar.xz","size":"13.6 MB","sha256":"1b849d87cb06e9babf48b61b5781ad5a83b931f04d0be5f892cab489499bfc43","url":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_linux_amd64.tar.xz","sbom":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_linux_amd64.tar.xz.spdx.json","cmds":"cd ~/Downloads\ntar -xJf soinon-stock-lab_0.2.0-rc.12_linux_amd64.tar.xz\ncd soinon-stock-lab_0.2.0-rc.12_linux_amd64\nchmod +x ./vnt\n./vnt version\n./vnt doctor\n./vnt tui"},
               {"os":"linux","arch":"arm64","name":"Linux — ARM64","filename":"soinon-stock-lab_0.2.0-rc.12_linux_arm64.tar.xz","size":"11.9 MB","sha256":"bdb998e5309f9401a8efecd54ea4e924451f43a3c62861bc247de225af6c006b","url":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_linux_arm64.tar.xz","sbom":"https://github.com/vyndinh/soinon-stock-lab-releases/releases/download/v0.2.0-rc.12/soinon-stock-lab_0.2.0-rc.12_linux_arm64.tar.xz.spdx.json","cmds":"cd ~/Downloads\ntar -xJf soinon-stock-lab_0.2.0-rc.12_linux_arm64.tar.xz\ncd soinon-stock-lab_0.2.0-rc.12_linux_arm64\nchmod +x ./vnt\n./vnt version\n./vnt doctor\n./vnt tui"}
             ]
           };
@@ -357,15 +427,26 @@
           var noticesItem = document.querySelector("#notices-item");
           noticesItem.innerHTML = '<a href="https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a>';
 
+          async function copyText(button, text, label) {
+            try {
+              await navigator.clipboard.writeText(text);
+              button.textContent = "Copied!";
+            } catch {
+              const range = document.createRange();
+              range.selectNodeContents(button.closest(".download-card").querySelector(
+                button.classList.contains("copy-hash-btn") ? ".checksum-container code" : "pre code"));
+              window.getSelection().removeAllRanges();
+              window.getSelection().addRange(range);
+              button.textContent = "Selected";
+            }
+            setTimeout(() => { button.textContent = label; }, 1800);
+          }
           var dlContainer = document.querySelector("#downloads");
           dlContainer.innerHTML = "";
           manifest.artifacts.forEach(function(art) {
             var card = document.createElement("article");
             card.className = "download-card";
             card.dataset.os = art.os;
-            if (art.os === "darwin" && art.arch === "arm64" && navigator.platform.indexOf("Mac") !== -1) {
-              card.classList.add("recommended");
-            }
             card.innerHTML =
               '<div class="card-header-group">' +
                 '<div class="os-icon-wrapper">' + (icons[art.os] || '') + '</div>' +
@@ -373,7 +454,7 @@
               '</div>' +
               '<p class="file-meta">' + art.filename + '</p>' +
               '<div class="checksum-container">' +
-                '<code>SHA-256 ' + art.sha256 + '</code>' +
+                '<code>' + art.sha256 + '</code>' +
                 '<button type="button" class="copy-hash-btn">Copy</button>' +
               '</div>' +
               '<div class="card-actions">' +
@@ -397,18 +478,12 @@
 
             var copyHash = card.querySelector(".copy-hash-btn");
             copyHash.addEventListener("click", function() {
-              navigator.clipboard.writeText(art.sha256).then(function() {
-                copyHash.textContent = "Copied!";
-                setTimeout(function() { copyHash.textContent = "Copy"; }, 1800);
-              });
+              copyText(copyHash, art.sha256, "Copy");
             });
 
             var copyCmds = card.querySelector(".copy-button");
             copyCmds.addEventListener("click", function() {
-              navigator.clipboard.writeText(art.cmds).then(function() {
-                copyCmds.textContent = "Copied!";
-                setTimeout(function() { copyCmds.textContent = "Copy commands"; }, 1800);
-              });
+              copyText(copyCmds, art.cmds, "Copy commands");
             });
 
             dlContainer.appendChild(card);
@@ -417,9 +492,9 @@
           var filterBtns = document.querySelectorAll("#platform-filter .filter-btn");
           filterBtns.forEach(function(btn) {
             btn.addEventListener("click", function() {
-              filterBtns.forEach(function(b) { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+              filterBtns.forEach(function(b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
               btn.classList.add("active");
-              btn.setAttribute("aria-selected", "true");
+              btn.setAttribute("aria-pressed", "true");
               var plat = btn.dataset.platform;
               document.querySelectorAll(".download-card").forEach(function(c) {
                 c.style.display = (plat === "all" || c.dataset.os === plat) ? "" : "none";
@@ -427,19 +502,9 @@
             });
           });
 
-          var pTabs = document.querySelectorAll("#preview-tabs [role='tab']");
-          var pPanels = document.querySelectorAll("[data-preview-panel]");
-          pTabs.forEach(function(tab) {
-            tab.addEventListener("click", function() {
-              var k = tab.dataset.previewTab;
-              pTabs.forEach(function(t) { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
-              pPanels.forEach(function(p) { p.hidden = p.dataset.previewPanel !== k; });
-            });
-          });
-
           document.querySelector("#release-status").hidden = true;
           document.querySelector("#release-details").hidden = false;
-        }, 150);
+        }
 
         // The theme control is shared by the module and the offline renderer.
         var toggleBtn = document.querySelector("#theme-toggle");
@@ -447,7 +512,7 @@
           toggleBtn.addEventListener("click", function() {
             var current = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
             document.documentElement.setAttribute("data-theme", current);
-            localStorage.setItem("theme", current);
+            try { localStorage.setItem("theme", current); } catch {}
           });
         }
       });

@@ -1,6 +1,5 @@
-window.__APP_LOADED__ = true;
-
 import {
+  desktopOS,
   firstLaunchCommands,
   formatBytes,
   pickRecommendedArtifact,
@@ -43,21 +42,6 @@ function getOSIconSVG(os) {
   </svg>`;
 }
 
-function detectUserOS() {
-  const ua = navigator.userAgent || "";
-  const platform = navigator.platform || "";
-  if (/Macintosh|MacIntel|MacPPC|Mac68K|iPad|iPhone/i.test(ua) || /Mac/i.test(platform)) {
-    return "darwin";
-  }
-  if (/Win32|Win64|Windows|WinCE/i.test(ua) || /Win/i.test(platform)) {
-    return "windows";
-  }
-  if (/Linux|X11/i.test(ua) || /Linux/i.test(platform)) {
-    return "linux";
-  }
-  return null;
-}
-
 function osDisplayName(os) {
   return { darwin: "macOS", windows: "Windows", linux: "Linux" }[os] || null;
 }
@@ -87,9 +71,20 @@ function attachCopyHandler(button, text, idleLabel, copiedLabel) {
         button.textContent = idleLabel;
         button.classList.remove("copied");
       }, 1800);
-    } catch (error) {
-      console.error(error);
-      button.textContent = "Copy failed";
+    } catch {
+      button.textContent = "Selected";
+      const manual = document.createElement("textarea");
+      manual.readOnly = true;
+      manual.value = text;
+      manual.setAttribute("aria-label", idleLabel);
+      manual.className = "manual-copy";
+      button.closest(".download-card").append(manual);
+      manual.focus();
+      manual.select();
+      manual.addEventListener("blur", () => {
+        manual.remove();
+        button.textContent = idleLabel;
+      }, { once: true });
     }
   });
 }
@@ -141,13 +136,14 @@ function renderArtifact(artifact, isRecommended) {
   checksumContainer.className = "checksum-container";
 
   const checksum = document.createElement("code");
-  checksum.textContent = `SHA-256 ${artifact.sha256}`;
+  checksum.textContent = artifact.sha256;
 
   const copyHashBtn = document.createElement("button");
   copyHashBtn.className = "copy-hash-btn";
   copyHashBtn.type = "button";
   copyHashBtn.textContent = "Copy";
   copyHashBtn.title = "Copy SHA-256 hash";
+  copyHashBtn.setAttribute("aria-label", `Copy SHA-256 for ${artifact.filename}`);
   attachCopyHandler(copyHashBtn, artifact.sha256, "Copy", "Copied!");
   checksumContainer.append(checksum, copyHashBtn);
 
@@ -222,11 +218,11 @@ function renderArtifact(artifact, isRecommended) {
   const copyVerifyButton = document.createElement("button");
   copyVerifyButton.className = "copy-button secondary";
   copyVerifyButton.type = "button";
-  copyVerifyButton.textContent = "Copy SHA-256 check";
+  copyVerifyButton.textContent = "Copy verification command";
   copyVerifyButton.title = verifyCmd;
-  attachCopyHandler(copyVerifyButton, verifyCmd, "Copy SHA-256 check", "Copied!");
+  attachCopyHandler(copyVerifyButton, verifyCmd, "Copy verification command", "Copied!");
 
-  drawerBtns.append(copyButton, copyVerifyButton);
+  drawerBtns.append(copyVerifyButton, copyButton);
   install.append(installSummary, terminalFrame, drawerBtns);
 
   card.append(headerGroup, metadata, checksumContainer, actionRow, install);
@@ -241,10 +237,10 @@ function initPlatformFilter() {
     btn.addEventListener("click", () => {
       buttons.forEach((b) => {
         b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
+        b.setAttribute("aria-pressed", "false");
       });
       btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
+      btn.setAttribute("aria-pressed", "true");
 
       const platform = btn.dataset.platform;
       const cards = elements.downloads.querySelectorAll(".download-card");
@@ -255,48 +251,14 @@ function initPlatformFilter() {
   });
 }
 
-function initPreviewTabs() {
-  const tablist = document.querySelector("#preview-tabs");
-  if (!tablist) return;
-  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-  const panels = Array.from(document.querySelectorAll('[data-preview-panel]'));
-
-  function activate(tab) {
-    const key = tab.dataset.previewTab;
-    tabs.forEach((t) => {
-      const active = t === tab;
-      t.classList.toggle("active", active);
-      t.setAttribute("aria-selected", active ? "true" : "false");
-      t.tabIndex = active ? 0 : -1;
-    });
-    panels.forEach((p) => {
-      p.hidden = p.dataset.previewPanel !== key;
-    });
-  }
-
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => activate(tab));
-    tab.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        const next = tabs[(idx + 1) % tabs.length];
-        activate(next);
-        next.focus();
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
-        activate(prev);
-        prev.focus();
-      }
-    });
-  });
-}
-
 function updateHeroCTA(userOS, tag) {
   if (!elements.heroCta) return;
+  elements.heroCta.addEventListener("click", () => {
+    elements.platformFilter.querySelector(`[data-platform="${userOS || "all"}"]`).click();
+  });
   const name = osDisplayName(userOS);
   if (name) {
-    elements.heroCta.textContent = `Download ${tag} for ${name}`;
+    elements.heroCta.textContent = `View ${name} downloads`;
   } else {
     elements.heroCta.textContent = `Download ${tag}`;
   }
@@ -315,14 +277,18 @@ function renderManifest(manifest) {
     elements.navTag.textContent = `${manifest.tag} · ${manifest.channel}`;
   }
 
-  const userOS = detectUserOS();
-  const recommended = pickRecommendedArtifact(manifest.artifacts, userOS);
+  const detected = desktopOS(navigator);
+  const userOS = manifest.artifacts.some((a) => a.os === detected) ? detected : null;
+  const recommended = pickRecommendedArtifact(manifest.artifacts, userOS, navigator.platform);
   updateHeroCTA(userOS, manifest.tag);
 
-  // Place recommended artifact first when browsing All so users see their match immediately
-  const ordered = recommended
-    ? [recommended, ...manifest.artifacts.filter((a) => a !== recommended)]
-    : manifest.artifacts;
+  // Group the detected OS first. Ordering alone does not identify the CPU.
+  function priority(a) {
+    if (a === recommended) return 0;
+    if (a.os !== userOS) return 3;
+    return a.os === "darwin" && a.arch === "arm64" ? 1 : 2;
+  }
+  const ordered = [...manifest.artifacts].sort((a, b) => priority(a) - priority(b));
 
   elements.downloads.replaceChildren(
     ...ordered.map((artifact) => renderArtifact(artifact, artifact === recommended)),
@@ -340,7 +306,6 @@ async function loadJSON(url) {
 }
 
 async function start() {
-  initPreviewTabs();
   try {
     const config = await loadJSON("./site-config.json");
     setPolicyLink(elements.terms, "Binary-use terms", config.terms_url);

@@ -64,10 +64,11 @@ export function validateManifest(input) {
   const releaseNotesURL = validatePublicURL(input.release_notes_url, "release_notes_url");
   const checksumsURL = validatePublicURL(input.checksums_url, "checksums_url");
   const tagPath = encodeURIComponent(input.tag);
-  if (!releaseNotesURL.includes(`/releases/tag/${tagPath}`)) {
+  if (releaseNotesURL !== `${releaseBase}tag/${tagPath}`) {
     throw new Error("release_notes_url does not match the manifest tag");
   }
-  if (!checksumsURL.includes(`/releases/download/${tagPath}/`)) {
+  const assetsBase = `${releaseBase}download/${tagPath}/`;
+  if (checksumsURL !== `${assetsBase}checksums.txt`) {
     throw new Error("checksums_url does not match the manifest tag");
   }
   if (!Array.isArray(input.artifacts) || input.artifacts.length === 0) {
@@ -96,7 +97,14 @@ export function validateManifest(input) {
 
     const downloadURL = validatePublicURL(artifact.download_url, `artifact ${index + 1} download_url`);
     const sbomURL = validatePublicURL(artifact.sbom_url, `artifact ${index + 1} sbom_url`);
-    if (!downloadURL.includes(`/releases/download/${tagPath}/`) || !sbomURL.includes(`/releases/download/${tagPath}/`)) {
+    const suffix = `_${artifact.os}_${artifact.arch}`;
+    const stem = `${input.product.slug}_${input.version}${suffix}`;
+    const extensions = artifact.os === "windows" ? [".zip"] : [".tar.xz", ".tar.gz"];
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9.-]*$/.test(input.version) || input.tag !== `v${input.version}` ||
+        !extensions.some((ext) => artifact.filename === stem + ext)) {
+      throw new Error(`artifact ${index + 1} filename does not match the platform and version`);
+    }
+    if (downloadURL !== assetsBase + artifact.filename || sbomURL !== downloadURL + ".spdx.json") {
       throw new Error(`artifact ${index + 1} URL does not match the manifest tag`);
     }
 
@@ -125,7 +133,7 @@ export function formatBytes(bytes) {
 
 export function platformLabel(os, arch) {
   const operatingSystems = { darwin: "macOS", windows: "Windows", linux: "Linux" };
-  const architectures = { arm64: os === "darwin" ? "Apple Silicon / ARM64" : "ARM64", amd64: "Intel / x64" };
+  const architectures = { arm64: os === "darwin" ? "Apple Silicon / ARM64" : "ARM64", amd64: os === "darwin" ? "Intel / x64" : "x64 (AMD / Intel)" };
   return `${operatingSystems[os] ?? os} — ${architectures[arch] ?? arch}`;
 }
 
@@ -157,22 +165,30 @@ export function firstLaunchCommands(artifact) {
   ].join("\n");
 }
 
-export function verifyChecksumCommand(artifact) {
-  if (artifact.os === "windows") {
-    return `Get-FileHash ".\\${artifact.filename}" -Algorithm SHA256`;
+export function verifyChecksumCommand({ os, filename, sha256 }) {
+  if (!sha256Pattern.test(sha256) || !/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(filename)) {
+    throw new Error("Invalid checksum or archive name");
   }
-  if (artifact.os === "darwin") {
-    return `shasum -a 256 ${artifact.filename}`;
+  if (os === "windows") {
+    return `if ((Get-FileHash -LiteralPath "$HOME\\Downloads\\${filename}" -Algorithm SHA256 -ErrorAction Stop).Hash -ne '${sha256}') { throw 'SHA-256 mismatch' } else { 'SHA-256 OK' }`;
   }
-  return `sha256sum ${artifact.filename}`;
+  const tool = os === "darwin" ? "shasum -a 256" : "sha256sum";
+  return `(cd "$HOME/Downloads" && printf '%s  %s\\n' '${sha256}' '${filename}' | ${tool} -c -)`;
 }
 
-export function pickRecommendedArtifact(artifacts, userOS) {
-  if (!userOS || !Array.isArray(artifacts)) return null;
-  const preferredArch = userOS === "darwin" ? "arm64" : "amd64";
-  return (
-    artifacts.find((a) => a.os === userOS && a.arch === preferredArch) ||
-    artifacts.find((a) => a.os === userOS) ||
-    null
-  );
+export function desktopOS({ userAgent = "", platform = "", maxTouchPoints = 0 }) {
+  const device = `${userAgent} ${platform}`;
+  if (/Android|iPad|iPhone|iPod|CrOS|Windows Phone/i.test(device) ||
+      (/Mac/i.test(platform) && maxTouchPoints > 1)) return null;
+  if (/Macintosh|MacIntel|MacPPC|Mac68K/i.test(device)) return "darwin";
+  if (/Win32|Win64|Windows/i.test(device)) return "windows";
+  if (/Linux/i.test(device)) return "linux";
+  return null;
+}
+
+export function pickRecommendedArtifact(artifacts, os, platform = "") {
+  // MacIntel is also reported on Apple Silicon. An OS match alone cannot identify the CPU.
+  const arch = /arm64|aarch64/i.test(platform) ? "arm64"
+    : /x86_64|amd64/i.test(platform) ? "amd64" : null;
+  return artifacts.find((a) => a.os === os && a.arch === arch) ?? null;
 }
