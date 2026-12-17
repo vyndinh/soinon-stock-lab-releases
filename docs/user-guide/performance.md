@@ -8,15 +8,26 @@
 
 New to the numbers? [Trace one trade through fees and tax](first-paper-trade.md) first. **Equity** is the value of the account, including holdings. **Realized** means a trade has closed. A gain on a stock you still own is **unrealized**.
 
-Open **4 Performance** in the portfolio. The upper section tracks sampled account equity. The trade table below it shows results after fees and tax. The two sections can cover different periods.
+Press `F3` then `5` for Paper. Inside the portfolio, press `4` for Performance. If you see account setup, you can [start a practice account](first-paper-trade.md#1-start-with-an-empty-account) or follow the pictures here. A new account has no closed trades. An open purchase will appear under Positions until you sell.
 
-**How can four winners and two losers add up to a loss?** Four gains averaging 463,500 ₫ make 1,854,000 ₫. Two losses averaging 3,157,000 ₫ cost 6,314,000 ₫. The difference is **−4,460,000 ₫**. Count the size of each outcome as well as how often it happened.
+**Why doesn’t the balance match the previous lesson?** The FPT lesson used DEMO_01. This example uses account A. Check the account name first, then compare dates. The equity strip covers sampled sessions. The table includes closed trades outside that window.
 
 **Read the top strip before the trade table.** A decline of 80,000 ₫ on 500 million is just 0.016%, so this screen rounds the change to 0.0%. Compared with the index at −0.8%, the displayed difference is +0.8 percentage points. Dots are missing observations. The sampled drop cannot tell you what happened inside those gaps.
+
+**How can four winners and two losers add up to a loss?** Four gains averaging 463,500 ₫ make 1,854,000 ₫. Two losses averaging 3,157,000 ₫ cost 6,314,000 ₫. The difference is **−4,460,000 ₫**. Count the size of each outcome as well as how often it happened.
 
 Only two of six trades had a stop and one of those kept it. The two largest losses had none. That describes these six trades. It does not establish how a different exit would have performed.
 
 ![Account A equity and six closed trades](images/performance/performance-summary.png)
+
+**Try reading the MBB row.** Over four sessions, the 1,000 shares earned 839,000 ₫ after costs. **Return** (+2.1%) measures the gain against the investment. **R** (+0.4) measures it against the amount originally put at risk. A dash under R means the planned risk needed for that calculation is missing.
+
+<details>
+<summary>Quick check · Did the account lose 4,460,000 ₫ during those 11 sessions?</summary>
+
+You can’t infer that from the six closed trades. The sampled equity fell 80,000 ₫. For example, the table includes trades closed on 14 and 16 October, before the equity window began on 26 October. Equity also includes shares still held.
+
+</details>
 
 <details>
 <summary>80×24 · Compact performance table with realized results</summary>
@@ -29,7 +40,7 @@ Only two of six trades had a stop and one of those kept it. The two largest loss
 
 ## Trace an advance fee
 
-Press `i` for details and scroll within your report. The two pictures below are **separate examples** using the same account label and the same overall loss. Compare where the advance fee appears. Press `i` again to return.
+An advance lets you use sale proceeds before they settle. The simulator can charge a fee even if the new buy never fills. Press `i` for details and scroll within your report. The two pictures below are **separate examples** using the same account label and the same overall loss. Compare where the advance fee appears. Press `i` again to return.
 
 ### Case A · The fee belongs to the closed trade
 

@@ -2,17 +2,29 @@
 
 [User guide](README.md) · [Glossary](stock-terms.md) · [Safety and permissions](safety-and-data.md)
 
-Press `F3` then `6`. [Strategy Preview](strategy.md) uses made-up stocks to explain allocation. Lab uses saved history. Check the dates and assumptions before comparing results.
+Press `F3` then `6`. [Strategy Preview](strategy.md) uses made-up stocks to explain allocation. Lab tests past prices. A standard single-stock run fetches daily prices over the internet. A test opened from Find uses saved daily prices. Check the dates and assumptions before comparing results.
 
-## Review a saved run
+## Try your first backtest
 
-**Read the gap in points.** The rule lost 32.3% and holding lost 25.5%, so the rule lagged by 6.8 percentage points. One trade falls well short of the 30 needed here. This summary lacks the original curve, trade list, open-position details and lock counts. Missing details cannot establish that no delays occurred.
+A backtest asks what would have happened if you had followed a rule in the past. You can read the example below even if **Recent work** is empty. The test has its own simulated money and leaves your Paper account alone.
 
-![Saved backtest and run settings](images/lab/saved-run.png)
+1. On Lab Home, press `1` for **Backtest**. On **Run**, use `↑/↓` to select **Stock**. Press `Enter`, replace the code with `FPT` and press `Enter` again.
+2. Use `←/→` on **Rule** to choose **MA cross 20/50**. This rule buys when the 20-day average price crosses above the 50-day average and sells when it crosses back. Choose **Last 2 years** under **Period** and use `s` to select **unit** sizing if needed.
+3. Press uppercase `R` to **review** the test. Check the stock, dates and costs. With **Run backtest** selected, press `Enter` to fetch prices, run the simulation and save a summary. To stay offline, press `Esc` and follow the pictures instead.
+4. Look for **Result**. Compare **The rule** with **Holding** (buying once and keeping the shares). Then check **Worst drop** and the number of trades. Your dates and prices can differ from the illustration.
+
+**No result yet?** Each daily bar represents one trading session. The example needs 51 bars to calculate its starting indicators before testing begins on bar 52. If the download fails, check your connection. If there are too few bars, try a longer period with available history. A short history may be enough to start but still produce no trades. You can [read the example](#2-backtest-would-a-rule-have-worked) without downloading anything.
 
 ## 1. Lab Home
 
-Lab welcomes you with four plain-English testing questions, **Grade check**, a **Recent work** log, and an honest summary of whether your tested rules actually beat buy-and-hold (highlighting samples with too few trades).
+**Recent work** fills in as you save results. Use the dates and stock code to find a previous test.
+
+**Choose a question first.** To test the same entry repeatedly, choose Backtest. To see what you would do without seeing tomorrow, choose Replay. Under Recent work, FPT’s −8.8% is the rule result. Read the holding column alongside it to see how simply keeping FPT would have done.
+
+![Lab Home showing a saved four-trade FPT moving-average backtest, its return versus holding, and the small-sample warning](images/lab-home.png)
+
+<details>
+<summary>When do Backtest, Replay and Paper use different prices?</summary>
 
 ### Comparing `vnt` decision & execution clocks
 
@@ -23,23 +35,26 @@ Lab welcomes you with four plain-English testing questions, **Grade check**, a *
 | **Manual Replay (`Replay`)** | One session open at a time | Fills at **today's revealed open** (`T+2`, fees/tax, optional copied Paper guards) | Today's `H`/`L`/`C` + all future days hidden until closed | Isolated `100M ₫` Replay ledger only |
 | **Chart Study (`Chart study`)** | Revealed daily closes (`-30…0`) | Directional call (`BUY`/`WAIT`/`SELL`) at current bar; **no real execution** | Future bars ahead (`20 bars hidden` by default) | **None** (`no orders`, `no cash`) |
 
-**Choose a question first.** To test the same entry repeatedly, choose Backtest. To see what you would do without seeing tomorrow, choose Replay. Under Recent work, FPT’s −8.8% is the rule result. Read the holding column alongside it to see how simply keeping FPT would have done.
-
-![Lab Home showing a saved four-trade FPT moving-average backtest, its return versus holding, and the small-sample warning](images/lab-home.png)
+</details>
 
 ---
 
 ## 2. Backtest (`Would a rule have worked?`)
 
-**Purpose:** Simulate fixed trading rules over saved daily bars cleanly — filling strictly at **next-day opens** (zero look-ahead), deferring fills past flat **floor- or ceiling-locked days** to the next unlocked open, deducting Vietnam commission/sell tax/slippage (`0.15%` + `0.10%` tax + `5 bps`), snapping exchange ticks, and enforcing **`T+2` settlement** before any sell or re-entry. Press **`s`** on Run or Compare to toggle between `unit` compounding and **`100-sh account`** sizing (`Cash`, `Max pos`, `Risk`, `Min fee`, and `T+2` sale-cash settlement), or press **`P`** for **Shared-pool portfolio backtest**. All Backtest results share one unified **Run** layout (`legacy_flat` summaries honestly show `costs unavailable` instead of guessing `0.0%`).
-
-*(New to backtesting? Read [Backtesting theory & how `vnt` tests rules](backtesting.md) for look-ahead bias, `T+2`, shared-pool contention, `Band-deferred` waits, Profit Factor, and Idea Check.)*
+**When does the trade happen?** The rule needs the closing price to decide. It can trade at the next eligible opening price. If a stock is locked at its price limit, the fill may have to wait longer. The example includes commission, sell tax and slippage (the difference between the expected and simulated execution price). For assumptions and limitations, see [how backtesting works](backtesting.md).
 
 **Follow the first trade.** The averages cross, the rule buys at 53.00 and it exits at 52.00 when they cross back. That row loses 2.4% including costs. Across four trades the rule loses 9.2%, 2.2 percentage points worse than holding. Even with shares held on just 46% of days, its largest fall from a previous high reaches 12.1%. A signal can wait for an eligible fill.
 
 ![Lab Backtest Run view comparing rule and holding sparklines, return metrics, exit reasons, and OTHER RULES including RSI under 30, exit over 70](images/lab-backtest.png)
 
-**What changes with sizing?** A unit test isolates the price rule. With 100 million ₫ and 100-share lots, a purchase must fit both cash and risk limits. Rounding down can leave money idle. The minimum fee can weigh especially heavily on a small trade.
+<details>
+<summary>Quick check · The rule held shares on fewer than half the days. Did it lose less than holding?</summary>
+
+No. It lost 9.2% against 7.0% for holding. Its worst fall was also larger (12.1% versus 9.1%). Four trades tell you what happened here, but they give little evidence about other periods.
+
+</details>
+
+**What changes with sizing?** Press `s` on Run to switch from unit sizing to a simulated account that buys in lots of 100 shares. Unit sizing shows how the rule compounds gains and losses without that lot constraint. With 100 million ₫ and 100-share lots, a purchase must fit both cash and risk limits. Rounding down can leave money idle. The minimum fee can weigh especially heavily on a small trade.
 
 ![Lab Backtest completed 100-share account run showing editable settings beside returns, fees, ending cash and individual trades](images/lab-backtest-sizing.png)
 
@@ -75,6 +90,12 @@ Switch to **Saved runs**, select a row with **↑/↓**, and press **Enter** to 
 ![Saved Backtest summaries with green positive returns, red losses, and a selected row preserving its result colors](images/lab-saved-runs.png)
 
 This separate example shows three older saved summaries. The selected `SSI` row returned **+4.2%**, or **+1.3 percentage points** above holding. `HPG` returned **−2.1%** in red but **+0.4 points** versus holding in green: it lost money while losing less than holding did. The `›` marker identifies the selected row. **▲** warns that a record uses older definitions; compare rankings only when stocks, dates, costs and execution assumptions are compatible.
+
+### Review a saved run
+
+**Read the gap in points.** The rule lost 32.3% and holding lost 25.5%, so the rule lagged by 6.8 percentage points. One trade falls well short of the 30 needed here. This summary lacks the original curve, trade list, open-position details and lock counts. Missing details cannot establish that no delays occurred.
+
+![Saved backtest and run settings](images/lab/saved-run.png)
 
 ### Arriving from Find (`FROM FIND`) & reading `RUN DETAILS` (`d`)
 When you press **`b`** on an eligible single-signal match in **Find** (`Oversold`, `Golden cross`, or `Breakout` in Pick v3 / Idea 4 v2 without a liquidity minimum), Backtest opens with that stock, rule, 2-year window, and paper cost profile prefilled — **waiting cleanly until you press `R` to run** (if you already had an edited or unrun setup open, Backtest asks whether to **Keep** or **Replace** it first):
@@ -266,7 +287,7 @@ Read the [model budget and session terms](safety-and-data.md#sessions-and-retrie
 Open **Lab** via `F3` → `6` or `:lab` (`C` opens **Chart study hub** from Market/Stock/Lab; `:replay` lists saved replays; `vnt backtest portfolio` runs pool mode from CLI).
 
 - **Lab Home:** `1`–`4` start workflow · `g` Grade check / Idea Check · `C` / `S` Chart Study hub / Your studies · `Enter` open work · `p` replay same period · `v` compare · `x` export.
-- **Backtest:** `R` run test · `↑` `↓` field/rule · `←`/`→` edit · `s` toggle `unit` vs `100-sh account` sizing · `P` **`Shared-pool`** (`←`/`→` rule, `u` universe `VN30`/`WATCHLIST`, `c` cash, `m` max slots, `Enter` fills) · `p` replay period · `v` compare · `d` **`RUN DETAILS`** · `w` run across watchlist (`Ctrl+X` cancels) · `x` export (CSV/JSON/HTML page).
+- **Backtest:** `R` review test · `Enter` confirm Run · `↑` `↓` field/rule · `←`/`→` edit · `s` toggle `unit` vs `100-sh account` sizing · `P` **`Shared-pool`** (`←`/`→` rule, `u` universe `VN30`/`WATCHLIST`, `c` cash, `m` max slots, `Enter` fills) · `p` replay period · `v` compare · `d` **`RUN DETAILS`** · `w` run across watchlist (`Ctrl+X` cancels) · `x` export (CSV/JSON/HTML page).
 - **Replay session:** `→` close day & advance 1 bar · `B` buy · `X` sell (`X` again = Close all) · `p` save stop · `f` fast-forward · `q` end now · `R` restart · `x` export.
 - **Chart study:** `←` `→` inspect revealed bars (`End` latest) · `n` reveal 1 bar · `Space` reveal 5 bars · `Enter` / `Tab` open call editor (`Call`/`Stop`/`Target`/`Reason`; `Enter` inside editor records it) · `d` draw mode (`h` level, `t` trendline, `n` note, `m` measure, `x` then `y` delete, `Enter` on level = **Level touches**) · `l` **Level touches** / `1`–`3` / `Tab` switch Review tabs · `e` explain bar · `r` reveal all · `Ctrl+L` history library · `Esc` pause & save.
 - **Guided practice, Grade check & Idea Check:** `Enter` lock & reveal answer · `Ctrl+P` view Go rule · `g` / `i` / `Tab` switch **Grade check** / **Idea Check** (`↑`/`↓` setup, `←`/`→` `VN30`/`VN100`, `t` launch blind drill) · `r` rerun · `x` export.
