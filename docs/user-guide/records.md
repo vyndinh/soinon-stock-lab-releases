@@ -1,6 +1,6 @@
 # 8 · Records
 
-> **RC9 and RC10 walkthrough.** For the RC12 candidate, see the [RC12 guide](rc12.md#before-upgrading).
+> **RC9 and RC10 walkthrough.**
 
 **Purpose:** Manage everything private on your computer — read-only tracking of shares you actually own across **`Holdings & Plans`**, **`Closed Trips`**, and **`Real Reasons`**, corporate dividends and ex-dates, **Annual Fees & Tax** separated cleanly between Real and Paper, verified SQLite database backups, CSV/JSON/HTML exports, feed & calendar diagnostics, industry sector tags, visual themes, and terms/bug reports. **Nothing in Records sends private account data anywhere or places broker orders.**
 

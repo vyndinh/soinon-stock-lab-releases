@@ -1,6 +1,6 @@
 # 6 · Lab
 
-> **RC9 and RC10 walkthrough.** For the RC12 candidate, see the [RC12 guide](rc12.md#replay-setup).
+> **RC9 and RC10 walkthrough.**
 
 **Purpose:** Practise reading charts and testing systematic ideas on **saved historical prices** with zero risk to your paper or real money. Every workflow in Lab is descriptive (counts and returns over past bars — never a forecast) and free unless you explicitly request an optional paid AI run in Agent practice.
 

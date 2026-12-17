@@ -1,6 +1,6 @@
 # How `vnt`'s LLM AI Agent works (Concepts & theory)
 
-> **RC9 and RC10 walkthrough.** For the RC12 candidate, see the [RC12 guide](rc12.md#free-evidence-and-paid-requests).
+> **RC9 and RC10 walkthrough.**
 
 A large language model (LLM) can help compare supplied facts, explain a technical score and review your trading habits. **Soinon supplies the facts and prepared choices; Go code calculates order terms and enforces execution checks.** The model has no direct broker connection or permission to change those limits.
 

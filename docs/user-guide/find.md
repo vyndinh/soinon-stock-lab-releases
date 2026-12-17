@@ -1,6 +1,6 @@
 # 4 · Find
 
-> **RC9 and RC10 walkthrough.** For the RC12 candidate, see the [RC12 guide](rc12.md#free-evidence-and-paid-requests).
+> **RC9 and RC10 walkthrough.**
 
 **Purpose:** Scan local saved daily bars across `VN30`, `VN100`, your watchlists, or custom ticker lists to discover stocks worth studying — using **6 free built-in quantitative Ideas**, custom **Pick signals** (with optional divergence and liquidity filters), or an optional plain-English **Describe** translator that always shows its exact rules before scanning — plus a read-only **`Decisions`** inbox across your saved Find and Briefing notes.
 
