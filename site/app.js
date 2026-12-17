@@ -3,10 +3,12 @@ window.__APP_LOADED__ = true;
 import {
   firstLaunchCommands,
   formatBytes,
+  pickRecommendedArtifact,
   platformLabel,
   validateManifest,
   validateManifestURL,
   validateRepositoryURL,
+  verifyChecksumCommand,
 } from "./releases.js";
 
 const elements = {
@@ -22,6 +24,7 @@ const elements = {
   notices: document.querySelector("#notices-item"),
   navTag: document.querySelector("#nav-release-tag"),
   platformFilter: document.querySelector("#platform-filter"),
+  heroCta: document.querySelector("#hero-download-cta"),
 };
 
 function getOSIconSVG(os) {
@@ -55,6 +58,10 @@ function detectUserOS() {
   return null;
 }
 
+function osDisplayName(os) {
+  return { darwin: "macOS", windows: "Windows", linux: "Linux" }[os] || null;
+}
+
 function setStatus(message, error = false) {
   elements.status.textContent = message;
   elements.status.classList.toggle("error", error);
@@ -70,10 +77,28 @@ function setPolicyLink(item, label, url) {
   item.replaceChildren(link);
 }
 
-function renderArtifact(artifact) {
+function attachCopyHandler(button, text, idleLabel, copiedLabel) {
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = copiedLabel;
+      button.classList.add("copied");
+      window.setTimeout(() => {
+        button.textContent = idleLabel;
+        button.classList.remove("copied");
+      }, 1800);
+    } catch (error) {
+      console.error(error);
+      button.textContent = "Copy failed";
+    }
+  });
+}
+
+function renderArtifact(artifact, isRecommended) {
   const card = document.createElement("article");
-  card.className = "download-card";
+  card.className = isRecommended ? "download-card recommended" : "download-card";
   card.dataset.os = artifact.os;
+  card.dataset.arch = artifact.arch;
 
   const headerGroup = document.createElement("div");
   headerGroup.className = "card-header-group";
@@ -89,11 +114,28 @@ function renderArtifact(artifact) {
   heading.textContent = platformLabel(artifact.os, artifact.arch);
   titleGroup.append(heading);
 
+  const subRow = document.createElement("div");
+  subRow.className = "card-sub-row";
+  const archPill = document.createElement("span");
+  archPill.className = "arch-pill";
+  archPill.textContent = artifact.arch.toUpperCase();
+  const sizeMeta = document.createElement("span");
+  sizeMeta.className = "size-meta";
+  sizeMeta.textContent = formatBytes(artifact.size_bytes);
+  subRow.append(archPill, sizeMeta);
+  if (artifact.minimum_os) {
+    const minOs = document.createElement("span");
+    minOs.className = "min-os-meta";
+    minOs.textContent = `${artifact.minimum_os}+`;
+    subRow.append(minOs);
+  }
+  titleGroup.append(subRow);
+
   headerGroup.append(iconWrapper, titleGroup);
 
   const metadata = document.createElement("p");
   metadata.className = "file-meta";
-  metadata.textContent = `${artifact.filename} · ${formatBytes(artifact.size_bytes)}`;
+  metadata.textContent = artifact.filename;
 
   const checksumContainer = document.createElement("div");
   checksumContainer.className = "checksum-container";
@@ -106,25 +148,18 @@ function renderArtifact(artifact) {
   copyHashBtn.type = "button";
   copyHashBtn.textContent = "Copy";
   copyHashBtn.title = "Copy SHA-256 hash";
-  copyHashBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(artifact.sha256);
-      copyHashBtn.textContent = "Copied!";
-      window.setTimeout(() => {
-        copyHashBtn.textContent = "Copy";
-      }, 1800);
-    } catch {
-      copyHashBtn.textContent = "Failed";
-    }
-  });
+  attachCopyHandler(copyHashBtn, artifact.sha256, "Copy", "Copied!");
   checksumContainer.append(checksum, copyHashBtn);
+
+  const actionRow = document.createElement("div");
+  actionRow.className = "card-actions";
 
   const link = document.createElement("a");
   link.className = "download-link";
   link.href = artifact.download_url;
   link.setAttribute("aria-label", `Download ${platformLabel(artifact.os, artifact.arch)} archive`);
   link.innerHTML = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
       <polyline points="7 10 12 15 17 10"></polyline>
       <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -132,11 +167,10 @@ function renderArtifact(artifact) {
     <span>Download archive</span>
   `;
 
-  const sbomRow = document.createElement("div");
-  sbomRow.className = "sbom-row";
   const sbomLink = document.createElement("a");
   sbomLink.className = "sbom-link";
   sbomLink.href = artifact.sbom_url;
+  sbomLink.title = "Download SPDX software bill of materials";
   sbomLink.innerHTML = `
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -144,9 +178,9 @@ function renderArtifact(artifact) {
       <line x1="16" y1="13" x2="8" y2="13"></line>
       <line x1="16" y1="17" x2="8" y2="17"></line>
     </svg>
-    View SBOM
+    SBOM
   `;
-  sbomRow.append(sbomLink);
+  actionRow.append(link, sbomLink);
 
   const install = document.createElement("details");
   install.className = "install-steps";
@@ -159,7 +193,7 @@ function renderArtifact(artifact) {
   const terminalHeader = document.createElement("div");
   terminalHeader.className = "terminal-header-bar";
   terminalHeader.innerHTML = `
-    <div class="terminal-dots">
+    <div class="terminal-dots" aria-hidden="true">
       <span class="terminal-dot dot-red"></span>
       <span class="terminal-dot dot-yellow"></span>
       <span class="terminal-dot dot-green"></span>
@@ -175,26 +209,27 @@ function renderArtifact(artifact) {
 
   terminalFrame.append(terminalHeader, commandBlock);
 
+  const verifyCmd = verifyChecksumCommand(artifact);
+  const drawerBtns = document.createElement("div");
+  drawerBtns.className = "drawer-btn-row";
+
   const copyButton = document.createElement("button");
   copyButton.className = "copy-button";
   copyButton.type = "button";
   copyButton.textContent = "Copy commands";
-  copyButton.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(commands);
-      copyButton.textContent = "Copied";
-      window.setTimeout(() => {
-        copyButton.textContent = "Copy commands";
-      }, 1800);
-    } catch (error) {
-      console.error(error);
-      copyButton.textContent = "Copy failed — select the commands";
-    }
-  });
+  attachCopyHandler(copyButton, commands, "Copy commands", "Copied!");
 
-  install.append(installSummary, terminalFrame, copyButton);
+  const copyVerifyButton = document.createElement("button");
+  copyVerifyButton.className = "copy-button secondary";
+  copyVerifyButton.type = "button";
+  copyVerifyButton.textContent = "Copy SHA-256 check";
+  copyVerifyButton.title = verifyCmd;
+  attachCopyHandler(copyVerifyButton, verifyCmd, "Copy SHA-256 check", "Copied!");
 
-  card.append(headerGroup, metadata, checksumContainer, link, sbomRow, install);
+  drawerBtns.append(copyButton, copyVerifyButton);
+  install.append(installSummary, terminalFrame, drawerBtns);
+
+  card.append(headerGroup, metadata, checksumContainer, actionRow, install);
   return card;
 }
 
@@ -214,26 +249,56 @@ function initPlatformFilter() {
       const platform = btn.dataset.platform;
       const cards = elements.downloads.querySelectorAll(".download-card");
       cards.forEach((card) => {
-        if (platform === "all" || card.dataset.os === platform) {
-          card.style.display = "";
-        } else {
-          card.style.display = "none";
-        }
+        card.style.display = platform === "all" || card.dataset.os === platform ? "" : "none";
       });
     });
   });
 }
 
-function highlightUserPlatform() {
-  const userOS = detectUserOS();
-  if (!userOS) return;
+function initPreviewTabs() {
+  const tablist = document.querySelector("#preview-tabs");
+  if (!tablist) return;
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[data-preview-panel]'));
 
-  const cards = elements.downloads.querySelectorAll(".download-card");
-  for (const card of cards) {
-    if (card.dataset.os === userOS) {
-      card.classList.add("recommended");
-      break;
-    }
+  function activate(tab) {
+    const key = tab.dataset.previewTab;
+    tabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+      t.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach((p) => {
+      p.hidden = p.dataset.previewPanel !== key;
+    });
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => activate(tab));
+    tab.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        const next = tabs[(idx + 1) % tabs.length];
+        activate(next);
+        next.focus();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+        activate(prev);
+        prev.focus();
+      }
+    });
+  });
+}
+
+function updateHeroCTA(userOS, tag) {
+  if (!elements.heroCta) return;
+  const name = osDisplayName(userOS);
+  if (name) {
+    elements.heroCta.textContent = `Download ${tag} for ${name}`;
+  } else {
+    elements.heroCta.textContent = `Download ${tag}`;
   }
 }
 
@@ -250,8 +315,18 @@ function renderManifest(manifest) {
     elements.navTag.textContent = `${manifest.tag} · ${manifest.channel}`;
   }
 
-  elements.downloads.replaceChildren(...manifest.artifacts.map(renderArtifact));
-  highlightUserPlatform();
+  const userOS = detectUserOS();
+  const recommended = pickRecommendedArtifact(manifest.artifacts, userOS);
+  updateHeroCTA(userOS, manifest.tag);
+
+  // Place recommended artifact first when browsing All so users see their match immediately
+  const ordered = recommended
+    ? [recommended, ...manifest.artifacts.filter((a) => a !== recommended)]
+    : manifest.artifacts;
+
+  elements.downloads.replaceChildren(
+    ...ordered.map((artifact) => renderArtifact(artifact, artifact === recommended)),
+  );
   initPlatformFilter();
 
   elements.status.hidden = true;
@@ -265,6 +340,7 @@ async function loadJSON(url) {
 }
 
 async function start() {
+  initPreviewTabs();
   try {
     const config = await loadJSON("./site-config.json");
     setPolicyLink(elements.terms, "Binary-use terms", config.terms_url);
@@ -288,4 +364,3 @@ async function start() {
 }
 
 start();
-

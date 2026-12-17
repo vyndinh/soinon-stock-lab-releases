@@ -156,3 +156,23 @@ export function firstLaunchCommands(artifact) {
     "./vnt tui",
   ].join("\n");
 }
+
+export function verifyChecksumCommand(artifact) {
+  if (artifact.os === "windows") {
+    return `Get-FileHash ".\\${artifact.filename}" -Algorithm SHA256`;
+  }
+  if (artifact.os === "darwin") {
+    return `shasum -a 256 ${artifact.filename}`;
+  }
+  return `sha256sum ${artifact.filename}`;
+}
+
+export function pickRecommendedArtifact(artifacts, userOS) {
+  if (!userOS || !Array.isArray(artifacts)) return null;
+  const preferredArch = userOS === "darwin" ? "arm64" : "amd64";
+  return (
+    artifacts.find((a) => a.os === userOS && a.arch === preferredArch) ||
+    artifacts.find((a) => a.os === userOS) ||
+    null
+  );
+}

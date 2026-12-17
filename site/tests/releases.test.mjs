@@ -4,11 +4,13 @@ import test from "node:test";
 import {
   firstLaunchCommands,
   formatBytes,
+  pickRecommendedArtifact,
   platformLabel,
   validateManifest,
   validateManifestURL,
   validatePublicURL,
   validateRepositoryURL,
+  verifyChecksumCommand,
 } from "../releases.js";
 
 const fixtureURL = new URL("./fixtures/releases.json", import.meta.url);
@@ -210,4 +212,34 @@ test("exposes official User Guide links validated by validateRepositoryURL", asy
   assert.match(html, new RegExp(`<a class="nav-gh-link" href="${want}"[^>]*>\\s*User Guide\\s*</a>`));
   assert.match(html, new RegExp(`<li>Read the <a href="${want}"[^>]*>User Guide</a>`));
   assert.equal(validateRepositoryURL(want, "user_guide_url"), want);
+});
+
+test("recommends Apple Silicon first on macOS and x64 first on Windows/Linux", () => {
+  const artifacts = [
+    { os: "darwin", arch: "amd64", filename: "mac-x64.tar.xz" },
+    { os: "darwin", arch: "arm64", filename: "mac-arm64.tar.xz" },
+    { os: "windows", arch: "amd64", filename: "win-x64.zip" },
+    { os: "windows", arch: "arm64", filename: "win-arm64.zip" },
+    { os: "linux", arch: "arm64", filename: "lin-arm64.tar.xz" },
+    { os: "linux", arch: "amd64", filename: "lin-x64.tar.xz" },
+  ];
+  assert.equal(pickRecommendedArtifact(artifacts, "darwin")?.arch, "arm64");
+  assert.equal(pickRecommendedArtifact(artifacts, "windows")?.arch, "amd64");
+  assert.equal(pickRecommendedArtifact(artifacts, "linux")?.arch, "amd64");
+  assert.equal(pickRecommendedArtifact(artifacts, null), null);
+});
+
+test("builds platform-appropriate SHA-256 verification commands", () => {
+  assert.equal(
+    verifyChecksumCommand({ os: "darwin", filename: "app_darwin_arm64.tar.xz" }),
+    "shasum -a 256 app_darwin_arm64.tar.xz",
+  );
+  assert.equal(
+    verifyChecksumCommand({ os: "linux", filename: "app_linux_amd64.tar.xz" }),
+    "sha256sum app_linux_amd64.tar.xz",
+  );
+  assert.equal(
+    verifyChecksumCommand({ os: "windows", filename: "app_windows_amd64.zip" }),
+    'Get-FileHash ".\\app_windows_amd64.zip" -Algorithm SHA256',
+  );
 });

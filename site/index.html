@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Official downloads and installation information for Soinon Stock Lab.">
+    <meta name="description" content="Official downloads, interactive terminal preview, and installation guide for Soinon Stock Lab — a local-first terminal workbench for Vietnam stock-market research.">
     <title>Soinon Stock Lab — Downloads</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
       (function() {
         var saved = localStorage.getItem("theme");
@@ -20,18 +20,23 @@
     <script type="module" src="./app.js"></script>
   </head>
   <body>
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Primary navigation">
       <div class="container nav-content">
-        <div class="nav-brand">
-          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="4 17 10 11 4 5"></polyline>
-            <line x1="12" y1="19" x2="20" y2="19"></line>
-          </svg>
+        <a class="nav-brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </span>
           <span class="brand-title">Soinon Stock Lab</span>
-        </div>
+          <span class="brand-cmd">vnt</span>
+        </a>
         <div class="nav-links">
+          <a class="nav-anchor" href="#downloads-heading">Download</a>
+          <a class="nav-anchor" href="#install-heading">Install</a>
           <span class="status-badge">
-            <span class="status-dot"></span>
+            <span class="status-dot" aria-hidden="true"></span>
             <span id="nav-release-tag">Official Binary</span>
           </span>
           <a class="nav-gh-link" href="https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/docs/user-guide/README.md" target="_blank" rel="noopener noreferrer">
@@ -43,7 +48,7 @@
             </svg>
             GitHub
           </a>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
             <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2"></path>
@@ -63,30 +68,127 @@
       </div>
     </nav>
 
-    <header class="site-header">
-      <div class="container">
-        <p class="eyebrow">Official binary downloads</p>
-        <h1>Soinon Stock Lab</h1>
-        <p class="summary">
-          A local-first terminal workbench for Vietnam stock-market research.
-          The application source is private; approved binaries are distributed
-          from the public release repository.
-        </p>
-        <div class="boundary-wrapper">
-          <svg class="boundary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
-          <p class="boundary">
-            Research software only. Not investment, financial, legal, or tax advice.
-            Soinon Stock Lab does not place real broker orders.
+    <header id="top" class="site-header">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pills">
+            <span class="hero-pill">Local-first CLI / TUI</span>
+            <span class="hero-pill subtle">HOSE · HNX · UPCoM</span>
+          </div>
+          <h1>Soinon Stock Lab</h1>
+          <p class="summary">
+            A keyboard-driven terminal workbench for Vietnam stock-market research,
+            technical screening, and deterministic paper trading. Built on local SQLite
+            storage and public no-key feeds. The application source is private; approved
+            binaries are distributed from the public release repository.
           </p>
+          <div class="hero-cta-row">
+            <a id="hero-download-cta" class="hero-btn primary" href="#downloads-heading">Download binary</a>
+            <a class="hero-btn secondary" href="https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/docs/user-guide/README.md" target="_blank" rel="noopener noreferrer">Read User Guide</a>
+          </div>
+          <div class="boundary-wrapper">
+            <svg class="boundary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <p class="boundary">
+              Research software only. Not investment, financial, legal, or tax advice.
+              Soinon Stock Lab does not place real broker orders.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-preview" aria-label="Interactive terminal preview">
+          <div class="preview-window">
+            <div class="preview-chrome">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="terminal-dot dot-red"></span>
+                <span class="terminal-dot dot-yellow"></span>
+                <span class="terminal-dot dot-green"></span>
+              </div>
+              <div class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Workspace preview">
+                <button type="button" class="preview-tab active" role="tab" aria-selected="true" tabindex="0" data-preview-tab="board">Board</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" data-preview-tab="paper">Paper Order</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" data-preview-tab="strategy">Strategy</button>
+              </div>
+              <span class="preview-badge">Illustrative sample</span>
+            </div>
+
+            <div class="preview-body">
+              <pre class="tui-screen" data-preview-panel="board"><code><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 14:18</span>  VNI 1,741.62 <span class="t-dn">▼-0.8%</span>       <span class="t-paper">▌PAPER A</span>
+<span class="t-head">BOARD</span> · prices in 1,000 ₫                    Today  <span class="t-acc">[Board]</span>  F3 Go to
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-head">WATCHLIST · 1/4</span>                     │ <span class="t-head">STOCK — FPT</span>
+  SYM    GRD     LAST    CHG%  VOL  │ LAST   132.50  <span class="t-up">+1.60  +1.2%</span>
+<span class="t-sel">› FPT    B+    132.50   <span class="t-up">+1.2%</span> 3.8M </span> │ GRADE  <span class="t-up">B+</span> <span class="t-dim">(saved close)</span>
+  VCB    A-     91.20   <span class="t-dn">-0.4%</span> 2.1M  │ HELD   300 sh @ 128.00
+  MBB    B      25.40   <span class="t-up">+0.8%</span> 9.8M  │ STOP   124.50 <span class="t-dim">(active)</span>
+  HPG    B-     27.10   <span class="t-dn">-0.7%</span> 6.4M  │ ROOM   <span class="t-warn">FULL</span> · Foreign <span class="t-up">+4.2B</span>
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-head">BOARD</span>  ↑↓ stock  Tab panel  F2 stock  C study  P portfolio  <span class="t-dim">q quit</span></code></pre>
+
+              <pre class="tui-screen" data-preview-panel="paper" hidden><code><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 10:42</span>  VNI 1,748.20 <span class="t-dn">▼-0.4%</span>       <span class="t-paper">▌PAPER A</span>
+<span class="t-head">PAPER ORDER · BUY VCB</span>  ask 62.20          <span class="t-acc">[1 Edit]</span> › 2 Review › 3 Result
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-sel">› Shares    [ 300   ]  lot 100 · r sizes up to 1,300 (pre-fees)    </span>
+  Price     ‹ Limit › [ 62.20 ]     Good for  ‹ Today ›
+  Stop-loss [ 60.30 ] <span class="t-dn">-3.1%</span>         Target    [ 66.00 ] <span class="t-up">+6.1%</span>
+
+<span class="t-head">WHAT HAPPENS</span>
+  Now        BUY 300 VCB at 62.20 · about 18,687,990 ₫ with fees
+  T+2 13:00  shares settle · then SELL stop 60.30 / limit 66.00
+  <span class="t-warn">▲ Until T+2 13:00 nothing protects these shares.</span>
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-head">EDIT</span>  ↑/↓ field  ←/→ change  r size  Enter review  ? keys  <span class="t-dim">Esc back</span></code></pre>
+
+              <pre class="tui-screen" data-preview-panel="strategy" hidden><code><span class="t-brand">Soinon Stock Lab</span>  <span class="t-dim">○ OFFLINE</span>  Synthetic example            <span class="t-paper">▌READ-ONLY</span>
+<span class="t-head">STRATEGY PREVIEW</span> · <span class="t-acc">Balanced</span> · 10,000,000 ₫ · 40% cash reserve
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+  Budget: 6,000,000 ₫  ·  Reserve: 4,000,000 ₫  ·  Unused: 3,997,000 ₫
+  1 Defensive  <span class="t-acc">[2 Balanced]</span>  3 Growth  4 Equal weight
+
+  STOCK  STATUS     TARGET ₫      EST. 1 LOT     REASON
+<span class="t-sel">› BBB    Selected   3,000,000 ₫   1,001,500 ₫    Top-2 balanced rank</span>
+  CCC    Selected   3,000,000 ₫   1,001,500 ₫    Top-2 balanced rank
+  AAA    <span class="t-dim">Below cut  —             —              Eligible · rank #3</span>
+  <span class="t-dim">Synthetic example only · no orders or paid calls are sent.</span>
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-head">STRATEGY</span>  1-4 switch  Enter explain  c compare  r cash  <span class="t-dim">Esc back</span></code></pre>
+            </div>
+          </div>
         </div>
       </div>
     </header>
 
     <main class="container">
+      <section aria-labelledby="highlights-heading" class="highlights-section">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Built for disciplined research</p>
+            <h2 id="highlights-heading">What ships in the single binary</h2>
+          </div>
+        </div>
+        <div class="highlights-grid">
+          <article class="highlight-card">
+            <h3>8 Keyboard-First Workspaces</h3>
+            <p>Jump with <code>F3</code> between Today, Market, Stock, Find, Paper, Lab, Agent, and Records—engineered for 80×24 and wide terminals.</p>
+          </article>
+          <article class="highlight-card">
+            <h3>Vietnam Market Rules Built In</h3>
+            <p>Models HOSE, HNX, and UPCoM 100-share board lots, daily price bands, T+2 settlement windows, and fees/sell tax.</p>
+          </article>
+          <article class="highlight-card">
+            <h3>Local-First &amp; Offline Ready</h3>
+            <p>Single local SQLite database, telemetry off by default, public no-key feeds, plus offline Strategy Preview and replay.</p>
+          </article>
+          <article class="highlight-card">
+            <h3>Deterministic Safety Guards</h3>
+            <p>Position, stop-loss, exposure, and drawdown checks run locally in Go. Optional AI features ask before paid requests.</p>
+          </article>
+        </div>
+      </section>
+
       <section aria-labelledby="downloads-heading" class="downloads-section">
         <div class="section-heading">
           <div>
@@ -121,7 +223,7 @@
           </div>
 
           <div class="platform-filter-wrapper">
-            <span class="filter-label">Filter platform:</span>
+            <span class="filter-label">Platform:</span>
             <div class="platform-filter" id="platform-filter" role="tablist" aria-label="Platform selection">
               <button type="button" class="filter-btn active" data-platform="all" role="tab" aria-selected="true">All</button>
               <button type="button" class="filter-btn" data-platform="darwin" role="tab" aria-selected="false">macOS</button>
@@ -135,7 +237,12 @@
       </section>
 
       <section aria-labelledby="install-heading">
-        <h2 id="install-heading">Install and verify</h2>
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Quickstart</p>
+            <h2 id="install-heading">Install and verify</h2>
+          </div>
+        </div>
         <p class="terminal-notice">
           <strong>Soinon Stock Lab is a terminal application.</strong>
           On macOS, open Terminal and use the commands shown for your package;
@@ -148,17 +255,19 @@
           <li>Run <code>version</code>, then <code>doctor</code>, before starting <code>tui</code>.</li>
           <li>Read the <a href="https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/docs/user-guide/README.md" target="_blank" rel="noopener noreferrer">User Guide</a> for keys, workspaces, paper trading, and offline workflows.</li>
         </ol>
-        <p class="notice-text">
-          macOS and Linux archives are <code>.tar.xz</code>. If your browser
-          unpacks the download and only a <code>.tar</code> file remains, use
-          <code>tar -xf</code> with that filename instead of the extraction
-          command. SHA-256 applies to the original archive; keep that download
-          for verification.
-        </p>
-        <p class="notice-text">
-          Only download from this page or the official public Releases page.
-          Do not use files attached to issues, comments, forks, or unofficial mirrors.
-        </p>
+        <div class="notice-stack">
+          <p class="notice-text">
+            macOS and Linux archives are <code>.tar.xz</code>. If your browser
+            unpacks the download and only a <code>.tar</code> file remains, use
+            <code>tar -xf</code> with that filename instead of the extraction
+            command. SHA-256 applies to the original archive; keep that download
+            for verification.
+          </p>
+          <p class="notice-text">
+            Only download from this page or the official public Releases page.
+            Do not use files attached to issues, comments, forks, or unofficial mirrors.
+          </p>
+        </div>
         <p class="unsigned-notice">
           Current prerelease binaries are unsigned and not notarized. Your operating
           system may warn about or refuse the download. Do not disable operating-system
@@ -167,32 +276,44 @@
         </p>
       </section>
 
-      <section id="privacy" aria-labelledby="privacy-heading">
-        <h2 id="privacy-heading">Local data and privacy</h2>
-        <p>
-          Product data is stored locally and telemetry is off by default. Public/no-key
-          market and news feeds may be delayed, incomplete, unavailable, or changed by
-          their providers. Remove portfolio details, local paths, database contents,
-          and private logs before sharing diagnostics.
-        </p>
-      </section>
+      <div class="bottom-grid">
+        <section id="privacy" aria-labelledby="privacy-heading">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Boundaries</p>
+              <h2 id="privacy-heading">Local data and privacy</h2>
+            </div>
+          </div>
+          <p>
+            Product data is stored locally and telemetry is off by default. Public/no-key
+            market and news feeds may be delayed, incomplete, unavailable, or changed by
+            their providers. Remove portfolio details, local paths, database contents,
+            and private logs before sharing diagnostics.
+          </p>
+        </section>
 
-      <section aria-labelledby="policies-heading">
-        <h2 id="policies-heading">Policies and help</h2>
-        <ul class="link-list">
-          <li><a href="https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/SUPPORT.md">Support policy</a></li>
-          <li><a href="https://github.com/vyndinh/soinon-stock-lab-releases/security/policy">Security reporting</a></li>
-          <li><a href="https://github.com/vyndinh/soinon-stock-lab-releases/issues">Installation and bug reports</a></li>
-          <li><a href="#privacy">Local-data and privacy information</a></li>
-          <li id="terms-item">Binary-use terms: available with the first approved release.</li>
-          <li id="notices-item">Third-party notices: available with the first approved release.</li>
-        </ul>
-      </section>
+        <section aria-labelledby="policies-heading">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Trust &amp; documentation</p>
+              <h2 id="policies-heading">Policies and help</h2>
+            </div>
+          </div>
+          <ul class="link-list">
+            <li><a href="https://github.com/vyndinh/soinon-stock-lab-releases/blob/main/SUPPORT.md">Support policy</a></li>
+            <li><a href="https://github.com/vyndinh/soinon-stock-lab-releases/security/policy">Security reporting</a></li>
+            <li><a href="https://github.com/vyndinh/soinon-stock-lab-releases/issues">Installation and bug reports</a></li>
+            <li><a href="#privacy">Local-data and privacy information</a></li>
+            <li id="terms-item">Binary-use terms: available with the first approved release.</li>
+            <li id="notices-item">Third-party notices: available with the first approved release.</li>
+          </ul>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-content">
-        <p>Soinon Stock Lab · Binary-only public distribution</p>
+        <p>Soinon Stock Lab · Binary-only public distribution · Research software only</p>
       </div>
     </footer>
 
@@ -247,19 +368,19 @@
             card.innerHTML =
               '<div class="card-header-group">' +
                 '<div class="os-icon-wrapper">' + (icons[art.os] || '') + '</div>' +
-                '<div class="card-title-group"><h3>' + art.name + '</h3></div>' +
+                '<div class="card-title-group"><h3>' + art.name + '</h3><div class="card-sub-row"><span class="arch-pill">' + art.arch.toUpperCase() + '</span><span class="size-meta">' + art.size + '</span></div></div>' +
               '</div>' +
-              '<p class="file-meta">' + art.filename + ' · ' + art.size + '</p>' +
+              '<p class="file-meta">' + art.filename + '</p>' +
               '<div class="checksum-container">' +
                 '<code>SHA-256 ' + art.sha256 + '</code>' +
                 '<button type="button" class="copy-hash-btn">Copy</button>' +
               '</div>' +
-              '<a class="download-link" href="' + art.url + '" aria-label="Download ' + art.name + ' archive">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>' +
-                '<span>Download archive</span>' +
-              '</a>' +
-              '<div class="sbom-row">' +
-                '<a class="sbom-link" href="' + art.sbom + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> View SBOM</a>' +
+              '<div class="card-actions">' +
+                '<a class="download-link" href="' + art.url + '" aria-label="Download ' + art.name + ' archive">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>' +
+                  '<span>Download archive</span>' +
+                '</a>' +
+                '<a class="sbom-link" href="' + art.sbom + '">SBOM</a>' +
               '</div>' +
               '<details class="install-steps">' +
                 '<summary>First-launch commands</summary>' +
@@ -270,7 +391,7 @@
                   '</div>' +
                   '<pre><code>' + art.cmds + '</code></pre>' +
                 '</div>' +
-                '<button class="copy-button" type="button">Copy commands</button>' +
+                '<div class="drawer-btn-row"><button class="copy-button" type="button">Copy commands</button></div>' +
               '</details>';
 
             var copyHash = card.querySelector(".copy-hash-btn");
@@ -284,7 +405,7 @@
             var copyCmds = card.querySelector(".copy-button");
             copyCmds.addEventListener("click", function() {
               navigator.clipboard.writeText(art.cmds).then(function() {
-                copyCmds.textContent = "Copied";
+                copyCmds.textContent = "Copied!";
                 setTimeout(function() { copyCmds.textContent = "Copy commands"; }, 1800);
               });
             });
@@ -302,6 +423,16 @@
               document.querySelectorAll(".download-card").forEach(function(c) {
                 c.style.display = (plat === "all" || c.dataset.os === plat) ? "" : "none";
               });
+            });
+          });
+
+          var pTabs = document.querySelectorAll("#preview-tabs [role='tab']");
+          var pPanels = document.querySelectorAll("[data-preview-panel]");
+          pTabs.forEach(function(tab) {
+            tab.addEventListener("click", function() {
+              var k = tab.dataset.previewTab;
+              pTabs.forEach(function(t) { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+              pPanels.forEach(function(p) { p.hidden = p.dataset.previewPanel !== k; });
             });
           });
 
