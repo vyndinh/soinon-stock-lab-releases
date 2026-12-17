@@ -2,13 +2,16 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
+  desktopOS,
   firstLaunchCommands,
   formatBytes,
+  pickRecommendedArtifact,
   platformLabel,
   validateManifest,
   validateManifestURL,
   validatePublicURL,
   validateRepositoryURL,
+  verifyChecksumCommand,
 } from "../releases.js";
 
 const fixtureURL = new URL("./fixtures/releases.json", import.meta.url);
@@ -25,6 +28,9 @@ test("accepts the Soinon identity while retaining the historical candidate", () 
   const changed = structuredClone(validManifest);
   changed.product.name = "Soinon Stock Lab";
   changed.product.slug = "soinon-stock-lab";
+  for (const field of ["filename", "download_url", "sbom_filename", "sbom_url"]) {
+    changed.artifacts[0][field] = changed.artifacts[0][field].replace("vietnam-stock-lab_", "soinon-stock-lab_");
+  }
   const manifest = validateManifest(changed);
   assert.equal(manifest.product.name, "Soinon Stock Lab");
   assert.equal(manifest.product.slug, "soinon-stock-lab");
@@ -92,7 +98,7 @@ test("rejects release assets from a different tag", () => {
 
 test("formats platform names and file sizes", () => {
   assert.equal(platformLabel("darwin", "arm64"), "macOS — Apple Silicon / ARM64");
-  assert.equal(platformLabel("windows", "amd64"), "Windows — Intel / x64");
+  assert.equal(platformLabel("windows", "amd64"), "Windows — x64 (AMD / Intel)");
   assert.equal(platformLabel("windows", "arm64"), "Windows — ARM64");
   assert.equal(platformLabel("linux", "arm64"), "Linux — ARM64");
   assert.equal(formatBytes(12345678), "11.8 MB");
@@ -177,6 +183,7 @@ test("the offline fallback matches the promoted release manifest", async () => {
     assert.ok(artifact, row.filename);
     assert.equal(row.os, artifact.os);
     assert.equal(row.arch, artifact.arch);
+    assert.equal(row.name, platformLabel(artifact.os, artifact.arch));
     assert.equal(row.size, formatBytes(artifact.size_bytes));
     assert.equal(row.sha256, artifact.sha256);
     assert.equal(row.url, artifact.download_url);
@@ -210,4 +217,33 @@ test("exposes official User Guide links validated by validateRepositoryURL", asy
   assert.match(html, new RegExp(`<a class="nav-gh-link" href="${want}"[^>]*>\\s*User Guide\\s*</a>`));
   assert.match(html, new RegExp(`<li>Read the <a href="${want}"[^>]*>User Guide</a>`));
   assert.equal(validateRepositoryURL(want, "user_guide_url"), want);
+});
+
+test("only recommends a desktop package with matching CPU evidence", () => {
+  const rows = ["arm64", "amd64"].map((arch) => ({ os: "linux", arch }));
+  assert.equal(pickRecommendedArtifact(rows, "linux", "Linux aarch64")?.arch, "arm64");
+  assert.equal(pickRecommendedArtifact(rows, "linux", "Linux x86_64")?.arch, "amd64");
+  assert.equal(pickRecommendedArtifact([{ os: "darwin", arch: "arm64" }], "darwin", "MacIntel"), null);
+  assert.equal(desktopOS({ userAgent: "Linux Android" }), null);
+  assert.equal(desktopOS({ platform: "MacIntel", maxTouchPoints: 5 }), null);
+  assert.equal(desktopOS({ userAgent: "iPhone" }), null);
+  assert.equal(desktopOS({ platform: "MacIntel" }), "darwin");
+  assert.equal(desktopOS({ platform: "Win32" }), "windows");
+});
+
+test("checks the chosen Downloads archive against its expected digest", () => {
+  for (const os of ["windows", "darwin", "linux"]) {
+    const artifact = { ...validManifest.artifacts[0], os };
+    const cmd = verifyChecksumCommand(artifact);
+    assert.ok(cmd.includes(artifact.sha256) && cmd.includes(artifact.filename) && cmd.includes("Downloads"));
+    assert.match(cmd, os === "windows" ? /Get-FileHash.*-ne.*throw/ : /(?:shasum -a 256|sha256sum) -c -/);
+  }
+});
+
+test("rejects mismatched package names and download destinations", () => {
+  for (const field of ["filename", "download_url", "sbom_url"]) {
+    const changed = structuredClone(validManifest);
+    changed.artifacts[0][field] = changed.artifacts[0][field].replace("arm64", "amd64");
+    assert.throws(() => validateManifest(changed));
+  }
 });

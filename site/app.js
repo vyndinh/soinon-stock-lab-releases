@@ -1,12 +1,13 @@
-window.__APP_LOADED__ = true;
-
 import {
+  desktopOS,
   firstLaunchCommands,
   formatBytes,
+  pickRecommendedArtifact,
   platformLabel,
   validateManifest,
   validateManifestURL,
   validateRepositoryURL,
+  verifyChecksumCommand,
 } from "./releases.js";
 
 const elements = {
@@ -22,6 +23,7 @@ const elements = {
   notices: document.querySelector("#notices-item"),
   navTag: document.querySelector("#nav-release-tag"),
   platformFilter: document.querySelector("#platform-filter"),
+  heroCta: document.querySelector("#hero-download-cta"),
 };
 
 function getOSIconSVG(os) {
@@ -40,19 +42,8 @@ function getOSIconSVG(os) {
   </svg>`;
 }
 
-function detectUserOS() {
-  const ua = navigator.userAgent || "";
-  const platform = navigator.platform || "";
-  if (/Macintosh|MacIntel|MacPPC|Mac68K|iPad|iPhone/i.test(ua) || /Mac/i.test(platform)) {
-    return "darwin";
-  }
-  if (/Win32|Win64|Windows|WinCE/i.test(ua) || /Win/i.test(platform)) {
-    return "windows";
-  }
-  if (/Linux|X11/i.test(ua) || /Linux/i.test(platform)) {
-    return "linux";
-  }
-  return null;
+function osDisplayName(os) {
+  return { darwin: "macOS", windows: "Windows", linux: "Linux" }[os] || null;
 }
 
 function setStatus(message, error = false) {
@@ -70,10 +61,39 @@ function setPolicyLink(item, label, url) {
   item.replaceChildren(link);
 }
 
-function renderArtifact(artifact) {
+function attachCopyHandler(button, text, idleLabel, copiedLabel) {
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = copiedLabel;
+      button.classList.add("copied");
+      window.setTimeout(() => {
+        button.textContent = idleLabel;
+        button.classList.remove("copied");
+      }, 1800);
+    } catch {
+      button.textContent = "Selected";
+      const manual = document.createElement("textarea");
+      manual.readOnly = true;
+      manual.value = text;
+      manual.setAttribute("aria-label", idleLabel);
+      manual.className = "manual-copy";
+      button.closest(".download-card").append(manual);
+      manual.focus();
+      manual.select();
+      manual.addEventListener("blur", () => {
+        manual.remove();
+        button.textContent = idleLabel;
+      }, { once: true });
+    }
+  });
+}
+
+function renderArtifact(artifact, isRecommended) {
   const card = document.createElement("article");
-  card.className = "download-card";
+  card.className = isRecommended ? "download-card recommended" : "download-card";
   card.dataset.os = artifact.os;
+  card.dataset.arch = artifact.arch;
 
   const headerGroup = document.createElement("div");
   headerGroup.className = "card-header-group";
@@ -89,42 +109,53 @@ function renderArtifact(artifact) {
   heading.textContent = platformLabel(artifact.os, artifact.arch);
   titleGroup.append(heading);
 
+  const subRow = document.createElement("div");
+  subRow.className = "card-sub-row";
+  const archPill = document.createElement("span");
+  archPill.className = "arch-pill";
+  archPill.textContent = artifact.arch.toUpperCase();
+  const sizeMeta = document.createElement("span");
+  sizeMeta.className = "size-meta";
+  sizeMeta.textContent = formatBytes(artifact.size_bytes);
+  subRow.append(archPill, sizeMeta);
+  if (artifact.minimum_os) {
+    const minOs = document.createElement("span");
+    minOs.className = "min-os-meta";
+    minOs.textContent = `${artifact.minimum_os}+`;
+    subRow.append(minOs);
+  }
+  titleGroup.append(subRow);
+
   headerGroup.append(iconWrapper, titleGroup);
 
   const metadata = document.createElement("p");
   metadata.className = "file-meta";
-  metadata.textContent = `${artifact.filename} · ${formatBytes(artifact.size_bytes)}`;
+  metadata.textContent = artifact.filename;
 
   const checksumContainer = document.createElement("div");
   checksumContainer.className = "checksum-container";
 
   const checksum = document.createElement("code");
-  checksum.textContent = `SHA-256 ${artifact.sha256}`;
+  checksum.textContent = artifact.sha256;
 
   const copyHashBtn = document.createElement("button");
   copyHashBtn.className = "copy-hash-btn";
   copyHashBtn.type = "button";
   copyHashBtn.textContent = "Copy";
   copyHashBtn.title = "Copy SHA-256 hash";
-  copyHashBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(artifact.sha256);
-      copyHashBtn.textContent = "Copied!";
-      window.setTimeout(() => {
-        copyHashBtn.textContent = "Copy";
-      }, 1800);
-    } catch {
-      copyHashBtn.textContent = "Failed";
-    }
-  });
+  copyHashBtn.setAttribute("aria-label", `Copy SHA-256 for ${artifact.filename}`);
+  attachCopyHandler(copyHashBtn, artifact.sha256, "Copy", "Copied!");
   checksumContainer.append(checksum, copyHashBtn);
+
+  const actionRow = document.createElement("div");
+  actionRow.className = "card-actions";
 
   const link = document.createElement("a");
   link.className = "download-link";
   link.href = artifact.download_url;
   link.setAttribute("aria-label", `Download ${platformLabel(artifact.os, artifact.arch)} archive`);
   link.innerHTML = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
       <polyline points="7 10 12 15 17 10"></polyline>
       <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -132,11 +163,10 @@ function renderArtifact(artifact) {
     <span>Download archive</span>
   `;
 
-  const sbomRow = document.createElement("div");
-  sbomRow.className = "sbom-row";
   const sbomLink = document.createElement("a");
   sbomLink.className = "sbom-link";
   sbomLink.href = artifact.sbom_url;
+  sbomLink.title = "Download SPDX software bill of materials";
   sbomLink.innerHTML = `
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -144,9 +174,9 @@ function renderArtifact(artifact) {
       <line x1="16" y1="13" x2="8" y2="13"></line>
       <line x1="16" y1="17" x2="8" y2="17"></line>
     </svg>
-    View SBOM
+    SBOM
   `;
-  sbomRow.append(sbomLink);
+  actionRow.append(link, sbomLink);
 
   const install = document.createElement("details");
   install.className = "install-steps";
@@ -159,7 +189,7 @@ function renderArtifact(artifact) {
   const terminalHeader = document.createElement("div");
   terminalHeader.className = "terminal-header-bar";
   terminalHeader.innerHTML = `
-    <div class="terminal-dots">
+    <div class="terminal-dots" aria-hidden="true">
       <span class="terminal-dot dot-red"></span>
       <span class="terminal-dot dot-yellow"></span>
       <span class="terminal-dot dot-green"></span>
@@ -175,26 +205,27 @@ function renderArtifact(artifact) {
 
   terminalFrame.append(terminalHeader, commandBlock);
 
+  const verifyCmd = verifyChecksumCommand(artifact);
+  const drawerBtns = document.createElement("div");
+  drawerBtns.className = "drawer-btn-row";
+
   const copyButton = document.createElement("button");
   copyButton.className = "copy-button";
   copyButton.type = "button";
   copyButton.textContent = "Copy commands";
-  copyButton.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(commands);
-      copyButton.textContent = "Copied";
-      window.setTimeout(() => {
-        copyButton.textContent = "Copy commands";
-      }, 1800);
-    } catch (error) {
-      console.error(error);
-      copyButton.textContent = "Copy failed — select the commands";
-    }
-  });
+  attachCopyHandler(copyButton, commands, "Copy commands", "Copied!");
 
-  install.append(installSummary, terminalFrame, copyButton);
+  const copyVerifyButton = document.createElement("button");
+  copyVerifyButton.className = "copy-button secondary";
+  copyVerifyButton.type = "button";
+  copyVerifyButton.textContent = "Copy verification command";
+  copyVerifyButton.title = verifyCmd;
+  attachCopyHandler(copyVerifyButton, verifyCmd, "Copy verification command", "Copied!");
 
-  card.append(headerGroup, metadata, checksumContainer, link, sbomRow, install);
+  drawerBtns.append(copyVerifyButton, copyButton);
+  install.append(installSummary, terminalFrame, drawerBtns);
+
+  card.append(headerGroup, metadata, checksumContainer, actionRow, install);
   return card;
 }
 
@@ -206,34 +237,30 @@ function initPlatformFilter() {
     btn.addEventListener("click", () => {
       buttons.forEach((b) => {
         b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
+        b.setAttribute("aria-pressed", "false");
       });
       btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
+      btn.setAttribute("aria-pressed", "true");
 
       const platform = btn.dataset.platform;
       const cards = elements.downloads.querySelectorAll(".download-card");
       cards.forEach((card) => {
-        if (platform === "all" || card.dataset.os === platform) {
-          card.style.display = "";
-        } else {
-          card.style.display = "none";
-        }
+        card.style.display = platform === "all" || card.dataset.os === platform ? "" : "none";
       });
     });
   });
 }
 
-function highlightUserPlatform() {
-  const userOS = detectUserOS();
-  if (!userOS) return;
-
-  const cards = elements.downloads.querySelectorAll(".download-card");
-  for (const card of cards) {
-    if (card.dataset.os === userOS) {
-      card.classList.add("recommended");
-      break;
-    }
+function updateHeroCTA(userOS, tag) {
+  if (!elements.heroCta) return;
+  elements.heroCta.addEventListener("click", () => {
+    elements.platformFilter.querySelector(`[data-platform="${userOS || "all"}"]`).click();
+  });
+  const name = osDisplayName(userOS);
+  if (name) {
+    elements.heroCta.textContent = `View ${name} downloads`;
+  } else {
+    elements.heroCta.textContent = `Download ${tag}`;
   }
 }
 
@@ -250,8 +277,22 @@ function renderManifest(manifest) {
     elements.navTag.textContent = `${manifest.tag} · ${manifest.channel}`;
   }
 
-  elements.downloads.replaceChildren(...manifest.artifacts.map(renderArtifact));
-  highlightUserPlatform();
+  const detected = desktopOS(navigator);
+  const userOS = manifest.artifacts.some((a) => a.os === detected) ? detected : null;
+  const recommended = pickRecommendedArtifact(manifest.artifacts, userOS, navigator.platform);
+  updateHeroCTA(userOS, manifest.tag);
+
+  // Group the detected OS first. Ordering alone does not identify the CPU.
+  function priority(a) {
+    if (a === recommended) return 0;
+    if (a.os !== userOS) return 3;
+    return a.os === "darwin" && a.arch === "arm64" ? 1 : 2;
+  }
+  const ordered = [...manifest.artifacts].sort((a, b) => priority(a) - priority(b));
+
+  elements.downloads.replaceChildren(
+    ...ordered.map((artifact) => renderArtifact(artifact, artifact === recommended)),
+  );
   initPlatformFilter();
 
   elements.status.hidden = true;
@@ -288,4 +329,3 @@ async function start() {
 }
 
 start();
-
