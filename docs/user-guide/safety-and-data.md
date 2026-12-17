@@ -1,6 +1,6 @@
 # Safety and your data
 
-> **RC9 and RC10 walkthrough.** For the RC12 candidate, see the [RC12 guide](rc12.md#before-upgrading).
+> **RC9 and RC10 walkthrough.**
 
 ## Paper only
 

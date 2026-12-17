@@ -11,10 +11,9 @@ Do not download artifacts from issues, comments, forks, or unofficial mirrors.
 
 The [user guide](docs/user-guide/README.md) covers setup, keyboard shortcuts, and each part of the app.
 
-Testing an RC12 build? Run `vnt version` first and read the
-[RC12 candidate guide](docs/user-guide/rc12.md) before opening your database.
-It covers schema 80, rollback, offline Strategy preview and which shortcuts
-can trigger immediate charges in older versions.
+Run `vnt version` before using model features. Check the
+[paid shortcut warnings](docs/user-guide/safety-and-data.md#shortcuts-that-can-send-immediately)
+for your version.
 
 ## Download website
 
