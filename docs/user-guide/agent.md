@@ -1,6 +1,6 @@
 # 7 · Agent
 
-> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#free-evidence-and-paid-requests).
+> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#free-evidence-and-paid-requests). See the RC12 screens for [Agent and Records](rc12-agent-records.md) and [AI approvals](rc12-ai.md).
 
 **Purpose:** Observe or co-pilot an automated trading assistant inside **paper accounts only** — running daily check-ins inside strict risk caps (**Auto paper**) or proposing trades for your explicit approval (**Decisions**), while auditing afterwards whether its reasoning actually held up (**Track record**, **Lessons**, and **Model log**).
 

@@ -1,5 +1,7 @@
 # Soinon in Codex, Claude Code, Desktop and Cursor (MCP)
 
+> **RC9 and RC10 walkthrough.** See the RC12 screens for [Agent and Records](rc12-agent-records.md) and [AI approvals](rc12-ai.md).
+
 Connect a local **Codex**, **Claude Code**, **Claude Desktop**, or **Cursor** chat directly to Soinon Stock Lab (`vnt`) through the **Model Context Protocol (MCP)**. Use built-in `/` prompts, run saved-data quant and trade-review tools, view script-free inline SVG charts, troubleshoot missing quotes, queue research decisions (`Needs you`), and send time-limited paper-order requests to `vnt`'s TUI for final human confirmation — all while your TUI remains open beside the chat.
 
 **MCP is the connection, not another trading model.** Your chat host supplies the AI model through its own sign-in and usage plan (requiring **no OpenAI API key inside `vnt`**). MCP opens your SQLite database **read-only**, **never exposes credentials, real holdings, SQL, or file paths**, and **never places an order or writes a research note from chat** without you pressing **Place** or confirming inside `vnt`.

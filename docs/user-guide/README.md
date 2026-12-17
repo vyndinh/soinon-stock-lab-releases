@@ -14,6 +14,22 @@ Run `vnt version` to check your version. [Start with the RC12 guide](rc12.md).
 - [Check spending limits](rc12.md#check-spending-limits-before-sending) and [reset session approvals](rc12.md#first-request-and-repeat-shortcuts)
 - [Review separate scheduled permissions](rc12.md#scheduled-forward-runs-experimental)
 
+## RC12 illustrated walkthroughs
+
+These screens show independent offline examples from RC12. Accounts, dates and prices vary between examples. Open an image for a closer look. Expand the compact examples to see the same task at 80×24.
+
+| Task | What to look for |
+| --- | --- |
+| [Start with Today and the market](rc12-market.md) | Today, Board, Daily Briefing and Saved Decisions |
+| [Investigate a stock](rc12-research.md) | Find results, grades, charts, order book and trades |
+| [Explore strategies and practise in Lab](rc12-strategy.md) | Strategy Preview, cash limits, saved runs and practice |
+| [Plan and place a paper order](rc12-paper.md) | Percentage inputs, sizing, order checks and settlement |
+| [Understand paper results](rc12-review.md) | Equity, realized results, fees and trade review |
+| [Control paid AI requests](rc12-ai.md) | First approval, repeat shortcuts, spending and resets |
+| [Check Agent activity and local records](rc12-agent-records.md) | Decisions, Auto paper, MCP requests, health and exports |
+
+---
+
 ## RC9 and RC10 · illustrated walkthroughs
 
 > **Before trying model shortcuts**, check [which keys can send a paid request](safety-and-data.md#model-features). In **RC9 and RC10**, `M` on Stock → Summary or Technicals, `:agent explain`, `M` in Agent Decisions and `e` on a matched `:scan` row or in experimental Agent Portfolios can send immediately. For free evidence, use `e` in Find → Results or on Stock → Summary or Technicals.
@@ -24,7 +40,9 @@ Read colors together with their labels and signs: green marks positive financial
 
 ---
 
-## Quick reading route (Start here)
+<a id="quick-reading-route-start-here"></a>
+
+## RC9 and RC10 reading route
 
 | Stage | Read first | Time | What you gain |
 |---|---|---|---|
@@ -34,7 +52,9 @@ Read colors together with their labels and signs: green marks positive financial
 
 ---
 
-## One complete learning loop
+<a id="one-complete-learning-loop"></a>
+
+## RC9 and RC10 learning loop
 
 Use this route when you want to follow one idea from discovery through review. The examples in the later chapters use different synthetic accounts and dates, so keep your own symbol, account and data timestamp visible at each step.
 

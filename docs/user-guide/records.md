@@ -1,6 +1,6 @@
 # 8 · Records
 
-> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#daily-briefing-and-saved-decisions).
+> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#daily-briefing-and-saved-decisions). See the RC12 screens for [Agent and Records](rc12-agent-records.md) and [AI approvals](rc12-ai.md).
 
 **Purpose:** Manage everything private on your computer — read-only tracking of shares you actually own across **`Holdings & Plans`**, **`Closed Trips`**, and **`Real Reasons`**, corporate dividends and ex-dates, **Annual Fees & Tax** separated cleanly between Real and Paper, verified SQLite database backups, CSV/JSON/HTML exports, feed & calendar diagnostics, industry sector tags, visual themes, and terms/bug reports. **Nothing in Records sends private account data anywhere or places broker orders.**
 

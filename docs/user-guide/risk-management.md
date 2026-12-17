@@ -1,5 +1,7 @@
 # Risk management & position sizing (Beginner guide)
 
+> **RC9 and RC10 walkthrough.** See the RC12 screens for [paper orders](rc12-paper.md) and [trade review](rc12-review.md). In RC12, enter percentages in `:plan` (0.15 for a 0.15% fee and 0.10 for a 0.10% tax).
+
 Predicting where a stock goes tomorrow is uncertain. **While no one can cap a worst-case market gap, your position size and planned risk before clicking Buy are directly in your hands** (provided you also leave a buffer for `T+2` settlement locks, gaps below stops, and transaction costs). This guide explains the **risk-first math behind `vnt`'s Paper order ticket, `:plan` calculator, `ATR14` check, and hard account guards** so one bad call never wipes out weeks of careful progress.
 
 *(To place or review simulated orders inside the TUI, see [5 · Paper](paper.md).)*

@@ -1,6 +1,6 @@
 # 5 · Paper
 
-> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#paper-orders-and-exports).
+> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#paper-orders-and-exports). See the RC12 screens for [paper orders](rc12-paper.md) and [trade review](rc12-review.md). In RC12, enter percentages in `:plan` (0.15 for a 0.15% fee and 0.10 for a 0.10% tax).
 
 **Purpose:** Practise trading stocks with simulated cash under authentic Vietnamese market mechanics — **100-share lots, exchange ticks, `±7%/10%/15%` daily bands, T+2 settlement at `13:00`, broker fees, and sell tax** — plan your stop-loss and target before entering, keep hard risk guards on, and audit your decisions honestly when trades close.
 

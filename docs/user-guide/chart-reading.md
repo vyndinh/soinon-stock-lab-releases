@@ -1,5 +1,7 @@
 # Reading charts & technical analysis (Beginner guide)
 
+> **RC9 and RC10 walkthrough.** See the RC12 screens for [stock research](rc12-research.md).
+
 If you have never read a stock chart before, candlesticks, moving averages, volume bars, and acronyms like `MA20`, `RSI14`, `MACD`, `OBV`, `ADX14`, and `ATR14` can look intimidating. This guide teaches the **core technical analysis theory behind `vnt`'s charts and scorecards** in plain English, with visual mental models, market-regime rules, and common beginner traps to avoid.
 
 *(Brand new to shares, order books, `HOSE`/`HNX`/`UPCoM` ceiling/floor limits, or `T+2 13:00` settlement? Read [Stock market basics & how Vietnam's exchanges work](vietnam-stock-basics.md) first.)*

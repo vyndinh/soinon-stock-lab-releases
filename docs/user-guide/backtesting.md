@@ -1,5 +1,7 @@
 # Backtesting theory & how `vnt` tests rules
 
+> **RC9 and RC10 walkthrough.** See the RC12 screens for [Strategy Preview and Lab](rc12-strategy.md).
+
 Before committing paper cash — let alone real money — to any indicator rule, a trader asks an objective question: **"If I had followed this exact rule mechanically over saved history, with Vietnam's real market friction turned on, what would actually have happened?"**
 
 This guide explains **the theory behind honest backtesting**, **why naive backtests mislead beginners**, **how `vnt`'s engine simulates Vietnam trades step by step**, and **how to read every metric without fooling yourself**.
