@@ -18,10 +18,22 @@ Read the selected DIG row from left to right. The app shows the day's price move
 | Volume 4.6M | About 4.6 million shares changed hands. |
 | Held 1,000 · cost 9.20 · +4.7% | The sample account paid about 9,200 ₫ per share. The last price is still above that cost even though the stock fell today. |
 
+**Read beyond the row**
+
+| Panel | How to interpret this example |
+| --- | --- |
+| Top line | VNI and VN30 are market indices. Their percentage changes are separate from DIG's. The feed was observed at 19:58. The exchange timestamp is unavailable. |
+| Stock | A 9.00 stop lies about 6.5% below 9.63. Support at 9.50 and resistance at 9.76 are chart references. They do not place orders. |
+| Candle | Each bar covers one minute. VWAP weights prices by volume. MA20 averages the last 20 bars in that interval. |
+| Why grade | Read the signs beside the factors. Missing volume evidence and a neutral reading mean different things. Check the daily data on [Stock](stock.md) before comparing with the minute chart. |
+| Foreign flow | −124.7K means foreign investors sold about 124,700 more shares than they bought in this sample. Room is the displayed remaining capacity, a separate measure. |
+
 ![Board with a watchlist and the selected quote](images/market/market-board.png)
 
 <details>
 <summary>80×24 · Board with compact navigation and quit shortcut</summary>
+
+**SYM** is the code, **GRD** the grade and **CHG%** the percentage move. Narrow layouts prioritize the selected quote. Use `Tab` to change panels and `F2` for a larger chart and the stock's evidence.
 
 ![Board with compact navigation and quit shortcut](images/market/market-board-compact.png)
 
@@ -29,7 +41,11 @@ Read the selected DIG row from left to right. The app shows the day's price move
 
 In News, `W` restricts headlines to your stocks. Press `H` to show sectors and again to hide them.
 
+**Read the source and date.** The 7d window covers seven days and relevance sorting can put an older item first. The selected PNJ headline came from CafeF on 13 November. Press `R` to change sorting, `D` to change the window and `Enter` to open the article. Its ticker can differ from the selected quote above.
+
 ![News panel in focus with headline controls](images/market/market-news-focused.png)
+
+**Read the sector count before comparing bars.** In this sample both Banking and Securities show −1.5%. Banking has one stock and Securities has two. The percentage is the average change for included stocks. The sign shows direction even without color. A sector absent from the panel has no displayed result.
 
 ![Sector view alongside market news](images/market/market-sector-heatmap.png)
 
@@ -37,15 +53,27 @@ In News, `W` restricts headlines to your stocks. Press `H` to show sectors and a
 
 Enter `:brief`. Press `Enter` on a stock to see what changed, or `b` for the book. Check coverage first. With 0/5 priced, the known value alone cannot tell you what the whole portfolio is worth.
 
+**First review sets a baseline.** FPT has a saved close of 46.80. **Since** has no earlier reviewed value yet. **Flow 10d** summarizes foreign flow over ten sessions in billions of đồng. ACB and BID lack closes. Use `c` to inspect gaps.
+
+**Your book** can show 1/1 priced even with two missing watchlist closes because only one stock is held here. The cash and fill records do not reconcile, so some weights and comparisons are unavailable. **Coming up** lists saved events only.
+
 ![Daily Briefing with three stocks in scope](images/market/market-briefing-summary.png)
 
+**What changed for FPT?** The price fell 0.7% since review while the grade rose from C to B+. The grade combines several factors. Compare the 60-session chart with the holding on the left. At 46.80 the distance to 41.00 is 5,800 ₫ per share. For 100 shares that is a 580,000 ₫ decline before costs. Check the prior note and news before recording a decision.
+
 ![FPT grade change and recent closes](images/market/market-briefing-stock.png)
+
+**Why does the book still have a value?** In this separate example 159,623,000 ₫ is the known cash component. All five stock values are missing. Weights, returns and the invested share require complete marks and reconciled cash. Reload Briefing after refreshing prices. The saved report keeps the original coverage.
 
 ![Book with closing prices missing for all five positions](images/market/market-briefing-book.png)
 
 Use `d` to record a decision. An existing Agent brief can be rated with `u`. [Generating a new brief can cost money](safety-and-data.md#other-paid-requests). Return to the summary and press `m` to review the confirmation before marking the briefing reviewed.
 
+**Reading the saved brief.** Here `fixture` identifies an offline example. The packet is a snapshot from Friday at 19:58. **Look first** points to FPT. **Observed** describes the saved close, while **Tension** flags what it cannot show. Use `e` to check the source behind [1]. **Not read** means the brief did not evaluate ACB or BID. The reader chose *Partly useful* because the brief omitted flow. A rating records feedback without generating another answer.
+
 ![Agent brief with evidence and rating controls](images/market/market-briefing-agent.png)
+
+**What does marking reviewed change?** This example has two changed stocks without notes. Press `d` to add notes first, `y` to save the local snapshot for the next comparison or `Esc` to leave the baseline untouched. Marking reviewed sends no request and places no order.
 
 ![Mark reviewed prompt with an option to add notes first](images/market/market-briefing-mark.png)
 
@@ -53,10 +81,16 @@ Use `d` to record a decision. An existing Agent brief can be rated with `u`. [Ge
 
 Press `D` from Briefing. Use `/` to filter, then `Enter` to open a selection. The summary uses eligible decisions from the latest 500 Briefing notes loaded for the account. Filtering changes the list only. Check the export preview before sharing, since the export can include hidden rows.
 
+**Compare like with like.** At +20 sessions the Watch closely row shows +2.2% against +1.8% for the index, a difference of **+0.4 percentage points**. The selected Review my plan row belongs to an earlier account lifetime. You can read it, but it does not count in this account's summary.
+
+*Not yet due* means the checkpoint is still ahead. *No saved price* means the calculation lacks evidence. A choice needs five complete comparisons for an average. Brief ratings are counted separately.
+
 ![Saved Decisions list and selected note](images/market/saved-decisions.png)
 
 <details>
 <summary>80×24 · Saved Decisions with compact filter and navigation hints</summary>
+
+**Brief** identifies a briefing decision. The number in parentheses is the index return. The selected strip identifies a prior account lifetime. Use `Enter` for the full note. Watch 1/5 means one eligible comparison toward the five required, even if you filter the list.
 
 ![Saved Decisions with compact filter and navigation hints](images/market/saved-decisions-compact.png)
 

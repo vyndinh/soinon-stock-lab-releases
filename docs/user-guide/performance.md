@@ -8,14 +8,20 @@
 
 New to the numbers? [Trace one trade through fees and tax](first-paper-trade.md) first. **Equity** is the value of the account, including holdings. **Realized** means a trade has closed. A gain on a stock you still own is **unrealized**.
 
-Open **4 Performance** in the portfolio. The upper section tracks sampled account equity. The six closed trades below it net −4,460,000 ₫ after fees and tax. These figures can cover different periods. Check gaps before comparing with the index. SESS counts trading sessions.
+Open **4 Performance** in the portfolio. The upper section tracks sampled account equity. The trade table below it shows results after fees and tax. The two sections can cover different periods.
 
 **How can four winners and two losers add up to a loss?** Four gains averaging 463,500 ₫ make 1,854,000 ₫. Two losses averaging 3,157,000 ₫ cost 6,314,000 ₫. The difference is **−4,460,000 ₫**. Count the size of each outcome as well as how often it happened.
+
+**Read the top strip before the trade table.** A decline of 80,000 ₫ on 500 million is just 0.016%, so this screen rounds the change to 0.0%. Compared with the index at −0.8%, the displayed difference is +0.8 percentage points. Dots are missing observations. The sampled drop cannot tell you what happened inside those gaps.
+
+Only two of six trades had a stop and one of those kept it. The two largest losses had none. That describes these six trades. It does not establish how a different exit would have performed.
 
 ![Account A equity and six closed trades](images/performance/performance-summary.png)
 
 <details>
 <summary>80×24 · Compact performance table with realized results</summary>
+
+**4W / 2L** means four profitable trades and two losing ones. **SESS** counts trading sessions. **R** divides the net result by the original planned risk. A dash means there is no comparable figure. Move the highlight to read the selected trade and press `i` for the breakdown.
 
 ![Compact performance table with realized results](images/performance/performance-compact.png)
 
@@ -23,9 +29,19 @@ Open **4 Performance** in the portfolio. The upper section tracks sampled accoun
 
 ## Trace an advance fee
 
-Press `i` for details and scroll. In account B, an advance on an unfilled order still cost 14,829 ₫. Check the line for unfilled-order advances before reconciling the result. Press `i` again to return.
+Press `i` for details and scroll within your report. The two pictures below are **separate examples** using the same account label and the same overall loss. Compare where the advance fee appears. Press `i` again to return.
+
+### Case A · The fee belongs to the closed trade
+
+The price movement lost 150,000 ₫. Add 9,850 ₫ commissions and 4,850 ₫ sell tax for a loss of 164,700 ₫. The **Advance fees** line adds 14,829 ₫ to this trade. Its net result is **−179,529 ₫**, or about −1.8 R against 100,000 ₫ of original risk. The loss exceeded that risk by 79,529 ₫.
 
 ![Account B performance details with advance fees](images/performance/paper-performance.png)
+
+### Case B · A different order never filled
+
+Here the FPT trade closed at **−164,700 ₫**, about −1.6 R. Its loss exceeded planned risk by 64,700 ₫. The **Unfilled-order advances** line belongs outside that trade. Subtract the 14,829 ₫ charged on the unfilled order once to get **−179,529 ₫** overall.
+
+Both examples show 15,000 ₫ of adverse slippage. That is the cost of the difference between decision and fill prices, already included in the price result. Subtracting it again would overstate the loss.
 
 ![Unfilled-order advances and the net after these fees](images/performance/paper-unfilled-advances.png)
 
@@ -33,9 +49,15 @@ Press `i` for details and scroll. In account B, an advance on an unfilled order 
 
 In **5 Review**, check the period and number of trades. Press `w` to group trades by reason. On a closed trade, `Enter` opens the individual review. Look at the attached research before judging a decision by its outcome.
 
-![Review period with no closed trades](images/performance/paper-review.png)
+**Check the dates above each block.** This week (9–13 November) has zero closes. The broader account history below has two closed trades. The index comparison requires at least two saved daily sessions, so “not comparable” is different from breaking even.
+
+![No trades closed this week and two trades closed across the account history](images/performance/paper-review.png)
+
+**Read one reason across the row.** Six filled buys include five with a reason. The app could check *Volume confirmation* again once (**RE-READ**). **HELD 5** and **HELD 20** ask whether the stated condition still held at each checkpoint, regardless of how long you owned the stock. **Closed** and **Above zero** describe the trades. A dash means no applicable check. With fewer than ten re-read decisions the row is too small to judge the pattern.
 
 ![Trades grouped by the reason recorded at entry](images/performance/paper-your-reasons.png)
+
+**Compare the original plan with later records.** This FPT review links version 1 of the research. The saved stop and target were 39.00 and 45.00. The later amendment shows 40.00 and 46.00. A separate sale at 43.00 closed the position. A gain of 88,000 ₫ alone cannot show whether the original reason held.
 
 ![FPT trade review with linked research](images/performance/paper-trade-review-research.png)
 
@@ -43,11 +65,17 @@ In **5 Review**, check the period and number of trades. Press `w` to group trade
 
 Check [paid shortcut behavior](ai-consent.md) first. With the default preference, `M` opens the Trade Coach request for review. Use `Esc` to cancel.
 
+**Read the bottom prompt separately.** In this offline example, “fake · scripted” identifies a simulated provider. In a configured account, `y` here can incur a charge for the analysis. The prompt lists trade facts and cached bars, while notes stay local. Use `Esc` to return to the trade without sending.
+
 ![Trade Coach confirmation over the selected FPT trade](images/performance/paper-trade-review.png)
 
 From Review, `H` opens Habit Coach. The local facts are free. A small sample can leave the optional model review unavailable. The second example shows a scripted answer for a larger sample.
 
+**4/10 and 0/15** count four completed buy-and-sell cycles and zero study calls. Reaching either ten round trips or fifteen study calls meets the sample requirement for model review. You can still use the local facts and drills below the threshold.
+
 ![Four completed trips below the model review threshold](images/performance/agent-habit-floor.png)
+
+**Why check habits after eleven wins?** The 11W / 1L row describes outcomes. The stop count describes behavior. A high win rate can coexist with zero kept stops. Read the local counts first, then check whether the commentary on the right is supported by those counts.
 
 ![Habit Coach with twelve round trips and an example answer](images/performance/agent-habit-coach.png)
 

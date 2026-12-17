@@ -74,6 +74,8 @@ No single indicator works in every market condition. Knowing **when each rule th
 
 ![Lab Backtest Run view comparing rule and holding sparklines, return metrics, exit reasons, and OTHER RULES including RSI under 30, exit over 70](images/lab-backtest.png)
 
+[Follow the FPT trades and account sizing in Lab](lab.md#2-backtest-would-a-rule-have-worked).
+
 ### Core summary table metrics
 - **Return (`Total return MTM` vs `Realized Net`):** Net `%` profit/loss after fees, sell tax, and slippage. **MTM** marks any open position at the final bar's close; **Realized** counts only closed trades.
 - **Holding (`Buy & hold`) & Difference (`Alpha`):** Holding measures the return of buying once at the first tradable post-warmup open and holding until the end; **Difference (`Alpha`)** equals **`strategy return − holding return`**, measured in **percentage points (`pts`)** (`+` means the strategy beat holding; `−` means it trailed).

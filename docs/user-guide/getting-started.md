@@ -20,6 +20,8 @@ If the command can't be found, check that the folder contains `vnt` or `vnt.exe`
 
 A fresh data file opens **Get Started**. If you see Today or Board instead, press `F3` and then `0`. Inside the app, a shortcut such as `:guide` means type the colon and the word, then press `Enter`.
 
+**Pick a goal before pressing Enter.** Row 1 compares your stocks with a previous review. Row 2 explains one company. Row 3 opens paper practice. Row 4 explores an agent, where the Go rule is free and a model can cost money. Row 5 starts a search. The lower panel explains what the highlighted task reads and sends. For this tour, stay on the page and look for Starter history.
+
 ![Get Started with five goals and a prompt to fetch missing starter history](images/getting-started/start-here.png)
 
 Look near the bottom for **Starter history**. A session here means one trading day. If a watched stock has fewer than 60 saved daily sessions, `f` starts a download from public feeds. It sends stock codes and needs internet access. `Ctrl+X` stops the download and keeps what was saved. If the prompt is absent, continue.

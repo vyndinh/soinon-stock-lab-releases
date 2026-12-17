@@ -6,11 +6,17 @@
 
 Press `F3` then `4` for Find. [Run a first search in Ideas](getting-started.md) or use Pick signals to choose your own conditions. Compare how many stocks were checked with the size of the watchlist. In this example only five of six were evaluated. If results are stale, `R` runs the search again.
 
+**Read the VHM row.** CLOSE and CHG% describe the saved price and its change. **20D VAL** is average daily traded value over 20 sessions. **Leans** summarizes the selected signals. VHM has two upward signals even with a D+ grade because the grade uses a different set of factors. Read the RSI and MACD reasons below the row. TCX lacks a saved close, so a missing result is different from a failed match.
+
 ![Results showing coverage and signal directions](images/find/find-results.png)
+
+**Why can an old match look wrong today?** ABC met the rule at 21.50. The later close of 20.80 is about 3.3% lower. **Matched then** preserves the original evidence. A fresh run may drop ABC because it evaluates a new window.
 
 ![Warning that a session has passed since the search](images/find/find-results-stale.png)
 
 Press `e` for free evidence or `Enter` to open a stock. [Describe and model explanations](ai-consent.md) can incur charges.
+
+**From Find** records the search and timestamp that brought you here. **Current context** can have newer information or gaps. For example, 0 of 20 sessions cannot establish an average. Press `Enter` on Open research & evidence to inspect the original match before saving a decision.
 
 ![Stock page opened from a Find result](images/find/stock-from-find.png)
 

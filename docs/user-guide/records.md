@@ -6,13 +6,21 @@
 
 Press `F3` then `8` for Records. A backup helps you recover your data. An export is a file for reading or sharing and cannot replace a backup. Check Health for warnings and use `b` for a backup. Follow the [upgrade procedure](upgrades/README.md) to verify a backup before migrating.
 
+**Start with the question you have.** Use Yours to inspect holdings, dividends and costs. Use backup to protect those records and Health to investigate missing data. Here all three holdings lack prices. An unavailable total tells you to check prices before interpreting the account value.
+
 ![Records destinations and backup shortcut](images/records/records-home.png)
+
+**Read the two warnings independently.** The feeds responded and both followed stocks have daily prices. You still have no backup, so use `b` to create one. HPG is paused and will wait. Check whether you intended that before resuming. VCB is active but has completed zero checkpoints so far.
 
 ![Local health checks and backup controls](images/records/records-health.png)
 
 In Exports, select a file and press `Enter` to inspect it. Review even a sharing copy before sending it to anyone. To change the terminal theme, choose a theme and press `Enter` to apply it.
 
+**Look for the sharing filename.** Both rows are FPT reviews. The file ending in `-sharing.html` hides amounts, words and the account. Use `o` to locate the file and inspect what remains visible, including the symbol and dates. `c` copies its path. `D` removes the selected file, leaving the other copy separate.
+
 ![Original trade review export and a sharing copy](images/records/records-exports.png)
+
+**Read the preview before applying.** Light controls the background. Vietnam board changes how prices are marked. HPG at 27.85 is unchanged, GEX is at its ceiling and VIX is at its floor. The selection arrow indicates what you’re previewing. The dots mark saved choices. `Enter` applies the preview and `Esc` keeps the old choices.
 
 ![Theme selection and apply shortcut](images/records/records-theme.png)
 
@@ -23,7 +31,11 @@ In Exports, select a file and press `Enter` to inspect it. Review even a sharing
 2. **`Closed Trips`:** Isolated FIFO round-trip ledger reporting win rate, median (middle) win/loss `R`, `OPEN -> CLOSE`, `NET P&L ₫`, `REAL R`, fees, `0.10%` sell tax, and **`REASON AT ENTRY`** (`x` exports CSV/JSON).
 3. **`Real Reasons`:** Saved entry reasons with `Enter` expand and offline `r` re-reads.
 
+**Rebuild the FPT row.** At 82,000 ₫ each, 300 shares cost 24,600,000 ₫. The saved close of 88,500 ₫ puts them at 26,550,000 ₫, about 63% of the 42,150,000 ₫ shown. The difference is a 1,950,000 ₫ unrealized gain. Check the date and quantity against your statement. Import #1 records the source of the data. A missing close can leave the valuation incomplete.
+
 ![Records Real holdings table showing Holdings and Plans tab, cost, saved value, weight, P&L, grade, and upcoming events](images/records-real-holdings.png)
+
+**Why does HPG lack an R value?** The 500 shares closed on 13 October for a net loss of 554,750 ₫. Without a recorded initial risk, that loss can’t be expressed in risk units. FPT’s +1.90R means 1.9 times its planned risk. A percentage return would instead divide the gain by the amount invested.
 
 ![Records Real holdings Closed Trips tab reconciling FIFO round-trip net P&L, commissions, and 0.10% sell tax](images/records-real-closed.png)
 
@@ -53,9 +65,13 @@ In Exports, select a file and press `Enter` to inspect it. Review even a sharing
 
 - **Dividends:** Track upcoming cash dividends (net of Vietnam's `5%` dividend cash tax) and bonus share issues across both paper and real holdings, and catch unexplained ex-date price drops cleanly *(Paper accounts credit dividends automatically on the ex-date; Real holdings display estimated payouts)*:
 
+**Follow HDB through the three lists.** The 17 November ex-date is the eligibility boundary. Payment can come later. If all 1,000 real shares qualify at 1,000 ₫ each, gross cash is 1 million ₫. With an illustrative 50,000 ₫ deduction the receipt would be 950,000 ₫. Check the actual credit before counting it as received. Keep the 3,500 paper shares separate.
+
 ![Records Dividends screen showing upcoming ex-dates, cash/share entitlements, and items to review](images/records-dividends.png)
 
 - **Annual fees & tax (`:fees` or `:tax`):** Separately totals your **Real** and **Paper** commissions, `0.10%` sell tax, `5%` dividend withholding (distinguishing local estimates from delivered payouts), `Buys / Sells`, and `Subtotal paid` per year—Real and Paper ledgers are never combined into one number (`←`/`→` year, `r` refresh, `x` export):
+
+**Reconcile one year and one ledger.** For 2026 the real records show 67,500 ₫ commission, 45,000 ₫ sell tax and an estimated 25,000 ₫ dividend deduction. Together they make 137,500 ₫. Check the estimate against your statement. The 302,500 ₫ below belongs to the simulation.
 
 ![Records Annual Fees and Tax view separating Real broker costs and Paper account costs by year](images/records-fees-tax.png)
 
@@ -107,12 +123,16 @@ This FPT example includes attached Research. Only the account name is hidden. Pr
 
 - **Sectors:** Shows tagged stock counts (`vnt sectors import` loads bundled tags or your CSV) driving **Market → Sector heat map** and **Paper** sector caps:
 
+**What does 37.2% measure?** Eighteen stocks are classified as banks, but only HDB and ACB appear under Yours. Their weight uses the full account including cash. The three invested sectors total 71%, with 29% cash. A watchlist stock missing a sector need not be held. Check any unclassified holdings before treating named sectors as complete.
+
 ![Records Sectors page showing tagged stock count and missing sector alerts](images/records-sectors.png)
 
 - **Theme:** Switch between **Light**, **Dark**, or **Auto-detect** terminal background and choose **Standard**, **Vietnam board** (ceiling purple / floor cyan / reference amber), or **Colour-blind safe** palettes:
 
 - **About** — Under **Your data**, check what stays on this computer and what comes from public feeds. Some [model shortcuts](ai-consent.md#know-when-m-can-charge-you) can send immediately. For example, an authorized Auto paper session can make scheduled calls within its limits. Press `m` to inspect requests and costs in **Model log** or `d` to open the data folder.
 - **Documents and help** — Select Terms, Third-party notices, Support or Security and press `Enter` to read it. Press `x` to save a bug report with version, terminal size and Health information. It excludes account data.
+
+**Trace the data before sharing.** Holdings and notes live on this computer. Public feeds supply prices and news. An authorized model request can send the data described in its prompt. Before sending a diagnostic report to someone else, read the generated text and check for private paths, symbols and account details.
 
 ![Records About screen summarizing local data boundaries, legal documents, and bug-report export](images/records-about.png)
 

@@ -54,6 +54,8 @@ Low 1      --'                                '--    /        Low 2 (lower low)
 
 On the FPT chart, the last price is **43.00**. Compare it with the 20-session average (**42.91**), the 50-session average (**41.83**) and the saved stop (**41.00**). These lines help you compare prices over time. Use Measure to compare a move with the VN-Index over the same dates.
 
+**Measure a move.** From 25.46 to 29.80 is a rise of 4.34, about 17.0% in eight sessions. The index rose 0.8% over the same dates, so GEX gained 16.2 percentage points more. The highest and lowest closes describe the path between your endpoints.
+
 ![Chart Measure tool comparing swing percentage return and VN-Index relative change between two bars](images/stock-chart-measure.png)
 
 The chart shows a new FPT level at `43.80` awaiting `Enter`. Read the counts beside each saved line. The four visits belong to `43.20`, including one crossing.
@@ -271,6 +273,8 @@ In a separate completed study, the marked return began on day 12 and its result 
 `vnt`'s 7-factor Grade (`A+` to `D`) simply adds 7 transparent daily checks. Verify how grades performed on your own saved history using **Lab → Grade check** and practise reading charts blind in **Lab → Chart study** before risking real convictions.
 
 ![Why this grade inside Stock Technicals showing the 7 weighted factor scores, exact flip thresholds, and 20-session grade history](images/stock/stock-why-grade.png)
+
+[Read the grade one factor at a time](stock.md#check-the-grade).
 
 ### How `vnt` computes the 7-Factor Grade (`A+` to `D`)
 

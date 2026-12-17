@@ -119,6 +119,8 @@ Suppose you buy `1,000 shares` at `60,000 ₫` (`T`) with a planned stop at `57,
 
 ![Paper Risk view showing five guards, unsettled T+2 shares, stop decline, and unstopped exposure](images/paper-risk.png)
 
+[Walk through the account limits and open risk](paper.md#account-settings-and-risk-limits).
+
 Inside **Paper → More → Risk**, every manual trade **and every AI agent trade** must pass non-bypassable checks written directly in Go code before an order can enter:
 - **Hard Engine Limits:** **Daily loss cap** (blocks new buys once realized/open daily loss hits limit) and **Max open positions** (prevents over-diversified clutter).
 - **Five Guards you can toggle (`g`):**

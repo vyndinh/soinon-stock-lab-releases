@@ -10,11 +10,15 @@ A paper trade is a rehearsal with simulated money. Nothing goes to a broker. Fol
 
 Press `F3` then `5` for Paper. On a fresh setup, keep the example starting balance of 500,000,000 ₫ and the prompt to include a stop-loss. Read the limits and costs. Press `Enter` to create the practice account.
 
+**Limits in this example.** A 20,000,000 ₫ daily loss pauses new buys, and the account can hold at most ten different stocks. These settings control the simulator. They do not cap what a holding could lose.
+
 ![First-run form with DEMO_01, 500 million đồng and the stop-loss prompt enabled](images/first-paper-trade/first-account.png)
 
 Already have an account? Use `:accounts` to check which one is active. Press `n` there to make a separate account with an unused name if you want to practise from scratch. Leave your existing history intact.
 
 On **0 Overview**, check the name, cash and number of positions. A position is a stock you hold. With no holdings or open orders, all 500 million đồng is available.
+
+**Why is Today blank?** The account has just started. Its 500,000,000 ₫ of cash is also its total equity because it owns no shares. A daily change needs saved values at both ends of the comparison. The empty Positions and Open orders sections are expected.
 
 ![DEMO_01 Overview showing the opening balance and zero positions](images/first-paper-trade/first-cash.png)
 
@@ -30,6 +34,8 @@ Return to Board with `F3` then `2`. Select FPT in the [watchlist](getting-starte
 | Stop-loss | 41 | Ask the simulator to try to sell if the price falls to the stop after settlement. |
 | Target | 46 | Offer the shares for sale at 46.00 or better after settlement. |
 | After it settles | Place the stop and target for me | Create two linked exits for the same 100 shares. |
+
+**Why does the ticket also show 1,200 shares?** The optional sizing helper starts with 0.5% of 500,000,000 ₫, or 2,500,000 ₫. The difference between 43.00 and 41.00 is 2,000 ₫ per share. Dividing gives 1,250 shares before costs, rounded down to 1,200 in whole lots. That is a sizing estimate. Keep **Shares** at 100 for this exercise.
 
 ![Buy ticket for 100 FPT with a 43.00 offer, 41.00 stop and 46.00 target](images/first-paper-trade/first-edit.png)
 
@@ -56,6 +62,8 @@ A fill (*khớp lệnh*) records how many shares actually traded and at what pri
 ![Buy receipt showing 100 FPT filled and the Wednesday settlement time](images/first-paper-trade/first-buy.png)
 
 Press `Enter` on the receipt to open Positions, or return to Paper → **1 Positions**. Read **QTY** and **CAN SELL** separately. Monday's purchase appears immediately, but zero shares are ready to sell. This example has no saved closing price. The dashes and incomplete valuation do not mean the shares are worthless.
+
+**Why does Cost say 43.06?** The 4,306,450 ₫ paid includes the fee. Divide by 100 shares to get 43,064.50 ₫ per share. In thousands of đồng, the screen rounds this to 43.06. The fill itself was at 43.00.
 
 ![Positions showing 100 FPT held, zero sellable and a Wednesday settlement date](images/first-paper-trade/first-position.png)
 
