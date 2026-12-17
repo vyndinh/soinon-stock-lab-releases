@@ -1,6 +1,6 @@
 # Safety and your data
 
-> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#free-evidence-and-paid-requests).
+> **RC9 and RC10 walkthrough.** For the RC12 candidate, see the [RC12 guide](rc12.md#before-upgrading).
 
 ## Paper only
 

@@ -1,6 +1,6 @@
 # Command line
 
-> **RC9 and RC10 walkthrough.** Using RC11? See [what changed in RC11](rc11.md#before-upgrading).
+> **RC9 and RC10 walkthrough.** For the RC12 candidate, see the [RC12 guide](rc12.md#before-upgrading).
 
 The primary way to use Soinon Stock Lab is the full-screen terminal interface (`vnt` or `vnt tui`). Alongside it, `vnt` provides fast CLI subcommands for **morning automation, scripting, health checks, database recovery, and MCP hosting**.
 
