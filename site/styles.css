@@ -72,11 +72,11 @@
   --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.22);
   --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.32);
 
-  --accent: #34d399;
-  --accent-hover: #6ee7b7;
-  --accent-soft: rgba(52, 211, 153, 0.13);
-  --accent-border: rgba(52, 211, 153, 0.36);
-  --accent-ink: #a7f3d0;
+  --accent: #58a6ff;
+  --accent-hover: #79c0ff;
+  --accent-soft: rgba(88, 166, 255, 0.14);
+  --accent-border: rgba(88, 166, 255, 0.38);
+  --accent-ink: #b6d9ff;
 
   --up: #34d399;
   --up-soft: rgba(52, 211, 153, 0.13);
@@ -93,7 +93,7 @@
   --term-bg: #161b22;
   --term-chrome: #1f252e;
   --term-border: #37404e;
-  --term-sel-bg: #1f3d34;
+  --term-sel-bg: #1f3652;
 }
 
 * {
@@ -119,8 +119,8 @@ body {
 }
 
 [data-theme="dark"] body {
-  background-image: radial-gradient(circle at 16% 0%, rgba(52, 211, 153, 0.08), transparent 44%),
-                    radial-gradient(circle at 86% 6%, rgba(96, 165, 250, 0.06), transparent 38%);
+  background-image: radial-gradient(circle at 16% 0%, rgba(88, 166, 255, 0.1), transparent 44%),
+                    radial-gradient(circle at 86% 6%, rgba(52, 211, 153, 0.05), transparent 38%);
 }
 
 .container {
@@ -240,7 +240,7 @@ code {
 
 [data-theme="dark"] .brand-mark {
   background: var(--accent);
-  color: #051c14;
+  color: #0d1624;
 }
 
 .brand-icon {
@@ -441,7 +441,7 @@ code {
 }
 
 [data-theme="dark"] .hero-btn.primary {
-  color: #051c14;
+  color: #0d1624;
 }
 
 .hero-btn.primary:hover {
@@ -554,7 +554,7 @@ code {
 
 [data-theme="dark"] .preview-tab.active {
   background: var(--accent);
-  color: #051c14;
+  color: #0d1624;
 }
 
 .preview-badge {
@@ -913,7 +913,7 @@ section {
 }
 
 [data-theme="dark"] .download-card.recommended::before {
-  color: #051c14;
+  color: #0d1624;
 }
 
 .card-header-group {
@@ -1064,7 +1064,7 @@ section {
 }
 
 [data-theme="dark"] .download-link {
-  color: #051c14;
+  color: #0d1624;
 }
 
 .download-link:hover,
