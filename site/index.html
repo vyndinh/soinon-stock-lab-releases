@@ -109,7 +109,10 @@
               </div>
               <div class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Workspace preview">
                 <button type="button" class="preview-tab active" role="tab" aria-selected="true" tabindex="0" id="tab-board" aria-controls="panel-board" data-preview-tab="board">Board</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-chart" aria-controls="panel-chart" data-preview-tab="chart">Chart</button>
                 <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-paper" aria-controls="panel-paper" data-preview-tab="paper">Paper Order</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-positions" aria-controls="panel-positions" data-preview-tab="positions">Positions</button>
+                <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-performance" aria-controls="panel-performance" data-preview-tab="performance">Performance</button>
                 <button type="button" class="preview-tab" role="tab" aria-selected="false" tabindex="-1" id="tab-strategy" aria-controls="panel-strategy" data-preview-tab="strategy">Strategy</button>
               </div>
               <span class="preview-badge">Illustrative sample</span>
@@ -136,6 +139,26 @@
 <span class="t-paper">PAPER A</span> · FPT 300 sh @ 128.00
 Stop 124.50 (active)</code></pre>
 
+              <pre class="tui-screen" role="tabpanel" id="panel-chart" aria-labelledby="tab-chart" data-preview-panel="chart" hidden><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 14:18</span>  VNI 1,741.62 <span class="t-dn">▼-0.8%</span>       <span class="t-paper">▌PAPER A</span>
+<span class="t-head">STOCK · FPT</span>   HOSE    132.50  <span class="t-up">+1.60  +1.2%</span>           <span class="t-acc">[1D]</span>  1W  1M
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-dim">  134 ┤</span> <span class="t-up">                                  ▅ ▁ ▂ </span>  <span class="t-head">LAST</span>    132.50
+<span class="t-dim">  132 ┤</span> <span class="t-up">                      ▃         ▆ █ █ █ </span>  HIGH    133.20
+<span class="t-dim">  130 ┤</span> <span class="t-up">            ▃ ▁   ▂ ▅ █ █ ▃   ▅ █ █ █ █ </span>  LOW     130.10
+<span class="t-dim">  128 ┤</span> <span class="t-up">      ▄ ▂ ▆ █ █ ▆ █ █ █ █ █ █ █ █ █ █ █ </span>  OPEN    130.90
+<span class="t-dim">  126 ┤</span> <span class="t-up">▂ ▄ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ </span>  VOL       3.8M
+<span class="t-dim">  VOL</span>   <span class="t-brand">▂ ▃ ▂ ▃ ▅ ▆ ▅ ▂ ▃ ▄ ▃ ▂ ▁ ▃ ▂ ▄ ▃ ▅ ▇ ▅</span>
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-head">FPT</span>   Prices in 1,000 ₫  ·  Daily bars  ·  Volume in shares</code><code class="compact-screen"><span class="t-head">FPT · HOSE</span>   132.50  <span class="t-up">+1.60  +1.2%</span>
+<span class="t-dim">Daily · prices in 1,000 ₫</span>
+
+<span class="t-dim">134 ┤</span> <span class="t-up">                 ▅▁▂</span>
+<span class="t-dim">132 ┤</span> <span class="t-up">           ▃    ▆███</span>
+<span class="t-dim">130 ┤</span> <span class="t-up">      ▃▁ ▂▅██▃ ▅████</span>
+<span class="t-dim">128 ┤</span> <span class="t-up">   ▄▂▆██▆███████████</span>
+<span class="t-dim">126 ┤</span> <span class="t-up">▂▄██████████████████</span>
+<span class="t-dim">VOL</span>   <span class="t-brand">▂▃▂▃▅▆▅▂▃▄▃▂▁▃▂▄▃▅▇▅</span>  3.8M</code></pre>
+
               <pre class="tui-screen" role="tabpanel" id="panel-paper" aria-labelledby="tab-paper" data-preview-panel="paper" hidden><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 10:42</span>  VNI 1,748.20 <span class="t-dn">▼-0.4%</span>       <span class="t-paper">▌PAPER A</span>
 <span class="t-head">PAPER ORDER · BUY VCB</span>  ask 62.20          <span class="t-acc">[1 Edit]</span> › 2 Review › 3 Result
 <span class="t-dim">────────────────────────────────────────────────────────────────────</span>
@@ -157,6 +180,48 @@ Stop 124.50 (active)</code></pre>
 With fees     18,687,990 ₫
 <span class="t-warn">Unprotected until settlement
 at T+2 13:00</span></code></pre>
+
+              <pre class="tui-screen" role="tabpanel" id="panel-positions" aria-labelledby="tab-positions" data-preview-panel="positions" hidden><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 14:18</span>  VNI 1,741.62 <span class="t-dn">▼-0.8%</span>       <span class="t-paper">▌PAPER A</span>
+<span class="t-head">PAPER · A</span>    Overview  <span class="t-acc">[Positions]</span>  Orders  Journal  Performance
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-head">POSITIONS</span> · 2                              <span class="t-dim">Prices in 1,000 ₫</span>
+  STOCK    SHARES    AVG COST    LAST      VALUE ₫      GROSS P&L ₫
+<span class="t-sel">› FPT         300      128.00  132.50   39,750,000 </span>      <span class="t-up">+1,350,000</span>
+  MBB         500       26.00   25.40   12,700,000         <span class="t-dn">-300,000</span>
+
+<span class="t-head">FPT</span>    300 sellable  ·  <span class="t-acc">Stop 124.50 active</span>
+       Market value 39,750,000 ₫  ·  <span class="t-up">+3.52%</span> before costs
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-head">TOTAL</span>  52,450,000 ₫  ·  Gross unrealized P&L <span class="t-up">+1,050,000 ₫</span></code><code class="compact-screen"><span class="t-head">POSITIONS</span> · Paper A
+  STOCK   SHARES   GROSS P&L ₫
+<span class="t-sel">› FPT        300 </span>   <span class="t-up">+1,350,000</span>
+  MBB        500      <span class="t-dn">-300,000</span>
+
+<span class="t-head">FPT</span> · 300 sellable
+<span class="t-acc">Stop 124.50 active</span>
+Value   39,750,000 ₫
+<span class="t-up">+3.52%</span> before costs</code></pre>
+
+              <pre class="tui-screen" role="tabpanel" id="panel-performance" aria-labelledby="tab-performance" data-preview-panel="performance" hidden><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-up">● CONT 14:18</span>  VNI 1,741.62 <span class="t-dn">▼-0.8%</span>       <span class="t-paper">▌PAPER A</span>
+<span class="t-head">PAPER · A</span>    Overview  Positions  Orders  Journal  <span class="t-acc">[Performance]</span>
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-head">CLOSED TRADES</span> · 4     Net <span class="t-up">+1,438,000 ₫</span>     3 wins · 1 loss
+
+  STOCK    CLOSED     SESSIONS      NET ₫     PLAN
+<span class="t-sel">› MBB      29 Oct            4 </span>  <span class="t-up">+839,000</span>     stop moved
+  SSI      27 Oct            4   <span class="t-dn">-328,000</span>     no stop
+  HPG      26 Oct            4   <span class="t-up">+839,000</span>     stop kept
+  FPT      16 Oct            1    <span class="t-up">+88,000</span>     no stop
+<span class="t-dim">────────────────────────────────────────────────────────────────────</span>
+<span class="t-head">MBB</span>   Opened 23 Oct · 1,000 shares · Paper results after fees/tax</code><code class="compact-screen"><span class="t-head">PERFORMANCE</span> · Paper A
+4 closed · 3 wins · 1 loss
+Net <span class="t-up">+1,438,000 ₫</span>
+
+<span class="t-sel">› MBB   29 Oct </span>   <span class="t-up">+839,000</span>
+  SSI   27 Oct    <span class="t-dn">-328,000</span>
+  HPG   26 Oct    <span class="t-up">+839,000</span>
+  FPT   16 Oct     <span class="t-up">+88,000</span>
+<span class="t-dim">After fees and tax</span></code></pre>
 
               <pre class="tui-screen" role="tabpanel" id="panel-strategy" aria-labelledby="tab-strategy" data-preview-panel="strategy" hidden><code class="wide-screen"><span class="t-brand">Soinon Stock Lab</span>  <span class="t-dim">○ OFFLINE</span>  Synthetic example            <span class="t-paper">▌READ-ONLY</span>
 <span class="t-head">STRATEGY PREVIEW</span> · <span class="t-acc">Balanced</span> · 10,000,000 ₫ · 40% cash reserve
