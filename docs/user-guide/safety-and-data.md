@@ -1,6 +1,6 @@
 # Safety and your data
 
-> **RC9 and RC10 walkthrough.**
+> **RC9 and RC10 walkthrough.** For RC12, see the [updated instructions](rc12.md#free-evidence-and-paid-requests).
 
 ## Paper only
 

@@ -4,7 +4,17 @@
 
 > **Research and practice software only.** Every order in Soinon Stock Lab is a local paper simulation. Nothing ever reaches a real broker, and the app never gives investment, financial, or tax advice.
 
-> **Check your version** with `vnt version`. These walkthroughs cover the RC9 download and include compatibility notes for RC10. RC10 adds the `:` command bar across Paper Portfolio tabs and cancels the initial news prefetch when the app exits.
+## RC12 · unsigned prerelease
+
+Run `vnt version` to check your version. [Start with the RC12 guide](rc12.md).
+
+- [Back up, upgrade and roll back](rc12.md#before-upgrading)
+- [Explore strategies without an API key](rc12.md#try-strategy-preview)
+- [Review saved decisions](rc12.md#daily-briefing-and-saved-decisions)
+- [Check spending limits](rc12.md#check-spending-limits-before-sending) and [reset session approvals](rc12.md#first-request-and-repeat-shortcuts)
+- [Review separate scheduled permissions](rc12.md#scheduled-forward-runs-experimental)
+
+## RC9 and RC10 · illustrated walkthroughs
 
 > **Before trying model shortcuts**, check [which keys can send a paid request](safety-and-data.md#model-features). In **RC9 and RC10**, `M` on Stock → Summary or Technicals, `:agent explain`, `M` in Agent Decisions and `e` on a matched `:scan` row or in experimental Agent Portfolios can send immediately. For free evidence, use `e` in Find → Results or on Stock → Summary or Technicals.
 

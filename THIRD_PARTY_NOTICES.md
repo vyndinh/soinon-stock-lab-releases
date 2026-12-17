@@ -24,11 +24,11 @@ linked executable inventory, not the larger build/test tool graph.
 | Module | Version | Included notice files |
 |---|---|---|
 | `github.com/aymanbagabas/go-osc52/v2` | `v2.0.1` | `LICENSE` |
-| `github.com/charmbracelet/bubbles` | `v1.0.0` | `LICENSE` |
+| `github.com/charmbracelet/bubbles` | `v1.0.1` | `LICENSE` |
 | `github.com/charmbracelet/bubbletea` | `v1.3.10` | `LICENSE` |
 | `github.com/charmbracelet/colorprofile` | `v0.4.1` | `LICENSE` |
-| `github.com/charmbracelet/lipgloss` | `v1.1.0` | `LICENSE` |
-| `github.com/charmbracelet/x/ansi` | `v0.11.10` | `LICENSE` |
+| `github.com/charmbracelet/lipgloss` | `v1.1.1` | `LICENSE` |
+| `github.com/charmbracelet/x/ansi` | `v0.12.0` | `LICENSE` |
 | `github.com/charmbracelet/x/cellbuf` | `v0.0.15` | `LICENSE` |
 | `github.com/charmbracelet/x/term` | `v0.2.2` | `LICENSE` |
 | `github.com/clipperhouse/displaywidth` | `v0.11.0` | `LICENSE` |
@@ -50,13 +50,13 @@ linked executable inventory, not the larger build/test tool graph.
 | `github.com/spf13/cobra` | `v1.10.2` | `LICENSE.txt` |
 | `github.com/spf13/pflag` | `v1.0.10` | `LICENSE` |
 | `github.com/xo/terminfo` | `v0.0.0-20220910002029-abceb7e1c41e` | `LICENSE` |
-| `golang.org/x/sys` | `v0.50.0` | `LICENSE` |
-| `golang.org/x/text` | `v0.44.0` | `LICENSE` |
+| `golang.org/x/sys` | `v0.51.0` | `LICENSE` |
+| `golang.org/x/text` | `v0.45.0` | `LICENSE` |
 | `gopkg.in/yaml.v3` | `v3.0.1` | `LICENSE`, `NOTICE` |
 | `modernc.org/libc` | `v1.80.1` | `LICENSE`, `LICENSE-3RD-PARTY.md` |
 | `modernc.org/mathutil` | `v1.7.1` | `LICENSE` |
 | `modernc.org/memory` | `v1.12.1` | `LICENSE`, `LICENSE-GO`, `LICENSE-LOGO`, `LICENSE-MMAP-GO` |
-| `modernc.org/sqlite` | `v1.62.0` | `LICENSE`, `LICENSE-3RD-PARTY.md`, `LICENSE-SQLITE`, `LICENSE-SQLITE_VEC` |
+| `modernc.org/sqlite` | `v1.64.0` | `LICENSE`, `LICENSE-3RD-PARTY.md`, `LICENSE-SQLITE`, `LICENSE-SQLITE_VEC` |
 
 ## License and notice texts
 
@@ -88,7 +88,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### `github.com/charmbracelet/bubbles` `v1.0.0`
+### `github.com/charmbracelet/bubbles` `v1.0.1`
 
 #### `LICENSE`
 
@@ -172,7 +172,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### `github.com/charmbracelet/lipgloss` `v1.1.0`
+### `github.com/charmbracelet/lipgloss` `v1.1.1`
 
 #### `LICENSE`
 
@@ -200,7 +200,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### `github.com/charmbracelet/x/ansi` `v0.11.10`
+### `github.com/charmbracelet/x/ansi` `v0.12.0`
 
 #### `LICENSE`
 
@@ -1144,7 +1144,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### `golang.org/x/sys` `v0.50.0`
+### `golang.org/x/sys` `v0.51.0`
 
 #### `LICENSE`
 
@@ -1178,7 +1178,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### `golang.org/x/text` `v0.44.0`
+### `golang.org/x/text` `v0.45.0`
 
 #### `LICENSE`
 
@@ -1765,7 +1765,7 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### `modernc.org/sqlite` `v1.62.0`
+### `modernc.org/sqlite` `v1.64.0`
 
 #### `LICENSE`
 
